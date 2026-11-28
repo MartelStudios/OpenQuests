@@ -55,7 +55,7 @@ or never. A key character can also show on the compass of every player nearby.
 🛡️ **Checked at boot.** A missing dialogue or a router going round in circles is logged when assets load, not met by a
 player hours later.
 
-🈯 **English and French included.** Every line is a translation key.
+🈯 **English, French and Italian included.** Every line is a translation key.
 
 ***
 
@@ -227,3 +227,5 @@ Declare `"MartelStudios:OpenDialogues"` in your `manifest.json`.
 **Source and documentation:** [https://github.com/MartelStudios/OpenQuests](https://github.com/MartelStudios/OpenQuests)
 
 MIT licensed.
+
+Italian translation by **Peppe73**.

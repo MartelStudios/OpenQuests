@@ -46,7 +46,7 @@ player picks their own.
 
 🔔 **An ending you can hear.** A finished quest takes over the middle of the screen and plays the sound you choose.
 
-🈯 **English and French included.** Every line of text is translatable.
+🈯 **English, French and Italian included.** Every line of text is translatable.
 
 ***
 
@@ -275,3 +275,5 @@ ever learning it exists. Declare `"MartelStudios:OpenQuestsCore"` or `"MartelStu
 **Source and documentation:** [https://github.com/MartelStudios/OpenQuests](https://github.com/MartelStudios/OpenQuests)
 
 MIT licensed.
+
+Italian translation by **Peppe73**.

@@ -1,0 +1,13 @@
+quest.default.dialogue = Parla con {dialogue}{quantity, plural, one {} other { {quantity, number} times}}
+quest.default.answer = Dai una risposta a {dialogue}{quantity, plural, one {} other { {quantity, number} times}}
+quest.default.any = Fai una conversazione{quantity, plural, one {} other { {quantity, number} times}}
+quest.default.anyAnswer = Dai una risposta{quantity, plural, one {} other { {quantity, number} times}}
+quest.default.character = Parla con {character}{quantity, plural, one {} other { {quantity, number} times}}
+quest.default.characterDialogue = Parla con {character} di {dialogue}{quantity, plural, one {} other { {quantity, number} times}}
+quest.default.characterAnswer = Rispondi a {character}{quantity, plural, one {} other { {quantity, number} times}}
+quest.default.deliver = Porta oggetti a {character}
+quest.default.someone = qualcuno
+delivery.list = Mi porti {items}?
+delivery.give = Consegna {item}.
+delivery.other = Qualcos'altro.
+page.constraint.near-character = Solo entro {radius, number} blocchi da {character}

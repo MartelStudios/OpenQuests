@@ -1,0 +1,24 @@
+quest.default.title = Missione senza titolo
+quest.giver.someone = qualcuno
+commands.argtype.quest.name = Asset missione
+commands.argtype.quest.usage = L'ID di un asset missione di OpenQuests
+commands.argtype.team_type.name = Tipo di squadra
+commands.argtype.team_type.usage = L'ID di un tipo di squadra di OpenQuests
+team.default_name = Squadra di {player}
+commands.team.none = Non hai nessuna squadra di quel tipo.
+commands.team.player_none = {player} non ha nessuna squadra di quel tipo.
+commands.team.not_owner = Solo il proprietario di {team} può farlo.
+commands.team.invited = {player} ha ricevuto un invito in {team} valido per {hours, number} ore.
+commands.team.no_invitation = Non c'è nessun invito in attesa per una squadra di quel tipo.
+commands.team.several_invitations = Ci sono diversi inviti in attesa, indica chi ti ha invitato:
+commands.team.invitation = {inviter} ti invita in {team}, ore rimaste: {hours, number}
+commands.team.would_lose = Lasciando {team} la squadra viene sciolta e le sue missioni in corso vanno perse. Aggiungi --confirm per continuare.
+commands.team.joined = {player} è entrato in {team}.
+commands.team.left = {player} ha lasciato la sua squadra di quel tipo.
+commands.team.renamed = La squadra ora si chiama {team}.
+commands.team.created = Squadra {team} ({id}) creata per {player}.
+commands.team.unknown = Nessuna squadra corrisponde a {team}.
+commands.team.wrong_type = Quella squadra è di un altro tipo.
+commands.team.members = {team} ({id}), proprietario {owner}: {members}
+
+commands.team.failed = Impossibile completare l'operazione sulla squadra. Riprova.

@@ -22,3 +22,5 @@ It ships no quest type and no interface. On its own it does nothing visible, whi
 **Writing a mod?** The core is usable on its own if you would rather write every quest type yourself: declare `"MartelStudios:OpenQuestsCore": "*"` in the `manifest.json` your own mod ships, and nothing else comes with it.
 
 Source and documentation: [https://github.com/MartelStudios/OpenQuests](https://github.com/MartelStudios/OpenQuests), MIT licensed.
+
+Italian translation by **Peppe73**.
