@@ -81,3 +81,5 @@ installs them with it; by hand, drop them all in `mods/`.
 **Source and documentation:** [https://github.com/MartelStudios/OpenQuests](https://github.com/MartelStudios/OpenQuests)
 
 MIT licensed.
+
+Italian translation by **Peppe73**.
