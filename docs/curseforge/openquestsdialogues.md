@@ -31,7 +31,7 @@ its own if that character is lost for good.
 character, wherever it stands: "plant 4 carrots here, in the village" works in every world.
 
 🗺️ **On the map.** While such a quest runs, its character shows on the map with a "to turn in" mark, and on the compass
-while the quest is tracked.
+while the quest is tracked. An NPC whose next conversation would hand you a quest shows a "quest to give" mark on the map.
 
 👤 **Aimed at who gave it.** A quest handed out in a dialogue remembers the NPC who gave it, and shows its name. `Deliver` and `Dialogue` quests and `NearCharacter` constraints can aim at that very NPC (`GiverNpc`) or any NPC of its character (`GiverCharacter`). If that NPC dies or loses its character, the quest fails.
 

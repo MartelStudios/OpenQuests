@@ -39,3 +39,4 @@ Reward: 2 antidotes and 2 scaled hides.
 ## Decision log
 
 - 2026-11-17: variant of the spiders story with another monster (user). Marsh snakes spawn from 6:00 to 24:00 in the Swamps environment only (`Spawns_Zone1_Swamps_Predator`), so in practice the story runs in swamp villages; elsewhere the NPC keeps its absent line (agent's call).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

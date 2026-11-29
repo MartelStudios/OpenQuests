@@ -35,3 +35,4 @@ Reward: 1 `Weapon_Spear_Bone` and 4 `Ingredient_Chitin_Sturdy`.
 
 - 2026-11-18: one of the Feran camp stories, offered by the role that fits the task (user).
 
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

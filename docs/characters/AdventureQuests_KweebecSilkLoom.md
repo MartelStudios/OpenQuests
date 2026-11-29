@@ -40,3 +40,4 @@ Reward: one silk armor piece of the player's choice (head, chest, hands or legs)
 ## Decision log
 
 - 2026-11-20: catalogue idea 14, dropped because spiders drop no silk, revived by LootNpc: the spiders dragged off the bolts of silk (Ingredient_Bolt_Silk); the reward is a silk armor piece by choice (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

@@ -1,22 +1,28 @@
 package com.martelstudios.opendialogues.services;
 
+import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.opendialogues.CodecJson;
 import com.martelstudios.opendialogues.api.DialogueRegistry;
+import com.martelstudios.opendialogues.conditions.ConditionContext;
 import com.martelstudios.opendialogues.conditions.ConditionFixtures;
 import com.martelstudios.opendialogues.dialogues.OpenDialogueAsset;
 import com.martelstudios.opendialogues.history.DialogueHistory;
 import com.martelstudios.opendialogues.routers.OpenDialogueRouterAsset;
 import com.martelstudios.opendialogues.routers.impl.sequence.OpenDialoguesSequenceSelector;
 import com.martelstudios.opendialogues.routers.impl.weighted.OpenDialoguesWeightedSelector;
+import com.martelstudios.opendialogues.sessions.DialogueSource;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
@@ -199,5 +205,40 @@ class DialogueResolverTest {
         resolver.setInvalidRouters(Set.of("Elder"));
 
         assertNull(resolver.resolve("Elder", ConditionFixtures.context(history)));
+    }
+
+    @Test
+    void weightedDrawsTheSameForTheSameConversationWhateverTheRandom() {
+        weightedPair();
+        ConditionContext context = fromNpc();
+
+        OpenDialogueAsset first = resolver(0).resolve("Elder", context);
+        for (long seed = 1; seed < 20; seed++) {
+            assertSame(first, resolver(seed).resolve("Elder", context));
+        }
+    }
+
+    @Test
+    void weightedDrawsAnewOnceTheCharacterShowedAnotherDialogue() {
+        weightedPair();
+        ConditionContext context = fromNpc();
+
+        Set<OpenDialogueAsset> drawn = new HashSet<>();
+        for (int shown = 0; shown < 20; shown++) {
+            drawn.add(resolver(0).resolve("Elder", context));
+            history.recordOpened("Elder", "Other");
+        }
+        assertEquals(2, drawn.size());
+    }
+
+    private void weightedPair() {
+        dialogue("Heads");
+        dialogue("Tails");
+        router("Elder", "{ \"Type\": \"Weighted\", \"Entries\": [ { \"Then\": { \"Dialogue\": \"Heads\" } }, { \"Then\": { \"Dialogue\": \"Tails\" } } ] }");
+    }
+
+    private ConditionContext fromNpc() {
+        PlayerRef player = new PlayerRef(null, UUID.randomUUID(), "Tester", "en-US", null, null);
+        return new ConditionContext(player, null, null, history, new DialogueSource(UUID.randomUUID(), "Elder", null, null));
     }
 }

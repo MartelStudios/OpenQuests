@@ -1,4 +1,5 @@
 {
+  "CompassRange": 30,
   "Name": "adventurequests.forgottentemple.character.goblin-scientist.name",
   "Epithet": "adventurequests.forgottentemple.character.goblin-scientist.epithet",
   "Uniqueness": "Alive",

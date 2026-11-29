@@ -37,3 +37,4 @@ Reward: 2 `Ingredient_Bar_Iron` and 1 `Food_Pie_Pumpkin`.
 ## Decision log
 
 - 2026-11-18: reverse variant of the replant story: the farmer cannot harvest, the player picks for it; offered only where enough crops are ripe (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

@@ -41,3 +41,4 @@ Reward: 3 apple pies baked while the player was away.
 
 - 2026-11-20: new light loot story for beginners: mice (Mouse, plains of zone 1 and forests of zone 3) emptied the pantry and fled into the plains; rats only live in caves, so the story keeps mice (user).
 - 2026-11-28: updated the hand-in dialogue in English and French to name the apple pies and say they were baked while the player was away.
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

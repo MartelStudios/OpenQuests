@@ -16,7 +16,9 @@ import java.util.Deque;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.SplittableRandom;
 import java.util.function.Function;
 import java.util.random.RandomGenerator;
 
@@ -71,6 +73,16 @@ public class DialogueResolver {
         return resolve(target, context, new ArrayDeque<>());
     }
 
+    @Nullable
+    OpenDialogueAsset dialogue(@Nonnull String dialogueId) {
+        return dialogues.apply(dialogueId);
+    }
+
+    @Nullable
+    OpenDialogueRouterAsset router(@Nonnull String routerId) {
+        return routers.apply(routerId);
+    }
+
     /**
      * Routers named here lead nowhere until the next call, as if no pack declared them.
      */
@@ -123,14 +135,15 @@ public class DialogueResolver {
 
         path.addLast(routerId);
         try {
-            return select(router, context, path);
+            return select(routerId, router, context, path);
         } finally {
             path.removeLast();
         }
     }
 
     @Nullable
-    private OpenDialogueAsset select(@Nonnull OpenDialogueRouterAsset router, @Nonnull ConditionContext context, @Nonnull Deque<String> path) {
+    private OpenDialogueAsset select(@Nonnull String routerId, @Nonnull OpenDialogueRouterAsset router, @Nonnull ConditionContext context, @Nonnull Deque<String> path) {
+        RandomGenerator draws = draws(routerId, context);
         return router.getSelector().select(context, new TargetResolver() {
             @Nullable
             @Override
@@ -141,9 +154,20 @@ public class DialogueResolver {
             @Nonnull
             @Override
             public RandomGenerator random() {
-                return random;
+                return draws;
             }
         });
+    }
+
+    /**
+     * Seeded by what the player saw of the character, so a preview draws what pressing F will;
+     * the count grows with every dialogue shown, so the next conversation draws anew.
+     */
+    @Nonnull
+    private RandomGenerator draws(@Nonnull String routerId, @Nonnull ConditionContext context) {
+        if (context.player() == null || context.source() == null) return random;
+        int shown = context.history().count(context.source().character(), null, null, null);
+        return new SplittableRandom(Objects.hash(context.player().getUuid(), routerId, shown));
     }
 
     @Nullable

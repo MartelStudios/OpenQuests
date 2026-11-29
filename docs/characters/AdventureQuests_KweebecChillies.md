@@ -37,3 +37,4 @@ Reward: 1 `Plant_Seeds_Chilli_Eternal` and 5 `Ingredient_Fire_Essence`.
 ## Decision log
 
 - 2026-11-18: variant of the replant story with another crop, offered without checking the garden, since planting only needs tilled soil (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

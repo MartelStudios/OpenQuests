@@ -1,4 +1,5 @@
 {
+  "CompassRange": 30,
   "Uniqueness": "Alive",
   "Scope": "Universe",
   "MapVisibility": "Never",

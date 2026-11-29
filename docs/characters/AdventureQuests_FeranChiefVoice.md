@@ -20,3 +20,4 @@ Reward: 1 `Deco_Bone_Skulls_Feran`, 2 `Furniture_Feran_Torch` and 3 `Ingredient_
 
 - 2026-11-18: no chief role exists, so a civilian speaks for the chief (user approved the idea).
 
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

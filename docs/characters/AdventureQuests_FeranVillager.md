@@ -15,3 +15,4 @@
 
 - 2026-11-18: Feran get their own names list and lang file, apart from the Kweebec village stories (user).
 
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

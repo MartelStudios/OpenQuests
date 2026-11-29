@@ -63,3 +63,4 @@ quests existed gets the same answer assigning `LabScrap` directly.
 - 2026-11-04: epithet "Young Kweebec" / "Jeune Kweebec", "Bourgeon" read too childish (user).
 - 2026-11-04: a meeting quest from `AdventureQuests_EnterForgottenTemple` leads to him, not auto tracked; its description says who to look for, since where he stands is drawn by the scan (user).
 - 2026-11-04: the lab line ends with him: going through the gate in his parents' place, then telling him, which pays a Deepworks fragment taken from their things (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

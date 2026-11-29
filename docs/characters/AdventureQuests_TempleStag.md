@@ -75,3 +75,4 @@ pays a random amount of `Ingredient_Life_Essence` (3, 5 or 8 at weights 50, 35, 
 - 2026-11-04: moved from the temple doe to the antlered stag, named "Enchanted Stag" / "Cerf
   enchanté" so players can tell him apart; ids renamed from `Doe` to `Stag` (user).
 - 2026-11-04: a meeting quest from `AdventureQuests_EnterForgottenTemple` leads to him, not auto tracked (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

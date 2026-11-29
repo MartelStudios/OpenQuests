@@ -40,3 +40,4 @@ Reward: the pumpkin pie recipe, 3 gold bars and 2 greater health potions, higher
 ## Decision log
 
 - 2026-11-18: idea 27 of the catalogue. The Klops merchant never spawns in the open world, so the player travels to the Klops gentlemen of the caves instead of a visitor coming to the village (user). The salt and spices come as the reward of the delivery step, since no dialogue action gives items (agent's call).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

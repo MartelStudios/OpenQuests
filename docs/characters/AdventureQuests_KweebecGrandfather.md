@@ -39,3 +39,4 @@ Reward: `Choice` of 5 picks among the 14 eternal seeds, each seed up to 5 times,
 ## Decision log
 
 - 2026-11-18: idea 26 of the catalogue. The Elder never spawns in villages, so a civilian keeper gives it; 100 essences and the concentrated recipe, reward of 5 eternal seeds spread at will (user). The keeper speaks of the Grandfather as the first tree of the people, so the story holds in villages without the Grandfather tree (agent's call).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

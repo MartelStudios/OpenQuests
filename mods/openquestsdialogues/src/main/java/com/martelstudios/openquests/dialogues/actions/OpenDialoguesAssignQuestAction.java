@@ -47,4 +47,12 @@ public class OpenDialoguesAssignQuestAction extends DialogueAction {
         if (giver == null) progression.assignQuest(asset, context.player().getUuid());
         else progression.assignQuest(asset.builder().giver(giver).build(), context.player().getUuid());
     }
+
+    /**
+     * @return the id of the quest asset handed out, for a preview judging whether the player may take it.
+     */
+    @Nonnull
+    public String getQuest() {
+        return quest;
+    }
 }

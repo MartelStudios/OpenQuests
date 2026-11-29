@@ -1,4 +1,5 @@
 {
+  "CompassRange": 30,
   "Name": "adventurequests.forgottentemple.character.temple-merchant.name",
   "Epithet": "adventurequests.forgottentemple.character.temple-merchant.epithet",
   "Uniqueness": "Alive",
