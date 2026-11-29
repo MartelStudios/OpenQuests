@@ -10,6 +10,7 @@ import com.martelstudios.openquests.dialogues.givers.CharacterGiver;
 import com.martelstudios.openquests.dialogues.givers.GiverQuestRecorder;
 import com.martelstudios.openquests.dialogues.givers.ReleasedGiverQuests;
 import com.martelstudios.openquests.dialogues.quests.LostCharacterQuests;
+import com.martelstudios.openquests.dialogues.map.QuestOfferMarkers;
 import com.martelstudios.openquests.dialogues.map.TurnInMarkers;
 import com.martelstudios.openquests.dialogues.quests.deliver.DeliverFeature;
 import com.martelstudios.openquests.dialogues.quests.dialogue.DialogueFeature;
@@ -41,6 +42,7 @@ public class OpenQuestsDialoguesPlugin extends JavaPlugin {
         ReleasedGiverQuests.register(this, services);
         GiverQuestRecorder.register(this);
         TurnInMarkers.register(this, services);
+        QuestOfferMarkers.register(this, services);
         QuestActionsFeature.register();
         QuestConditionsFeature.register();
         NearCharacterFeature.register();
