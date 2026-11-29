@@ -108,6 +108,7 @@ import com.martelstudios.opendialogues.conditions.impl.logic.OpenDialoguesCompos
 
 import com.hypixel.hytale.assetstore.event.LoadedAssetsEvent;
 import com.martelstudios.opendialogues.services.DialogueResolver;
+import com.martelstudios.opendialogues.services.DialoguePreview;
 
 import javax.annotation.Nonnull;
 import java.time.Duration;
@@ -169,6 +170,7 @@ public class OpenDialoguesPlugin extends JavaPlugin {
     private PacketFilter mapWatcher;
 
     private DialogueResolver resolver;
+    private DialoguePreview dialoguePreview;
 
     /**
      * Until then packs are half loaded: a router's inline dialogues load before the pack's
@@ -252,6 +254,7 @@ public class OpenDialoguesPlugin extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new CharacterDeathSystem(characterService, identityType));
         getEntityStoreRegistry().registerSystem(new CharacterRemovalSystem(characterService, identityType));
         resolver = new DialogueResolver(OpenDialogueAsset::getDialogue, OpenDialogueRouterAsset::getRouter, THREAD_RANDOM);
+        dialoguePreview = new DialoguePreview(resolver, OpenDialogueCharacterAsset::getCharacter);
         dialogueService = new DialogueService(registry, displayRules::get, ChatDisplay.ID, resolver, player -> ConditionContext.of(player, historyRecorder.history(player)), HytaleServer.get().getEventBus(), OpenDialogueCharacterAsset::getCharacter);
         registry.registerDisplay(ChatDisplay.ID, new ChatDisplay());
         registry.registerDisplay(PageDisplay.ID, new PageDisplay(dialogueService, DialogueCustomPage::new));
@@ -466,5 +469,13 @@ public class OpenDialoguesPlugin extends JavaPlugin {
     @Nonnull
     public CharacterService getCharacterService() {
         return characterService;
+    }
+
+    /**
+     * @return foresees what pressing F on an NPC would offer, for bridges marking such NPCs.
+     */
+    @Nonnull
+    public DialoguePreview getDialoguePreview() {
+        return dialoguePreview;
     }
 }
