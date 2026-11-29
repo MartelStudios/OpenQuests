@@ -1,7 +1,7 @@
 {
     "Group": "MartelStudios",
     "Name": "OpenQuestsDialogues",
-    "Version": "1.4.0",
+    "Version": "1.5.0",
     "Description": "Bridge between OpenQuests and OpenDialogues: dialogue quest objectives",
     "Authors": [
         {
@@ -13,7 +13,7 @@
     "Dependencies": {
         "MartelStudios:OpenQuestsCore": "^5.4.0",
         "MartelStudios:OpenQuests": "^5.4.0",
-        "MartelStudios:OpenDialogues": "^2.4.0"
+        "MartelStudios:OpenDialogues": "^2.6.0"
     },
     "OptionalDependencies": {
         
