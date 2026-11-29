@@ -17,7 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Draws one of the entries whose condition holds, the heavier the likelier, anew each time. An
+ * Draws one of the entries whose condition holds, the heavier the likelier, anew for each dialogue
+ * a character shows the player, so a preview draws the same. An
  * entry leading nowhere is set aside and the draw runs again among the rest.
  */
 public class OpenDialoguesWeightedSelector extends DialogueSelector {
