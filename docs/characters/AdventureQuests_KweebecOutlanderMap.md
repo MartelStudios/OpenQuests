@@ -40,3 +40,4 @@ Reward: an iron repair kit and 3 small health potions from the guard's own suppl
 ## Decision log
 
 - 2026-11-20: new loot story: the intercepted letter became an Outlander map (Deco_Map), so it never mixes with the stolen recipe scrolls (Deco_Scroll); the scouts were seen a week ago and left, so no Outlander needs to be nearby (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

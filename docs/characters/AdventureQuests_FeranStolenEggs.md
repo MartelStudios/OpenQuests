@@ -40,3 +40,4 @@ Reward: 3 medium leathers and 20 life essences from the breeder's stores.
 ## Decision log
 
 - 2026-11-20: new Feran loot story: Scarak raided the breeder's hatch some days ago and carried the eggs off to their hive, so no Scarak needs to be nearby (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

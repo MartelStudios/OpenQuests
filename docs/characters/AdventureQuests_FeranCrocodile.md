@@ -36,3 +36,4 @@ Reward: 3 `Ingredient_Hide_Heavy` and 2 `Ingredient_Bar_Gold`.
 - 2026-11-18: one of the Feran camp stories, offered by the role that fits the task (user).
 - 2026-11-22: radius 150, since prey rarely comes within 64 or 100 blocks of a camp; a rare story is accepted (user).
 - 2026-11-22: radius 128, the most a `NearNpc` condition accepts: at 150 the router and waiting dialogue failed validation and the story never loaded.
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

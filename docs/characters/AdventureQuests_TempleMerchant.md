@@ -74,3 +74,4 @@ assigned, otherwise his greeting. Every dialogue keeps a `Trade` answer opening 
 - 2026-11-10: the sprint jumps count within 12 blocks of his stall, measured in game, not of the rune altar
   17 blocks away; a running talk or return quest always gets its dialogue (tested in game).
 - 2026-11-21: fixed name Ginkel, old master of the village temple trade merchant, receiver of its sap (user). `Alive` instead of `Forever` since the instance closes at each exit (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

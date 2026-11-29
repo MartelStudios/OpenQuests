@@ -39,3 +39,4 @@ Reward: 1 iron repair kit and 2 medium leathers, spares from its own kit.
 ## Decision log
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

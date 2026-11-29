@@ -72,3 +72,4 @@ the fragment.
   cast (user).
 - 2026-11-08: no generator mention in the rune quests: the breach, hence any boss, needs the lab
   repaired first (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

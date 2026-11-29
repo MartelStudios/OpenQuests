@@ -39,3 +39,4 @@ Reward: 3 bone fragments and 1 health potion.
 ## Decision log
 
 - 2026-11-17: variant of the spiders story with another monster (user). Skeletons wander day and night in the Forests, Autumn, Azure and Swamps environments (`Wander_Zone1_Tier2`, `Tier3`), in flocks of 2 or 3, hence the gate at 2 (agent's call).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

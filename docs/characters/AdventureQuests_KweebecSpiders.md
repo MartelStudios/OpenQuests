@@ -39,3 +39,4 @@ Reward: 2 spider silk and 1 antidote.
 ## Decision log
 
 - 2026-11-17: idea 21 of the catalogue; offered only where spiders are near, since Oak villages spawn none and spiders spawn by day only (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

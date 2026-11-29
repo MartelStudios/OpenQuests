@@ -40,3 +40,4 @@ Student of `AdventureQuests_TempleMerchant` (Ginkel), the Kweebec merchant of th
 
 - 2026-11-18: the Klops of the Forgotten Temple gets a unique name and trades with every Kweebec merchant of the overworld; a pure travel quest with a modest reward (user). Sap as the goods, salt and spices as the pay (agent's call).
 - 2026-11-21: Klops has no spawn marker in `Forgotten_Temple_Goblins`; the trade moves to Ginkel, the temple merchant and old master of this merchant, with a return trip carrying the concentrated life essence of the sacred tree, paid 10 silver bars (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

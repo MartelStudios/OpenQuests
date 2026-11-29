@@ -40,3 +40,4 @@ Reward: one of the player's choice from the recovered goods: 3 silver ingots, a 
 ## Decision log
 
 - 2026-11-20: catalogue idea 29 told from the village merchant instead of a wandering Klops (still blocked by kit gap G4); the goblins raided the cart days ago and vanished, so no goblin needs to be nearby (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

@@ -38,3 +38,4 @@ Reward: 1 `Plant_Seeds_Lettuce_Eternal` and 2 `Food_Salad_Berry`.
 ## Decision log
 
 - 2026-11-22: farmer batch: lettuce variant of the heavy pumpkins story, offered only where enough lettuces are ripe.
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

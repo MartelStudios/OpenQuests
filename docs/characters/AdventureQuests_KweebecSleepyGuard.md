@@ -40,3 +40,4 @@ Reward: 1 iron spear and 2 iron ingots, its own spare spear and the iron it set 
 ## Decision log
 
 - 2026-11-20: kit gap G2 closed by LootNpc; the Trorks left about a week ago, so the story needs no Trork nearby and drops anywhere (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).

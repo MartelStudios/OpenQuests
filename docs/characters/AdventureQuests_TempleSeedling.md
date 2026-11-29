@@ -84,3 +84,4 @@ Hollows fragment 0/2/10/15.
   hitbox takes F away from him (user).
 - 2026-11-04: a meeting quest from `AdventureQuests_EnterForgottenTemple` leads to him, not auto tracked (user).
 - 2026-11-05: his quests name items and birds as the game's lang files do: "fragments de cristal", "plumes blanches", "merlebleus" (user).
+- 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
