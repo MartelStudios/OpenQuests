@@ -26,7 +26,7 @@ import java.util.function.Function;
 
 /**
  * Holds while between {@code Min} and {@code Max} living NPCs of a role or a group stand within
- * {@code Radius} of the player: offer a hunt only where the prey is.
+ * {@code Radius} of the NPC talking: offer a hunt only where the prey is.
  */
 public class OpenDialoguesNearNpcCondition extends DialogueCondition {
 
@@ -41,7 +41,7 @@ public class OpenDialoguesNearNpcCondition extends DialogueCondition {
                                                                                        .documentation("NPC role group to count.")
                                                                                        .add()
                                                                                        .append(new KeyedCodec<>("Radius", Codec.DOUBLE, true), (condition, radius) -> condition.radius = radius, condition -> condition.radius)
-                                                                                       .documentation("Search distance from the player in blocks, up to 128.")
+                                                                                       .documentation("Search distance from the NPC talking in blocks, up to 128.")
                                                                                        .add()
                                                                                        .append(new KeyedCodec<>("Min", Codec.INTEGER), (condition, min) -> condition.min = min, condition -> condition.min)
                                                                                        .documentation("Minimum matching NPC count, defaulting to 1.")
@@ -54,7 +54,7 @@ public class OpenDialoguesNearNpcCondition extends DialogueCondition {
                                                                                            String radius = NearbyCount.validateRadius(condition.radius);
                                                                                            if (radius != null) results.fail(radius);
                                                                                        })
-                                                                                       .documentation("Tests for living NPCs near the player, including the conversation source if it matches.")
+                                                                                       .documentation("Tests for living NPCs near the NPC talking, including that NPC if it matches.")
                                                                                        .build();
 
     @Nullable
@@ -69,16 +69,13 @@ public class OpenDialoguesNearNpcCondition extends DialogueCondition {
     protected OpenDialoguesNearNpcCondition() {}
 
     /**
-     * Fails off the player's world thread, where entities cannot be read.
+     * Fails off the world thread, where entities cannot be read, and with no NPC talking or once it is gone.
      */
     @Override
     protected boolean evaluate(@Nonnull ConditionContext context) {
-        if (!context.canReadEntity()) return false;
+        Vector3d centre = context.sourcePosition();
+        if (centre == null) return false;
         Store<EntityStore> store = context.store();
-        TransformComponent transform = store.getComponent(context.entity(), TransformComponent.getComponentType());
-        if (transform == null) return false;
-
-        Vector3d centre = transform.getPosition();
         List<Ref<EntityStore>> nearby = SpatialResource.getThreadLocalReferenceList();
         store.getResource(NPCPlugin.get().getNpcSpatialResource()).getSpatialStructure().collect(centre, radius, nearby);
         int groupIndex = group == null ? -1 : NPCGroup.getAssetMap().getIndexOrDefault(group, -1);

@@ -6,7 +6,6 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
-import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.martelstudios.opendialogues.conditions.ConditionContext;
 import com.martelstudios.opendialogues.conditions.CountBounds;
 import com.martelstudios.opendialogues.conditions.DialogueCondition;
@@ -16,6 +15,7 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
+import org.joml.Vector3d;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -23,7 +23,7 @@ import java.util.function.Function;
 
 /**
  * Holds while between {@code Min} and {@code Max} blocks whose item the filter accepts lie within
- * {@code Radius} of the player: offer a harvest only where there is something to pick.
+ * {@code Radius} of the NPC talking: offer a harvest only where there is something to pick.
  */
 public class OpenDialoguesNearBlockCondition extends DialogueCondition {
 
@@ -37,7 +37,7 @@ public class OpenDialoguesNearBlockCondition extends DialogueCondition {
                                                                                          .documentation("Block state to count, with no state restriction by default.")
                                                                                          .add()
                                                                                          .append(new KeyedCodec<>("Radius", Codec.DOUBLE, true), (condition, radius) -> condition.radius = radius, condition -> condition.radius)
-                                                                                         .documentation("Search distance from the player in blocks, up to 128.")
+                                                                                         .documentation("Search distance from the NPC talking in blocks, up to 128.")
                                                                                          .add()
                                                                                          .append(new KeyedCodec<>("Min", Codec.INTEGER), (condition, min) -> condition.min = min, condition -> condition.min)
                                                                                          .documentation("Minimum matching block count, defaulting to 1.")
@@ -50,7 +50,7 @@ public class OpenDialoguesNearBlockCondition extends DialogueCondition {
                                                                                              String radius = NearbyCount.validateRadius(condition.radius);
                                                                                              if (radius != null) results.fail(radius);
                                                                                          })
-                                                                                         .documentation("Tests for matching blocks near the player in loaded chunks.")
+                                                                                         .documentation("Tests for matching blocks near the NPC talking, in loaded chunks.")
                                                                                          .build();
 
     protected OpenDialoguesItemFilter block;
@@ -67,16 +67,15 @@ public class OpenDialoguesNearBlockCondition extends DialogueCondition {
     protected OpenDialoguesNearBlockCondition() {}
 
     /**
-     * Fails off the player's world thread, where chunks cannot be read.
+     * Fails off the world thread, where chunks cannot be read, and with no NPC talking or once it is gone.
      */
     @Override
     protected boolean evaluate(@Nonnull ConditionContext context) {
-        if (!context.canReadEntity()) return false;
-        TransformComponent transform = context.store().getComponent(context.entity(), TransformComponent.getComponentType());
-        if (transform == null) return false;
+        Vector3d centre = context.sourcePosition();
+        if (centre == null) return false;
 
         WorldBlockSource source = new WorldBlockSource(context.store().getExternalData().getWorld().getChunkStore());
-        return BlockScan.holds(source, transform.getPosition(), radius, ids(), min, max);
+        return BlockScan.holds(source, centre, radius, ids(), min, max);
     }
 
     /**
