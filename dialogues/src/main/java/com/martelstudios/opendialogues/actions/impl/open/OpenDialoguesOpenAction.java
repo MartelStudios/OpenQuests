@@ -48,4 +48,10 @@ public class OpenDialoguesOpenAction extends DialogueAction {
             context.player().sendMessage(Message.raw("No dialogue from '" + (dialogue != null ? dialogue : router) + "'."));
         }
     }
+
+    @Nonnull
+    @Override
+    public OpenDialoguesTarget opens() {
+        return OpenDialoguesTarget.of(dialogue, router);
+    }
 }

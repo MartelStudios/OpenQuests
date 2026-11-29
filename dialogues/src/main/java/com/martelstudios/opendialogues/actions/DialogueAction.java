@@ -4,8 +4,10 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.lookup.CodecMapCodec;
 import com.martelstudios.opendialogues.api.DialogueContext;
 import com.martelstudios.opendialogues.api.DialogueRegistry;
+import com.martelstudios.opendialogues.routers.OpenDialoguesTarget;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 /**
  * What an answer does once picked. Each kind registers under a {@code "Type"} tag through
@@ -29,4 +31,14 @@ public abstract class DialogueAction {
      * Runs the action for the player who picked the answer.
      */
     public abstract void execute(@Nonnull DialogueContext context);
+
+    /**
+     * Lets a preview of the conversation follow this action without knowing its kind.
+     *
+     * @return the dialogue or router it opens in place of the one answered, {@code null} for none.
+     */
+    @Nullable
+    public OpenDialoguesTarget opens() {
+        return null;
+    }
 }
