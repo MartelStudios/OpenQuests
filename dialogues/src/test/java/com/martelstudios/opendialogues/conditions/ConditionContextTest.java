@@ -47,4 +47,12 @@ class ConditionContextTest {
         assertSame(source, context.source());
         assertSame(history, context.history());
     }
+
+    @Test
+    void noSourcePositionWithoutAReadableWorld() {
+        DialogueSource source = new DialogueSource(UUID.randomUUID(), "Farmer", "npc.mira", "npc.farmer");
+
+        assertNull(ConditionContext.of(player, null).sourcePosition());
+        assertNull(ConditionContext.of(player, null).withSource(source).sourcePosition());
+    }
 }

@@ -4,8 +4,11 @@ import com.martelstudios.opendialogues.CodecJson;
 import com.martelstudios.opendialogues.conditions.ConditionFixtures;
 import com.martelstudios.opendialogues.conditions.DialogueCondition;
 import com.martelstudios.opendialogues.history.DialogueHistory;
+import com.martelstudios.opendialogues.sessions.DialogueSource;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -48,6 +51,15 @@ class NearBlockConditionTest {
 
         assertNotNull(condition);
         assertFalse(condition.test(ConditionFixtures.context(new DialogueHistory())));
+    }
+
+    @Test
+    void falseWithAnNpcOffTheWorldThread() {
+        DialogueCondition condition = decode("{ \"Type\": \"NearBlock\", \"Block\": { \"BlockTag\": \"Wood\" }, \"Radius\": 10, \"Min\": 0 }");
+        DialogueSource source = new DialogueSource(UUID.randomUUID(), "Farmer", "npc.mira", "npc.farmer");
+
+        assertNotNull(condition);
+        assertFalse(condition.test(ConditionFixtures.context(new DialogueHistory(), source)));
     }
 
     private static DialogueCondition decode(String json) {
