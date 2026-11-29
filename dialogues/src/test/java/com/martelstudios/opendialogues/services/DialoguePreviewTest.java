@@ -140,4 +140,26 @@ class DialoguePreviewTest {
 
         assertFalse(elderGives());
     }
+
+    @Test
+    void mayOfferWalksEveryRouteWhateverItsCondition() {
+        dialogue("Hello", "{ \"Text\": \"more\", \"When\": { \"Type\": \"Opened\", \"Dialogue\": \"Hello\" }, \"Actions\": [ { \"Type\": \"Open\", \"Router\": \"Next\" } ] }");
+        dialogue("Errand", GIVE);
+        dialogue("Plain", "{ \"Text\": \"bye\" }");
+        router("Next", "{ \"Type\": \"Sequence\", \"Routes\": [ { \"When\": { \"Type\": \"Opened\", \"Dialogue\": \"Errand\" }, \"Then\": { \"Dialogue\": \"Errand\" } } ], \"Default\": { \"Dialogue\": \"Plain\" } }");
+        elderOpens("{ \"Dialogue\": \"Hello\" }");
+
+        assertTrue(preview.mayOffer("Elder", GIVES));
+        assertFalse(elderGives());
+    }
+
+    @Test
+    void mayOfferIsFalseWithoutTheActionAnywhere() {
+        dialogue("Ping", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Pong\" } ] }");
+        dialogue("Pong", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Ping\" } ] }");
+        elderOpens("{ \"Dialogue\": \"Ping\" }");
+
+        assertFalse(preview.mayOffer("Elder", GIVES));
+        assertFalse(preview.mayOffer("Nobody", GIVES));
+    }
 }

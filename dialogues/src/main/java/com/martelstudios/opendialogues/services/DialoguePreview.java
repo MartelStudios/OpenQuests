@@ -8,13 +8,17 @@ import com.martelstudios.opendialogues.dialogues.OpenDialogueAsset;
 import com.martelstudios.opendialogues.dialogues.OpenDialoguesResponse;
 import com.martelstudios.opendialogues.dialogues.traits.OpenDialoguesDialogueTrait;
 import com.martelstudios.opendialogues.history.DialogueHistory;
+import com.martelstudios.opendialogues.routers.OpenDialogueRouterAsset;
 import com.martelstudios.opendialogues.routers.OpenDialoguesTarget;
 import com.martelstudios.opendialogues.sessions.DialogueSource;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.time.Instant;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -51,6 +55,35 @@ public class DialoguePreview {
         OpenDialoguesTarget entry = source == null ? null : entry(characters.apply(source.character()));
         OpenDialogueAsset dialogue = entry == null ? null : resolver.resolve(entry, context);
         return dialogue != null && offers(dialogue, context, source, wanted, new HashSet<>(), 0);
+    }
+
+    /**
+     * Walks every route and answer whatever their conditions, so a character that can never offer
+     * the action is skipped without judging anything.
+     *
+     * @return whether some conversation with the character could run an action the predicate accepts.
+     */
+    public boolean mayOffer(@Nonnull String characterId, @Nonnull Predicate<DialogueAction> wanted) {
+        OpenDialoguesTarget entry = entry(characters.apply(characterId));
+        if (entry == null) return false;
+        Set<String> seen = new HashSet<>();
+        Deque<OpenDialoguesTarget> next = new ArrayDeque<>(List.of(entry));
+        while (!next.isEmpty()) {
+            OpenDialoguesTarget target = next.pop();
+            if (target.getRouter() != null && seen.add("Router:" + target.getRouter())) {
+                OpenDialogueRouterAsset router = resolver.router(target.getRouter());
+                if (router != null) next.addAll(router.getSelector().targets());
+            }
+            OpenDialogueAsset dialogue = target.getDialogue() != null && seen.add("Dialogue:" + target.getDialogue()) ? resolver.dialogue(target.getDialogue()) : null;
+            if (dialogue == null) continue;
+            for (OpenDialoguesResponse response : dialogue.getResponses()) {
+                for (DialogueAction action : response.getActions()) {
+                    if (wanted.test(action)) return true;
+                    if (action.opens() != null) next.add(action.opens());
+                }
+            }
+        }
+        return false;
     }
 
     /**

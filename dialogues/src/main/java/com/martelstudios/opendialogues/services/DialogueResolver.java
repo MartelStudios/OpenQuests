@@ -73,6 +73,16 @@ public class DialogueResolver {
         return resolve(target, context, new ArrayDeque<>());
     }
 
+    @Nullable
+    OpenDialogueAsset dialogue(@Nonnull String dialogueId) {
+        return dialogues.apply(dialogueId);
+    }
+
+    @Nullable
+    OpenDialogueRouterAsset router(@Nonnull String routerId) {
+        return routers.apply(routerId);
+    }
+
     /**
      * Routers named here lead nowhere until the next call, as if no pack declared them.
      */
