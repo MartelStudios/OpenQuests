@@ -5,6 +5,7 @@ import com.martelstudios.openquests.core.utils.EntityComponents;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -13,6 +14,10 @@ import java.util.UUID;
  * A player always comes with their components, which is what the factories guarantee.
  */
 public final class Occasion {
+
+    private static final String PERIOD_PREFIX = "period:";
+    private static final String PUSHED_PREFIX = "event:";
+    private static final String ONCE = "once";
 
     @Nullable
     private final UUID playerId;
@@ -23,14 +28,18 @@ public final class Occasion {
     @Nullable
     private final World world;
 
+    /**
+     * What happened, kept with each hand-out: {@code period:<start>} or {@code event:<key>}, spelled
+     * as saves already hold it; {@code null} for an occasion with no identity of its own.
+     */
     @Nullable
-    private final String period;
+    private final String identity;
 
-    private Occasion(@Nullable UUID playerId, @Nullable EntityComponents player, @Nullable World world, @Nullable String period) {
+    private Occasion(@Nullable UUID playerId, @Nullable EntityComponents player, @Nullable World world, @Nullable String identity) {
         this.playerId = playerId;
         this.player = player;
         this.world = world;
-        this.period = period;
+        this.identity = identity;
     }
 
     /**
@@ -56,7 +65,7 @@ public final class Occasion {
      */
     @Nonnull
     public static Occasion period(@Nonnull String start) {
-        return new Occasion(null, null, null, start);
+        return new Occasion(null, null, null, PERIOD_PREFIX + start);
     }
 
     /**
@@ -65,7 +74,38 @@ public final class Occasion {
      */
     @Nonnull
     public Occasion during(@Nonnull String start) {
-        return new Occasion(playerId, player, world, start);
+        return new Occasion(playerId, player, world, PERIOD_PREFIX + start);
+    }
+
+    /** Gives a plugin event a stable identity across repeated delivery. */
+    @Nonnull
+    public static Occasion pushed(@Nonnull String key) {
+        return new Occasion(null, null, null, PUSHED_PREFIX + key);
+    }
+
+    /**
+     * Reads back what a plugin pushed from a saved occasion, such as a quest origin's, so the
+     * plugin never depends on how the core spells it.
+     *
+     * @return the key given to {@link #pushed(String)}, empty for any other occasion.
+     */
+    @Nonnull
+    public static Optional<String> pushedKey(@Nullable String occasionKey) {
+        return occasionKey != null && occasionKey.startsWith(PUSHED_PREFIX)
+            ? Optional.of(occasionKey.substring(PUSHED_PREFIX.length()))
+            : Optional.empty();
+    }
+
+    /** Carries the player's components so a scope can reach that holder directly. */
+    @Nonnull
+    public Occasion concerning(@Nonnull UUID playerId, @Nonnull EntityComponents player) {
+        return new Occasion(playerId, player, world, identity);
+    }
+
+    /** Supplies the world for scopes that resolve holders from the occasion's location. */
+    @Nonnull
+    public Occasion in(@Nonnull World world) {
+        return new Occasion(playerId, player, world, identity);
     }
 
     /**
@@ -95,40 +135,56 @@ public final class Occasion {
 
     /**
      * @return the start of the period the occasion belongs to, {@code null} for one that is not
-     * timed.
+     * part of a schedule.
+     * @deprecated a period is one kind of identity; read {@link #keyFor(boolean)}. Removed in v6.
      */
+    @Deprecated(forRemoval = true)
     @Nullable
     public String getPeriod() {
-        return period;
+        return identity != null && identity.startsWith(PERIOD_PREFIX) ? identity.substring(PERIOD_PREFIX.length()) : null;
     }
 
     /**
-     * @return whether the occasion is a period, which comes back each time a holder is reached
-     * during it and must be told apart from the next.
+     * @deprecated {@link #isTracked()} says the same; the name no longer fits pushed events. Removed in v6.
      */
+    @Deprecated(forRemoval = true)
     public boolean isTimed() {
-        return period != null;
+        return isTracked();
+    }
+
+    /** Lets each holder settle an occasion with an identity once: a scheduled period, a pushed event. */
+    public boolean isTracked() {
+        return identity != null;
     }
 
     /**
-     * What tells hand-outs apart for a holder that is the place already: a world, a group of
-     * worlds, the server.
+     * Tells this occasion's hand-outs apart for one holder. The occasion's identity wins; without
+     * one, only a holder that moves, a player, tells the world entered apart: a world or a group is
+     * the place already.
      *
-     * @return {@code period:<start>} for a timed occasion, {@code once} for any other.
+     * @return the identity, {@code world:<uuid>} for a moving holder entering a world, or {@code once}.
      */
+    @Nonnull
+    public String keyFor(boolean holderMoves) {
+        if (identity != null) return identity;
+        return holderMoves && world != null ? "world:" + world.getWorldConfig().getUuid() : ONCE;
+    }
+
+    /**
+     * @deprecated read {@link #keyFor(boolean)} with {@code false}. Removed in v6.
+     */
+    @Deprecated(forRemoval = true)
     @Nonnull
     public String timeKey() {
-        return period != null ? "period:" + period : "once";
+        return keyFor(false);
     }
 
     /**
-     * What tells hand-outs apart for a holder that moves, a player: the world entered is part of
-     * it.
-     *
-     * @return {@code world:<uuid>} for an entry, {@link #timeKey()} otherwise.
+     * @deprecated read {@link #keyFor(boolean)} with {@code true}. Removed in v6.
      */
+    @Deprecated(forRemoval = true)
     @Nonnull
     public String placeKey() {
-        return world != null ? "world:" + world.getWorldConfig().getUuid() : timeKey();
+        return keyFor(true);
     }
 }
