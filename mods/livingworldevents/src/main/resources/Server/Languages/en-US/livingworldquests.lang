@@ -348,3 +348,15 @@ chapter-group.events.name = Living World Events
 chapter.feats.name = Achievements
 chapter.chronicles.name = Living World Chronicles
 chapter.legends.name = Legends
+
+quest.default.run-ended = Finish {quantity} runs of {event}
+quest.default.run-ended-any = Finish {quantity} Living World Events runs
+quest.default.run-step = Reach {quantity} milestones in {event}
+quest.default.run-step-any = Reach {quantity} Living World Events milestones
+quest.default.player-action = Perform {quantity} actions in {event}
+quest.default.player-action-any = Perform {quantity} Living World Events actions
+quest.default.run-joined = Join {quantity} runs of {event}
+quest.default.run-joined-any = Join {quantity} Living World Events runs
+quest.default.rewards-paid = Collect {quantity} reward shares from {event}
+quest.default.rewards-paid-any = Collect {quantity} Living World Events reward shares
+quest.constraint.during-run = Finish before this event run ends.

@@ -348,3 +348,15 @@ chapter-group.events.name = Living World Events
 chapter.feats.name = Exploits
 chapter.chronicles.name = Chroniques du monde vivant
 chapter.legends.name = Légendes
+
+quest.default.run-ended = Terminer {quantity} parties de {event}
+quest.default.run-ended-any = Terminer {quantity} événements de Living World Events
+quest.default.run-step = Franchir {quantity} étapes dans {event}
+quest.default.run-step-any = Franchir {quantity} étapes dans Living World Events
+quest.default.player-action = Effectuer {quantity} actions dans {event}
+quest.default.player-action-any = Effectuer {quantity} actions dans Living World Events
+quest.default.run-joined = Participer à {quantity} parties de {event}
+quest.default.run-joined-any = Participer à {quantity} événements de Living World Events
+quest.default.rewards-paid = Récupérer {quantity} parts de récompense dans {event}
+quest.default.rewards-paid-any = Récupérer {quantity} parts de récompense dans Living World Events
+quest.constraint.during-run = Terminer avant la fin de cet événement.
