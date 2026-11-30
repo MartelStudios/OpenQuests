@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.unstable-moon.title",
   "ShortDescriptionKey": "livingworldquests.quest.unstable-moon.short",
   "DescriptionKey": "livingworldquests.quest.unstable-moon.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

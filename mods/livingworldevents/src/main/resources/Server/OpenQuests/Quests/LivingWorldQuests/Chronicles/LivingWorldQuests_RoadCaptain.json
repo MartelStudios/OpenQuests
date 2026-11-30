@@ -6,6 +6,7 @@
   "TitleKey": "livingworldquests.quest.road-captain.title",
   "ShortDescriptionKey": "livingworldquests.quest.road-captain.short",
   "DescriptionKey": "livingworldquests.quest.road-captain.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

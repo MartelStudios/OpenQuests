@@ -6,6 +6,7 @@
   "TitleKey": "livingworldquests.quest.treasure-goblin.title",
   "ShortDescriptionKey": "livingworldquests.quest.treasure-goblin.short",
   "DescriptionKey": "livingworldquests.quest.treasure-goblin.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

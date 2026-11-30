@@ -5,12 +5,16 @@
   "TitleKey": "livingworldquests.quest.watcher.title",
   "ShortDescriptionKey": "livingworldquests.quest.watcher.short",
   "DescriptionKey": "livingworldquests.quest.watcher.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
       "QuestAssetIds": [
-        "LivingWorldQuests_Sentinel"
+        "LivingWorldQuests_Sentinel",
+        "LivingWorldQuests_Warden",
+        "LivingWorldQuests_KeeperOfTheNights",
+        "LivingWorldQuests_Dawnbringer"
       ],
       "AutoClaim": true
     },

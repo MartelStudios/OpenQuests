@@ -6,6 +6,7 @@
   "TitleKey": "livingworldquests.quest.road-bandits.title",
   "ShortDescriptionKey": "livingworldquests.quest.road-bandits.short",
   "DescriptionKey": "livingworldquests.quest.road-bandits.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

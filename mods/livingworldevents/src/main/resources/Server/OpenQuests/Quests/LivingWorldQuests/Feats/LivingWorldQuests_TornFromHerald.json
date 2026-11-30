@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.torn-from-herald.title",
   "ShortDescriptionKey": "livingworldquests.quest.torn-from-herald.short",
   "DescriptionKey": "livingworldquests.quest.torn-from-herald.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

@@ -1,113 +1,112 @@
 {
-  "$Comment": "Shows the Living World Chronicles quests in the journal.",
   "NameKey": "livingworldquests.chapter.chronicles.name",
   "Group": "LivingWorldQuests_Events",
-  "Icon": "Icons/ItemsGenerated/LWE_BloodMoon_Omen.png",
   "Order": 0,
+  "Icon": "Icons/ItemsGenerated/LWE_BloodMoon_Omen.png",
   "Quests": [
     {
       "Quest": "LivingWorldQuests_RedNights",
-      "Icon": "Icons/ItemsGenerated/LWE_Blood_Shard.png",
       "Position": {
         "X": 0,
         "Y": 0
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Blood_Shard.png"
     },
     {
       "Quest": "LivingWorldQuests_BloodCharm",
-      "Icon": "Icons/ItemsGenerated/LWE_Blood_Charm.png",
       "Position": {
         "X": 1,
         "Y": 0
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Blood_Charm.png"
     },
     {
       "Quest": "LivingWorldQuests_BloodMoonOmen",
-      "Icon": "Icons/ItemsGenerated/LWE_BloodMoon_Omen.png",
       "Position": {
         "X": 2,
         "Y": 0
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_BloodMoon_Omen.png"
     },
     {
       "Quest": "LivingWorldQuests_BladesOfTheRedMoon",
-      "Icon": "Icons/ItemsGenerated/LWE_Moonfang_Staff.png",
       "Position": {
         "X": 3,
         "Y": 0
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Moonfang_Staff.png"
     },
     {
       "Quest": "LivingWorldQuests_DrillScaraks",
-      "Icon": "Icons/ItemsGenerated/LWE_Chitin_Plate.png",
       "Position": {
         "X": 0,
         "Y": 1
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Chitin_Plate.png"
     },
     {
       "Quest": "LivingWorldQuests_SaveTheDrill",
-      "Icon": "Icons/ItemsGenerated/LWE_Mini_Drill.png",
       "Position": {
         "X": 1,
         "Y": 1
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Mini_Drill.png"
     },
     {
       "Quest": "LivingWorldQuests_TinkerersFlare",
-      "Icon": "Icons/ItemsGenerated/LWE_Tinkerers_Flare.png",
       "Position": {
         "X": 2,
         "Y": 1
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Tinkerers_Flare.png"
     },
     {
       "Quest": "LivingWorldQuests_BroodSting",
-      "Icon": "Icons/ItemsGenerated/LWE_Brood_Stinger.png",
       "Position": {
         "X": 3,
         "Y": 1
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Brood_Stinger.png"
     },
     {
       "Quest": "LivingWorldQuests_IronAndMoon",
-      "Icon": "Icons/ItemsGenerated/LWE_Warlord_Early_Chest.png",
       "Position": {
-        "X": 0,
-        "Y": 2
-      }
+        "X": 5,
+        "Y": 0
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Warlord_Early_Chest.png"
     },
     {
       "Quest": "LivingWorldQuests_RoadBandits",
-      "Icon": "Icons/ItemsGenerated/Weapon_Daggers_Iron.png",
       "Position": {
         "X": 0,
-        "Y": 3
-      }
+        "Y": 2
+      },
+      "Icon": "Icons/ItemsGenerated/Weapon_Daggers_Iron.png"
     },
     {
       "Quest": "LivingWorldQuests_RoadCaptain",
-      "Icon": "Icons/ItemsGenerated/Weapon_Battleaxe_Iron.png",
       "Position": {
         "X": 1,
-        "Y": 3
-      }
+        "Y": 2
+      },
+      "Icon": "Icons/ItemsGenerated/Weapon_Battleaxe_Iron.png"
     },
     {
       "Quest": "LivingWorldQuests_TrophySatchel",
-      "Icon": "Icons/ItemsGenerated/LWE_Trophy_Satchel.png",
       "Position": {
         "X": 0,
-        "Y": 4
-      }
+        "Y": 3
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Trophy_Satchel.png"
     },
     {
       "Quest": "LivingWorldQuests_Accessory",
-      "Icon": "Icons/ItemsGenerated/LWE_Moonstone_Pendant.png",
       "Position": {
         "X": 1,
-        "Y": 4
-      }
+        "Y": 3
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Moonstone_Pendant.png"
     }
   ]
 }

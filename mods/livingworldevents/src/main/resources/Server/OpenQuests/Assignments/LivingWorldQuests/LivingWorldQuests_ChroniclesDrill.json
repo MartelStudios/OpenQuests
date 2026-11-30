@@ -1,0 +1,14 @@
+{
+  "$Comment": "Opens the drill chronicle on a player's first drill defense.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "drill_defense"
+  },
+  "Repeat": {
+    "Type": "Once",
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_DrillScaraks"
+  ]
+}

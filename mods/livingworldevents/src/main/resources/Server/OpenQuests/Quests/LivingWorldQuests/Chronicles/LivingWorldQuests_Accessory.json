@@ -40,6 +40,7 @@
   "TitleKey": "livingworldquests.quest.accessory.title",
   "ShortDescriptionKey": "livingworldquests.quest.accessory.short",
   "DescriptionKey": "livingworldquests.quest.accessory.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

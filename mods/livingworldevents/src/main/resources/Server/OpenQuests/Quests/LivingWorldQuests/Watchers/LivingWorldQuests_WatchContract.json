@@ -7,8 +7,8 @@
       "$Comment": "Win 3 drill defenses.",
       "Type": "LivingWorldQuestsRunEnded",
       "Event": "drill_defense",
-      "Results": [
-        "won"
+      "Endings": [
+        "Success"
       ],
       "TargetQuantity": 3,
       "TitleKey": "livingworldquests.quest.watch-contract-drill.title",

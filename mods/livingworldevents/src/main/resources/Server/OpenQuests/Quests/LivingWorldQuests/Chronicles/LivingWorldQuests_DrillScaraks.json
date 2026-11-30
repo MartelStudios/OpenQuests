@@ -6,12 +6,14 @@
   "TitleKey": "livingworldquests.quest.drill-scaraks.title",
   "ShortDescriptionKey": "livingworldquests.quest.drill-scaraks.short",
   "DescriptionKey": "livingworldquests.quest.drill-scaraks.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
       "QuestAssetIds": [
-        "LivingWorldQuests_SaveTheDrill"
+        "LivingWorldQuests_SaveTheDrill",
+        "LivingWorldQuests_IronAndMoon"
       ],
       "AutoClaim": true
     },

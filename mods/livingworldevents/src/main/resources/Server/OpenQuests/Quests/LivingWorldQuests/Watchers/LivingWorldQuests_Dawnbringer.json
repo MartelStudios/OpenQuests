@@ -9,6 +9,7 @@
   "TitleKey": "livingworldquests.quest.dawnbringer.title",
   "ShortDescriptionKey": "livingworldquests.quest.dawnbringer.short",
   "DescriptionKey": "livingworldquests.quest.dawnbringer.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

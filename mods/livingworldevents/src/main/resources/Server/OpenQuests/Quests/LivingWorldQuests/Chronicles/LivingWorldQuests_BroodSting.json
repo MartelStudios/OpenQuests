@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.brood-sting.title",
   "ShortDescriptionKey": "livingworldquests.quest.brood-sting.short",
   "DescriptionKey": "livingworldquests.quest.brood-sting.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

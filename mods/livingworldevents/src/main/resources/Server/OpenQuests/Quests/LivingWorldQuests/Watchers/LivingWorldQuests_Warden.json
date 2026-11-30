@@ -5,15 +5,9 @@
   "TitleKey": "livingworldquests.quest.warden.title",
   "ShortDescriptionKey": "livingworldquests.quest.warden.short",
   "DescriptionKey": "livingworldquests.quest.warden.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
-    {
-      "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_KeeperOfTheNights"
-      ],
-      "AutoClaim": true
-    },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Cobalt",

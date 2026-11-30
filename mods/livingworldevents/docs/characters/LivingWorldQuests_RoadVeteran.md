@@ -18,6 +18,7 @@ Sample line: “Look for the brute who calls the charge. Drop that one, and the 
 ## Commissions
 
 - `LivingWorldQuests_VeteranCaptain` Kill an ambush bandit captain for Tavin. Reward: 2 × `Ingredient_Bar_Gold`.
+  Offered once the chronicle quest `LivingWorldQuests_RoadCaptain` is done; until then his router gives the Waiting advice.
 
 During Yselle’s `LivingWorldQuests_ChroniclerPage` his router opens his account of that night first. Once her lamp burns on the square, his closing line says he walks the middle of the road again.
 
@@ -28,3 +29,5 @@ The character and router share its ID. The distribution is `LivingWorldQuests_Fe
 ## Decisions
 
 Use a persistent village identity and show the next offer after the preceding commission succeeds. Delivery offers acknowledge carried items; the handoff accepts what the player has brought, then reopens the router so the next stage follows at once.
+
+Tavin's captain is a follow-up of the ambush chronicle (2026-11-29): the chronicle's `LivingWorldQuests_RoadCaptain` counts the first Brute, and Tavin only asks for one once it is done, so no single kill pays both quests.

@@ -5,15 +5,9 @@
   "TitleKey": "livingworldquests.quest.sentinel.title",
   "ShortDescriptionKey": "livingworldquests.quest.sentinel.short",
   "DescriptionKey": "livingworldquests.quest.sentinel.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
-    {
-      "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_Warden"
-      ],
-      "AutoClaim": true
-    },
     {
       "Type": "Item",
       "ItemId": "LWE_Moonstone",

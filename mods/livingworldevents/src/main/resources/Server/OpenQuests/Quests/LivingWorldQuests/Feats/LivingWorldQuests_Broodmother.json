@@ -6,8 +6,17 @@
   "TitleKey": "livingworldquests.quest.broodmother.title",
   "ShortDescriptionKey": "livingworldquests.quest.broodmother.short",
   "DescriptionKey": "livingworldquests.quest.broodmother.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "LivingWorldQuests_SprocketsSpare",
+        "LivingWorldQuests_Awakening"
+      ],
+      "AutoClaim": true
+    },
     {
       "Type": "Item",
       "ItemId": "LWE_Chitin_Plate",

@@ -8,8 +8,16 @@
   "TitleKey": "livingworldquests.quest.regicide.title",
   "ShortDescriptionKey": "livingworldquests.quest.regicide.short",
   "DescriptionKey": "livingworldquests.quest.regicide.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "LivingWorldQuests_Awakening"
+      ],
+      "AutoClaim": true
+    },
     {
       "Type": "Item",
       "ItemId": "LWE_Moonstone",
