@@ -21,7 +21,10 @@ merchant" or "Agree to help the blacksmith" is one quest, usable as a step of an
 what the player said before getting the quest counts too.
 
 🎁 **Bring them something** (`Deliver`): asks the player to bring items to a character. While the quest runs, F on that character opens the
-delivery, your own dialogue or a generated one, and items can be handed over a few at a time.
+delivery, your own dialogue or router or a generated one, and items can be handed over a few at a time.
+With `"Take": false` the player only shows the items and keeps them; with `"Partial": false` everything goes at once,
+and F only opens the delivery once the player carries it all. The `Delivery` dialogue condition tells whether the player
+carries all, some or none of what is still missing.
 
 👥 **Aimed at a character.** Both quest types can name an OpenDialogues character instead of a dialogue: "talk to the
 village mage" works whichever NPC became the mage. A quest aimed at a character unique for the whole server fails on
