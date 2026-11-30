@@ -10,9 +10,9 @@
 
 ## ✨ What is inside
 
-33 quests in English and French, across three chapters of a **Living World Events** group in the journal, and five village characters.
+54 quests in English and French, across four chapters of a **Living World Events** group in the journal, and six village characters.
 
-🖼️ **Every quest has its icon**, from a blood shard to the Crimson Scythe, and each chapter is drawn as a shape: the chronicles in rows, the legends as a crest, the achievements as a crescent moon.
+🖼️ **Every quest has its icon**, from a blood shard to the Crimson Scythe, and each chapter is drawn as a shape: the chronicles in rows, the legends as a diamond, the achievements as a compass and the watchers as a staircase of ranks.
 
 📝 **Two texts per quest.** The HUD says what to do: *Collect 20 Blood Shards*. The journal says how to get there: *Hold a Blood Moon to its last stage and a crowned Tyrant comes for you.*
 
@@ -22,7 +22,7 @@
 
 ## 📜 Chronicles
 
-Thirteen quests, handed to every player, that follow each event from its first encounter to its finest gear.
+Fifteen quests, handed to every player, that follow each event from its first encounter to its finest gear.
 
 🩸 **The Blood Moon.** Twenty blood shards, a Blood Charm, a Blood Moon Omen, then a Moonfang Staff or a Bloodletter.
 
@@ -34,37 +34,68 @@ Thirteen quests, handed to every player, that follow each event from its first e
 
 💍 **Room for charms.** An Accessory Pouch, then a pendant, a bracer or a lamp to put in it.
 
+🌱 **The saplings.** Where the Kweebec Saplings event runs, a first sapling rescue opens a suit of leaves, then a Razorleaf Bow.
+
 Each sub-quest of an armor or a weapon names its bench, its tier and its ingredients.
 
 ***
 
 ## 🏛️ Legends
 
-Twelve commissions from five characters. Each one takes on an ordinary villager, a single person shared by the whole server, and hands out its quests only when you talk to it.
+Thirteen commissions from six characters. Each one takes on a villager of an early Kweebec village, or a Feran for Sena, a single person shared by the whole server, and hands out its quests only when you talk to it.
 
 * 📖 **Yselle, the Archivist**, keeps the ledger of the Blood Moons and writes nothing down without proof. One account in it has no name.
 * 🔧 **Rivet, the village mechanic**, hears a drill in trouble before anyone else, and worries most when it goes quiet.
-* 🧺 **Mado, the robbed merchant**, numbers every shelf, even the empty ones since a goblin ran off with his savings.
+* 🧺 **Mado, the robbed merchant**, numbers every shelf, even the empty ones since a goblin ran off with his savings. He still keeps his shop.
 * 🪖 **Tavin, the road veteran**, still walks on the ditch side of every path.
 * ⚒️ **Sena, the armorer**, wants to see where the weight of a full Warlord suit really goes.
+* 🌿 **Brindle, the Kweebec scout**, looks for a place to root a sapling, where the Kweebec Saplings event runs.
 
 🔍 **Yselle's last three commissions are a small story of their own**, told across two characters. Her confession, what Tavin saw that night, and what she does about it.
 
 🔁 **Each step follows at once.** Hand in what a character asked for and the next commission, or their thanks, opens in the same conversation.
 
+🗣️ **They notice the events.** Yselle warns you on the eve of a Blood Moon and writes it down as it happens, and Rivet worries aloud while his drill is under attack, then both carry on with their commissions.
+
 ***
 
 ## 🏆 Achievements
 
-Eight achievements for the moments Living World Events makes rare: the crowned Tyrant's skull, the Crimson Herald in its final form, a Treasure Goblin caught, his whole sack, the Broodmother, Sprocket's own drill, the Crimson Scythe torn from the Herald and any awakened weapon.
+Fifteen achievements for the moments Living World Events makes rare: the crowned Tyrant's skull, the Crimson Herald in its final form, a Treasure Goblin caught, his whole sack, the Broodmother, Sprocket's own drill, the Crimson Scythe torn from the Herald and any awakened weapon. Five more prove what the old pack could not: a Blood Moon survived to dawn without a death, stage 5 reached, a drill defended and an ambush beaten without falling, and a trio of small wonders far from any fight. Two more follow the Kweebec saplings: every sapling home, and a friend in a pot.
+
+***
+
+## 🔭 Watchers
+
+Take part in events and climb five ranks: **Watcher**, **Sentinel**, **Warden**, **Keeper of the Nights** and **Dawnbringer**, each one paying its own reward. Five short quests are handed out as an event begins, count that event alone and credit each player for what they did themselves: carry barrels and seal tunnels in a drill defense, repair the drill, hold every wave, slay the Blood Moon's Champion, keep hold of a Treasure Goblin you spotted. Miss one and the next event offers it again.
+
+📜 **A weekly Watch Contract** is handed to every player each Monday: win 3 drill defenses or hold 2 Blood Moons to dawn.
+
+***
+
+## 🧰 For pack authors
+
+The pack hears Living World Events as it happens and gives its tools to your own quests.
+
+| Type | Counts |
+| --- | --- |
+| <code>LivingWorldQuestsRunEnded</code> | events that end a given way: a Blood Moon held to dawn, a drill won, a goblin caught |
+| <code>LivingWorldQuestsRunStep</code> | moments inside an event: a stage reached, waves held, a boss down |
+| <code>LivingWorldQuestsPlayerAction</code> | what one player did: a tunnel sealed, the drill repaired, a sapling brought home |
+| <code>LivingWorldQuestsRunJoined</code> | events taken part in |
+| <code>LivingWorldQuestsRewardsPaid</code> | reward shares received |
+
+🌙 **Quests for one event.** The `LivingWorldQuestsRunStarted` trigger hands a quest out as an event begins, to the players taking part, late arrivals included. With the `LivingWorldQuestsDuringRun` constraint, only that event counts, and the quest fails when it ends unfinished.
+
+🔮 **Forecasts and dialogues.** The `LivingWorldQuestsForecastChanged` trigger hands a quest out to a world's players when an event's forecast turns, "the Blood Moon comes tonight". The dialogue conditions `LivingWorldQuestsRunActive`, `LivingWorldQuestsForecast` and `LivingWorldQuestsEventEnabled` let characters speak of the event going on, the one foreseen, or keep quiet about one switched off.
 
 ***
 
 ## 🛠️ Installing
 
-Requires **Living World Events** 1.9.5 or newer, **OpenQuests** and **OpenQuests Core** 5.4.0 or newer, **OpenDialogues** 2.4.0 or newer and **OpenQuests Dialogues** 1.3.0 or newer. CurseForge installs them with it.
+Requires **Living World Events** 1.10.0 or newer, **OpenQuests** and **OpenQuests Core** 5.7.0 or newer, **OpenDialogues** 2.6.0 or newer and **OpenQuests Dialogues** 2.0.0 or newer. CurseForge installs them with it.
 
-This pack carries no code of its own. By hand, drop the zip in `mods/` next to the jars of the mods above.
+By hand, drop the jar in `mods/` next to the jars of the mods above.
 
 ***
 
