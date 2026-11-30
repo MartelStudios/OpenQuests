@@ -20,14 +20,14 @@
             },
             {
               "Type": "Composite",
-              "Operator": "Or",
+              "Operator": "And",
               "Conditions": [
                 {
                   "Type": "Inventory",
                   "Item": {
                     "ItemId": "LWE_Living_Sap"
                   },
-                  "Min": 1
+                  "Min": 5
                 },
                 {
                   "Type": "Inventory",

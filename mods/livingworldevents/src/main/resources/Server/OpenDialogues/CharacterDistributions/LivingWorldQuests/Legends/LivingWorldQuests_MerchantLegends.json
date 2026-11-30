@@ -1,0 +1,39 @@
+{
+  "$Comment": "Draws Mado on the shopkeeper of an early Zone 1 Kweebec village. His dialogues reopen the shop the role opens on F.",
+  "Priority": 20,
+  "OverrideInteraction": true,
+  "Filters": [
+    {
+      "Type": "Role",
+      "Roles": [
+        "Kweebec_Merchant"
+      ]
+    },
+    {
+      "Type": "World",
+      "Worlds": [
+        "instance-.*"
+      ],
+      "Not": true
+    },
+    {
+      "Type": "Biome",
+      "Biomes": [
+        "Plains_Birch_Kweebec",
+        "Plains_Smooth_Kweebec"
+      ]
+    },
+    {
+      "Type": "Unobstructed"
+    }
+  ],
+  "Characters": [
+    {
+      "Character": "LivingWorldQuests_RobbedMerchant",
+      "Weight": 1
+    },
+    {
+      "Weight": 1
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$Comment": "Draws Tavin on a patrolling Razorleaf guard of an early Zone 1 Kweebec village.",
+  "Priority": 20,
+  "Filters": [
+    {
+      "Type": "Role",
+      "Roles": [
+        "Kweebec_Razorleaf_Patrol"
+      ]
+    },
+    {
+      "Type": "World",
+      "Worlds": [
+        "instance-.*"
+      ],
+      "Not": true
+    },
+    {
+      "Type": "Biome",
+      "Biomes": [
+        "Plains_Birch_Kweebec",
+        "Plains_Smooth_Kweebec"
+      ]
+    }
+  ],
+  "Characters": [
+    {
+      "Character": "LivingWorldQuests_RoadVeteran",
+      "Weight": 1
+    },
+    {
+      "Weight": 1
+    }
+  ]
+}

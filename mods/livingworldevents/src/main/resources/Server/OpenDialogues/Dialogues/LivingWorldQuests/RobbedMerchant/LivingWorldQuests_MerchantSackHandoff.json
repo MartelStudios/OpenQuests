@@ -22,6 +22,15 @@
       ]
     },
     {
+      "Text": "livingworldquests.dialogue.merchant.trade",
+      "Actions": [
+        {
+          "Type": "OpenBarterShop",
+          "Shop": "Kweebec_Merchant"
+        }
+      ]
+    },
+    {
       "Text": "livingworldquests.dialogue.merchant-sack-handoff.bye",
       "Actions": [
         {

@@ -1,0 +1,39 @@
+{
+  "$Comment": "Draws the village characters on saplings of early Zone 1 Kweebec villages.",
+  "Priority": 20,
+  "Filters": [
+    {
+      "Type": "Group",
+      "Groups": [
+        "Kweebec_Civilian"
+      ]
+    },
+    {
+      "Type": "World",
+      "Worlds": [
+        "instance-.*"
+      ],
+      "Not": true
+    },
+    {
+      "Type": "Biome",
+      "Biomes": [
+        "Plains_Birch_Kweebec",
+        "Plains_Smooth_Kweebec"
+      ]
+    }
+  ],
+  "Characters": [
+    {
+      "Character": "LivingWorldQuests_NightChronicler",
+      "Weight": 1
+    },
+    {
+      "Character": "LivingWorldQuests_VillageMechanic",
+      "Weight": 1
+    },
+    {
+      "Weight": 2
+    }
+  ]
+}

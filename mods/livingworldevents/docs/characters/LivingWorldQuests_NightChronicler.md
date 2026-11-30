@@ -1,6 +1,6 @@
 # Yselle, Archivist
 
-Identity `LivingWorldQuests_NightChronicler`. One living carrier across the universe, with the `Feran_Civilian` group as its carrier pool. The distribution draws on NPCs outside instances and leaves existing interactions in place.
+Identity `LivingWorldQuests_NightChronicler`. One living carrier across the universe, drawn on a sapling of the `Kweebec_Civilian` group standing in an early Zone 1 Kweebec village (biomes `Plains_Birch_Kweebec` and `Plains_Smooth_Kweebec`), outside instances. The distribution leaves existing interactions in place.
 
 Yselle keeps a ledger of the Blood Moons. She speaks in images from her notes, and wants physical evidence before she gives a legend a date. She trusts the armorer to recognize marks on old metal.
 
@@ -26,7 +26,7 @@ The legend: during a Blood Moon every household keeps a lantern lit all night. I
 
 ## Assets
 
-The character and router share its ID. The distribution is `LivingWorldQuests_FeranLegends`. Dialogues use the commission ID with Offer, Waiting, Ready, Handoff or Thanks suffixes as applicable.
+The character and router share its ID. The distribution is `LivingWorldQuests_KweebecLegends`. Dialogues use the commission ID with Offer, Waiting, Ready, Handoff or Thanks suffixes as applicable.
 
 ## Decisions
 
@@ -36,3 +36,5 @@ Use a persistent village identity and show the next offer after the preceding co
 - The two lines sit first in her router, each gated by a `Cooldown` on its own dialogue (30 and 10 minutes), and their first answer reopens the router. The cooldown starts at the opening, so the reopened router falls through to her usual routes and commissions stay reachable.
 - 2026-11-30: a proof is shown, not taken. Her `Deliver` quests set `Take: false` and `Partial: false`, so the handoff opens only once every piece is carried, and trophies and Awakening ingredients stay with the player.
 - 2026-11-30: rewards are things to use, not gold: an item tied to the character or a rare material, and a commission that takes an item gives back more than it costs.
+- 2026-11-30: moved from a Feran civilian to a sapling of an early Zone 1 Kweebec village, where the events start and the village lore fits. A world that already placed the character on a Feran keeps that carrier until it dies or `/ocharacters` frees the claim.
+- 2026-11-30: the distribution draws with `Priority` 20, before Adventure Quests on the same NPCs, so the first village a player finds has both packs (rule in `docs/AGENT-NOTES.md`).
