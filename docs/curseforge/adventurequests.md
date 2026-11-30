@@ -6,6 +6,12 @@ Vanilla Hytale leaves you wondering what to do next. This pack gives you goals: 
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/vtgfpA9nPQ) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MartelStudios/OpenQuests)
 
+## 🧭 More quest packs
+
+Same journal, same tracker, new stories. Click a pack to open its page.
+
+[![Living World Quests: quests for Living World Events](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/livingworldquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/living-world-events-quests)
+
 ![The journal's Chapters tab: the Adventure group unfolds, then The Forgotten Temple and The Goblin Breach open one after the other, each drawn as a graph of quest icons](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/journal-chapters.gif?raw=true)
 
 ***
