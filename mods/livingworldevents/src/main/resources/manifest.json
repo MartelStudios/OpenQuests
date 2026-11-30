@@ -19,7 +19,9 @@
     },
     "DisabledByDefault": false,
     "IncludesAssetPack": true,
-    "OptionalDependencies": {},
+    "OptionalDependencies": {
+        
+    },
     "Main": "com.martelstudios.openquests.livingworldquests.LivingWorldQuestsPlugin",
     "UpdateChecker": {
         "CurseForge": "1831460"

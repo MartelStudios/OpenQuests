@@ -36,12 +36,14 @@ val livingWorldEvents = "curse.maven:living-world-events-1761204:${property("lwe
 dependencies {
     compileOnly(project(":quests:core"))
     compileOnly(project(":quests:extension"))
+    compileOnly(project(":dialogues"))
     compileOnly(livingWorldEvents)
     // On the dev server classpath, where the workspace plugin is loaded, rather than in run/mods
     vineImplementation(livingWorldEvents)
 
     testImplementation(project(":quests:core"))
     testImplementation(project(":quests:extension"))
+    testImplementation(project(":dialogues"))
     testImplementation(livingWorldEvents)
     testImplementation(files(configurations.named("vineServerJar")))
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
