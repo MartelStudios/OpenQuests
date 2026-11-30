@@ -1,0 +1,24 @@
+{
+  "$Comment": "Take part in 1 event.",
+  "Type": "LivingWorldQuestsRunJoined",
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.watcher.title",
+  "ShortDescriptionKey": "livingworldquests.quest.watcher.short",
+  "DescriptionKey": "livingworldquests.quest.watcher.description",
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "LivingWorldQuests_Sentinel"
+      ],
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Gold",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

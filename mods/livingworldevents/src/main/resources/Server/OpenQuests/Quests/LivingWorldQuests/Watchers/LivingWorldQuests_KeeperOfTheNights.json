@@ -1,0 +1,24 @@
+{
+  "$Comment": "Take part in 40 events.",
+  "Type": "LivingWorldQuestsRunJoined",
+  "TargetQuantity": 40,
+  "TitleKey": "livingworldquests.quest.keeper-of-the-nights.title",
+  "ShortDescriptionKey": "livingworldquests.quest.keeper-of-the-nights.short",
+  "DescriptionKey": "livingworldquests.quest.keeper-of-the-nights.description",
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "LivingWorldQuests_Dawnbringer"
+      ],
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Mithril",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

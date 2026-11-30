@@ -25,6 +25,7 @@ import com.martelstudios.openquests.livingworldquests.quests.rewardspaid.Rewards
 import com.martelstudios.openquests.livingworldquests.quests.runended.RunEndedFeature;
 import com.martelstudios.openquests.livingworldquests.quests.runjoined.RunJoinedFeature;
 import com.martelstudios.openquests.livingworldquests.quests.runstep.RunStepFeature;
+import com.martelstudios.openquests.livingworldquests.run.EndedRuns;
 import com.martelstudios.openquests.livingworldquests.run.RunEndSettlement;
 import com.martelstudios.openquests.livingworldquests.run.RunEvents;
 import com.martelstudios.openquests.livingworldquests.validation.LweReferenceValidator;
@@ -90,7 +91,9 @@ public final class LivingWorldQuestsPlugin extends JavaPlugin {
         runTrigger = new RunTriggerFeature(assignments, players, source, worlds);
         forecastTrigger = new ForecastTriggerFeature(assignments, players, source, worlds,
             new ForecastEpisodes(Clock.systemUTC()));
-        var ender = new RunQuestEnder(progression, players, source, settlement,
+        var endedRuns = new EndedRuns(getDataDirectory().resolve("ended-runs.json"), Clock.systemUTC());
+        endedRuns.load();
+        var ender = new RunQuestEnder(progression, players, source, settlement, endedRuns,
             task -> services.getQuestSyncService().execute("Living World Events run quests", task));
         duringRun = new DuringRunFeature(ender, questStore);
         scheduleBootReconcile = () -> scheduler.schedule(() -> {

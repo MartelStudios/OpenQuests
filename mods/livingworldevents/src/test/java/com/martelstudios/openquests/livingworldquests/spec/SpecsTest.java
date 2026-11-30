@@ -62,6 +62,19 @@ class SpecsTest {
         assertFalse(spec.test(new RunStepReached(run, RunStep.BOSS_DEAD, null, "true", null)));
     }
 
+    @Test
+    void bossMadeStopsHoldingOnceThatBossDies() {
+        var made = new RunSnapshot.StepKey(RunStep.BOSS_MADE, "champion");
+        var dead = new RunSnapshot.StepKey(RunStep.BOSS_DEAD, "champion");
+        var herald = new RunSnapshot.StepKey(RunStep.BOSS_MADE, "herald");
+        var slain = new RunSnapshot("Arena", "test_event", "Test", 42, "running", 0, null, List.of(),
+            Map.of(made, "true", dead, "true", herald, "true"), null);
+
+        assertFalse(new StepSpec(RunStep.BOSS_MADE, "champion", null, null).heldBy(slain));
+        assertTrue(new StepSpec(RunStep.BOSS_DEAD, "champion", null, null).heldBy(slain));
+        assertTrue(new StepSpec(RunStep.BOSS_MADE, "ALL", null, null).heldBy(slain));
+    }
+
     private RunStepReached wave(String value) {
         return new RunStepReached(run, RunStep.WAVE_SURVIVED, null, value, null);
     }

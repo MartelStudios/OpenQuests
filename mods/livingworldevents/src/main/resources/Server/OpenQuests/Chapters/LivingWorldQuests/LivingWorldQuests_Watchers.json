@@ -1,0 +1,97 @@
+{
+  "$Comment": "Shows the Watchers ranks and the run quests in the journal.",
+  "NameKey": "livingworldquests.chapter.watchers.name",
+  "Group": "LivingWorldQuests_Events",
+  "Icon": "Icons/ItemsGenerated/LWE_Moonstone.png",
+  "Order": 3,
+  "Quests": [
+    {
+      "Quest": "LivingWorldQuests_Watcher",
+      "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Gold.png",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_Sentinel",
+      "Icon": "Icons/ItemsGenerated/LWE_Moonstone.png",
+      "Position": {
+        "X": 1,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_Warden",
+      "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Cobalt.png",
+      "Position": {
+        "X": 2,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_KeeperOfTheNights",
+      "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Mithril.png",
+      "Position": {
+        "X": 3,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_Dawnbringer",
+      "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Thorium.png",
+      "Position": {
+        "X": 4,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_BarrelBearer",
+      "Icon": "Icons/ItemsGenerated/LWE_Deep_Ore.png",
+      "Position": {
+        "X": 0,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_Mechanic",
+      "Icon": "Icons/ItemsGenerated/LWE_Sprockets_Drill.png",
+      "Position": {
+        "X": 1,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_LastRampart",
+      "Icon": "Icons/ItemsGenerated/LWE_Chitin_Plate.png",
+      "Position": {
+        "X": 2,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_TheChampion",
+      "Icon": "Icons/ItemsGenerated/LWE_Moonstone.png",
+      "Position": {
+        "X": 3,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_DontLetGo",
+      "Icon": "Icons/ItemsGenerated/Furniture_Goblin_ChestStolen_Small.png",
+      "Position": {
+        "X": 4,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_WatchContract",
+      "Icon": "Icons/ItemsGenerated/LWE_Moonstone.png",
+      "Position": {
+        "X": 0,
+        "Y": 4
+      }
+    }
+  ]
+}

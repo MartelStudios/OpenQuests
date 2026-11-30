@@ -1,0 +1,13 @@
+{
+  "$Comment": "Offers Drill Intact to every participant as a drill defense starts, until it is won.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "drill_defense"
+  },
+  "Repeat": {
+    "Type": "AfterEnd"
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_DrillIntact"
+  ]
+}

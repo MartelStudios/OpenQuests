@@ -1,0 +1,52 @@
+{
+  "$Comment": "Complete a guiding wisp, a hidden goblin and a firefly migration.",
+  "Type": "Composite",
+  "Operator": "And",
+  "QuestAssetIds": [
+    {
+      "$Comment": "Follow a guiding wisp to its chest.",
+      "Type": "LivingWorldQuestsRunEnded",
+      "Event": "guiding_wisp",
+      "Endings": [
+        "Success"
+      ],
+      "TargetQuantity": 1,
+      "TitleKey": "livingworldquests.quest.small-wonders-guiding-wisp.title",
+      "ShortDescriptionKey": "livingworldquests.quest.small-wonders-guiding-wisp.short",
+      "DescriptionKey": "livingworldquests.quest.small-wonders-guiding-wisp.description"
+    },
+    {
+      "$Comment": "Find a hidden goblin.",
+      "Type": "LivingWorldQuestsRunEnded",
+      "Event": "hidden_goblin",
+      "Results": [
+        "found"
+      ],
+      "TargetQuantity": 1,
+      "TitleKey": "livingworldquests.quest.small-wonders-hidden-goblin.title",
+      "ShortDescriptionKey": "livingworldquests.quest.small-wonders-hidden-goblin.short",
+      "DescriptionKey": "livingworldquests.quest.small-wonders-hidden-goblin.description"
+    },
+    {
+      "$Comment": "Watch a firefly migration to its end.",
+      "Type": "LivingWorldQuestsRunEnded",
+      "Event": "firefly_migration",
+      "TargetQuantity": 1,
+      "TitleKey": "livingworldquests.quest.small-wonders-firefly-migration.title",
+      "ShortDescriptionKey": "livingworldquests.quest.small-wonders-firefly-migration.short",
+      "DescriptionKey": "livingworldquests.quest.small-wonders-firefly-migration.description"
+    }
+  ],
+  "TitleKey": "livingworldquests.quest.small-wonders.title",
+  "ShortDescriptionKey": "livingworldquests.quest.small-wonders.short",
+  "DescriptionKey": "livingworldquests.quest.small-wonders.description",
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Mithril",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

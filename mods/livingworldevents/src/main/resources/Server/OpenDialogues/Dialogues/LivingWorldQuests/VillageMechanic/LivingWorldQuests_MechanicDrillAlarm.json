@@ -1,0 +1,29 @@
+{
+  "$Comment": "Rivet worries about the drill under attack.",
+  "Character": "LivingWorldQuests_VillageMechanic",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "livingworldquests.dialogue.mechanic-drill-alarm.page1"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "livingworldquests.dialogue.mechanic-drill-alarm.act",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Router": "LivingWorldQuests_VillageMechanic"
+        }
+      ]
+    },
+    {
+      "Text": "livingworldquests.dialogue.mechanic-drill-alarm.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

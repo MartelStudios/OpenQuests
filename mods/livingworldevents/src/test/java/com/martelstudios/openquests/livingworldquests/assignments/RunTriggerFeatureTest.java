@@ -26,6 +26,9 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -90,6 +93,32 @@ class RunTriggerFeatureTest {
         feature.onStep(new RunStepReached(active, RunStep.WAVE_SURVIVED, null, "4", "3"));
 
         assertEquals(List.of(key(active)), assignments.offers.stream().map(occasion -> occasion.keyFor(false)).toList());
+    }
+
+    @Test
+    void bossTriggerOffersLateJoinerOnlyWhileThatBossLives() throws IOException {
+        var made = new StepKey(RunStep.BOSS_MADE, "champion");
+        var alive = run(41, "blood_moon", Map.of(made, "true"));
+        var slain = run(42, "blood_moon", Map.of(made, "true", new StepKey(RunStep.BOSS_DEAD, "champion"), "true"));
+        var otherSlain = run(43, "blood_moon", Map.of(made, "true", new StepKey(RunStep.BOSS_DEAD, "herald"), "true"));
+        var trigger = trigger("{\"Event\":\"blood_moon\",\"Step\":\"BossMade\",\"Boss\":\"champion\"}");
+
+        assertTrue(trigger.matches(alive));
+        assertFalse(trigger.matches(slain));
+        assertTrue(trigger.matches(otherSlain));
+        assertTrue(trigger.matches(new RunStepReached(alive, RunStep.BOSS_MADE, "champion", "true", null)));
+        assertFalse(trigger.matches(new RunStepReached(alive, RunStep.BOSS_MADE, "herald", "true", null)));
+
+        var assignments = new RecordingAssignments(trigger);
+        feature(assignments, slain).offerCurrent("Arena", null, player, components);
+        assertTrue(assignments.offers.isEmpty());
+    }
+
+    @Test
+    void bossNeedsABossStep() throws IOException {
+        assertNull(trigger("{\"Step\":\"BossDead\",\"Boss\":\"champion\"}").findInconsistency());
+        assertNotNull(trigger("{\"Step\":\"Stage\",\"Boss\":\"champion\"}").findInconsistency());
+        assertNotNull(trigger("{\"Boss\":\"champion\"}").findInconsistency());
     }
 
     @Test

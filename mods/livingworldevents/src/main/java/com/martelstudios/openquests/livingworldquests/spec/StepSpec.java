@@ -24,8 +24,14 @@ public record StepSpec(RunStep step, @Nullable String bossId, @Nullable Integer 
     public boolean heldBy(RunSnapshot run) {
         return run.steps().entrySet().stream().anyMatch(entry -> {
             var key = entry.getKey();
-            return test(new RunStepReached(run, key.step(), key.bossId(), entry.getValue(), null));
+            return test(new RunStepReached(run, key.step(), key.bossId(), entry.getValue(), null)) && !diedSince(run, key);
         });
+    }
+
+    // LWE keeps a boss's made fact after its death, so only a living boss still holds BossMade.
+    private static boolean diedSince(RunSnapshot run, RunSnapshot.StepKey key) {
+        return key.step() == RunStep.BOSS_MADE
+            && run.steps().get(new RunSnapshot.StepKey(RunStep.BOSS_DEAD, key.bossId())) != null;
     }
 
     /** The first boss can emit both forms, so a filter selects one form only. */

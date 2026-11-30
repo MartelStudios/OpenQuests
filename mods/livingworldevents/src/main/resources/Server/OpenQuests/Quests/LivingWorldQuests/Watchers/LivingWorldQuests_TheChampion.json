@@ -1,0 +1,25 @@
+{
+  "$Comment": "Slay the Champion during a Blood Moon.",
+  "Type": "LivingWorldQuestsRunStep",
+  "Event": "blood_moon",
+  "Step": "BossDead",
+  "Boss": "champion",
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.the-champion.title",
+  "ShortDescriptionKey": "livingworldquests.quest.the-champion.short",
+  "DescriptionKey": "livingworldquests.quest.the-champion.description",
+  "AutoTrack": true,
+  "Constraints": [
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Moonstone",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$Comment": "Offers Backlash to every participant as an ambush starts, until it is won.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "ambush"
+  },
+  "Repeat": {
+    "Type": "AfterEnd"
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_Backlash"
+  ]
+}

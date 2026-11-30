@@ -24,8 +24,8 @@ class RunEndSettlementTest {
         var firstPlayer = new CompletableFuture<Void>();
         var secondPlayer = new CompletableFuture<Void>();
         var closed = new ArrayList<RunOutcome>();
-        settlement.subscribe((RunEndCreditListener) moment -> firstPlayer);
-        settlement.subscribe((RunEndCreditListener) moment -> secondPlayer);
+        settlement.subscribe((RunEndCreditListener) (moment, within) -> firstPlayer);
+        settlement.subscribe((RunEndCreditListener) (moment, within) -> secondPlayer);
         settlement.subscribe((RunCloseListener) closed::add);
 
         settlement.onEnded(outcome);
@@ -42,7 +42,7 @@ class RunEndSettlementTest {
     void failedCreditStillClosesTheRun() {
         var settlement = new RunEndSettlement();
         var closed = new ArrayList<RunOutcome>();
-        settlement.subscribe((RunEndCreditListener) moment -> CompletableFuture.failedFuture(new IllegalStateException("Test credit failure")));
+        settlement.subscribe((RunEndCreditListener) (moment, within) -> CompletableFuture.failedFuture(new IllegalStateException("Test credit failure")));
         settlement.subscribe((RunCloseListener) closed::add);
 
         settlement.onEnded(outcome);
@@ -55,7 +55,7 @@ class RunEndSettlementTest {
         var settlement = new RunEndSettlement();
         var pending = new CompletableFuture<Void>();
         var closed = new ArrayList<RunOutcome>();
-        settlement.subscribe((RunEndCreditListener) moment -> pending);
+        settlement.subscribe((RunEndCreditListener) (moment, within) -> pending);
         settlement.subscribe((RunCloseListener) closed::add);
 
         settlement.onEnded(outcome);

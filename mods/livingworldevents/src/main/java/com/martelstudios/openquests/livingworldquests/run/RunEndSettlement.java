@@ -1,12 +1,15 @@
 package com.martelstudios.openquests.livingworldquests.run;
 
 import com.hypixel.hytale.logger.HytaleLogger;
+import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
 
 /** Lets final objective credit finish before run closure can fail an unfinished quest. */
 public final class RunEndSettlement implements RunLifecycleListener, SettlingRuns {
@@ -35,18 +38,27 @@ public final class RunEndSettlement implements RunLifecycleListener, SettlingRun
         RunIdentity run = outcome.run().identity();
         if (!settling.add(run)) return;
 
+        credit(outcome, quest -> true).whenComplete((ignored, failure) -> {
+            try {
+                if (failure != null) LOGGER.atWarning().withCause(failure).log("Final quest credit failed for run %s", run);
+                closers.each(listener -> listener.onClosed(outcome));
+            } finally {
+                settling.remove(run);
+            }
+        });
+    }
+
+    /** Runs the same final credit as the ending, limited to the quests selected. */
+    @Override
+    public CompletionStage<Void> creditLate(RunOutcome outcome, Predicate<AbstractQuestProgression<?>> within) {
+        return credit(outcome, within);
+    }
+
+    private CompletableFuture<Void> credit(RunOutcome outcome, Predicate<AbstractQuestProgression<?>> within) {
         var completions = new ArrayList<CompletableFuture<Void>>();
-        credits.each(listener -> completions.add(listener.creditEnd(outcome).toCompletableFuture()));
-        CompletableFuture.allOf(completions.toArray(CompletableFuture<?>[]::new))
-            .orTimeout(FINAL_CREDIT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .whenComplete((ignored, failure) -> {
-                try {
-                    if (failure != null) LOGGER.atWarning().withCause(failure).log("Final quest credit failed for run %s", run);
-                    closers.each(listener -> listener.onClosed(outcome));
-                } finally {
-                    settling.remove(run);
-                }
-            });
+        credits.each(listener -> completions.add(listener.creditEnd(outcome, within).toCompletableFuture()));
+        return CompletableFuture.allOf(completions.toArray(CompletableFuture<?>[]::new))
+            .orTimeout(FINAL_CREDIT_TIMEOUT_SECONDS, TimeUnit.SECONDS);
     }
 
     /** Lets absence checks treat a run still settling as alive. */

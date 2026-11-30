@@ -961,9 +961,10 @@ lists. `ALL`, or a field left out, accepts any value.
 | `LivingWorldQuestsRewardsPaid` | `Event`, `Source`, `Item` | the player paid |
 
 A quest for a single run is handed out by an assignment with the `LivingWorldQuestsRunStarted`
-trigger (`Event`, optional `Step` and `MinValue`), which reaches each participant once per run,
-late arrivals on connect. The `LivingWorldQuestsDuringRun` constraint then counts that run alone,
-for the quest and every step of it, and fails the quest when the run ends unfinished:
+trigger (`Event`, optional `Step`, `Boss` and `MinValue`), which reaches each participant once per run,
+late arrivals on connect (a `BossMade` step holds only while that boss lives). The `LivingWorldQuestsDuringRun` constraint then counts that run alone,
+for the quest and every step of it, and fails the quest when the run ends unfinished. A participant
+offline at the end gets its final credit from the recorded result on return, before that check:
 
 ```json
 {
