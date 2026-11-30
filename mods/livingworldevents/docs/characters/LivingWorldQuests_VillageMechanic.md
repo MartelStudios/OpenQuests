@@ -16,8 +16,8 @@ Sample line: “My cousin Sprocket says a queen sleeps underneath his drills. Wh
 
 ## Commissions
 
-- `LivingWorldQuests_MechanicGland` Deliver a Brood Gland to Rivet. Reward: 1 × `Ingredient_Bar_Gold`.
-- `LivingWorldQuests_MechanicFlare` Trade a Tinkerer’s Flare to Rivet for 8 Deep Ore. Reward: 8 × `LWE_Deep_Ore`.
+- `LivingWorldQuests_MechanicGland` Show a Brood Gland to Rivet, who looks and hands it back. Reward: 2 × `LWE_Tinkerers_Flare`.
+- `LivingWorldQuests_MechanicFlare` Trade a Tinkerer’s Flare to Rivet for one of Sprocket’s spare lamps. Reward: 1 × `LWE_Tinkerers_Lamp`.
 
 ## Assets
 
@@ -28,3 +28,5 @@ The character and router share its ID. The distribution is `LivingWorldQuests_Fe
 Use a persistent village identity and show the next offer after the preceding commission succeeds. Delivery offers acknowledge carried items; the handoff accepts what the player has brought, then reopens the router so the next stage follows at once.
 
 - Reacts to a drill defense. While one runs in the player’s world (`LivingWorldQuestsRunActive`), `LivingWorldQuests_MechanicDrillAlarm` opens first, worried, and points to the drill. Same pattern as Yselle: a 10 minute `Cooldown` on the dialogue, and its first answer reopens the router so commissions stay reachable.
+- 2026-11-30: a proof is shown, not taken. His `Deliver` quests set `Take: false` and `Partial: false`, so the handoff opens only once every piece is carried, and trophies and Awakening ingredients stay with the player.
+- 2026-11-30: rewards are things to use, not gold: an item tied to the character or a rare material, and a commission that takes an item gives back more than it costs.

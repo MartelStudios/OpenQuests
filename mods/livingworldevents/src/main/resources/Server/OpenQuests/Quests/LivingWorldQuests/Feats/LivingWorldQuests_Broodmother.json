@@ -19,8 +19,8 @@
     },
     {
       "Type": "Item",
-      "ItemId": "LWE_Chitin_Plate",
-      "Quantity": 2,
+      "ItemId": "Ingredient_Bar_Mithril",
+      "Quantity": 5,
       "AutoClaim": true
     }
   ]

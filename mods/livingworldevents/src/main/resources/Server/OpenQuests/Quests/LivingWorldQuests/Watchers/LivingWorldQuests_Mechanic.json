@@ -16,8 +16,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 2,
+      "ItemId": "LWE_Deep_Ore",
+      "Quantity": 3,
       "AutoClaim": true
     }
   ]

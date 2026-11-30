@@ -34,8 +34,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Moonstone",
-      "Quantity": 2,
+      "ItemId": "LWE_Moonstone_Pendant",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

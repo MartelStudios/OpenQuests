@@ -11,6 +11,8 @@
     }
   ],
   "Dialogue": { "Dialogue": "LivingWorldQuests_ChroniclerIchorHandoff" },
+  "Take": false,
+  "Partial": false,
   "TitleKey": "livingworldquests.quest.chronicler-ichor.title",
   "ShortDescriptionKey": "livingworldquests.quest.chronicler-ichor.short",
   "DescriptionKey": "livingworldquests.quest.chronicler-ichor.description",
@@ -18,8 +20,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 2,
+      "ItemId": "LWE_Tyrant_Heart",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

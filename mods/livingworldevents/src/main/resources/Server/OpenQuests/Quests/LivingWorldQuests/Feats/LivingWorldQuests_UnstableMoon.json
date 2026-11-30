@@ -13,8 +13,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Cobalt",
-      "Quantity": 3,
+      "ItemId": "LWE_Tyrant_Heart",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

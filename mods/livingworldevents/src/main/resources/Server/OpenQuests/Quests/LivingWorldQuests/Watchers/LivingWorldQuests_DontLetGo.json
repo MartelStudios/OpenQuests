@@ -18,8 +18,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 3,
+      "ItemId": "Ingredient_Bar_Thorium",
+      "Quantity": 2,
       "AutoClaim": true
     }
   ]

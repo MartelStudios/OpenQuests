@@ -34,16 +34,43 @@
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
-      "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 3,
-      "AutoClaim": true
-    },
-    {
-      "Type": "Item",
-      "ItemId": "LWE_Moonstone",
-      "Quantity": 1,
-      "AutoClaim": true
+      "Type": "Choice",
+      "Choices": 1,
+      "AutoClaim": true,
+      "Rewards": [
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Moonstone",
+            "Quantity": 3
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Chitin_Plate",
+            "Quantity": 3
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Heartwood",
+            "Quantity": 2
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "Ingredient_Bar_Mithril",
+            "Quantity": 2
+          },
+          "Count": 1
+        }
+      ]
     }
   ]
 }

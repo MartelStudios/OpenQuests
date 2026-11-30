@@ -14,14 +14,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Thorium",
+      "ItemId": "Ingredient_Bar_Mithril",
       "Quantity": 5,
-      "AutoClaim": true
-    },
-    {
-      "Type": "Item",
-      "ItemId": "LWE_Moonstone",
-      "Quantity": 3,
       "AutoClaim": true
     }
   ]

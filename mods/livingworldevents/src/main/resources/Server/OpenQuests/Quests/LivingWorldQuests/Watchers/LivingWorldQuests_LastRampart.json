@@ -16,8 +16,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Chitin_Plate",
-      "Quantity": 2,
+      "ItemId": "LWE_Deep_Ore",
+      "Quantity": 6,
       "AutoClaim": true
     }
   ]

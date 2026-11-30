@@ -20,8 +20,8 @@
     },
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 1,
+      "ItemId": "LWE_Chitin_Plate",
+      "Quantity": 2,
       "AutoClaim": true
     }
   ]

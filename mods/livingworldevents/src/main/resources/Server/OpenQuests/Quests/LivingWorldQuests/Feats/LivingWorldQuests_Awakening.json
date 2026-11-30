@@ -61,10 +61,35 @@
   ],
   "SuccessfulRewards": [
     {
-      "Type": "Item",
-      "ItemId": "Ingredient_Bar_Mithril",
-      "Quantity": 3,
-      "AutoClaim": true
+      "Type": "Choice",
+      "Choices": 1,
+      "AutoClaim": true,
+      "Rewards": [
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Herald_Ichor",
+            "Quantity": 1
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Brood_Gland",
+            "Quantity": 1
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Tyrant_Heart",
+            "Quantity": 2
+          },
+          "Count": 1
+        }
+      ]
     }
   ]
 }

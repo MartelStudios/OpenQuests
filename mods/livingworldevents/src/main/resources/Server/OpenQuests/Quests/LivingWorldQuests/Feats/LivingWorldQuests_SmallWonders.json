@@ -54,8 +54,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Mithril",
-      "Quantity": 3,
+      "ItemId": "LWE_Leafstep_Shoes",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

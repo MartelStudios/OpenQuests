@@ -21,7 +21,13 @@
     {
       "Type": "Item",
       "ItemId": "LWE_Moonstone",
-      "Quantity": 2,
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Void_Essence",
+      "Quantity": 5,
       "AutoClaim": true
     }
   ]
