@@ -1,0 +1,36 @@
+{
+  "$Comment": "Defeat an ambush without dying.",
+  "Type": "LivingWorldQuestsRunEnded",
+  "Event": "ambush",
+  "Endings": [
+    "Success"
+  ],
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.backlash.title",
+  "ShortDescriptionKey": "livingworldquests.quest.backlash.short",
+  "DescriptionKey": "livingworldquests.quest.backlash.description",
+  "AutoTrack": false,
+  "Constraints": [
+    {
+      "Type": "FailOnDeath"
+    },
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    },
+    {
+      "Type": "MaxQuests",
+      "Count": 1,
+      "States": [
+        "Successful"
+      ]
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Gold",
+      "Quantity": 4,
+      "AutoClaim": true
+    }
+  ]
+}

@@ -68,6 +68,46 @@
         "X": 0,
         "Y": 2
       }
+    },
+    {
+      "Quest": "LivingWorldQuests_SleeplessNight",
+      "Icon": "Icons/ItemsGenerated/LWE_Blood_Charm.png",
+      "Position": {
+        "X": 4,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_UnstableMoon",
+      "Icon": "Icons/ItemsGenerated/LWE_BloodMoon_Omen.png",
+      "Position": {
+        "X": 5,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_DrillIntact",
+      "Icon": "Icons/ItemsGenerated/LWE_Mini_Drill.png",
+      "Position": {
+        "X": 5,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_Backlash",
+      "Icon": "Icons/ItemsGenerated/Weapon_Daggers_Iron.png",
+      "Position": {
+        "X": 5,
+        "Y": 3
+      }
+    },
+    {
+      "Quest": "LivingWorldQuests_SmallWonders",
+      "Icon": "Icons/ItemsGenerated/LWE_Living_Sap.png",
+      "Position": {
+        "X": 4,
+        "Y": 4
+      }
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "$Comment": "Take part in 5 events.",
+  "Type": "LivingWorldQuestsRunJoined",
+  "TargetQuantity": 5,
+  "TitleKey": "livingworldquests.quest.sentinel.title",
+  "ShortDescriptionKey": "livingworldquests.quest.sentinel.short",
+  "DescriptionKey": "livingworldquests.quest.sentinel.description",
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "LivingWorldQuests_Warden"
+      ],
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Moonstone",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$Comment": "Reach stage 5 of a Blood Moon.",
+  "Type": "LivingWorldQuestsRunStep",
+  "Event": "blood_moon",
+  "Step": "Stage",
+  "MinValue": 5,
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.unstable-moon.title",
+  "ShortDescriptionKey": "livingworldquests.quest.unstable-moon.short",
+  "DescriptionKey": "livingworldquests.quest.unstable-moon.description",
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Cobalt",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

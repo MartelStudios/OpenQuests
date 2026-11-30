@@ -1,0 +1,44 @@
+{
+  "$Comment": "Take 3 supply barrels and seal 2 tunnels in one drill defense.",
+  "Type": "Composite",
+  "Operator": "And",
+  "Constraints": [
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    }
+  ],
+  "QuestAssetIds": [
+    {
+      "$Comment": "Take 3 supply barrels.",
+      "Type": "LivingWorldQuestsPlayerAction",
+      "Event": "drill_defense",
+      "Action": "SupplyTaken",
+      "TargetQuantity": 3,
+      "TitleKey": "livingworldquests.quest.barrel-bearer-supply-taken.title",
+      "ShortDescriptionKey": "livingworldquests.quest.barrel-bearer-supply-taken.short",
+      "DescriptionKey": "livingworldquests.quest.barrel-bearer-supply-taken.description"
+    },
+    {
+      "$Comment": "Seal 2 tunnels.",
+      "Type": "LivingWorldQuestsPlayerAction",
+      "Event": "drill_defense",
+      "Action": "PointSealed",
+      "TargetQuantity": 2,
+      "TitleKey": "livingworldquests.quest.barrel-bearer-point-sealed.title",
+      "ShortDescriptionKey": "livingworldquests.quest.barrel-bearer-point-sealed.short",
+      "DescriptionKey": "livingworldquests.quest.barrel-bearer-point-sealed.description"
+    }
+  ],
+  "TitleKey": "livingworldquests.quest.barrel-bearer.title",
+  "ShortDescriptionKey": "livingworldquests.quest.barrel-bearer.short",
+  "DescriptionKey": "livingworldquests.quest.barrel-bearer.description",
+  "AutoTrack": true,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Deep_Ore",
+      "Quantity": 5,
+      "AutoClaim": true
+    }
+  ]
+}

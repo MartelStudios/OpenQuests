@@ -29,6 +29,10 @@ public final class LivingWorldQuestsRunStartedTrigger extends AssignmentTrigger 
             .append(new KeyedCodec<>("Step", new EnumCodec<>(RunStep.class)), (trigger, step) -> trigger.step = step, trigger -> trigger.step)
             .documentation("Milestone that must hold before the assignment is offered, defaulting to the run start.")
             .add()
+            .append(new KeyedCodec<>("Boss", Codec.STRING), (trigger, boss) -> trigger.boss = boss, trigger -> trigger.boss)
+            .metadata(DataSets.BOSS_AUTOCOMPLETE)
+            .documentation("Boss ID for BossMade or BossDead, with ALL accepting any named boss and omission meaning the first boss.")
+            .add()
             .append(new KeyedCodec<>("MinValue", Codec.INTEGER), (trigger, min) -> trigger.minValue = min, trigger -> trigger.minValue)
             .documentation("Inclusive minimum value for a numeric milestone, unset by default.")
             .add()
@@ -38,6 +42,8 @@ public final class LivingWorldQuestsRunStartedTrigger extends AssignmentTrigger 
     private String event = AnyValue.ALL;
     @Nullable
     private RunStep step;
+    @Nullable
+    private String boss;
     @Nullable
     private Integer minValue;
 
@@ -49,13 +55,13 @@ public final class LivingWorldQuestsRunStartedTrigger extends AssignmentTrigger 
     /** Preserves eligibility for late participants using the current run state. */
     public boolean matches(RunSnapshot run) {
         if (!new EventSpec(event).test(run)) return false;
-        return step == null || new StepSpec(step, null, minValue, null).heldBy(run);
+        return step == null || new StepSpec(step, boss, minValue, null).heldBy(run);
     }
 
     /** Uses the specific milestone callback so an unrelated change does not trigger the offer. */
     public boolean matches(RunStepReached reached) {
         return step != null && new EventSpec(event).test(reached.run())
-            && new StepSpec(step, null, minValue, null).test(reached);
+            && new StepSpec(step, boss, minValue, null).test(reached);
     }
 
     /** Lets a world scope use the event's world as its holder. */
@@ -70,10 +76,14 @@ public final class LivingWorldQuestsRunStartedTrigger extends AssignmentTrigger 
         return true;
     }
 
-    /** Catches a threshold with no milestone to interpret it. */
+    /** Catches filters that need a milestone to mean anything. */
     @Nullable
     @Override
     public String findInconsistency() {
-        return minValue != null && step == null ? "MinValue requires a Step for a Living World Events run trigger." : null;
+        if (minValue != null && step == null) return "MinValue requires a Step for a Living World Events run trigger.";
+        if (boss != null && step != RunStep.BOSS_MADE && step != RunStep.BOSS_DEAD) {
+            return "Boss requires BossMade or BossDead for a Living World Events run trigger.";
+        }
+        return null;
     }
 }

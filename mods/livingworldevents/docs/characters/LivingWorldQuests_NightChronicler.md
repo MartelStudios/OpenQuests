@@ -31,3 +31,6 @@ The character and router share its ID. The distribution is `LivingWorldQuests_Fe
 ## Decisions
 
 Use a persistent village identity and show the next offer after the preceding commission succeeds. Delivery offers acknowledge carried items; the handoff accepts what the player has brought, then reopens the router so the next stage follows at once.
+
+- Reacts to the Blood Moon. The eve of a certain Blood Moon (`LivingWorldQuestsForecast`, `Called` or `Overdue`) opens `LivingWorldQuests_ChroniclerBloodMoonTonight`, and a running one `LivingWorldQuests_ChroniclerBloodMoonRunning` (she is writing it down as it happens). Sample line: “Not now, I’m writing: the moon is red, the road is empty, the lanterns are holding.”
+- The two lines sit first in her router, each gated by a `Cooldown` on its own dialogue (30 and 10 minutes), and their first answer reopens the router. The cooldown starts at the opening, so the reopened router falls through to her usual routes and commissions stay reachable.

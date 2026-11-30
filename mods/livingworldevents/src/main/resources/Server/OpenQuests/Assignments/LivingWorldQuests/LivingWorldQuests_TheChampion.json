@@ -1,0 +1,15 @@
+{
+  "$Comment": "Offers The Champion to every participant while the Champion of a Blood Moon is alive.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "blood_moon",
+    "Step": "BossMade",
+    "Boss": "champion"
+  },
+  "Repeat": {
+    "Type": "AfterEnd"
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_TheChampion"
+  ]
+}

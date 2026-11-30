@@ -26,3 +26,5 @@ The character and router share its ID. The distribution is `LivingWorldQuests_Fe
 ## Decisions
 
 Use a persistent village identity and show the next offer after the preceding commission succeeds. Delivery offers acknowledge carried items; the handoff accepts what the player has brought, then reopens the router so the next stage follows at once.
+
+- Reacts to a drill defense. While one runs in the player’s world (`LivingWorldQuestsRunActive`), `LivingWorldQuests_MechanicDrillAlarm` opens first, worried, and points to the drill. Same pattern as Yselle: a 10 minute `Cooldown` on the dialogue, and its first answer reopens the router so commissions stay reachable.

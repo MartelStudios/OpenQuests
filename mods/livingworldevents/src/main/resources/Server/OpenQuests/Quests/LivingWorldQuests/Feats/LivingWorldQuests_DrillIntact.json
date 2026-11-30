@@ -1,0 +1,36 @@
+{
+  "$Comment": "Win a drill defense without dying.",
+  "Type": "LivingWorldQuestsRunEnded",
+  "Event": "drill_defense",
+  "Results": [
+    "won"
+  ],
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.drill-intact.title",
+  "ShortDescriptionKey": "livingworldquests.quest.drill-intact.short",
+  "DescriptionKey": "livingworldquests.quest.drill-intact.description",
+  "AutoTrack": false,
+  "Constraints": [
+    {
+      "Type": "FailOnDeath"
+    },
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    },
+    {
+      "Type": "MaxQuests",
+      "Count": 1,
+      "States": [
+        "Successful"
+      ]
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Deep_Ore",
+      "Quantity": 10,
+      "AutoClaim": true
+    }
+  ]
+}

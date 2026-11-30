@@ -1,0 +1,9 @@
+{
+  "$Comment": "Offers the first Watchers rank once per player on connection.",
+  "Trigger": {
+    "Type": "PlayerConnect"
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_Watcher"
+  ]
+}

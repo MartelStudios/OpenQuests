@@ -1,0 +1,29 @@
+{
+  "$Comment": "Yselle writes down the Blood Moon as it happens.",
+  "Character": "LivingWorldQuests_NightChronicler",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "livingworldquests.dialogue.chronicler-blood-moon-running.page1"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "livingworldquests.dialogue.chronicler-blood-moon-running.act",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Router": "LivingWorldQuests_NightChronicler"
+        }
+      ]
+    },
+    {
+      "Text": "livingworldquests.dialogue.chronicler-blood-moon-running.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}
