@@ -1,6 +1,6 @@
 {
   "NameKey": "adventurequests.athletics.chapter.name",
-  "Group": "AdventureQuests_Feats",
+  "Group": "AdventureQuests_Achievements",
   "Order": 0,
   "Icon": "Icons/ItemCategories/Items-Clothes.png",
   "Quests": [
