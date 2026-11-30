@@ -8,6 +8,7 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
+import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.persistence.QuestStorage;
@@ -27,12 +28,13 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * Hands out what the {@link OpenQuestAssignment} assets ask for. Each part of an assignment does
@@ -117,6 +119,16 @@ public class QuestAssignmentService {
      */
     public void evaluate(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion) {
         assignment.getScope().reach(assignment, occasion, new Reach(assignment, occasion));
+    }
+
+    /** Lets a plugin offer occasions only to the triggers its event satisfies. */
+    public <T extends AssignmentTrigger> void occur(@Nonnull Class<T> triggerType, @Nonnull Function<T, Optional<Occasion>> occasionOf) {
+        forEachAssignment("a pushed occasion", assignment -> {
+            AssignmentTrigger trigger = assignment.getTrigger();
+            if (!triggerType.isInstance(trigger)) return;
+
+            occasionOf.apply(triggerType.cast(trigger)).ifPresent(occasion -> evaluate(assignment, occasion));
+        });
     }
 
     private void tick() {
@@ -229,13 +241,17 @@ public class QuestAssignmentService {
      * run, and never reaches the event it was answering.
      */
     private void forEachAssignment(@Nonnull String occasion, @Nonnull Consumer<OpenQuestAssignment> action) {
-        for (OpenQuestAssignment assignment : List.copyOf(OpenQuestAssignment.getAssetMap().getAssetMap().values())) {
+        for (OpenQuestAssignment assignment : assignments()) {
             try {
                 action.accept(assignment);
             } catch (RuntimeException e) {
                 LOGGER.atWarning().withCause(e).log("Assignment %s failed on %s", assignment.getId(), occasion);
             }
         }
+    }
+
+    List<OpenQuestAssignment> assignments() {
+        return List.copyOf(OpenQuestAssignment.getAssetMap().getAssetMap().values());
     }
 
     /**
@@ -258,7 +274,7 @@ public class QuestAssignmentService {
 
         @Override
         public void player(@Nonnull UUID playerId, @Nonnull EntityComponents player) {
-            String key = occasion.placeKey();
+            String key = occasion.keyFor(true);
             if (isSettled(AssignmentHolders.playerKey(playerId), key)) return;
 
             offerAll(holders.player(playerId, player), key);
@@ -266,7 +282,7 @@ public class QuestAssignmentService {
 
         @Override
         public void onlinePlayers() {
-            String key = occasion.placeKey();
+            String key = occasion.keyFor(true);
 
             for (UUID playerId : players.online()) {
                 if (isSettled(AssignmentHolders.playerKey(playerId), key)) continue;
@@ -277,7 +293,7 @@ public class QuestAssignmentService {
 
         @Override
         public void world(@Nonnull World world, @Nullable UUID joining) {
-            String key = occasion.timeKey();
+            String key = occasion.keyFor(false);
             if (isSettled(AssignmentHolders.worldKey(world), key)) return;
 
             WorldQuestService.onThreadOf(world, () -> offerAll(holders.world(world, joining), key));
@@ -285,7 +301,7 @@ public class QuestAssignmentService {
 
         @Override
         public void group(@Nonnull String group, @Nullable UUID joining) {
-            String key = occasion.timeKey();
+            String key = occasion.keyFor(false);
             if (isSettled(AssignmentHolders.groupKey(group), key)) return;
 
             offerAll(holders.group(group, joining), key);
@@ -293,7 +309,7 @@ public class QuestAssignmentService {
 
         @Override
         public void universe(@Nullable UUID joining) {
-            String key = occasion.timeKey();
+            String key = occasion.keyFor(false);
             if (isSettled(AssignmentHolders.universeKey(), key)) return;
 
             offerAll(holders.universe(joining), key);
@@ -302,7 +318,7 @@ public class QuestAssignmentService {
         @Override
         public void team(@Nonnull String teamType, @Nonnull Occasion occasion) {
             UUID joining = occasion.getPlayer() != null ? occasion.getPlayerId() : null;
-            String key = occasion.timeKey();
+            String key = occasion.keyFor(false);
 
             for (UUID teamId : teamsReached(teamType, occasion)) {
                 if (isSettled(AssignmentHolders.teamKey(teamId), key)) continue;
@@ -312,7 +328,7 @@ public class QuestAssignmentService {
         }
 
         private boolean isSettled(@Nonnull String holderKey, @Nonnull String key) {
-            return occasion.isTimed() && settled.isSettled(holderKey, assignment, key);
+            return occasion.isTracked() && settled.isSettled(holderKey, assignment, key);
         }
 
         /**
@@ -320,11 +336,12 @@ public class QuestAssignmentService {
          */
         private void offerAll(@Nonnull AssignmentHolder holder, @Nonnull String key) {
             try {
+                boolean tracked = occasion.isTracked();
                 for (String questAssetId : assignment.getQuestAssetIds()) {
                     OpenQuestAsset asset = OpenQuestAsset.getAsset(questAssetId);
                     if (asset == null) continue;
 
-                    if (offer.offer(assignment, asset, holder, key, occasion.isTimed()) && occasion.isTimed()) {
+                    if (offer.offer(assignment, asset, holder, key, tracked) && tracked) {
                         settled.settle(holder.getKey(), assignment.getId(), questAssetId, key);
                     }
                 }
