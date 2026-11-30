@@ -27,58 +27,45 @@ hytaleTools {
     generateAssetsBinary = property("generateAssetsBinary").toString().toBoolean()
 }
 
-
-// A content pack: no plugin class, so no Main in its manifest
-tasks.named("validateManifest") {
-    enabled = false
+repositories {
+    mavenCentral()
 }
 
-tasks.named("updatePluginManifest") {
-    val manifest = file("src/main/resources/manifest.json")
-    doLast {
-        @Suppress("UNCHECKED_CAST")
-        val fields = groovy.json.JsonSlurper().parse(manifest) as MutableMap<String, Any?>
-        fields.remove("Main")
-        fields.remove("UpdateChecker")
-        if ((fields["OptionalDependencies"] as? Map<*, *>)?.isEmpty() == true) {
-            fields.remove("OptionalDependencies")
-        }
-        manifest.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(fields)) + "\n")
-    }
-}
-
-val packZip by tasks.registering(Zip::class) {
-    dependsOn("updatePluginManifest")
-    archiveBaseName.set("LivingWorldQuests")
-    archiveVersion.set(project.version.toString())
-    from("src/main/resources")
-}
-
-tasks.named("assemble") {
-    dependsOn(packZip)
-}
-
-// The required mod itself, pinned to the version the pack is tested against, for the dev run.
-val devMods by configurations.creating
+val livingWorldEvents = "curse.maven:living-world-events-1761204:${property("lwe_dev_file")}"
 
 dependencies {
-    devMods("curse.maven:living-world-events-1761204:${property("lwe_dev_file")}")
+    compileOnly(project(":quests:core"))
+    compileOnly(project(":quests:extension"))
+    compileOnly(livingWorldEvents)
+    // On the dev server classpath, where the workspace plugin is loaded, rather than in run/mods
+    vineImplementation(livingWorldEvents)
+
+    testImplementation(project(":quests:core"))
+    testImplementation(project(":quests:extension"))
+    testImplementation(livingWorldEvents)
+    testImplementation(files(configurations.named("vineServerJar")))
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-// Staged only with -PwithLivingWorldQuests; any staged copy is dropped first, so a run without it stays clean.
+tasks.named<Test>("test") {
+    useJUnitPlatform()
+    systemProperty("java.util.logging.manager", "com.hypixel.hytale.logger.backend.HytaleLogManager")
+}
+
+tasks.named<Jar>("jar") {
+    archiveBaseName.set(project.property("mod_id").toString())
+    archiveVersion.set(project.version.toString())
+}
+
+// An older run staged the jar in run/mods, where it would load twice beside the classpath copy.
 val devModsDirectory = rootProject.layout.projectDirectory.dir("run/mods")
 
 val unstageDevMods by tasks.registering(Delete::class) {
     delete(provider { devModsDirectory.asFile.listFiles { file -> file.name.startsWith("living-world-events-1761204-") }.orEmpty() })
 }
 
-val stageDevMods by tasks.registering(Copy::class) {
-    dependsOn(unstageDevMods)
-    enabled = providers.gradleProperty("withLivingWorldQuests").isPresent
-    from(devMods)
-    into(devModsDirectory)
-}
-
 rootProject.tasks.matching { it.name == "runAllMods" }.configureEach {
-    dependsOn(stageDevMods)
+    dependsOn(unstageDevMods)
 }

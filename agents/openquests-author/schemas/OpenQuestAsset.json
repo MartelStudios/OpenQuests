@@ -45,6 +45,24 @@
       "$ref": "common.json#/definitions/KillPlayerQuestAsset"
     },
     {
+      "$ref": "common.json#/definitions/LivingWorldQuestsPlayerActionQuestAsset"
+    },
+    {
+      "$ref": "common.json#/definitions/LivingWorldQuestsRewardsPaidQuestAsset"
+    },
+    {
+      "$ref": "common.json#/definitions/LivingWorldQuestsRunEndedQuestAsset"
+    },
+    {
+      "$ref": "common.json#/definitions/LivingWorldQuestsRunJoinedQuestAsset"
+    },
+    {
+      "$ref": "common.json#/definitions/LivingWorldQuestsRunStepQuestAsset"
+    },
+    {
+      "$ref": "common.json#/definitions/LootNpcQuestAsset"
+    },
+    {
       "$ref": "common.json#/definitions/LoseStatQuestAsset"
     },
     {
@@ -119,6 +137,12 @@
       "Jump",
       "KillNpc",
       "KillPlayer",
+      "LivingWorldQuestsPlayerAction",
+      "LivingWorldQuestsRewardsPaid",
+      "LivingWorldQuestsRunEnded",
+      "LivingWorldQuestsRunJoined",
+      "LivingWorldQuestsRunStep",
+      "LootNpc",
       "LoseStat",
       "MMOSkillTreeAbilityCast",
       "MMOSkillTreeCompleteBounty",
