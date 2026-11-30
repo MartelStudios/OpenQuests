@@ -1,6 +1,6 @@
 # Tavin, Road Veteran
 
-Identity `LivingWorldQuests_RoadVeteran`. One living carrier across the universe, with the `Feran_Civilian` group as its carrier pool. The distribution draws on NPCs outside instances and leaves existing interactions in place.
+Identity `LivingWorldQuests_RoadVeteran`. One living carrier across the universe, drawn on a patrolling Razorleaf guard (`Kweebec_Razorleaf_Patrol`) of an early Zone 1 Kweebec village (biomes `Plains_Birch_Kweebec` and `Plains_Smooth_Kweebec`), outside instances. The distribution leaves existing interactions in place.
 
 Tavin used to escort wagons, including Mado’s. He gives advice in short, practical sentences and wants drivers to be able to use the road again.
 
@@ -24,7 +24,7 @@ During Yselle’s `LivingWorldQuests_ChroniclerPage` his router opens his accoun
 
 ## Assets
 
-The character and router share its ID. The distribution is `LivingWorldQuests_FeranLegends`. Dialogues use the commission ID with Offer, Waiting, Ready, Handoff or Thanks suffixes as applicable.
+The character and router share its ID. The distribution is `LivingWorldQuests_RazorleafLegends`. Dialogues use the commission ID with Offer, Waiting, Ready, Handoff or Thanks suffixes as applicable.
 
 ## Decisions
 
@@ -32,3 +32,5 @@ Use a persistent village identity and show the next offer after the preceding co
 
 Tavin's captain is a follow-up of the ambush chronicle (2026-11-29): the chronicle's `LivingWorldQuests_RoadCaptain` counts the first Brute, and Tavin only asks for one once it is done, so no single kill pays both quests.
 - 2026-11-30: rewards are things to use, not gold: an item tied to the character or a rare material, and a commission that takes an item gives back more than it costs.
+- 2026-11-30: moved from a Feran civilian to an early village's patrolling Razorleaf, a guard on his round like the escort he was. The patrol role keeps him off the base `Kweebec_Razorleaf` that Adventure Quests draws on. A world that already placed him on a Feran keeps that carrier until it dies or `/ocharacters` frees the claim.
+- 2026-11-30: the distribution draws with `Priority` 20, before Adventure Quests on the same NPCs, so the first village a player finds has both packs (rule in `docs/AGENT-NOTES.md`).
