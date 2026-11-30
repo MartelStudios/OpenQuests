@@ -133,6 +133,12 @@
       "markdownDescription": "Event or schedule that creates an occasion to offer the quests.",
       "anyOf": [
         {
+          "$ref": "common.json#/definitions/LivingWorldQuestsForecastChangedTrigger"
+        },
+        {
+          "$ref": "common.json#/definitions/LivingWorldQuestsRunStartedTrigger"
+        },
+        {
           "$ref": "common.json#/definitions/PlayerConnectTrigger"
         },
         {
@@ -145,6 +151,8 @@
       "hytaleSchemaTypeField": {
         "property": "Type",
         "values": [
+          "LivingWorldQuestsForecastChanged",
+          "LivingWorldQuestsRunStarted",
           "PlayerConnect",
           "PlayerEnterWorld",
           "Schedule"
