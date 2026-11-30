@@ -10,7 +10,7 @@
       "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Gold.png",
       "Position": {
         "X": 0,
-        "Y": 0
+        "Y": 4
       }
     },
     {
@@ -18,7 +18,7 @@
       "Icon": "Icons/ItemsGenerated/LWE_Moonstone.png",
       "Position": {
         "X": 1,
-        "Y": 0
+        "Y": 3
       }
     },
     {
@@ -26,7 +26,7 @@
       "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Cobalt.png",
       "Position": {
         "X": 2,
-        "Y": 0
+        "Y": 2
       }
     },
     {
@@ -34,7 +34,7 @@
       "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Mithril.png",
       "Position": {
         "X": 3,
-        "Y": 0
+        "Y": 1
       }
     },
     {
@@ -49,48 +49,48 @@
       "Quest": "LivingWorldQuests_BarrelBearer",
       "Icon": "Icons/ItemsGenerated/LWE_Deep_Ore.png",
       "Position": {
-        "X": 0,
-        "Y": 2
+        "X": 2,
+        "Y": 4
       }
     },
     {
       "Quest": "LivingWorldQuests_Mechanic",
       "Icon": "Icons/ItemsGenerated/LWE_Sprockets_Drill.png",
       "Position": {
-        "X": 1,
-        "Y": 2
+        "X": 3,
+        "Y": 4
       }
     },
     {
       "Quest": "LivingWorldQuests_LastRampart",
       "Icon": "Icons/ItemsGenerated/LWE_Chitin_Plate.png",
       "Position": {
-        "X": 2,
-        "Y": 2
+        "X": 4,
+        "Y": 4
       }
     },
     {
       "Quest": "LivingWorldQuests_TheChampion",
       "Icon": "Icons/ItemsGenerated/LWE_Moonstone.png",
       "Position": {
-        "X": 3,
-        "Y": 2
+        "X": 4,
+        "Y": 3
       }
     },
     {
       "Quest": "LivingWorldQuests_DontLetGo",
       "Icon": "Icons/ItemsGenerated/Furniture_Goblin_ChestStolen_Small.png",
       "Position": {
-        "X": 4,
-        "Y": 2
+        "X": 3,
+        "Y": 3
       }
     },
     {
       "Quest": "LivingWorldQuests_WatchContract",
       "Icon": "Icons/ItemsGenerated/LWE_Moonstone.png",
       "Position": {
-        "X": 0,
-        "Y": 4
+        "X": 4,
+        "Y": 2
       }
     }
   ]
