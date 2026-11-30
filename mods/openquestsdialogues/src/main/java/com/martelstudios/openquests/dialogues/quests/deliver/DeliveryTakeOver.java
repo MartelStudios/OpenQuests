@@ -48,22 +48,25 @@ public final class DeliveryTakeOver {
 
         List<QuestTarget> targets = new ArrayList<>();
         List<int[]> missing = new ArrayList<>();
-        List<int[]> carried = new ArrayList<>();
+        List<int[]> covered = new ArrayList<>();
+        List<Boolean> partial = new ArrayList<>();
         for (DeliverQuestProgression quest : quests) {
             OpenQuestsDeliverAsset asset = quest.getAsset();
+            int[] questMissing = Deliveries.missing(quest);
             targets.add(asset.target(quest));
-            missing.add(Deliveries.missing(quest));
-            carried.add(inventory.carried(asset.getItems()));
+            missing.add(questMissing);
+            covered.add(DeliveryTake.take(inventory.ids, inventory.quantities, DeliveryInventory.filters(asset.getItems()), questMissing).perItem());
+            partial.add(asset.isPartial());
         }
 
-        int picked = pick(targets, missing, carried, event.getCharacter(), event.getUuid());
+        int picked = pick(targets, missing, covered, partial, event.getCharacter(), event.getUuid());
         if (picked < 0) return;
         event.setCancelled(true);
 
         DeliverQuestProgression quest = quests.get(picked);
         DialogueSource source = new DialogueSource(event.getUuid(), event.getCharacter(), event.getName(), event.getEpithet());
-        String dialogue = quest.getAsset().getDialogue();
-        if (dialogue != null) DialogueTriggers.openFor(player, OpenDialoguesTarget.of(dialogue, null), source, "Delivery quest '" + quest.getAssetId() + "'");
+        OpenDialoguesTarget dialogue = quest.getAsset().getDialogue();
+        if (dialogue != null) DialogueTriggers.openFor(player, dialogue, source, "Delivery quest '" + quest.getAssetId() + "'");
         else DeliveryScreen.open(player, quest, source, answersF(event.getCharacter()), Deliveries.givable(quest, inventory));
     }
 
@@ -80,17 +83,21 @@ public final class DeliveryTakeOver {
 
     /**
      * @param missing per quest, what each item still misses.
-     * @param carried per quest, how many of each item the player carries.
-     * @return the index of the first quest aimed at that NPC with an item both missing and
-     * carried, -1 for none.
+     * @param covered per quest, how many of each item a delivery would take now.
+     * @param partial per quest, whether it accepts part of its items, else it waits for all of them.
+     * @return the index of the first quest aimed at that NPC that a delivery would feed now, -1 for none.
      */
-    static int pick(@Nonnull List<QuestTarget> targets, @Nonnull List<int[]> missing, @Nonnull List<int[]> carried, @Nonnull String characterId, @Nonnull UUID npc) {
+    static int pick(@Nonnull List<QuestTarget> targets, @Nonnull List<int[]> missing, @Nonnull List<int[]> covered, @Nonnull List<Boolean> partial, @Nonnull String characterId, @Nonnull UUID npc) {
         for (int quest = 0; quest < targets.size(); quest++) {
             if (!TargetMode.accepts(targets.get(quest), characterId, npc)) continue;
             int[] questMissing = missing.get(quest);
-            int[] questCarried = carried.get(quest);
+            int[] questCovered = covered.get(quest);
+            if (!partial.get(quest)) {
+                if (DeliveryTake.whole(questCovered, questMissing)) return quest;
+                continue;
+            }
             for (int item = 0; item < questMissing.length; item++) {
-                if (questMissing[item] > 0 && questCarried[item] > 0) return quest;
+                if (questMissing[item] > 0 && questCovered[item] > 0) return quest;
             }
         }
         return -1;

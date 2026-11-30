@@ -1,6 +1,6 @@
 {
   "NameKey": "adventurequests.endurance.chapter.name",
-  "Group": "AdventureQuests_Feats",
+  "Group": "AdventureQuests_Achievements",
   "Order": 2,
   "Icon": "Icons/ItemsGenerated/Potion_Stamina.png",
   "Quests": [

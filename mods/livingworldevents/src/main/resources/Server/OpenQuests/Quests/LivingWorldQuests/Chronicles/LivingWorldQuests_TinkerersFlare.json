@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.tinkerers-flare.title",
   "ShortDescriptionKey": "livingworldquests.quest.tinkerers-flare.short",
   "DescriptionKey": "livingworldquests.quest.tinkerers-flare.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
@@ -21,6 +22,12 @@
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Thorium",
       "Quantity": 5,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Chitin_Plate",
+      "Quantity": 2,
       "AutoClaim": true
     }
   ]

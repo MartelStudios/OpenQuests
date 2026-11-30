@@ -29,12 +29,13 @@
   "TitleKey": "livingworldquests.quest.blades-red-moon.title",
   "ShortDescriptionKey": "livingworldquests.quest.blades-red-moon.short",
   "DescriptionKey": "livingworldquests.quest.blades-red-moon.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Moonstone",
-      "Quantity": 2,
+      "ItemId": "LWE_Moonstone_Pendant",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

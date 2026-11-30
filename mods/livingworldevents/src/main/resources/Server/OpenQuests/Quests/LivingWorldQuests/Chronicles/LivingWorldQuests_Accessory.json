@@ -40,12 +40,13 @@
   "TitleKey": "livingworldquests.quest.accessory.title",
   "ShortDescriptionKey": "livingworldquests.quest.accessory.short",
   "DescriptionKey": "livingworldquests.quest.accessory.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Chitin_Plate",
-      "Quantity": 2,
+      "ItemId": "LWE_Blood_Charm",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

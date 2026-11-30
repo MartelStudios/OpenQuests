@@ -1,0 +1,20 @@
+{
+  "$Comment": "Brindle walking his paths while the Kweebec Saplings event is off: no commission to offer.",
+  "Character": "LivingWorldQuests_KweebecScout",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "livingworldquests.dialogue.scout-path.page1"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "livingworldquests.dialogue.scout-path.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@
     {
       "Text": "adventurequests.strangeplush.dialogue.plush-story.answer",
       "Actions": [
-        { "Type": "Open", "Dialogue": "AdventureQuests_PlushFed" }
+        { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_PlushFed" } }
       ]
     }
   ]

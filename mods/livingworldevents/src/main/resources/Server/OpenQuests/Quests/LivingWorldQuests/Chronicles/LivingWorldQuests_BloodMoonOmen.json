@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.blood-moon-omen.title",
   "ShortDescriptionKey": "livingworldquests.quest.blood-moon-omen.short",
   "DescriptionKey": "livingworldquests.quest.blood-moon-omen.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

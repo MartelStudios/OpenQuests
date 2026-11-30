@@ -1,0 +1,24 @@
+{
+  "$Comment": "Clear every wave of a drill defense.",
+  "Type": "LivingWorldQuestsRunStep",
+  "Event": "drill_defense",
+  "Step": "WavesCleared",
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.last-rampart.title",
+  "ShortDescriptionKey": "livingworldquests.quest.last-rampart.short",
+  "DescriptionKey": "livingworldquests.quest.last-rampart.description",
+  "AutoTrack": true,
+  "Constraints": [
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Deep_Ore",
+      "Quantity": 6,
+      "AutoClaim": true
+    }
+  ]
+}

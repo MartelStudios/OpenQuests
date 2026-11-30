@@ -1,0 +1,14 @@
+{
+  "$Comment": "Reveals Small Wonders on whichever gentle event a player meets first.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "firefly_migration"
+  },
+  "Repeat": {
+    "Type": "Once",
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_SmallWonders"
+  ]
+}

@@ -20,11 +20,11 @@ public final class Deliveries {
     private Deliveries() {}
 
     /**
-     * Takes from the player's inventory what each running quest of that asset they hold still
-     * misses, then counts on the quest only what actually left the inventory. Runs on the player's
-     * world thread.
+     * Hands each running quest of that asset the player holds what it still misses: taken and
+     * counted only once it left the inventory, or counted in place for a quest that only shows.
+     * A whole-only quest receives everything or nothing. Runs on the player's world thread.
      *
-     * @param itemId the one item to hand over, {@code null} for any the quest accepts.
+     * @param itemId the one item to hand over, {@code null} for any the quest accepts; ignored by a whole-only quest.
      * @return the last quest that received items, {@code null} for none.
      */
     @Nullable
@@ -35,11 +35,18 @@ public final class Deliveries {
             public void progress(DeliverQuestProgression quest) {
                 if (quest.isOver() || !quest.getPlayers().contains(playerId) || !assetId.equals(quest.getAssetId()) || quest.getAsset() == null) return;
 
+                OpenQuestsDeliverAsset asset = quest.getAsset();
                 int[] missing = missing(quest);
                 DeliveryInventory inventory = DeliveryInventory.of(store, player);
-                String[] ids = itemId == null ? inventory.ids : DeliveryTake.only(inventory.ids, itemId);
-                var filters = DeliveryInventory.filters(quest.getAsset().getItems());
+                String[] ids = itemId == null || !asset.isPartial() ? inventory.ids : DeliveryTake.only(inventory.ids, itemId);
+                var filters = DeliveryInventory.filters(asset.getItems());
                 DeliveryTake.Taken planned = DeliveryTake.take(ids, inventory.quantities, filters, missing);
+                if (!asset.isPartial() && !DeliveryTake.whole(planned.perItem(), missing)) return;
+                if (!asset.isTake()) {
+                    credit(quest, planned.perItem());
+                    delivered[0] = quest;
+                    return;
+                }
 
                 int[] removed = new int[ids.length];
                 for (short slot = 0; slot < ids.length; slot++) {
@@ -51,10 +58,7 @@ public final class Deliveries {
                     removed[slot] = Math.clamp(inventory.quantities[slot] - remaining, 0, wanted);
                 }
 
-                int[] credited = DeliveryTake.take(ids, removed, filters, missing).perItem();
-                for (int i = 0; i < credited.length; i++) {
-                    if (credited[i] > 0) quest.apply(new DeliverQuestProgression.Delivered(i, credited[i]));
-                }
+                credit(quest, DeliveryTake.take(ids, removed, filters, missing).perItem());
                 delivered[0] = quest;
             }
 
@@ -76,7 +80,32 @@ public final class Deliveries {
      */
     @Nonnull
     static Map<String, Integer> givable(@Nonnull DeliverQuestProgression quest, @Nonnull DeliveryInventory inventory) {
+        if (!quest.getAsset().isPartial()) return DeliveryTake.givenAll(inventory.ids, inventory.quantities, DeliveryInventory.filters(quest.getAsset().getItems()), missing(quest));
         return DeliveryTake.givable(inventory.ids, inventory.quantities, DeliveryInventory.filters(quest.getAsset().getItems()), missing(quest));
+    }
+
+    /**
+     * Runs on the player's world thread.
+     *
+     * @return {@code {covered, missing}} per item for the player's first running quest of that asset
+     * that allows their progress, {@code null} for none.
+     */
+    @Nullable
+    public static int[][] plan(@Nonnull QuestProgressionService progression, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> player, @Nonnull UUID playerId, @Nonnull String assetId) {
+        for (UUID questId : progression.getQuestIdsForType(DeliverQuestProgression.class)) {
+            if (!(progression.getLiveQuest(questId) instanceof DeliverQuestProgression quest) || quest.isOver() || quest.getAsset() == null || !assetId.equals(quest.getAssetId())) continue;
+            if (!quest.getPlayers().contains(playerId) || !quest.allowsProgress(playerId)) continue;
+            int[] missing = missing(quest);
+            DeliveryInventory inventory = DeliveryInventory.of(store, player);
+            return new int[][]{DeliveryTake.take(inventory.ids, inventory.quantities, DeliveryInventory.filters(quest.getAsset().getItems()), missing).perItem(), missing};
+        }
+        return null;
+    }
+
+    private static void credit(@Nonnull DeliverQuestProgression quest, @Nonnull int[] perItem) {
+        for (int i = 0; i < perItem.length; i++) {
+            if (perItem[i] > 0) quest.apply(new DeliverQuestProgression.Delivered(i, perItem[i]));
+        }
     }
 
     @Nonnull

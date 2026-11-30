@@ -1,0 +1,27 @@
+{
+  "$Comment": "Defeat the Crimson Herald in its final form.",
+  "Type": "KillNpc",
+  "NpcGroupId": "LivingWorldQuests_HeraldRoles",
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.crimson-herald.title",
+  "ShortDescriptionKey": "livingworldquests.quest.crimson-herald.short",
+  "DescriptionKey": "livingworldquests.quest.crimson-herald.description",
+  "CanBeAbandoned": false,
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "LivingWorldQuests_TornFromHerald",
+        "LivingWorldQuests_Awakening"
+      ],
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Moonstone",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

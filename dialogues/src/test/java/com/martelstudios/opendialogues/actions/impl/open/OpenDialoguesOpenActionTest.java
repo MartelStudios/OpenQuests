@@ -13,7 +13,7 @@ class OpenDialoguesOpenActionTest {
 
     @Test
     void opensTheDialogueItNames() {
-        OpenDialoguesTarget target = CodecJson.decode(OpenDialoguesOpenAction.CODEC, "{ \"Dialogue\": \"Welcome\" }").opens();
+        OpenDialoguesTarget target = CodecJson.decode(OpenDialoguesOpenAction.CODEC, "{ \"Target\": { \"Dialogue\": \"Welcome\" } }").opens();
 
         assertNotNull(target);
         assertEquals("Welcome", target.getDialogue());
@@ -22,7 +22,7 @@ class OpenDialoguesOpenActionTest {
 
     @Test
     void opensTheRouterItNames() {
-        OpenDialoguesTarget target = CodecJson.decode(OpenDialoguesOpenAction.CODEC, "{ \"Router\": \"Elder\" }").opens();
+        OpenDialoguesTarget target = CodecJson.decode(OpenDialoguesOpenAction.CODEC, "{ \"Target\": { \"Router\": \"Elder\" } }").opens();
 
         assertNotNull(target);
         assertNull(target.getDialogue());

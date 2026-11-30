@@ -9,6 +9,27 @@
           "Operator": "And",
           "Conditions": [
             {
+              "Type": "LivingWorldQuestsRunActive",
+              "Event": "drill_defense"
+            },
+            {
+              "Type": "Cooldown",
+              "Dialogue": "LivingWorldQuests_MechanicDrillAlarm",
+              "Seconds": 600,
+              "With": "Character"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "LivingWorldQuests_MechanicDrillAlarm"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
               "Type": "RequiresQuest",
               "QuestAssetId": "LivingWorldQuests_MechanicGland",
               "States": [

@@ -1,0 +1,43 @@
+{
+  "$Comment": "Take part in 5 events.",
+  "Type": "LivingWorldQuestsRunJoined",
+  "TargetQuantity": 5,
+  "TitleKey": "livingworldquests.quest.sentinel.title",
+  "ShortDescriptionKey": "livingworldquests.quest.sentinel.short",
+  "DescriptionKey": "livingworldquests.quest.sentinel.description",
+  "CanBeAbandoned": false,
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "Choice",
+      "Choices": 1,
+      "AutoClaim": true,
+      "Rewards": [
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Moonstone",
+            "Quantity": 2
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Chitin_Plate",
+            "Quantity": 2
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Razorleaf",
+            "Quantity": 2
+          },
+          "Count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -40,20 +40,6 @@ final class DeliveryInventory {
         return new DeliveryInventory(InventoryComponent.getCombined(store, player, InventoryComponent.HOTBAR_FIRST));
     }
 
-    /**
-     * @return how many of each item the player carries, a stack matching two items counted for both.
-     */
-    @Nonnull
-    int[] carried(@Nonnull DeliverItem[] items) {
-        int[] carried = new int[items.length];
-        for (int item = 0; item < items.length; item++) {
-            for (int slot = 0; slot < ids.length; slot++) {
-                if (ids[slot] != null && items[item].getItem().matches(ids[slot])) carried[item] += quantities[slot];
-            }
-        }
-        return carried;
-    }
-
     @Nonnull
     static List<Predicate<String>> filters(@Nonnull DeliverItem[] items) {
         List<Predicate<String>> filters = new ArrayList<>(items.length);

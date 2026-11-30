@@ -17,7 +17,16 @@
         },
         {
           "Type": "Open",
-          "Router": "LivingWorldQuests_RobbedMerchant"
+          "Target": { "Router": "LivingWorldQuests_RobbedMerchant" }
+        }
+      ]
+    },
+    {
+      "Text": "livingworldquests.dialogue.merchant.trade",
+      "Actions": [
+        {
+          "Type": "OpenBarterShop",
+          "Shop": "Kweebec_Merchant"
         }
       ]
     },

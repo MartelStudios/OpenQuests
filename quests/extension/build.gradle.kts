@@ -71,7 +71,7 @@ val verifyReleaseArtifacts by tasks.registering {
     group = "verification"
     description = "Checks the jars and the quest content pack that the release publishes."
 
-    dependsOn(":quests:core:jar", tasks.named("jar"), ":mods:adventurequests:packZip", ":mods:livingworldevents:packZip", ":mods:mmoskilltree:jar")
+    dependsOn(":quests:core:jar", tasks.named("jar"), ":mods:adventurequests:packZip", ":mods:livingworldevents:jar", ":mods:mmoskilltree:jar")
 
     val modVersion = project.property("version").toString()
     // Read late: the packs are configured after this project and carry a version of their own
@@ -81,13 +81,13 @@ val verifyReleaseArtifacts by tasks.registering {
     val coreJars = fileTree(project(":quests:core").layout.buildDirectory.dir("libs").get().asFile) { include("*.jar") }
     val extensionJars = fileTree(layout.buildDirectory.dir("libs").get().asFile) { include("*.jar") }
     val contentPacks = fileTree(project(":mods:adventurequests").layout.buildDirectory.dir("distributions").get().asFile) { include("*.zip") }
-    val livingWorldPacks = fileTree(project(":mods:livingworldevents").layout.buildDirectory.dir("distributions").get().asFile) { include("*.zip") }
+    val livingWorldJars = fileTree(project(":mods:livingworldevents").layout.buildDirectory.dir("libs").get().asFile) { include("*.jar") }
     val packJars = fileTree(project(":mods:mmoskilltree").layout.buildDirectory.dir("libs").get().asFile) { include("*.jar") }
     val published = mapOf(
         "quests/core/build/libs/*.jar" to (coreJars to provider { modVersion }),
         "quests/extension/build/libs/*.jar" to (extensionJars to provider { modVersion }),
         "mods/adventurequests/build/distributions/*.zip" to (contentPacks to adventureQuestsVersion),
-        "mods/livingworldevents/build/distributions/*.zip" to (livingWorldPacks to livingWorldQuestsVersion),
+        "mods/livingworldevents/build/libs/*.jar" to (livingWorldJars to livingWorldQuestsVersion),
         "mods/mmoskilltree/build/libs/*.jar" to (packJars to packVersion)
     )
 
@@ -119,21 +119,35 @@ val verifyReleaseArtifacts by tasks.registering {
         }
 
         // AssetModule skips a pack with no manifest.json of its own, and only warns about it
-        for ((packs, version) in listOf(contentPacks to adventureQuestsVersion, livingWorldPacks to livingWorldQuestsVersion)) {
-            val pack = packs.singleFile
+        val pack = contentPacks.singleFile
+        ZipFile(pack).use { zip ->
             if (!archiveEntries(pack).contains("manifest.json")) {
                 throw GradleException("${pack.name} has no manifest.json, the server would skip it.")
             }
 
             // A content pack has no plugin class: a Main, even blank, makes the server look for one
-            val manifest = ZipFile(pack).use { zip ->
-                groovy.json.JsonSlurper().parse(zip.getInputStream(zip.getEntry("manifest.json"))) as Map<*, *>
-            }
+            val manifest = groovy.json.JsonSlurper().parse(zip.getInputStream(zip.getEntry("manifest.json"))) as Map<*, *>
             if (manifest.containsKey("Main")) {
                 throw GradleException("${pack.name} declares a Main in its manifest.json.")
             }
-            if (manifest["Version"] != version.get()) {
-                throw GradleException("${pack.name} has manifest version ${manifest["Version"]}, not ${version.get()}.")
+            if (manifest["Version"] != adventureQuestsVersion.get()) {
+                throw GradleException("${pack.name} has manifest version ${manifest["Version"]}, not ${adventureQuestsVersion.get()}.")
+            }
+        }
+
+        val livingWorldJar = livingWorldJars.singleFile
+        ZipFile(livingWorldJar).use { jar ->
+            val manifest = jar.getEntry("manifest.json") ?: throw GradleException("${livingWorldJar.name} has no manifest.json.")
+            val fields = groovy.json.JsonSlurper().parse(jar.getInputStream(manifest)) as Map<*, *>
+            val mainPath = (fields["Main"] as? String)?.replace('.', '/')?.plus(".class")
+            if (mainPath == null || jar.getEntry(mainPath) == null) {
+                throw GradleException("${livingWorldJar.name} is missing its plugin entry point.")
+            }
+            if (fields["IncludesAssetPack"] != true || jar.entries().asSequence().none { it.name.startsWith("Server/") && !it.isDirectory }) {
+                throw GradleException("${livingWorldJar.name} is missing its asset pack.")
+            }
+            if (fields["Version"] != livingWorldQuestsVersion.get()) {
+                throw GradleException("${livingWorldJar.name} has manifest version ${fields["Version"]}, not ${livingWorldQuestsVersion.get()}.")
             }
         }
     }

@@ -1,0 +1,15 @@
+{
+  "$Comment": "Reveals The Queen Falls when the Broodmother rises at a player's drill.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "drill_defense",
+    "Step": "BossMade"
+  },
+  "Repeat": {
+    "Type": "Once",
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_Broodmother"
+  ]
+}

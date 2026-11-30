@@ -47,7 +47,7 @@ class ScheduleTriggerTest {
     void aTickConcernsNobodyInParticular() {
         ScheduleTrigger weekly = new ScheduleTrigger("2026-10-10T18:00:00Z", "P7D");
 
-        assertEquals("2026-10-10T18:00:00Z", weekly.onTick(FIRST.plusSeconds(60)).getPeriod());
+        assertEquals("period:2026-10-10T18:00:00Z", weekly.onTick(FIRST.plusSeconds(60)).keyFor(false));
         assertNull(weekly.onTick(FIRST.plusSeconds(60)).getPlayerId());
     }
 

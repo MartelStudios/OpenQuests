@@ -1,0 +1,22 @@
+{
+  "$Comment": "Win 10 events.",
+  "Type": "LivingWorldQuestsRunEnded",
+  "Endings": [
+    "Success",
+    "Dawn"
+  ],
+  "TargetQuantity": 10,
+  "TitleKey": "livingworldquests.quest.dawnbringer.title",
+  "ShortDescriptionKey": "livingworldquests.quest.dawnbringer.short",
+  "DescriptionKey": "livingworldquests.quest.dawnbringer.description",
+  "CanBeAbandoned": false,
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Mithril",
+      "Quantity": 5,
+      "AutoClaim": true
+    }
+  ]
+}

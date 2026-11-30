@@ -945,6 +945,64 @@ The quest types built on another mod live under `mods/`, one plugin per mod (`mo
 for MMO Skill Tree), each published as a CurseForge project of its own. They use only the public
 API of the core and the extension, the way a plugin outside this repository would.
 
+### Living World Events types
+
+`mods/livingworldevents` (Living World Quests) listens to the Living World Events 1.10 API. Event
+ids and results are strings from Living World Events' own catalog: the asset editor lists them and
+the boot log names every file using one it does not know. Endings, steps and actions are closed
+lists. `ALL`, or a field left out, accepts any value.
+
+| Type | Fields | Credited to |
+| --- | --- | --- |
+| `LivingWorldQuestsRunEnded` | `Event`, `Endings` (`Success`, `Failed`, `Ignored`, `Dawn`, `Stopped`, `Broken`), `Results`, `MinStage` | every participant |
+| `LivingWorldQuestsRunStep` | `Event`, `Step`, `Boss` (with `BossMade` and `BossDead`), `MinValue` or `Value` | every participant |
+| `LivingWorldQuestsPlayerAction` | `Event`, `Action` (`SupplyTaken`, `PointSealed`, `ObjectivePartFitted`, `ObjectiveRepaired`, `FollowerFound`, `FollowerHome`) | the player who did it |
+| `LivingWorldQuestsRunJoined` | `Event` | the player joining |
+| `LivingWorldQuestsRewardsPaid` | `Event`, `Source`, `Item` | the player paid |
+
+A quest for a single run is handed out by an assignment with the `LivingWorldQuestsRunStarted`
+trigger (`Event`, optional `Step`, `Boss` and `MinValue`), which reaches each participant once per run,
+late arrivals on connect (a `BossMade` step holds only while that boss lives). The `LivingWorldQuestsDuringRun` constraint then counts that run alone,
+for the quest and every step of it, and fails the quest when the run ends unfinished. A participant
+offline at the end gets its final credit from the recorded result on return, before that check:
+
+```json
+{
+  "Type": "Composite",
+  "Constraints": [{ "Type": "LivingWorldQuestsDuringRun" }],
+  "QuestAssetIds": [
+    { "Type": "LivingWorldQuestsPlayerAction", "Action": "PointSealed", "TargetQuantity": 3 },
+    { "Type": "LivingWorldQuestsRunEnded", "Event": "drill_defense", "Results": ["won"] }
+  ]
+}
+```
+
+A reward share names no run, so `LivingWorldQuestsRewardsPaid` never counts under
+`LivingWorldQuestsDuringRun`; the boot log names any quest written that way.
+
+The `LivingWorldQuestsForecastChanged` trigger (`Event`, `Kinds`, `MinChance` from 0 to 1) reaches
+the players of a world when an event's forecast starts to match, once per stretch of matching
+forecast, players arriving during it included. Kinds are `Chance`, `Called`, `Overdue`, `Running`,
+`Roll`, `Calm`, `OwnGap`, `WorldRests`, `Crowded`, `NotByItself` and `Off`; an empty list accepts any.
+
+Three dialogue conditions judge the player's world, and are false while Living World Events is not
+ready:
+
+| Condition | Fields | Holds when |
+| --- | --- | --- |
+| `LivingWorldQuestsRunActive` | `Event`, `Step`, `Boss` (with `BossMade` and `BossDead`), `MinValue` | a matching run is going on |
+| `LivingWorldQuestsForecast` | `Event`, `Kinds`, `MinChance` | the event's forecast matches |
+| `LivingWorldQuestsEventEnabled` | `Event` | the event exists and is switched on |
+
+A router route a character takes on the eve of a summoned Blood Moon:
+
+```json
+{
+  "When": { "Type": "LivingWorldQuestsForecast", "Event": "blood_moon", "Kinds": ["Called", "Overdue"] },
+  "Then": { "Dialogue": "MyPack_WatchmanBloodMoonTonight" }
+}
+```
+
 An asset makes its quests through `builder()`. A type with nothing to override returns
 `AbstractQuestProgression.Builder.of(new MyQuestProgression(), getId())`; one with parameters of its
 own nests a `Builder` setting them. What a builder sets is the quest's configuration, fixed once it

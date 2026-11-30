@@ -20,7 +20,7 @@
             },
             {
               "Type": "Composite",
-              "Operator": "Or",
+              "Operator": "And",
               "Conditions": [
                 {
                   "Type": "Inventory",

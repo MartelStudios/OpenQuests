@@ -8,12 +8,13 @@
   "TitleKey": "livingworldquests.quest.brood-sting.title",
   "ShortDescriptionKey": "livingworldquests.quest.brood-sting.short",
   "DescriptionKey": "livingworldquests.quest.brood-sting.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Deep_Ore",
-      "Quantity": 10,
+      "ItemId": "LWE_Brood_Egg",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

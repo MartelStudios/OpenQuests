@@ -1,0 +1,76 @@
+{
+  "$Comment": "Win 3 drill defenses or hold 2 Blood Moons to dawn.",
+  "Type": "Composite",
+  "Operator": "Or",
+  "QuestAssetIds": [
+    {
+      "$Comment": "Win 3 drill defenses.",
+      "Type": "LivingWorldQuestsRunEnded",
+      "Event": "drill_defense",
+      "Endings": [
+        "Success"
+      ],
+      "TargetQuantity": 3,
+      "TitleKey": "livingworldquests.quest.watch-contract-drill.title",
+      "ShortDescriptionKey": "livingworldquests.quest.watch-contract-drill.short",
+      "DescriptionKey": "livingworldquests.quest.watch-contract-drill.description"
+    },
+    {
+      "$Comment": "Hold 2 Blood Moons to dawn.",
+      "Type": "LivingWorldQuestsRunEnded",
+      "Event": "blood_moon",
+      "Endings": [
+        "Dawn"
+      ],
+      "TargetQuantity": 2,
+      "TitleKey": "livingworldquests.quest.watch-contract-blood-moon.title",
+      "ShortDescriptionKey": "livingworldquests.quest.watch-contract-blood-moon.short",
+      "DescriptionKey": "livingworldquests.quest.watch-contract-blood-moon.description"
+    }
+  ],
+  "TitleKey": "livingworldquests.quest.watch-contract.title",
+  "ShortDescriptionKey": "livingworldquests.quest.watch-contract.short",
+  "DescriptionKey": "livingworldquests.quest.watch-contract.description",
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "Choice",
+      "Choices": 1,
+      "AutoClaim": true,
+      "Rewards": [
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Moonstone",
+            "Quantity": 3
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Chitin_Plate",
+            "Quantity": 3
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Heartwood",
+            "Quantity": 2
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "Ingredient_Bar_Mithril",
+            "Quantity": 2
+          },
+          "Count": 1
+        }
+      ]
+    }
+  ]
+}

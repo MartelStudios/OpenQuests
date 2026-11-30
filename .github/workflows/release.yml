@@ -78,7 +78,7 @@ jobs:
           fi
           if [[ -n "$LIVINGWORLDQUESTS_VERSION" ]]; then
             TAGS+=("livingworldquests-v$LIVINGWORLDQUESTS_VERSION")
-            FILES+=$'mods/livingworldevents/build/distributions/*.zip\n'
+            FILES+=$'mods/livingworldevents/build/libs/*.jar\n'
           fi
           if [[ ${#TAGS[@]} -eq 0 ]]; then
             echo "::error::Give at least one version to release."
@@ -220,10 +220,10 @@ jobs:
             # Versioned on its own, and only published when a version is given for it
             version_input: mmoskilltree_version
           - name: Living World Quests
-            relations: living-world-events:requiredDependency,openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
+            relations: living-world-events:requiredDependency,openquests:requiredDependency,openquests-core:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
             project_id: '1831460'
             changelog: livingworldquests
-            file: mods/livingworldevents/build/distributions/LivingWorldQuests-*.zip
+            file: mods/livingworldevents/build/libs/LivingWorldQuests-*.jar
             version_input: livingworldquests_version
 
     steps:

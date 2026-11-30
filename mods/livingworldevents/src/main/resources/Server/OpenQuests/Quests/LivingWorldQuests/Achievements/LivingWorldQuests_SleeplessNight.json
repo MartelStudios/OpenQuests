@@ -1,0 +1,38 @@
+{
+  "$Comment": "Survive a Blood Moon until dawn without dying.",
+  "Type": "LivingWorldQuestsRunEnded",
+  "Event": "blood_moon",
+  "Endings": [
+    "Dawn",
+    "Success"
+  ],
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.sleepless-night.title",
+  "ShortDescriptionKey": "livingworldquests.quest.sleepless-night.short",
+  "DescriptionKey": "livingworldquests.quest.sleepless-night.description",
+  "CanBeAbandoned": false,
+  "AutoTrack": false,
+  "Constraints": [
+    {
+      "Type": "FailOnDeath"
+    },
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    },
+    {
+      "Type": "MaxQuests",
+      "Count": 1,
+      "States": [
+        "Successful"
+      ]
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Moonstone",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

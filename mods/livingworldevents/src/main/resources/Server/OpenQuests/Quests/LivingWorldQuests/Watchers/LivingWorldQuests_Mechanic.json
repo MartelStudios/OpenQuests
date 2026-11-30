@@ -1,0 +1,24 @@
+{
+  "$Comment": "Repair the drill during a drill defense.",
+  "Type": "LivingWorldQuestsPlayerAction",
+  "Event": "drill_defense",
+  "Action": "ObjectiveRepaired",
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.mechanic.title",
+  "ShortDescriptionKey": "livingworldquests.quest.mechanic.short",
+  "DescriptionKey": "livingworldquests.quest.mechanic.description",
+  "AutoTrack": true,
+  "Constraints": [
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Deep_Ore",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

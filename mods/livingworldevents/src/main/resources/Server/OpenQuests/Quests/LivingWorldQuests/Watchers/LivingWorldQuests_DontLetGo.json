@@ -1,0 +1,26 @@
+{
+  "$Comment": "Catch the Treasure Goblin once it is spotted.",
+  "Type": "LivingWorldQuestsRunEnded",
+  "Event": "treasure_goblin",
+  "Results": [
+    "caught"
+  ],
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.dont-let-go.title",
+  "ShortDescriptionKey": "livingworldquests.quest.dont-let-go.short",
+  "DescriptionKey": "livingworldquests.quest.dont-let-go.description",
+  "AutoTrack": true,
+  "Constraints": [
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Thorium",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

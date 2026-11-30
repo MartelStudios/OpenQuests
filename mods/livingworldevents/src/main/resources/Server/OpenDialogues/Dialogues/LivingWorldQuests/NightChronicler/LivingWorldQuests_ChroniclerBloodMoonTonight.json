@@ -1,0 +1,29 @@
+{
+  "$Comment": "Yselle warns that the Blood Moon rises tonight.",
+  "Character": "LivingWorldQuests_NightChronicler",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "livingworldquests.dialogue.chronicler-blood-moon-tonight.page1"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "livingworldquests.dialogue.chronicler-blood-moon-tonight.act",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": { "Router": "LivingWorldQuests_NightChronicler" }
+        }
+      ]
+    },
+    {
+      "Text": "livingworldquests.dialogue.chronicler-blood-moon-tonight.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

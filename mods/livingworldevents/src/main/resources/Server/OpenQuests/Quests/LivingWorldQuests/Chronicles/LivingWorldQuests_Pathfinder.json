@@ -51,6 +51,7 @@
   "TitleKey": "livingworldquests.quest.pathfinder.title",
   "ShortDescriptionKey": "livingworldquests.quest.pathfinder.short",
   "DescriptionKey": "livingworldquests.quest.pathfinder.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
@@ -62,8 +63,8 @@
     },
     {
       "Type": "Item",
-      "ItemId": "LWE_Living_Sap",
-      "Quantity": 10,
+      "ItemId": "LWE_Heartwood",
+      "Quantity": 2,
       "AutoClaim": true
     }
   ]

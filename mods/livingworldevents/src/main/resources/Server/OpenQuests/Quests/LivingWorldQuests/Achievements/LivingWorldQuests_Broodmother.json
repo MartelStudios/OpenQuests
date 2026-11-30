@@ -1,0 +1,27 @@
+{
+  "$Comment": "Defeat the Broodmother in her final form.",
+  "Type": "KillNpc",
+  "NpcGroupId": "LivingWorldQuests_BroodmotherRoles",
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.broodmother.title",
+  "ShortDescriptionKey": "livingworldquests.quest.broodmother.short",
+  "DescriptionKey": "livingworldquests.quest.broodmother.description",
+  "CanBeAbandoned": false,
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "LivingWorldQuests_SprocketsSpare",
+        "LivingWorldQuests_Awakening"
+      ],
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Mithril",
+      "Quantity": 5,
+      "AutoClaim": true
+    }
+  ]
+}

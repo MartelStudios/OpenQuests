@@ -33,7 +33,7 @@ Everything is edited in the Asset Editor, under the **OpenDialogueAsset** type. 
 who speaks with `Character`, a character id or one
 written inline (see [Characters](#characters)); with `UseSourceCharacter`, the character of the NPC
 the conversation came from speaks instead, falling back to `Character` field by field or when
-there is no such NPC. Fields naming another asset (`Character`, and `Dialogue` in an `Open` action)
+there is no such NPC. Fields naming another asset (`Character`, and the `Dialogue` or `Router` of a target)
 take either its id or a whole asset written inline, which becomes an asset of its own with a
 generated id. A dialogue with no character shows no name at all: handy for an animal, whose lines
 read as the player's own thoughts.
@@ -41,7 +41,7 @@ read as the player's own thoughts.
 | Action type | Does |
 | --- | --- |
 | `Close` | Ends the dialogue answered. |
-| `Open` | Closes the dialogue answered and opens `Dialogue`, or what `Router` picks, each an id or written inline. |
+| `Open` | Closes the dialogue answered and opens its `Target`: `{ "Dialogue": … }`, or `{ "Router": … }` for what the router picks, each an id or written inline. |
 | `Command` | Runs `Command` as the player. The dialogue stays open. |
 | `OpenBarterShop` | Ends the dialogue and opens the barter shop `Shop` (a `Server/BarterShops/` id such as `Kweebec_Merchant`), sharing its stock with the merchant NPC. |
 

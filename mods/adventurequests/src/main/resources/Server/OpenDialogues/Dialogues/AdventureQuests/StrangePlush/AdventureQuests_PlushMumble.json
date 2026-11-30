@@ -11,7 +11,7 @@
     {
       "Text": "adventurequests.strangeplush.dialogue.plush-mumble.wake",
       "Actions": [
-        { "Type": "Open", "Dialogue": "AdventureQuests_PlushFed" }
+        { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_PlushFed" } }
       ]
     }
   ]

@@ -1,0 +1,21 @@
+{
+  "$Comment": "Obtain a Potted Sapling.",
+  "Type": "Gather",
+  "ItemToGather": {
+    "ItemId": "LWE_Potted_Sapling"
+  },
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.all-saplings-home.title",
+  "ShortDescriptionKey": "livingworldquests.quest.all-saplings-home.short",
+  "DescriptionKey": "livingworldquests.quest.all-saplings-home.description",
+  "CanBeAbandoned": false,
+  "AutoTrack": false,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Heartwood",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

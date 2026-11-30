@@ -9,6 +9,52 @@
           "Operator": "And",
           "Conditions": [
             {
+              "Type": "LivingWorldQuestsRunActive",
+              "Event": "blood_moon"
+            },
+            {
+              "Type": "Cooldown",
+              "Dialogue": "LivingWorldQuests_ChroniclerBloodMoonRunning",
+              "Seconds": 600,
+              "With": "Character"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "LivingWorldQuests_ChroniclerBloodMoonRunning"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "LivingWorldQuestsForecast",
+              "Event": "blood_moon",
+              "Kinds": [
+                "Called",
+                "Overdue"
+              ]
+            },
+            {
+              "Type": "Cooldown",
+              "Dialogue": "LivingWorldQuests_ChroniclerBloodMoonTonight",
+              "Seconds": 1800,
+              "With": "Character"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "LivingWorldQuests_ChroniclerBloodMoonTonight"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
               "Type": "RequiresQuest",
               "QuestAssetId": "LivingWorldQuests_ChroniclerSkull",
               "States": [

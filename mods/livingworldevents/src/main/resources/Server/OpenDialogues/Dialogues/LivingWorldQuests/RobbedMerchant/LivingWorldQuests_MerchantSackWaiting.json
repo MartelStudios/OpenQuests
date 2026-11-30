@@ -9,6 +9,15 @@
   ],
   "Responses": [
     {
+      "Text": "livingworldquests.dialogue.merchant.trade",
+      "Actions": [
+        {
+          "Type": "OpenBarterShop",
+          "Shop": "Kweebec_Merchant"
+        }
+      ]
+    },
+    {
       "Text": "livingworldquests.dialogue.merchant-sack-waiting.bye",
       "Actions": [
         {

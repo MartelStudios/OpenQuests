@@ -14,7 +14,7 @@
       "Actions": [
         {
           "Type": "Open",
-          "Router": "LivingWorldQuests_NightChronicler"
+          "Target": { "Router": "LivingWorldQuests_NightChronicler" }
         }
       ]
     },

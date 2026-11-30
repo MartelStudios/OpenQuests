@@ -18,18 +18,18 @@ class OccasionTest {
 
     @Test
     void anOccasionWithNeitherPlaceNorTimeHappensOnce() {
-        assertFalse(CONNECTION.isTimed());
-        assertEquals("once", CONNECTION.timeKey());
-        assertEquals("once", CONNECTION.placeKey());
+        assertFalse(CONNECTION.isTracked());
+        assertEquals("once", CONNECTION.keyFor(false));
+        assertEquals("once", CONNECTION.keyFor(true));
     }
 
     @Test
     void aPeriodTellsHandOutsApartForEveryHolder() {
         Occasion tick = Occasion.period(PERIOD);
 
-        assertTrue(tick.isTimed());
-        assertEquals("period:" + PERIOD, tick.timeKey());
-        assertEquals("period:" + PERIOD, tick.placeKey());
+        assertTrue(tick.isTracked());
+        assertEquals("period:" + PERIOD, tick.keyFor(false));
+        assertEquals("period:" + PERIOD, tick.keyFor(true));
         assertNull(tick.getPlayerId());
         assertNull(tick.getPlayer());
     }
@@ -39,6 +39,18 @@ class OccasionTest {
         Occasion during = CONNECTION.during(PERIOD);
 
         assertEquals(CONNECTION.getPlayerId(), during.getPlayerId());
-        assertEquals("period:" + PERIOD, during.placeKey());
+        assertEquals("period:" + PERIOD, during.keyFor(true));
+    }
+
+    @Test
+    @SuppressWarnings("removal")
+    void deprecatedViewsReadTheIdentity() {
+        Occasion tick = Occasion.period(PERIOD);
+
+        assertEquals(PERIOD, tick.getPeriod());
+        assertNull(Occasion.pushed("lwe:42").getPeriod());
+        assertEquals(tick.keyFor(false), tick.timeKey());
+        assertEquals(tick.keyFor(true), tick.placeKey());
+        assertTrue(tick.isTimed());
     }
 }

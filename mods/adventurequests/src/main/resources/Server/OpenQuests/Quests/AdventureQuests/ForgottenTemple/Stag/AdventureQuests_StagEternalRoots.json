@@ -8,7 +8,7 @@
   "DescriptionKey": "adventurequests.forgottentemple.quest.stag-eternal-roots.description",
   "ShortDescriptionKey": "adventurequests.forgottentemple.quest.stag-eternal-roots.short",
   "Character": "AdventureQuests_TempleStag",
-  "Dialogue": "AdventureQuests_StagMoult",
+  "Dialogue": { "Dialogue": "AdventureQuests_StagMoult" },
   "Items": [
     {
       "Item": {

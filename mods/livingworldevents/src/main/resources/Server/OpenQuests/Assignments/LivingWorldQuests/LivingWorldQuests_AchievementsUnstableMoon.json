@@ -1,0 +1,16 @@
+{
+  "$Comment": "Reveals Under the Unstable Moon once a player's Blood Moon starts to burn, one stage before it breaks.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "blood_moon",
+    "Step": "Stage",
+    "MinValue": 4
+  },
+  "Repeat": {
+    "Type": "Once",
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_UnstableMoon"
+  ]
+}

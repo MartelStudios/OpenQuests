@@ -1,0 +1,37 @@
+{
+  "$Comment": "Defeat an ambush without dying.",
+  "Type": "LivingWorldQuestsRunEnded",
+  "Event": "ambush",
+  "Endings": [
+    "Success"
+  ],
+  "TargetQuantity": 1,
+  "TitleKey": "livingworldquests.quest.backlash.title",
+  "ShortDescriptionKey": "livingworldquests.quest.backlash.short",
+  "DescriptionKey": "livingworldquests.quest.backlash.description",
+  "CanBeAbandoned": false,
+  "AutoTrack": false,
+  "Constraints": [
+    {
+      "Type": "FailOnDeath"
+    },
+    {
+      "Type": "LivingWorldQuestsDuringRun"
+    },
+    {
+      "Type": "MaxQuests",
+      "Count": 1,
+      "States": [
+        "Successful"
+      ]
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Weapon_Shield_Thorium",
+      "Quantity": 1,
+      "AutoClaim": true
+    }
+  ]
+}

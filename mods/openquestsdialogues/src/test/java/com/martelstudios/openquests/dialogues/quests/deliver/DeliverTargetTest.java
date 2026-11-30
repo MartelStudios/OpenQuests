@@ -34,7 +34,7 @@ class DeliverTargetTest {
         UUID giver = UUID.randomUUID();
         List<QuestTarget> targets = List.of(new QuestTarget.Npc(giver, "Farmer"));
 
-        assertEquals(-1, DeliveryTakeOver.pick(targets, List.of(new int[]{5}), List.of(new int[]{5}), "Farmer", UUID.randomUUID()));
-        assertEquals(0, DeliveryTakeOver.pick(targets, List.of(new int[]{5}), List.of(new int[]{5}), "Farmer", giver));
+        assertEquals(-1, DeliveryTakeOver.pick(targets, List.of(new int[]{5}), List.of(new int[]{5}), List.of(true), "Farmer", UUID.randomUUID()));
+        assertEquals(0, DeliveryTakeOver.pick(targets, List.of(new int[]{5}), List.of(new int[]{5}), List.of(true), "Farmer", giver));
     }
 }

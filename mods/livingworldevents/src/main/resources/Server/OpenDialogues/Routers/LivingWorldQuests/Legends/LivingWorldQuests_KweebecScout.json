@@ -1,5 +1,5 @@
 {
-  "$Comment": "Opens offers, progress reminders and completed dialogue for Brindle.",
+  "$Comment": "Opens offers, progress reminders and completed dialogue for Brindle. Offers wait for the Kweebec Saplings event to be on.",
   "Selector": {
     "Type": "Sequence",
     "Routes": [
@@ -19,15 +19,19 @@
               "Max": 0
             },
             {
+              "Type": "LivingWorldQuestsEventEnabled",
+              "Event": "kweebec_saplings"
+            },
+            {
               "Type": "Composite",
-              "Operator": "Or",
+              "Operator": "And",
               "Conditions": [
                 {
                   "Type": "Inventory",
                   "Item": {
                     "ItemId": "LWE_Living_Sap"
                   },
-                  "Min": 1
+                  "Min": 5
                 },
                 {
                   "Type": "Inventory",
@@ -46,14 +50,24 @@
       },
       {
         "When": {
-          "Type": "RequiresQuest",
-          "QuestAssetId": "LivingWorldQuests_ScoutSapling",
-          "States": [
-            "InProgress",
-            "Successful"
-          ],
-          "Min": 0,
-          "Max": 0
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "LivingWorldQuests_ScoutSapling",
+              "States": [
+                "InProgress",
+                "Successful"
+              ],
+              "Min": 0,
+              "Max": 0
+            },
+            {
+              "Type": "LivingWorldQuestsEventEnabled",
+              "Event": "kweebec_saplings"
+            }
+          ]
         },
         "Then": {
           "Dialogue": "LivingWorldQuests_ScoutSaplingOffer"
@@ -69,6 +83,21 @@
         },
         "Then": {
           "Dialogue": "LivingWorldQuests_ScoutSaplingWaiting"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "LivingWorldQuests_ScoutSapling",
+          "States": [
+            "InProgress",
+            "Successful"
+          ],
+          "Min": 0,
+          "Max": 0
+        },
+        "Then": {
+          "Dialogue": "LivingWorldQuests_ScoutPath"
         }
       }
     ],

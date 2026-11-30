@@ -1,0 +1,15 @@
+{
+  "$Comment": "Reveals The Thief’s Bag when a player first spots a Treasure Goblin; the catch itself is Don’t Let Go.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "treasure_goblin",
+    "Step": "QuarrySpotted"
+  },
+  "Repeat": {
+    "Type": "Once",
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_StolenSack"
+  ]
+}

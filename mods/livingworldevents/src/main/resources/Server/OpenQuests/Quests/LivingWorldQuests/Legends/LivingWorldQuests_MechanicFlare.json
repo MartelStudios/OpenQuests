@@ -10,7 +10,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_MechanicFlareHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_MechanicFlareHandoff" },
   "TitleKey": "livingworldquests.quest.mechanic-flare.title",
   "ShortDescriptionKey": "livingworldquests.quest.mechanic-flare.short",
   "DescriptionKey": "livingworldquests.quest.mechanic-flare.description",
@@ -18,8 +18,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Deep_Ore",
-      "Quantity": 8,
+      "ItemId": "LWE_Tinkerers_Lamp",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

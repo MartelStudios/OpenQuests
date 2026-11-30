@@ -17,14 +17,27 @@
       },
       {
         "When": {
-          "Type": "RequiresQuest",
-          "QuestAssetId": "LivingWorldQuests_VeteranCaptain",
-          "States": [
-            "InProgress",
-            "Successful"
-          ],
-          "Min": 0,
-          "Max": 0
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "LivingWorldQuests_VeteranCaptain",
+              "States": [
+                "InProgress",
+                "Successful"
+              ],
+              "Min": 0,
+              "Max": 0
+            },
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "LivingWorldQuests_RoadCaptain",
+              "States": [
+                "Successful"
+              ]
+            }
+          ]
         },
         "Then": {
           "Dialogue": "LivingWorldQuests_VeteranCaptainOffer"
@@ -35,8 +48,10 @@
           "Type": "RequiresQuest",
           "QuestAssetId": "LivingWorldQuests_VeteranCaptain",
           "States": [
-            "InProgress"
-          ]
+            "Successful"
+          ],
+          "Min": 0,
+          "Max": 0
         },
         "Then": {
           "Dialogue": "LivingWorldQuests_VeteranCaptainWaiting"

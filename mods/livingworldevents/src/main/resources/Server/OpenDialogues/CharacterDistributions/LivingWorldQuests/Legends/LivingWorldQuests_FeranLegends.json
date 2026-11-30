@@ -1,5 +1,5 @@
 {
-  "$Comment": "Draws unique quest characters on compatible village NPCs outside instances.",
+  "$Comment": "Draws Sena on a Feran civilian outside instances.",
   "Filters": [
     {
       "Type": "Group",
@@ -16,22 +16,6 @@
     }
   ],
   "Characters": [
-    {
-      "Character": "LivingWorldQuests_NightChronicler",
-      "Weight": 1
-    },
-    {
-      "Character": "LivingWorldQuests_VillageMechanic",
-      "Weight": 1
-    },
-    {
-      "Character": "LivingWorldQuests_RobbedMerchant",
-      "Weight": 1
-    },
-    {
-      "Character": "LivingWorldQuests_RoadVeteran",
-      "Weight": 1
-    },
     {
       "Character": "LivingWorldQuests_Armorer",
       "Weight": 1

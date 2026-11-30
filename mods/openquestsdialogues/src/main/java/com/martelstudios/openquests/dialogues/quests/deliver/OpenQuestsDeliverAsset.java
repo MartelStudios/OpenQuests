@@ -5,9 +5,8 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
-import com.hypixel.hytale.codec.schema.metadata.ui.UIEditor;
 import com.hypixel.hytale.codec.validation.Validators;
-import com.martelstudios.opendialogues.api.DialogueRegistry;
+import com.martelstudios.opendialogues.routers.OpenDialoguesTarget;
 import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestAsset;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
@@ -76,9 +75,14 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
                     .addValidator(Validators.nonEmptyArray())
                     .documentation("Item requirements the player must fulfill to complete the delivery.")
                     .add()
-                    .append(new KeyedCodec<>("Dialogue", Codec.STRING), (asset, dialogue) -> asset.dialogue = dialogue, asset -> asset.dialogue)
-                    .metadata(new UIEditor(new UIEditor.TextField(DialogueRegistry.DIALOGUES_DATA_SET)))
-                    .documentation("Custom dialogue asset ID for the handoff, with a generated delivery screen by default.")
+                    .append(new KeyedCodec<>("Dialogue", OpenDialoguesTarget.CODEC), (asset, dialogue) -> asset.dialogue = dialogue, asset -> asset.dialogue)
+                    .documentation("Dialogue or router opened for the handoff, with a generated delivery screen by default.")
+                    .add()
+                    .append(new KeyedCodec<>("Take", Codec.BOOLEAN), (asset, take) -> asset.take = take, asset -> asset.take)
+                    .documentation("Whether delivered items leave the inventory, true by default; false only shows them.")
+                    .add()
+                    .append(new KeyedCodec<>("Partial", Codec.BOOLEAN), (asset, partial) -> asset.partial = partial, asset -> asset.partial)
+                    .documentation("Whether items may be handed over a few at a time, true by default; false hands everything at once or nothing.")
                     .add()
                     .validator((asset, results) -> {
                         if (asset.target == TargetMode.Character && asset.character == null) results.fail("Character is required with Target Character");
@@ -95,12 +99,30 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
     protected DeliverItem[] items = new DeliverItem[0];
 
     /**
-     * The author's delivery dialogue, {@code null} for a generated one.
+     * The author's delivery dialogue or router, {@code null} for a generated screen.
      */
     @Nullable
-    protected String dialogue;
+    protected OpenDialoguesTarget dialogue;
+
+    protected boolean take = true;
+
+    protected boolean partial = true;
 
     OpenQuestsDeliverAsset() {}
+
+    /**
+     * @return whether delivered items leave the inventory, false for a quest that only shows them.
+     */
+    public boolean isTake() {
+        return take;
+    }
+
+    /**
+     * @return whether items may be handed over a few at a time, false for all at once or nothing.
+     */
+    public boolean isPartial() {
+        return partial;
+    }
 
     @Override
     public QuantityQuestProgression.Builder<DeliverQuestProgression, ?> builder() {
@@ -154,10 +176,10 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
     }
 
     /**
-     * @return the author's delivery dialogue id, {@code null} for the generated screen.
+     * @return the author's delivery dialogue or router, {@code null} for the generated screen.
      */
     @Nullable
-    public String getDialogue() {
+    public OpenDialoguesTarget getDialogue() {
         return dialogue;
     }
 

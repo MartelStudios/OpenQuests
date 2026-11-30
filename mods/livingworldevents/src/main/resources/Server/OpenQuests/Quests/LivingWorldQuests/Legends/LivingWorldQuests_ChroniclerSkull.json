@@ -10,7 +10,9 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_ChroniclerSkullHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_ChroniclerSkullHandoff" },
+  "Take": false,
+  "Partial": false,
   "TitleKey": "livingworldquests.quest.chronicler-skull.title",
   "ShortDescriptionKey": "livingworldquests.quest.chronicler-skull.short",
   "DescriptionKey": "livingworldquests.quest.chronicler-skull.description",
@@ -18,7 +20,7 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
+      "ItemId": "LWE_BloodMoon_Omen",
       "Quantity": 1,
       "AutoClaim": true
     }

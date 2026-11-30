@@ -1,0 +1,120 @@
+{
+  "NameKey": "livingworldquests.chapter.achievements.name",
+  "Group": "LivingWorldQuests_Events",
+  "Order": 2,
+  "Icon": "Icons/ItemsGenerated/LWE_Tyrants_Skull.png",
+  "Quests": [
+    {
+      "Quest": "LivingWorldQuests_Regicide",
+      "Position": {
+        "X": 2,
+        "Y": 0
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Tyrants_Skull.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_TornFromHerald",
+      "Position": {
+        "X": 4,
+        "Y": 3
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Crimson_Herald_Scythe.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_CrimsonHerald",
+      "Position": {
+        "X": 4,
+        "Y": 2
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Herald_Ichor.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_StolenSack",
+      "Position": {
+        "X": 1,
+        "Y": 3
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Stolen_Sack.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_SprocketsSpare",
+      "Position": {
+        "X": 0,
+        "Y": 3
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Sprockets_Drill.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_Broodmother",
+      "Position": {
+        "X": 0,
+        "Y": 2
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Brood_Egg.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_Awakening",
+      "Position": {
+        "X": 2,
+        "Y": 2
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Bloodletter_Awakened.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_SleeplessNight",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Blood_Charm.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_UnstableMoon",
+      "Position": {
+        "X": 4,
+        "Y": 0
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_BloodMoon_Omen.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_DrillIntact",
+      "Position": {
+        "X": 1,
+        "Y": 1
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Mini_Drill.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_Backlash",
+      "Position": {
+        "X": 3,
+        "Y": 1
+      },
+      "Icon": "Icons/ItemsGenerated/Weapon_Daggers_Iron.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_SmallWonders",
+      "Position": {
+        "X": 3,
+        "Y": 3
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Living_Sap.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_AllSaplingsHome",
+      "Position": {
+        "X": 0,
+        "Y": 4
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Potted_Sapling.png"
+    },
+    {
+      "Quest": "LivingWorldQuests_FriendInPot",
+      "Position": {
+        "X": 4,
+        "Y": 4
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Sapling_Buddy_Pot.png"
+    }
+  ]
+}
