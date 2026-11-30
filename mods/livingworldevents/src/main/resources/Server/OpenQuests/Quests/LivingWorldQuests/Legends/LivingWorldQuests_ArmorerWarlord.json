@@ -29,6 +29,8 @@
     }
   ],
   "Dialogue": { "Dialogue": "LivingWorldQuests_ArmorerWarlordHandoff" },
+  "Take": false,
+  "Partial": false,
   "TitleKey": "livingworldquests.quest.armorer-warlord.title",
   "ShortDescriptionKey": "livingworldquests.quest.armorer-warlord.short",
   "DescriptionKey": "livingworldquests.quest.armorer-warlord.description",
@@ -36,8 +38,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 4,
+      "ItemId": "Weapon_Shield_Cobalt",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

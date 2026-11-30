@@ -16,6 +16,12 @@
       "ItemId": "LWE_Herald_Ichor",
       "Quantity": 1,
       "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Mithril",
+      "Quantity": 5,
+      "AutoClaim": true
     }
   ]
 }

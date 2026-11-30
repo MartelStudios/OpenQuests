@@ -56,8 +56,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Mithril",
-      "Quantity": 3,
+      "ItemId": "Weapon_Shield_Cobalt",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

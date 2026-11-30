@@ -9,10 +9,35 @@
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
-      "Type": "Item",
-      "ItemId": "LWE_Moonstone",
-      "Quantity": 2,
-      "AutoClaim": true
+      "Type": "Choice",
+      "Choices": 1,
+      "AutoClaim": true,
+      "Rewards": [
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Moonstone",
+            "Quantity": 2
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Chitin_Plate",
+            "Quantity": 2
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Razorleaf",
+            "Quantity": 2
+          },
+          "Count": 1
+        }
+      ]
     }
   ]
 }

@@ -20,8 +20,14 @@
     },
     {
       "Type": "Item",
-      "ItemId": "LWE_Chitin_Plate",
-      "Quantity": 2,
+      "ItemId": "LWE_Deep_Ore",
+      "Quantity": 6,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Copper",
+      "Quantity": 4,
       "AutoClaim": true
     }
   ]

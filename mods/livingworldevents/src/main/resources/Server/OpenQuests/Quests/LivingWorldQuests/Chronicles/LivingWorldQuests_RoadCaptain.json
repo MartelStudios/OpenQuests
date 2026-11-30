@@ -11,8 +11,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 3,
+      "ItemId": "LWE_Chitin_Bracer",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

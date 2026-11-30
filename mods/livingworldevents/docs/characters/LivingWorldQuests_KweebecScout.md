@@ -16,7 +16,7 @@ Sample line: “The turn in the path needs shade. Living sap will help the roots
 
 ## Commissions
 
-- `LivingWorldQuests_ScoutSapling` Deliver 5 Living Sap and a Potted Sapling to Brindle. Reward: 2 × `Ingredient_Bar_Gold`.
+- `LivingWorldQuests_ScoutSapling` Deliver 5 Living Sap and a Potted Sapling to Brindle. Reward: 2 × `LWE_Elders_Acorn`.
 
 ## Assets
 
@@ -25,3 +25,4 @@ The character and router share its ID. The distribution is `LivingWorldQuests_Kw
 ## Decisions
 
 Use a persistent village identity and show the next offer after the preceding commission succeeds. Delivery offers acknowledge carried items; the handoff accepts what the player has brought, then reopens the router so the next stage follows at once.
+- 2026-11-30: rewards are things to use, not gold: an item tied to the character or a rare material, and a commission that takes an item gives back more than it costs.

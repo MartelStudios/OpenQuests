@@ -24,7 +24,7 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
+      "ItemId": "LWE_Elders_Acorn",
       "Quantity": 2,
       "AutoClaim": true
     }

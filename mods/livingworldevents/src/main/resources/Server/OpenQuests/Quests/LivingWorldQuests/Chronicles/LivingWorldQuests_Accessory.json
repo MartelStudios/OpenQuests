@@ -45,8 +45,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Chitin_Plate",
-      "Quantity": 2,
+      "ItemId": "LWE_Blood_Charm",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

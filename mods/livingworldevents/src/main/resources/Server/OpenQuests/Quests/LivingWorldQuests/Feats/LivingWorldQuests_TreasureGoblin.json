@@ -11,8 +11,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 2,
+      "ItemId": "Ingredient_Bar_Cobalt",
+      "Quantity": 4,
       "AutoClaim": true
     }
   ]

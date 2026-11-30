@@ -23,6 +23,12 @@
       "ItemId": "Ingredient_Bar_Thorium",
       "Quantity": 5,
       "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Chitin_Plate",
+      "Quantity": 2,
+      "AutoClaim": true
     }
   ]
 }

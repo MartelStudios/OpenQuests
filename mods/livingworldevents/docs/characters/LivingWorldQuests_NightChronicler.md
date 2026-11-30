@@ -18,11 +18,11 @@ The legend: during a Blood Moon every household keeps a lantern lit all night. I
 
 ## Commissions
 
-- `LivingWorldQuests_ChroniclerSkull` Deliver a Tyrant’s Skull to Yselle. Reward: 1 × `Ingredient_Bar_Gold`.
-- `LivingWorldQuests_ChroniclerIchor` Deliver Herald’s Ichor to Yselle. Reward: 2 × `Ingredient_Bar_Gold`.
+- `LivingWorldQuests_ChroniclerSkull` Show a Tyrant’s Skull to Yselle, who looks and hands it back. Reward: 1 × `LWE_BloodMoon_Omen`.
+- `LivingWorldQuests_ChroniclerIchor` Show Herald’s Ichor to Yselle, who looks and hands it back. Reward: 1 × `LWE_Tyrant_Heart`.
 - `LivingWorldQuests_ChroniclerPage` Hear her confession, then ask Tavin what he saw (a Dialogue quest answered at Tavin). Grants the next one.
 - `LivingWorldQuests_ChroniclerKnock` Tell Yselle that Tavin knocked (a Dialogue quest answered at Yselle).
-- `LivingWorldQuests_ChroniclerLamp` Deliver a Tinkerer’s Lamp that Yselle pays for with all her savings, a light on the square nobody can blow out. She signs the page and writes Tavin’s name under hers. Reward: 8 × `Ingredient_Bar_Gold`.
+- `LivingWorldQuests_ChroniclerLamp` Deliver a Tinkerer’s Lamp that Yselle trades for the charm she wore through every red night, a light on the square nobody can blow out. She signs the page and writes Tavin’s name under hers. Reward: 1 × `LWE_Blood_Charm`.
 
 ## Assets
 
@@ -34,3 +34,5 @@ Use a persistent village identity and show the next offer after the preceding co
 
 - Reacts to the Blood Moon. The eve of a certain Blood Moon (`LivingWorldQuestsForecast`, `Called` or `Overdue`) opens `LivingWorldQuests_ChroniclerBloodMoonTonight`, and a running one `LivingWorldQuests_ChroniclerBloodMoonRunning` (she is writing it down as it happens). Sample line: “Not now, I’m writing: the moon is red, the road is empty, the lanterns are holding.”
 - The two lines sit first in her router, each gated by a `Cooldown` on its own dialogue (30 and 10 minutes), and their first answer reopens the router. The cooldown starts at the opening, so the reopened router falls through to her usual routes and commissions stay reachable.
+- 2026-11-30: a proof is shown, not taken. Her `Deliver` quests set `Take: false` and `Partial: false`, so the handoff opens only once every piece is carried, and trophies and Awakening ingredients stay with the player.
+- 2026-11-30: rewards are things to use, not gold: an item tied to the character or a rare material, and a commission that takes an item gives back more than it costs.

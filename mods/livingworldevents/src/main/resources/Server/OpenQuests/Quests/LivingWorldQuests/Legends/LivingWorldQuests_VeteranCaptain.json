@@ -10,8 +10,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 2,
+      "ItemId": "LWE_Leafstep_Shoes",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

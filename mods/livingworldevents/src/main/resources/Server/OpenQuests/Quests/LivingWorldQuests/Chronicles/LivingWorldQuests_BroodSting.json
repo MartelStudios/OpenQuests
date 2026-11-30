@@ -13,8 +13,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Deep_Ore",
-      "Quantity": 10,
+      "ItemId": "LWE_Brood_Egg",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

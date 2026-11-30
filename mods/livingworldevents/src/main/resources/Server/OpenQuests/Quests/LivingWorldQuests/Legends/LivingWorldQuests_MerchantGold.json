@@ -18,8 +18,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Iron",
-      "Quantity": 2,
+      "ItemId": "LWE_Seed_Pouch",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

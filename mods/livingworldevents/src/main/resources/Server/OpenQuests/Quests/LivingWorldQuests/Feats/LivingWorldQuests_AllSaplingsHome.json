@@ -13,8 +13,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "LWE_Living_Sap",
-      "Quantity": 10,
+      "ItemId": "LWE_Heartwood",
+      "Quantity": 2,
       "AutoClaim": true
     }
   ]

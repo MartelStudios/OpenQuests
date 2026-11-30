@@ -19,10 +19,35 @@
       "AutoClaim": true
     },
     {
-      "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 2,
-      "AutoClaim": true
+      "Type": "Choice",
+      "Choices": 1,
+      "AutoClaim": true,
+      "Rewards": [
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Blood_Shard",
+            "Quantity": 10
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Deep_Ore",
+            "Quantity": 10
+          },
+          "Count": 1
+        },
+        {
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "LWE_Living_Sap",
+            "Quantity": 10
+          },
+          "Count": 1
+        }
+      ]
     }
   ]
 }
