@@ -30,8 +30,8 @@ class ValidatorTest {
     }
 
     @Test
-    void characterWithoutTrait() {
-        assertProblem(problems(Map.of("Bare", character("Bare", "")), List.of()), "Bare");
+    void characterWithoutTraitIsFine() {
+        assertTrue(problems(Map.of("Bare", character("Bare", "")), List.of(distribution("Village", "{ \"Character\": \"Bare\" }"))).isEmpty());
     }
 
     @Test
