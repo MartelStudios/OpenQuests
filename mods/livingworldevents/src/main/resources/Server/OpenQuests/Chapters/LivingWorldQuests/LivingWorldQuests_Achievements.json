@@ -1,5 +1,5 @@
 {
-  "NameKey": "livingworldquests.chapter.feats.name",
+  "NameKey": "livingworldquests.chapter.achievements.name",
   "Group": "LivingWorldQuests_Events",
   "Order": 2,
   "Icon": "Icons/ItemsGenerated/LWE_Tyrants_Skull.png",
@@ -15,15 +15,15 @@
     {
       "Quest": "LivingWorldQuests_TornFromHerald",
       "Position": {
-        "X": 2,
-        "Y": 4
+        "X": 4,
+        "Y": 3
       },
       "Icon": "Icons/ItemsGenerated/LWE_Crimson_Herald_Scythe.png"
     },
     {
       "Quest": "LivingWorldQuests_CrimsonHerald",
       "Position": {
-        "X": 2,
+        "X": 4,
         "Y": 2
       },
       "Icon": "Icons/ItemsGenerated/LWE_Herald_Ichor.png"
@@ -31,8 +31,8 @@
     {
       "Quest": "LivingWorldQuests_StolenSack",
       "Position": {
-        "X": 0,
-        "Y": 1
+        "X": 1,
+        "Y": 3
       },
       "Icon": "Icons/ItemsGenerated/LWE_Stolen_Sack.png"
     },
@@ -47,15 +47,15 @@
     {
       "Quest": "LivingWorldQuests_Broodmother",
       "Position": {
-        "X": 1,
-        "Y": 4
+        "X": 0,
+        "Y": 2
       },
       "Icon": "Icons/ItemsGenerated/LWE_Brood_Egg.png"
     },
     {
       "Quest": "LivingWorldQuests_Awakening",
       "Position": {
-        "X": 0,
+        "X": 2,
         "Y": 2
       },
       "Icon": "Icons/ItemsGenerated/LWE_Bloodletter_Awakened.png"
@@ -63,7 +63,7 @@
     {
       "Quest": "LivingWorldQuests_SleeplessNight",
       "Position": {
-        "X": 3,
+        "X": 0,
         "Y": 0
       },
       "Icon": "Icons/ItemsGenerated/LWE_Blood_Charm.png"
@@ -72,23 +72,23 @@
       "Quest": "LivingWorldQuests_UnstableMoon",
       "Position": {
         "X": 4,
-        "Y": 1
+        "Y": 0
       },
       "Icon": "Icons/ItemsGenerated/LWE_BloodMoon_Omen.png"
     },
     {
       "Quest": "LivingWorldQuests_DrillIntact",
       "Position": {
-        "X": 4,
-        "Y": 2
+        "X": 1,
+        "Y": 1
       },
       "Icon": "Icons/ItemsGenerated/LWE_Mini_Drill.png"
     },
     {
       "Quest": "LivingWorldQuests_Backlash",
       "Position": {
-        "X": 4,
-        "Y": 3
+        "X": 3,
+        "Y": 1
       },
       "Icon": "Icons/ItemsGenerated/Weapon_Daggers_Iron.png"
     },
@@ -96,25 +96,25 @@
       "Quest": "LivingWorldQuests_SmallWonders",
       "Position": {
         "X": 3,
-        "Y": 4
+        "Y": 3
       },
       "Icon": "Icons/ItemsGenerated/LWE_Living_Sap.png"
     },
     {
       "Quest": "LivingWorldQuests_AllSaplingsHome",
-      "Icon": "Icons/ItemsGenerated/LWE_Potted_Sapling.png",
       "Position": {
         "X": 0,
         "Y": 4
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Potted_Sapling.png"
     },
     {
       "Quest": "LivingWorldQuests_FriendInPot",
-      "Icon": "Icons/ItemsGenerated/LWE_Sapling_Buddy_Pot.png",
       "Position": {
         "X": 4,
         "Y": 4
-      }
+      },
+      "Icon": "Icons/ItemsGenerated/LWE_Sapling_Buddy_Pot.png"
     }
   ]
 }
