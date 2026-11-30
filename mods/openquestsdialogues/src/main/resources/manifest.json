@@ -13,7 +13,7 @@
     "Dependencies": {
         "MartelStudios:OpenQuestsCore": "^5.4.0",
         "MartelStudios:OpenQuests": "^5.4.0",
-        "MartelStudios:OpenDialogues": "^2.6.0"
+        "MartelStudios:OpenDialogues": "^3.0.0"
     },
     "OptionalDependencies": {
         
