@@ -10,7 +10,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_ChroniclerLampHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_ChroniclerLampHandoff" },
   "TitleKey": "livingworldquests.quest.chronicler-lamp.title",
   "ShortDescriptionKey": "livingworldquests.quest.chronicler-lamp.short",
   "DescriptionKey": "livingworldquests.quest.chronicler-lamp.description",

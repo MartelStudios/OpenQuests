@@ -10,7 +10,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_ChroniclerSkullHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_ChroniclerSkullHandoff" },
   "TitleKey": "livingworldquests.quest.chronicler-skull.title",
   "ShortDescriptionKey": "livingworldquests.quest.chronicler-skull.short",
   "DescriptionKey": "livingworldquests.quest.chronicler-skull.description",

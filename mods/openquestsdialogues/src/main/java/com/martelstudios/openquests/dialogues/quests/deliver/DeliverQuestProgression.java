@@ -54,7 +54,7 @@ public class DeliverQuestProgression extends QuantityQuestProgression<DeliverQue
         var asset = getAsset();
         Message character = asset == null ? null : DialogueQuestProgression.targetName(this, asset.getTargetMode(), asset.target(this));
         if (character == null) return super.getDefaultTitle();
-        return Message.translation("openquestsdialogues.quest.default.deliver").param("quantity", getTargetQuantity()).param("character", character);
+        return Message.translation(asset.isTake() ? "openquestsdialogues.quest.default.deliver" : "openquestsdialogues.quest.default.show").param("quantity", getTargetQuantity()).param("character", character);
     }
 
     /**

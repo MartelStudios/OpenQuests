@@ -10,7 +10,7 @@
       "Quantity": 3
     }
   ],
-  "Dialogue": "LivingWorldQuests_MerchantGoldHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_MerchantGoldHandoff" },
   "TitleKey": "livingworldquests.quest.merchant-gold.title",
   "ShortDescriptionKey": "livingworldquests.quest.merchant-gold.short",
   "DescriptionKey": "livingworldquests.quest.merchant-gold.description",

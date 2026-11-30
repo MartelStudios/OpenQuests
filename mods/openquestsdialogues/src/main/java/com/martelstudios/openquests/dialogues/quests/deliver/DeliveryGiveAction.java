@@ -10,6 +10,7 @@ import com.martelstudios.opendialogues.sessions.DialogueSource;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.Map;
 
 /**
@@ -19,10 +20,14 @@ import java.util.Map;
 final class DeliveryGiveAction extends DialogueAction {
 
     private final String quest;
+    @Nullable
     private final String itemId;
     private final boolean answersF;
 
-    DeliveryGiveAction(@Nonnull String quest, @Nonnull String itemId, boolean answersF) {
+    /**
+     * @param itemId the one item to hand over, {@code null} for everything the quest misses.
+     */
+    DeliveryGiveAction(@Nonnull String quest, @Nullable String itemId, boolean answersF) {
         this.quest = quest;
         this.itemId = itemId;
         this.answersF = answersF;

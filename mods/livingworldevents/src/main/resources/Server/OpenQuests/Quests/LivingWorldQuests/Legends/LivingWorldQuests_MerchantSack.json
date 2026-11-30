@@ -10,7 +10,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_MerchantSackHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_MerchantSackHandoff" },
   "TitleKey": "livingworldquests.quest.merchant-sack.title",
   "ShortDescriptionKey": "livingworldquests.quest.merchant-sack.short",
   "DescriptionKey": "livingworldquests.quest.merchant-sack.description",

@@ -20774,6 +20774,9 @@
                                 "$ref": "common.json#/definitions/OpenDialoguesCooldownCondition"
                             },
                             {
+                                "$ref": "common.json#/definitions/OpenDialoguesDeliveryCondition"
+                            },
+                            {
                                 "$ref": "common.json#/definitions/OpenDialoguesHasPermissionCondition"
                             },
                             {
@@ -20807,6 +20810,7 @@
                                 "Answered",
                                 "Composite",
                                 "Cooldown",
+                                "Delivery",
                                 "HasPermission",
                                 "Holding",
                                 "Inventory",
@@ -21227,6 +21231,153 @@
                     "hytale": {
                         "type": "string"
                     }
+                }
+            },
+            "additionalProperties": false
+        },
+        "OpenDialoguesDeliveryCondition": {
+            "type": "object",
+            "title": "OpenDialoguesDeliveryCondition",
+            "description": "Holds when the player carries all, some or none of what a running delivery still misses.",
+            "markdownDescription": "Holds when the player carries all, some or none of what a running delivery still misses.",
+            "hytale": {
+                "type": "object",
+                "mergesProperties": true
+            },
+            "properties": {
+                "Type": {
+                    "type": "string",
+                    "description": "This field controls the type, it must be set to the constant value \"Delivery\" to function as this type.",
+                    "markdownDescription": "This field controls the type, it must be set to the constant value \"Delivery\" to function as this type.",
+                    "hytale": {
+                        "type": "string"
+                    },
+                    "const": "Delivery"
+                },
+                "$Title": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$Comment": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$Author": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$TODO": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$Position": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$FloatingFunctionNodes": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$Groups": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$WorkspaceID": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$NodeId": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$NodeEditorMetadata": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "Not": {
+                    "type": "boolean",
+                    "description": "Inverts the test result when true and defaults to false.",
+                    "markdownDescription": "Inverts the test result when true and defaults to false.",
+                    "hytale": {
+                        "type": "boolean"
+                    },
+                    "default": false
+                },
+                "Quest": {
+                    "type": "string",
+                    "description": "Asset ID of the delivery quest to check.",
+                    "markdownDescription": "Asset ID of the delivery quest to check.",
+                    "hytale": {
+                        "type": "string"
+                    }
+                },
+                "Carried": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "title": "Carried",
+                    "description": "All, Some or None of the still missing items, All by default.",
+                    "markdownDescription": "All, Some or None of the still missing items, All by default.",
+                    "enumDescriptions": [
+                        "",
+                        "",
+                        ""
+                    ],
+                    "markdownEnumDescriptions": [
+                        "",
+                        "",
+                        ""
+                    ],
+                    "hytale": {
+                        "type": "Enum"
+                    },
+                    "enum": [
+                        "All",
+                        "Some",
+                        "None"
+                    ],
+                    "default": "All"
                 }
             },
             "additionalProperties": false
@@ -24158,6 +24309,9 @@
                                     "$ref": "common.json#/definitions/OpenDialoguesCooldownCondition"
                                 },
                                 {
+                                    "$ref": "common.json#/definitions/OpenDialoguesDeliveryCondition"
+                                },
+                                {
                                     "$ref": "common.json#/definitions/OpenDialoguesHasPermissionCondition"
                                 },
                                 {
@@ -24191,6 +24345,7 @@
                                     "Answered",
                                     "Composite",
                                     "Cooldown",
+                                    "Delivery",
                                     "HasPermission",
                                     "Holding",
                                     "Inventory",
@@ -24449,6 +24604,9 @@
                                     "$ref": "common.json#/definitions/OpenDialoguesCooldownCondition"
                                 },
                                 {
+                                    "$ref": "common.json#/definitions/OpenDialoguesDeliveryCondition"
+                                },
+                                {
                                     "$ref": "common.json#/definitions/OpenDialoguesHasPermissionCondition"
                                 },
                                 {
@@ -24482,6 +24640,7 @@
                                     "Answered",
                                     "Composite",
                                     "Cooldown",
+                                    "Delivery",
                                     "HasPermission",
                                     "Holding",
                                     "Inventory",
@@ -25263,6 +25422,9 @@
                                     "$ref": "common.json#/definitions/OpenDialoguesCooldownCondition"
                                 },
                                 {
+                                    "$ref": "common.json#/definitions/OpenDialoguesDeliveryCondition"
+                                },
+                                {
                                     "$ref": "common.json#/definitions/OpenDialoguesHasPermissionCondition"
                                 },
                                 {
@@ -25296,6 +25458,7 @@
                                     "Answered",
                                     "Composite",
                                     "Cooldown",
+                                    "Delivery",
                                     "HasPermission",
                                     "Holding",
                                     "Inventory",
@@ -26465,19 +26628,34 @@
                     "minItems": 1
                 },
                 "Dialogue": {
-                    "type": [
-                        "string",
-                        "null"
-                    ],
-                    "description": "Custom dialogue asset ID for the handoff, with a generated delivery screen by default.",
-                    "markdownDescription": "Custom dialogue asset ID for the handoff, with a generated delivery screen by default.",
-                    "hytale": {
-                        "type": "string",
-                        "uiEditorComponent": {
-                            "component": "Text",
-                            "dataSet": "opendialogues:dialogues"
+                    "description": "Dialogue or router opened for the handoff, with a generated delivery screen by default.",
+                    "markdownDescription": "Dialogue or router opened for the handoff, with a generated delivery screen by default.",
+                    "anyOf": [
+                        {
+                            "$ref": "common.json#/definitions/OpenDialoguesTarget"
+                        },
+                        {
+                            "type": "null"
                         }
-                    }
+                    ]
+                },
+                "Take": {
+                    "type": "boolean",
+                    "description": "Whether delivered items leave the inventory, true by default; false only shows them.",
+                    "markdownDescription": "Whether delivered items leave the inventory, true by default; false only shows them.",
+                    "hytale": {
+                        "type": "boolean"
+                    },
+                    "default": true
+                },
+                "Partial": {
+                    "type": "boolean",
+                    "description": "Whether items may be handed over a few at a time, true by default; false hands everything at once or nothing.",
+                    "markdownDescription": "Whether items may be handed over a few at a time, true by default; false hands everything at once or nothing.",
+                    "hytale": {
+                        "type": "boolean"
+                    },
+                    "default": true
                 },
                 "Tags": {
                     "type": [

@@ -8,7 +8,7 @@
   "DescriptionKey": "adventurequests.forgottentemple.quest.stag-lettuce.description",
   "ShortDescriptionKey": "adventurequests.forgottentemple.quest.stag-lettuce.short",
   "Character": "AdventureQuests_TempleStag",
-  "Dialogue": "AdventureQuests_StagSeeds",
+  "Dialogue": { "Dialogue": "AdventureQuests_StagSeeds" },
   "Items": [
     {
       "Item": {

@@ -8,7 +8,7 @@
   "DescriptionKey": "adventurequests.forgottentemple.quest.seedling-shards-green.description",
   "ShortDescriptionKey": "adventurequests.forgottentemple.quest.seedling-shards-green.short",
   "Character": "AdventureQuests_TempleSeedling",
-  "Dialogue": "AdventureQuests_SeedlingGift",
+  "Dialogue": { "Dialogue": "AdventureQuests_SeedlingGift" },
   "Items": [
     {
       "Item": {

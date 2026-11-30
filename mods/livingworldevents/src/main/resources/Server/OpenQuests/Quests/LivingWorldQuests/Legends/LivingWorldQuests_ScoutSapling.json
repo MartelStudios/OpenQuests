@@ -16,7 +16,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_ScoutSaplingHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_ScoutSaplingHandoff" },
   "TitleKey": "livingworldquests.quest.scout-sapling.title",
   "ShortDescriptionKey": "livingworldquests.quest.scout-sapling.short",
   "DescriptionKey": "livingworldquests.quest.scout-sapling.description",
