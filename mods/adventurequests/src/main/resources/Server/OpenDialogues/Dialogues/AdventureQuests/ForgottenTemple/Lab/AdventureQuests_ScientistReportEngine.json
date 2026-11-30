@@ -13,7 +13,7 @@
       "Actions": [
         {
           "Type": "Open",
-          "Router": "AdventureQuests_ScientistRepairsLeft"
+          "Target": { "Router": "AdventureQuests_ScientistRepairsLeft" }
         }
       ]
     }

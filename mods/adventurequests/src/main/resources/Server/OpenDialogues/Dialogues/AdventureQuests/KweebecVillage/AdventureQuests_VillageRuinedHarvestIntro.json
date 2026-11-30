@@ -20,7 +20,7 @@
         },
         {
           "Type": "Open",
-          "Dialogue": "AdventureQuests_FarmerTier4Accepted"
+          "Target": { "Dialogue": "AdventureQuests_FarmerTier4Accepted" }
         }
       ]
     },

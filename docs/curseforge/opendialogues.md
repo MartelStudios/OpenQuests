@@ -174,7 +174,7 @@ A dialogue is a JSON asset under `Server/OpenDialogues/Dialogues/`, edited in th
       "When": { "Type": "Inventory", "Item": { "ItemId": "Ore_Gold" }, "Min": 10 },
       "Actions": [
         { "Type": "ConsumeInventory", "Items": [{ "Item": { "ItemId": "Ore_Gold" }, "Quantity": 10 }] },
-        { "Type": "Open", "Dialogue": "MyPack_GrizzleFed" }
+        { "Type": "Open", "Target": { "Dialogue": "MyPack_GrizzleFed" } }
       ]
     },
     { "Text": "grizzle.hungry.later", "Actions": [{ "Type": "Close" }] }

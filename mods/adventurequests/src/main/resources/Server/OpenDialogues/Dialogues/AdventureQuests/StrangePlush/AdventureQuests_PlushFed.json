@@ -27,22 +27,24 @@
       "Actions": [
         {
           "Type": "Open",
-          "Dialogue": {
-            "Title": "adventurequests.strangeplush.character.plush.name",
-            "Display": "Cinematic",
-            "Character": "AdventureQuests_PlushFed",
-            "Tags": { "Series": ["AdventureQuests_StrangePlush"] },
-            "Pages": [
-              { "Text": "adventurequests.strangeplush.dialogue.plush-fed.refused.text" }
-            ],
-            "Responses": [
-              {
-                "Text": "adventurequests.strangeplush.dialogue.plush-fed.refused.answer",
-                "Actions": [
-                  { "Type": "Close" }
-                ]
-              }
-            ]
+          "Target": {
+            "Dialogue": {
+              "Title": "adventurequests.strangeplush.character.plush.name",
+              "Display": "Cinematic",
+              "Character": "AdventureQuests_PlushFed",
+              "Tags": { "Series": ["AdventureQuests_StrangePlush"] },
+              "Pages": [
+                { "Text": "adventurequests.strangeplush.dialogue.plush-fed.refused.text" }
+              ],
+              "Responses": [
+                {
+                  "Text": "adventurequests.strangeplush.dialogue.plush-fed.refused.answer",
+                  "Actions": [
+                    { "Type": "Close" }
+                  ]
+                }
+              ]
+            }
           }
         }
       ]
@@ -83,7 +85,7 @@
       "Text": "adventurequests.strangeplush.dialogue.plush-fed.story",
       "When": { "Type": "Answered", "Dialogue": "AdventureQuests_PlushFed", "Answer": "Story", "Min": 0, "Max": 0 },
       "Actions": [
-        { "Type": "Open", "Dialogue": "AdventureQuests_PlushStory" }
+        { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_PlushStory" } }
       ]
     },
     {
@@ -91,7 +93,7 @@
       "Text": "adventurequests.strangeplush.dialogue.plush-fed.story-again",
       "When": { "Type": "Answered", "Dialogue": "AdventureQuests_PlushFed", "Answer": "Story", "Min": 0, "Max": 0, "Not": true },
       "Actions": [
-        { "Type": "Open", "Dialogue": "AdventureQuests_PlushStory" }
+        { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_PlushStory" } }
       ]
     },
     {

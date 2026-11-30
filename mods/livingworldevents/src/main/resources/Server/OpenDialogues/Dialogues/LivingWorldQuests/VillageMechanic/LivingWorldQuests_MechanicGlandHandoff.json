@@ -17,7 +17,7 @@
         },
         {
           "Type": "Open",
-          "Router": "LivingWorldQuests_VillageMechanic"
+          "Target": { "Router": "LivingWorldQuests_VillageMechanic" }
         }
       ]
     },
