@@ -1,6 +1,6 @@
 {
   "NameKey": "adventurequests.combat.chapter.name",
-  "Group": "AdventureQuests_Feats",
+  "Group": "AdventureQuests_Achievements",
   "Order": 1,
   "Icon": "Icons/ItemsGenerated/Weapon_Club_Crude.png",
   "Quests": [
