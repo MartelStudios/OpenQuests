@@ -130,7 +130,7 @@ class DialogueServiceTest {
     void openActionCarriesSource() {
         DialogueSource mira = new DialogueSource(UUID.randomUUID(), "Herbalist", "npc.mira", "npc.herbalist");
         dialogues.put("Herbs", dialogue("Herbs", "{ \"Responses\": [ { \"Text\": \"bye\" } ] }"));
-        service.open(player, dialogue("Elder", "{ \"Responses\": [ { \"Text\": \"a\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Herbs\" } ] } ] }"), mira);
+        service.open(player, dialogue("Elder", "{ \"Responses\": [ { \"Text\": \"a\", \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Dialogue\": \"Herbs\" } } ] } ] }"), mira);
 
         service.answer(player, "Elder", 1);
 
@@ -153,7 +153,7 @@ class DialogueServiceTest {
     void chainKeepsSourceSpeaker() {
         DialogueSource mira = new DialogueSource(UUID.randomUUID(), "Herbalist", "npc.mira", "npc.herbalist");
         dialogues.put("Herbs", dialogue("Herbs", "{ \"UseSourceCharacter\": true, \"Responses\": [ { \"Text\": \"bye\" } ] }"));
-        service.open(player, dialogue("Elder", "{ \"UseSourceCharacter\": true, \"Responses\": [ { \"Text\": \"a\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Herbs\" } ] } ] }"), mira);
+        service.open(player, dialogue("Elder", "{ \"UseSourceCharacter\": true, \"Responses\": [ { \"Text\": \"a\", \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Dialogue\": \"Herbs\" } } ] } ] }"), mira);
 
         service.answer(player, "Elder", 1);
 

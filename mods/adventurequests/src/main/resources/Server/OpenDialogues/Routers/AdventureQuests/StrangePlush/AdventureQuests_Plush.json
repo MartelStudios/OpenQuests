@@ -39,7 +39,7 @@
                 "Text": "adventurequests.strangeplush.router.plush.sniff.answer",
                 "Icon": "Icons/ItemsGenerated/Ore_Gold.png",
                 "Actions": [
-                  { "Type": "Open", "Dialogue": "AdventureQuests_PlushHungry" }
+                  { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_PlushHungry" } }
                 ]
               }
             ]

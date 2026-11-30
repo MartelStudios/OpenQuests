@@ -29112,53 +29112,10 @@
                         "uiPropertyTitle": "Comment"
                     }
                 },
-                "Dialogue": {
-                    "description": "Dialogue asset ID or inline asset to open directly.",
-                    "markdownDescription": "Dialogue asset ID or inline asset to open directly.",
-                    "anyOf": [
-                        {
-                            "anyOf": [
-                                {
-                                    "type": "string",
-                                    "title": "Reference to OpenDialogueAsset",
-                                    "hytale": {
-                                        "type": "string"
-                                    }
-                                },
-                                {
-                                    "$ref": "OpenDialogueAsset.json#"
-                                }
-                            ],
-                            "hytaleAssetRef": "OpenDialogueAsset"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ]
-                },
-                "Router": {
-                    "description": "Router asset ID or inline asset to resolve for the next conversation.",
-                    "markdownDescription": "Router asset ID or inline asset to resolve for the next conversation.",
-                    "anyOf": [
-                        {
-                            "anyOf": [
-                                {
-                                    "type": "string",
-                                    "title": "Reference to OpenDialogueRouterAsset",
-                                    "hytale": {
-                                        "type": "string"
-                                    }
-                                },
-                                {
-                                    "$ref": "OpenDialogueRouterAsset.json#"
-                                }
-                            ],
-                            "hytaleAssetRef": "OpenDialogueRouterAsset"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ]
+                "Target": {
+                    "description": "Dialogue to open, or router whose pick opens, for the next conversation.",
+                    "markdownDescription": "Dialogue to open, or router whose pick opens, for the next conversation.",
+                    "$ref": "common.json#/definitions/OpenDialoguesTarget"
                 }
             },
             "additionalProperties": false

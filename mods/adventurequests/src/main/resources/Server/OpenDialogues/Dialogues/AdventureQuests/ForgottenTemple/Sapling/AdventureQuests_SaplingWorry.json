@@ -13,7 +13,7 @@
       "Actions": [
         {
           "Type": "Open",
-          "Dialogue": "AdventureQuests_SaplingGenerator"
+          "Target": { "Dialogue": "AdventureQuests_SaplingGenerator" }
         }
       ]
     },

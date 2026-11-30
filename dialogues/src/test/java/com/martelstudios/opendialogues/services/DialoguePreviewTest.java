@@ -94,7 +94,7 @@ class DialoguePreviewTest {
 
     @Test
     void followsAnOpenToTheNextDialogue() {
-        dialogue("Hello", "{ \"Text\": \"more\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Errand\" } ] }");
+        dialogue("Hello", "{ \"Text\": \"more\", \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Dialogue\": \"Errand\" } } ] }");
         dialogue("Errand", GIVE);
         elderOpens("{ \"Dialogue\": \"Hello\" }");
 
@@ -103,7 +103,7 @@ class DialoguePreviewTest {
 
     @Test
     void aRouterAfterAnOpenSeesTheDialogueAndAnswerBehindIt() {
-        dialogue("Hello", "{ \"Id\": \"Ask\", \"Text\": \"more\", \"Actions\": [ { \"Type\": \"Open\", \"Router\": \"Next\" } ] }");
+        dialogue("Hello", "{ \"Id\": \"Ask\", \"Text\": \"more\", \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Router\": \"Next\" } } ] }");
         dialogue("Errand", GIVE);
         dialogue("Plain", "{ \"Text\": \"bye\" }");
         router("Next", "{ \"Type\": \"Sequence\", \"Routes\": [ { \"When\": { \"Type\": \"Composite\", \"Conditions\": [ "
@@ -134,8 +134,8 @@ class DialoguePreviewTest {
 
     @Test
     void aLoopOfOpensEnds() {
-        dialogue("Ping", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Pong\" } ] }");
-        dialogue("Pong", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Ping\" } ] }");
+        dialogue("Ping", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Dialogue\": \"Pong\" } } ] }");
+        dialogue("Pong", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Dialogue\": \"Ping\" } } ] }");
         elderOpens("{ \"Dialogue\": \"Ping\" }");
 
         assertFalse(elderGives());
@@ -143,7 +143,7 @@ class DialoguePreviewTest {
 
     @Test
     void mayOfferWalksEveryRouteWhateverItsCondition() {
-        dialogue("Hello", "{ \"Text\": \"more\", \"When\": { \"Type\": \"Opened\", \"Dialogue\": \"Hello\" }, \"Actions\": [ { \"Type\": \"Open\", \"Router\": \"Next\" } ] }");
+        dialogue("Hello", "{ \"Text\": \"more\", \"When\": { \"Type\": \"Opened\", \"Dialogue\": \"Hello\" }, \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Router\": \"Next\" } } ] }");
         dialogue("Errand", GIVE);
         dialogue("Plain", "{ \"Text\": \"bye\" }");
         router("Next", "{ \"Type\": \"Sequence\", \"Routes\": [ { \"When\": { \"Type\": \"Opened\", \"Dialogue\": \"Errand\" }, \"Then\": { \"Dialogue\": \"Errand\" } } ], \"Default\": { \"Dialogue\": \"Plain\" } }");
@@ -155,8 +155,8 @@ class DialoguePreviewTest {
 
     @Test
     void mayOfferIsFalseWithoutTheActionAnywhere() {
-        dialogue("Ping", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Pong\" } ] }");
-        dialogue("Pong", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Dialogue\": \"Ping\" } ] }");
+        dialogue("Ping", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Dialogue\": \"Pong\" } } ] }");
+        dialogue("Pong", "{ \"Text\": \"again\", \"Actions\": [ { \"Type\": \"Open\", \"Target\": { \"Dialogue\": \"Ping\" } } ] }");
         elderOpens("{ \"Dialogue\": \"Ping\" }");
 
         assertFalse(preview.mayOffer("Elder", GIVES));

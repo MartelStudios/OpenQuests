@@ -9,7 +9,7 @@
     {
       "Text": "adventurequests.strangeplush.dialogue.plush-rustle.what",
       "Actions": [
-        { "Type": "Open", "Dialogue": "AdventureQuests_PlushIntro" }
+        { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_PlushIntro" } }
       ]
     }
   ]
