@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.friend-in-pot.title",
   "ShortDescriptionKey": "livingworldquests.quest.friend-in-pot.short",
   "DescriptionKey": "livingworldquests.quest.friend-in-pot.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

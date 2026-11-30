@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.razorleaf-bow.title",
   "ShortDescriptionKey": "livingworldquests.quest.razorleaf-bow.short",
   "DescriptionKey": "livingworldquests.quest.razorleaf-bow.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

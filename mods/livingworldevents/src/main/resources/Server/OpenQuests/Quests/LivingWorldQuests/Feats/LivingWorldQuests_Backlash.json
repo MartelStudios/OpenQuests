@@ -9,6 +9,7 @@
   "TitleKey": "livingworldquests.quest.backlash.title",
   "ShortDescriptionKey": "livingworldquests.quest.backlash.short",
   "DescriptionKey": "livingworldquests.quest.backlash.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "Constraints": [
     {

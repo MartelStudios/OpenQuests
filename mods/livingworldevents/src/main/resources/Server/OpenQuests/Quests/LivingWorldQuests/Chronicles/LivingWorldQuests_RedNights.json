@@ -1,5 +1,5 @@
 {
-  "$Comment": "Collect 10 Blood Shards.",
+  "$Comment": "Collect 20 Blood Shards.",
   "Type": "Gather",
   "ItemToGather": {
     "ItemId": "LWE_Blood_Shard"
@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.red-nights.title",
   "ShortDescriptionKey": "livingworldquests.quest.red-nights.short",
   "DescriptionKey": "livingworldquests.quest.red-nights.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

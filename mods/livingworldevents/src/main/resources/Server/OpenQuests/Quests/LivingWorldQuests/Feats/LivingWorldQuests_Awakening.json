@@ -51,7 +51,14 @@
   "TitleKey": "livingworldquests.quest.awakening.title",
   "ShortDescriptionKey": "livingworldquests.quest.awakening.short",
   "DescriptionKey": "livingworldquests.quest.awakening.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
+  "Constraints": [
+    {
+      "Type": "MaxQuests",
+      "Count": 1
+    }
+  ],
   "SuccessfulRewards": [
     {
       "Type": "Item",

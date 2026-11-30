@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.tinkerers-flare.title",
   "ShortDescriptionKey": "livingworldquests.quest.tinkerers-flare.short",
   "DescriptionKey": "livingworldquests.quest.tinkerers-flare.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

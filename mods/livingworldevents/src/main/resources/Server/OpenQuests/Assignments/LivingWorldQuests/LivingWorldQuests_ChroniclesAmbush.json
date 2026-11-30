@@ -1,0 +1,14 @@
+{
+  "$Comment": "Opens the ambush chronicle on a player's first ambush.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "ambush"
+  },
+  "Repeat": {
+    "Type": "Once",
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_RoadBandits"
+  ]
+}

@@ -10,6 +10,7 @@
   "TitleKey": "livingworldquests.quest.sleepless-night.title",
   "ShortDescriptionKey": "livingworldquests.quest.sleepless-night.short",
   "DescriptionKey": "livingworldquests.quest.sleepless-night.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "Constraints": [
     {

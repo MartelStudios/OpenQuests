@@ -51,6 +51,7 @@
   "TitleKey": "livingworldquests.quest.iron-and-moon.title",
   "ShortDescriptionKey": "livingworldquests.quest.iron-and-moon.short",
   "DescriptionKey": "livingworldquests.quest.iron-and-moon.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

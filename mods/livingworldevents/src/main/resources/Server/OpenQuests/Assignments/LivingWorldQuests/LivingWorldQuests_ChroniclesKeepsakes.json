@@ -1,0 +1,14 @@
+{
+  "$Comment": "Opens the keepsake pouch on a player's first Treasure Goblin, the one event with no chronicle of its own.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "treasure_goblin"
+  },
+  "Repeat": {
+    "Type": "Once",
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_TrophySatchel"
+  ]
+}

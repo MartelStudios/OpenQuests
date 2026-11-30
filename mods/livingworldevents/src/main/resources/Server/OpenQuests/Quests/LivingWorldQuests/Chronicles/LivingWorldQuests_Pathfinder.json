@@ -51,6 +51,7 @@
   "TitleKey": "livingworldquests.quest.pathfinder.title",
   "ShortDescriptionKey": "livingworldquests.quest.pathfinder.short",
   "DescriptionKey": "livingworldquests.quest.pathfinder.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

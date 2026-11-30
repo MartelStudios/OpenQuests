@@ -8,6 +8,7 @@
   "TitleKey": "livingworldquests.quest.sprockets-spare.title",
   "ShortDescriptionKey": "livingworldquests.quest.sprockets-spare.short",
   "DescriptionKey": "livingworldquests.quest.sprockets-spare.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {

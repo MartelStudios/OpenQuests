@@ -1,0 +1,14 @@
+{
+  "$Comment": "Opens the Blood Moon chronicle on a player's first Blood Moon.",
+  "Trigger": {
+    "Type": "LivingWorldQuestsRunStarted",
+    "Event": "blood_moon"
+  },
+  "Repeat": {
+    "Type": "Once",
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "LivingWorldQuests_RedNights"
+  ]
+}

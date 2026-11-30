@@ -31,6 +31,9 @@
       "$Comment": "Watch a firefly migration to its end.",
       "Type": "LivingWorldQuestsRunEnded",
       "Event": "firefly_migration",
+      "Endings": [
+        "Success"
+      ],
       "TargetQuantity": 1,
       "TitleKey": "livingworldquests.quest.small-wonders-firefly-migration.title",
       "ShortDescriptionKey": "livingworldquests.quest.small-wonders-firefly-migration.short",
@@ -40,7 +43,14 @@
   "TitleKey": "livingworldquests.quest.small-wonders.title",
   "ShortDescriptionKey": "livingworldquests.quest.small-wonders.short",
   "DescriptionKey": "livingworldquests.quest.small-wonders.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
+  "Constraints": [
+    {
+      "Type": "MaxQuests",
+      "Count": 1
+    }
+  ],
   "SuccessfulRewards": [
     {
       "Type": "Item",

@@ -5,15 +5,9 @@
   "TitleKey": "livingworldquests.quest.keeper-of-the-nights.title",
   "ShortDescriptionKey": "livingworldquests.quest.keeper-of-the-nights.short",
   "DescriptionKey": "livingworldquests.quest.keeper-of-the-nights.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
-    {
-      "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_Dawnbringer"
-      ],
-      "AutoClaim": true
-    },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Mithril",

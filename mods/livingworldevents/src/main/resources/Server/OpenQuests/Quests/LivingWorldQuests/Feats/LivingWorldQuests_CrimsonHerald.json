@@ -6,8 +6,17 @@
   "TitleKey": "livingworldquests.quest.crimson-herald.title",
   "ShortDescriptionKey": "livingworldquests.quest.crimson-herald.short",
   "DescriptionKey": "livingworldquests.quest.crimson-herald.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "LivingWorldQuests_TornFromHerald",
+        "LivingWorldQuests_Awakening"
+      ],
+      "AutoClaim": true
+    },
     {
       "Type": "Item",
       "ItemId": "LWE_Moonstone",

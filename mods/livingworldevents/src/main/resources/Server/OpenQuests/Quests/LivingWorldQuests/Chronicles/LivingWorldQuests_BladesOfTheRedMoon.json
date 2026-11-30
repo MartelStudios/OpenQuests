@@ -29,6 +29,7 @@
   "TitleKey": "livingworldquests.quest.blades-red-moon.title",
   "ShortDescriptionKey": "livingworldquests.quest.blades-red-moon.short",
   "DescriptionKey": "livingworldquests.quest.blades-red-moon.description",
+  "CanBeAbandoned": false,
   "AutoTrack": false,
   "SuccessfulRewards": [
     {
