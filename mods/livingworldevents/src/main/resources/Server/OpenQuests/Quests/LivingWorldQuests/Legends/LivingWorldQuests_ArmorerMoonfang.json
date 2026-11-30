@@ -10,7 +10,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_ArmorerMoonfangHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_ArmorerMoonfangHandoff" },
   "TitleKey": "livingworldquests.quest.armorer-moonfang.title",
   "ShortDescriptionKey": "livingworldquests.quest.armorer-moonfang.short",
   "DescriptionKey": "livingworldquests.quest.armorer-moonfang.description",

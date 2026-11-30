@@ -10,7 +10,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_ChroniclerIchorHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_ChroniclerIchorHandoff" },
   "TitleKey": "livingworldquests.quest.chronicler-ichor.title",
   "ShortDescriptionKey": "livingworldquests.quest.chronicler-ichor.short",
   "DescriptionKey": "livingworldquests.quest.chronicler-ichor.description",

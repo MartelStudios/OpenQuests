@@ -8,7 +8,7 @@
   "DescriptionKey": "adventurequests.forgottentemple.quest.seedling-feather-blue.description",
   "ShortDescriptionKey": "adventurequests.forgottentemple.quest.seedling-feather-blue.short",
   "Character": "AdventureQuests_TempleSeedling",
-  "Dialogue": "AdventureQuests_SeedlingGift",
+  "Dialogue": { "Dialogue": "AdventureQuests_SeedlingGift" },
   "Items": [
     {
       "Item": {

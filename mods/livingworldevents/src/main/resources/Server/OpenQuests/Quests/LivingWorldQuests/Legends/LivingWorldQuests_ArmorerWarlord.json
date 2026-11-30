@@ -28,7 +28,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_ArmorerWarlordHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_ArmorerWarlordHandoff" },
   "TitleKey": "livingworldquests.quest.armorer-warlord.title",
   "ShortDescriptionKey": "livingworldquests.quest.armorer-warlord.short",
   "DescriptionKey": "livingworldquests.quest.armorer-warlord.description",

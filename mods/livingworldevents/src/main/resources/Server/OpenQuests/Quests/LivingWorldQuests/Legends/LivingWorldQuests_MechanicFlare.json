@@ -10,7 +10,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_MechanicFlareHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_MechanicFlareHandoff" },
   "TitleKey": "livingworldquests.quest.mechanic-flare.title",
   "ShortDescriptionKey": "livingworldquests.quest.mechanic-flare.short",
   "DescriptionKey": "livingworldquests.quest.mechanic-flare.description",

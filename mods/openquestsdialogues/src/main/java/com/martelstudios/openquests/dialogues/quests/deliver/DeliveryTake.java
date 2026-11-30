@@ -31,6 +31,7 @@ public final class DeliveryTake {
         int[] left = slotQuantities.clone();
         int[] removals = new int[slotIds.length];
         int[] perItem = new int[items.size()];
+        // shortcut: greedy in item order, so overlapping filters can miss a valid split; match items to slots if authors overlap them.
         for (int item = 0; item < items.size(); item++) {
             int needed = missing[item];
             for (int slot = 0; slot < slotIds.length && needed > 0; slot++) {
@@ -43,6 +44,33 @@ public final class DeliveryTake {
             }
         }
         return new Taken(removals, perItem);
+    }
+
+    /**
+     * @return for each item id carried, in slot order, how many one delivery of everything takes,
+     * which is what a whole-only screen lists; ids giving nothing are left out.
+     */
+    @Nonnull
+    public static Map<String, Integer> givenAll(@Nonnull String[] slotIds, @Nonnull int[] slotQuantities, @Nonnull List<Predicate<String>> items, @Nonnull int[] missing) {
+        int[] removals = take(slotIds, slotQuantities, items, missing).removals();
+        Map<String, Integer> given = new LinkedHashMap<>();
+        for (int slot = 0; slot < slotIds.length; slot++) {
+            if (removals[slot] > 0) given.merge(slotIds[slot], removals[slot], Integer::sum);
+        }
+        return given;
+    }
+
+    /**
+     * @param perItem a plan's {@link Taken#perItem()}, so a stack matching two items is not counted for both.
+     * @return whether something is missing and the plan covers all of it, which a whole-only delivery needs.
+     */
+    public static boolean whole(@Nonnull int[] perItem, @Nonnull int[] missing) {
+        boolean any = false;
+        for (int item = 0; item < missing.length; item++) {
+            if (perItem[item] < missing[item]) return false;
+            any |= missing[item] > 0;
+        }
+        return any;
     }
 
     /**

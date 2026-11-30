@@ -10,7 +10,7 @@
       "Quantity": 1
     }
   ],
-  "Dialogue": "LivingWorldQuests_MechanicGlandHandoff",
+  "Dialogue": { "Dialogue": "LivingWorldQuests_MechanicGlandHandoff" },
   "TitleKey": "livingworldquests.quest.mechanic-gland.title",
   "ShortDescriptionKey": "livingworldquests.quest.mechanic-gland.short",
   "DescriptionKey": "livingworldquests.quest.mechanic-gland.description",
