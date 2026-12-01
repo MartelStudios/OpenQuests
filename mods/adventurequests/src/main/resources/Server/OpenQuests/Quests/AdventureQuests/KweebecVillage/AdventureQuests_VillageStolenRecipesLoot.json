@@ -1,0 +1,13 @@
+{
+  "Type": "LootNpc",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-stolen-recipes.loot.title",
+  "ItemId": "Deco_Scroll",
+  "TargetQuantity": 3,
+  "Drops": [
+    {
+      "NpcGroupId": "Goblin",
+      "Chance": 0.4,
+      "GuaranteedAfter": 4
+    }
+  ]
+}
