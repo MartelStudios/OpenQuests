@@ -1,0 +1,22 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-stolen-recipes.give.title",
+  "Character": "AdventureQuests_KweebecStolenRecipes",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Deco_Scroll"
+      },
+      "Quantity": 3
+    }
+  ],
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_VillageStolenRecipesLoot",
+      "States": [
+        "Successful"
+      ]
+    }
+  ]
+}

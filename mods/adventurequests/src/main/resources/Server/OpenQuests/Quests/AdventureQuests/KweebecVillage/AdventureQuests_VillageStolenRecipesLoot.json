@@ -1,0 +1,12 @@
+{
+  "Type": "LootNpc",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-stolen-recipes.loot.title",
+  "ItemId": "Deco_Scroll",
+  "TargetQuantity": 3,
+  "Drops": [
+    {
+      "NpcGroupId": "Trork",
+      "Chance": 0.25
+    }
+  ]
+}
