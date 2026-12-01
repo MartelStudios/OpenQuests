@@ -10,14 +10,14 @@
 
 ## Personality and voice
 
-A cook who guards its family recipes jealously and only trusts the player because the goblins left it no choice.
+A cook who guards its family recipes jealously and only trusts the player because the Trorks left it no choice.
 
-- "Goblins! Three nights ago they broke into my kitchen and ran off with my grandmother's recipe scrolls."
+- "Trorks! Three nights ago they broke into my kitchen and ran off with my grandmother's recipe scrolls."
 - "I've tried cooking from memory. The soup disagreed."
 
 ## Wants
 
-Goblins raided a Kweebec cook's kitchen and stole the family's old recipe scrolls before vanishing into the wild.
+Trorks raided a Kweebec cook's kitchen and stole the family's old recipe scrolls before vanishing into the wild.
 
 ## Backstory and relations
 
@@ -25,7 +25,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 
 ## Quests and rewards
 
-`AdventureQuests_VillageStolenRecipes` (`Composite`: `AdventureQuests_VillageStolenRecipesLoot`, `LootNpc` 3 `Deco_Scroll` from `Goblin` chance 0.4, guaranteed after 4; then `AdventureQuests_VillageStolenRecipesGive`, `Deliver` them to this character), offered by the intro's accept answer.
+`AdventureQuests_VillageStolenRecipes` (`Composite`: `AdventureQuests_VillageStolenRecipesLoot`, `LootNpc` 3 `Deco_Scroll` from `Trork` chance 0.25, no guarantee; then `AdventureQuests_VillageStolenRecipesGive`, `Deliver` them to this character), offered by the intro's accept answer.
 Reward: one recipe of the player's choice among apple pie, meat pie, pumpkin pie and Caesar salad, copied out from the recovered scrolls.
 
 ## Assets
@@ -40,3 +40,4 @@ Reward: one recipe of the player's choice among apple pie, meat pie, pumpkin pie
 ## Decision log
 
 - 2026-11-20: catalogue idea 23 with a cook sapling instead of the Elder (absent from villages); the stolen pages drop as decoration (Deco_Scroll) and the reward is the real learnable recipe, by choice; the goblins fled days ago, so no goblin needs to be nearby (user).
+- 2026-12-01: Trorks replace the goblins, so the story differs from the looted cart; chance 0.25 with no guarantee makes it harder (user).

@@ -5,9 +5,8 @@
   "TargetQuantity": 3,
   "Drops": [
     {
-      "NpcGroupId": "Goblin",
-      "Chance": 0.4,
-      "GuaranteedAfter": 4
+      "NpcGroupId": "Trork",
+      "Chance": 0.25
     }
   ]
 }
