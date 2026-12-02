@@ -1,7 +1,7 @@
 {
   "Type": "Deliver",
   "TitleKey": "adventurequests.kweebecvillage.quest.village-broken-hoe.give.title",
-  "Character": "AdventureQuests_KweebecBrokenHoe",
+  "Target": "GiverNpc",
   "Items": [
     {
       "Item": {

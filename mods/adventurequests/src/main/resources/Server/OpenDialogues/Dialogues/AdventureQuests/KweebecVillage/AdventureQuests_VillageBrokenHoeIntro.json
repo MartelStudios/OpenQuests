@@ -19,7 +19,10 @@
           "Quest": "AdventureQuests_VillageBrokenHoe"
         },
         {
-          "Type": "Close"
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier3Accepted"
+          }
         }
       ]
     },
