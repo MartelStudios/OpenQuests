@@ -1085,11 +1085,10 @@ A quest, in `OpenQuests/Quests/CollectStick.json`:
   "TitleKey": "quest.collect-stick.title",
   "DescriptionKey": "quest.collect-stick.description",
   "ShortDescriptionKey": "quest.collect-stick.short",
-  "AutoClaim": true,
   "ItemToGather": { "ItemId": "Ingredient_Stick" },
   "TargetQuantity": 20,
   "SuccessfulRewards": [
-    { "Type": "Item", "ItemId": "Plant_Fruit_Berries_Red", "Quantity": 5 }
+    { "Type": "Item", "ItemId": "Plant_Fruit_Berries_Red", "Quantity": 5, "AutoClaim": true }
   ]
 }
 ```
@@ -1102,13 +1101,12 @@ completes:
   "Type": "Composite",
   "TitleKey": "quest.start-hatchet.title",
   "DescriptionKey": "quest.start-hatchet.description",
-  "AutoClaim": true,
   "QuestAssetIds": [
     "CollectStick",
     { "Type": "Gather", "TitleKey": "…", "DescriptionKey": "…", "ItemToGather": { "ItemId": "Ingredient_Fibre" }, "TargetQuantity": 5 }
   ],
   "SuccessfulRewards": [
-    { "Type": "GrantQuest", "QuestAssetIds": ["PickBerries"] }
+    { "Type": "GrantQuest", "QuestAssetIds": ["PickBerries"], "AutoClaim": true }
   ]
 }
 ```
