@@ -60,6 +60,11 @@ schema that contradicts what the server does: stop guessing. Tell the user, and 
 pre-filled GitHub issue holding everything a maintainer needs to reproduce it without asking
 back: see [reporting a problem](references/report.md).
 
+When no quest type counts the action the user wants (a catch from another mod, a custom event),
+say so before writing anything. Offer the closest type with its limit, or a `[mod feature]` issue.
+A user who writes their own mod can add a quest type in Java: point them to the "Extending"
+section of `docs/openquests.md`. Writing that code is outside this skill.
+
 ## Common mistakes
 
 | Mistake | Right |
