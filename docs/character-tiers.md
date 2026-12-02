@@ -124,11 +124,11 @@ flowchart TD
   bucket), and one harvest per crop found ripe in Kweebec village prefabs (9 crops, the quantity being the
   median ripe count of a prefab holding that crop), each offered only when their crop is ripe around the
   character (`NearBlock` `StageFinal`, as many as the quest asks within 30 blocks).
-- **Tier 2, sowing** (threshold 2): a `Weighted` draw among potato, onion, cauliflower and carrot
-  planting (`PlaceBlock` near the giver, seeds handed with the quest) and a seed delivery
-  (`Deliver` to `GiverNpc`). The last two moved from one-off characters, keeping their quest ids.
+- **Tier 2, sowing** (threshold 2): a `Weighted` draw among potato, onion, cauliflower, carrot and
+  wheat planting (`PlaceBlock` near the giver, seeds handed with the quest) and a seed delivery
+  (`Deliver` to `GiverNpc`). The carrot, wheat and seed quests moved from one-off characters, keeping their quest ids.
 - **Tier 3, tools** (threshold 2): chapters that craft something for the farmer, then deliver or
-  place it near him: hay bales, a scarecrow, a watering can; and ten planters bought back after
+  place it near him: hay bales, a scarecrow, a watering can, a copper hoe for the tier 1 hoe broken on a stone; and ten planters bought back after
   something smashed them in the night. A chapter's steps read the giver of
   the chapter, so its `Deliver` step and its `NearCharacter` constraint aim at `GiverNpc` too.
 - **Tier 4, the great blight** (threshold 2): longer chapters that save the village's food: pick
