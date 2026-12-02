@@ -44,6 +44,7 @@
             "AdventureQuests_FarmerPlantOnion",
             "AdventureQuests_FarmerPlantCauliflower",
             "AdventureQuests_VillageReplant",
+            "AdventureQuests_VillageWheat",
             "AdventureQuests_VillageSeeds"
           ],
           "States": [
@@ -545,6 +546,38 @@
             {
               "Type": "OpenedAfter",
               "Dialogue": "AdventureQuests_VillageReplantIntro",
+              "Than": "AdventureQuests_FarmerTier2Thanks",
+              "With": "Npc"
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_FarmerTier2Accepted",
+              "Than": "AdventureQuests_FarmerTier2Thanks",
+              "With": "Npc"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_VillageWheat",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 1
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_VillageWheatIntro",
               "Than": "AdventureQuests_FarmerTier2Thanks",
               "With": "Npc"
             },
@@ -1170,6 +1203,22 @@
                   },
                   "Then": {
                     "Dialogue": "AdventureQuests_VillageReplantIntro"
+                  }
+                },
+                {
+                  "Weight": 2,
+                  "When": {
+                    "Type": "RequiresQuest",
+                    "QuestAssetId": "AdventureQuests_VillageWheat",
+                    "States": [
+                      "InProgress"
+                    ],
+                    "GivenBy": "Npc",
+                    "Min": 0,
+                    "Max": 0
+                  },
+                  "Then": {
+                    "Dialogue": "AdventureQuests_VillageWheatIntro"
                   }
                 },
                 {

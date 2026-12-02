@@ -37,6 +37,7 @@
             "AdventureQuests_FarmerPlantOnion",
             "AdventureQuests_FarmerPlantCauliflower",
             "AdventureQuests_VillageReplant",
+            "AdventureQuests_VillageWheat",
             "AdventureQuests_VillageSeeds"
           ],
           "States": [
