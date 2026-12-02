@@ -1,0 +1,11 @@
+{
+  "$Comment": "One Kweebec villager in ten, out of instances, may become the smith.",
+  "Filters": [
+    { "Type": "Group", "Groups": ["Kweebec_Civilian"] },
+    { "Type": "World", "Worlds": ["instance-.*"], "Not": true }
+  ],
+  "Characters": [
+    { "Character": "ExampleQuests_Smith", "Weight": 1 },
+    { "Weight": 9 }
+  ]
+}

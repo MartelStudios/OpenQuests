@@ -1,0 +1,20 @@
+{
+  "$Comment": "Farmer conversation for waiting.",
+  "Character": "ExampleQuests_Farmer",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "examplequests.dialogue.farmer.waiting.page1"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "examplequests.dialogue.farmer.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$Comment": "Deliver supplies to the farmer who offered the commission.",
+  "Type": "Deliver",
+  "Target": "GiverNpc",
+  "Dialogue": { "Dialogue": "ExampleQuests_FarmerHandoffHoe" },
+  "TitleKey": "examplequests.quest.farmer-hoe.title",
+  "ShortDescriptionKey": "examplequests.quest.farmer-hoe.short",
+  "DescriptionKey": "examplequests.quest.farmer-hoe.lore",
+  "AutoTrack": true,
+  "Items": [
+    {
+      "Item": {
+        "ResourceTypeId": "Wood_Trunk"
+      },
+      "Quantity": 4
+    },
+    {
+      "Item": {
+        "ResourceTypeId": "Rock"
+      },
+      "Quantity": 3
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Tool_Hoe_Crude",
+      "Quantity": 1,
+      "AutoClaim": true
+    }
+  ]
+}

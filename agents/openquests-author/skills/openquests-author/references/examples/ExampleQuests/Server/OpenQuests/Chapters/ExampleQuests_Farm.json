@@ -1,0 +1,29 @@
+{
+  "$Comment": "Displays tool commissions on parallel rows and sowing in the next column.",
+  "NameKey": "examplequests.chapter.farm",
+  "Group": "ExampleQuests_Village",
+  "Order": 0,
+  "Quests": [
+    {
+      "Quest": "ExampleQuests_FarmerHoe",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "ExampleQuests_FarmerBucket",
+      "Position": {
+        "X": 0,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "ExampleQuests_FarmerSeeds",
+      "Position": {
+        "X": 1,
+        "Y": 0
+      }
+    }
+  ]
+}

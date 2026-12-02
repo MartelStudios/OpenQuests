@@ -1,0 +1,26 @@
+{
+  "$Comment": "Deliver supplies to the farmer who offered the commission.",
+  "Type": "Deliver",
+  "Target": "GiverNpc",
+  "Dialogue": { "Dialogue": "ExampleQuests_FarmerHandoffBucket" },
+  "TitleKey": "examplequests.quest.farmer-bucket.title",
+  "ShortDescriptionKey": "examplequests.quest.farmer-bucket.short",
+  "DescriptionKey": "examplequests.quest.farmer-bucket.lore",
+  "AutoTrack": true,
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Ingredient_Bar_Iron"
+      },
+      "Quantity": 2
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Food_Pie_Pumpkin",
+      "Quantity": 1,
+      "AutoClaim": true
+    }
+  ]
+}
