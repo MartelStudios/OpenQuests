@@ -77,7 +77,7 @@ the speaking NPC itself. With no speaking NPC (a command, an item), `Character` 
 nothing. `Cooldown` takes either `With` or its fixed `Character`, not both.
 
 `Item` takes an `ItemId`, a `ResourceTypeId`, a `BlockTag` or a bench `Category` (`GoblinLab_Runes`
-for any rune). An answer is named by its `Id`, or by
+for any rune), which counts recipes in the item and separate recipe assets alike. An answer is named by its `Id`, or by
 its position in the file from 1 when it has none. Dialogues written inline count too: their
 generated id, suggested in the Asset Editor, follows where they sit in their file, so moving one
 forgets what players did with it. Each player's history is saved with them.
