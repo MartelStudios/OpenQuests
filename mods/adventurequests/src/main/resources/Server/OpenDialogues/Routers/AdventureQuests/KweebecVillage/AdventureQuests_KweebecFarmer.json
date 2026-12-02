@@ -37,6 +37,7 @@
             "AdventureQuests_FarmerPlantOnion",
             "AdventureQuests_FarmerPlantCauliflower",
             "AdventureQuests_VillageReplant",
+            "AdventureQuests_VillageWheat",
             "AdventureQuests_VillageSeeds"
           ],
           "States": [
@@ -57,6 +58,7 @@
             "AdventureQuests_VillageSoggyHay",
             "AdventureQuests_VillageScarecrow",
             "AdventureQuests_VillageWateringCan",
+            "AdventureQuests_VillageBrokenHoe",
             "AdventureQuests_FarmerSmashedPlanters"
           ],
           "States": [

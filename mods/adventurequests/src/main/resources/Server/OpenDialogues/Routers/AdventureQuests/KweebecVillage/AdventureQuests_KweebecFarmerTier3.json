@@ -25,6 +25,7 @@
             "AdventureQuests_VillageSoggyHay",
             "AdventureQuests_VillageScarecrow",
             "AdventureQuests_VillageWateringCan",
+            "AdventureQuests_VillageBrokenHoe",
             "AdventureQuests_FarmerSmashedPlanters"
           ],
           "States": [
@@ -44,6 +45,7 @@
             "AdventureQuests_FarmerPlantOnion",
             "AdventureQuests_FarmerPlantCauliflower",
             "AdventureQuests_VillageReplant",
+            "AdventureQuests_VillageWheat",
             "AdventureQuests_VillageSeeds"
           ],
           "States": [
@@ -567,6 +569,38 @@
           "Conditions": [
             {
               "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_VillageWheat",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 1
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_VillageWheatIntro",
+              "Than": "AdventureQuests_FarmerTier2Thanks",
+              "With": "Npc"
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_FarmerTier2Accepted",
+              "Than": "AdventureQuests_FarmerTier2Thanks",
+              "With": "Npc"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
               "QuestAssetId": "AdventureQuests_VillageSeeds",
               "States": [
                 "Successful"
@@ -673,6 +707,38 @@
             {
               "Type": "OpenedAfter",
               "Dialogue": "AdventureQuests_VillageWateringCanIntro",
+              "Than": "AdventureQuests_FarmerTier3Thanks",
+              "With": "Npc"
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_FarmerTier3Accepted",
+              "Than": "AdventureQuests_FarmerTier3Thanks",
+              "With": "Npc"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_FarmerTier3Thanks"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_VillageBrokenHoe",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 1
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_VillageBrokenHoeIntro",
               "Than": "AdventureQuests_FarmerTier3Thanks",
               "With": "Npc"
             },
@@ -911,6 +977,33 @@
           "Conditions": [
             {
               "Type": "Opened",
+              "Dialogue": "AdventureQuests_VillageBrokenHoeIntro",
+              "With": "Npc"
+            },
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_VillageBrokenHoe",
+              "States": [
+                "InProgress",
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 0,
+              "Max": 0
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_VillageBrokenHoeIntro"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "Opened",
               "Dialogue": "AdventureQuests_FarmerSmashedPlantersIntro",
               "With": "Npc"
             },
@@ -986,6 +1079,23 @@
                   },
                   "Then": {
                     "Dialogue": "AdventureQuests_VillageWateringCanIntro"
+                  }
+                },
+                {
+                  "Weight": 1,
+                  "When": {
+                    "Type": "RequiresQuest",
+                    "QuestAssetId": "AdventureQuests_VillageBrokenHoe",
+                    "States": [
+                      "InProgress",
+                      "Successful"
+                    ],
+                    "GivenBy": "Npc",
+                    "Min": 0,
+                    "Max": 0
+                  },
+                  "Then": {
+                    "Dialogue": "AdventureQuests_VillageBrokenHoeIntro"
                   }
                 },
                 {

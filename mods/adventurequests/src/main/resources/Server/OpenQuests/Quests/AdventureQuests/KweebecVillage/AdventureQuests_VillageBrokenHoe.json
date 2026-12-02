@@ -14,8 +14,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Plant_Seeds_Turnip_Eternal",
-      "Quantity": 1,
+      "ItemId": "Ingredient_Bar_Copper",
+      "Quantity": 3,
       "AutoClaim": true
     },
     {

@@ -14,8 +14,8 @@
   "Constraints": [
     {
       "Type": "NearCharacter",
-      "Character": "AdventureQuests_KweebecWheat",
-      "Radius": 20
+      "Target": "GiverNpc",
+      "Radius": 30
     }
   ],
   "SuccessfulRewards": [
@@ -26,10 +26,26 @@
       "AutoClaim": true
     },
     {
-      "Type": "Item",
-      "ItemId": "Ingredient_Flour",
-      "Quantity": 4,
-      "AutoClaim": true
+      "Type": "Random",
+      "AutoClaim": true,
+      "Rewards": [
+        {
+          "Weight": 50,
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "Food_Pie_Pumpkin",
+            "Quantity": 2
+          }
+        },
+        {
+          "Weight": 50,
+          "Reward": {
+            "Type": "Item",
+            "ItemId": "Ingredient_Life_Essence",
+            "Quantity": 50
+          }
+        }
+      ]
     }
   ],
   "AutoTrack": true

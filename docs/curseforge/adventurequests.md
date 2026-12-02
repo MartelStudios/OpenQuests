@@ -57,7 +57,7 @@ Over 200 quests in English, French and Italian, across ten chapters, dozens of v
 
 ### 🏡 Kweebec villages
 
-🧑‍🌾 **A farmer in every village.** Each Kweebec village has its own farmer, with a name of his own. Bring him what he needs for a new hoe and a bucket, pick his ripe harvest, sow his next crops, make him hay, a scarecrow and a watering can, and when boars and foxes strike, save what feeds the village. He thanks you for each job, and once he trusts you he keeps asking for a hand, offering a harvest only when the crops are ripe around him. Each farmer remembers what you did for him, not for the farmer of the next village.
+🧑‍🌾 **A farmer in every village.** Each Kweebec village has its own farmer, with a name of his own. Bring him what he needs for a new hoe and a bucket, pick his ripe harvest, sow his next crops, make him hay, a scarecrow, a watering can and a copper hoe, and when boars and foxes strike, save what feeds the village. He thanks you for each job, and once he trusts you he keeps asking for a hand, offering a harvest only when the crops are ripe around him. Each farmer remembers what you did for him, not for the farmer of the next village.
 
 🌱 **About one villager in two has a story.** Saplings, sproutlings, Razorleaf guards and the merchant each live one small incident, ask for your help once, then go back to village life. Each gets a name of its own.
 

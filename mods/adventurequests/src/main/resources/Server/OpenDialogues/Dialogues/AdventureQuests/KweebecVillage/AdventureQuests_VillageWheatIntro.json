@@ -23,7 +23,10 @@
           "Command": "give {player} Plant_Seeds_Wheat --quantity=4"
         },
         {
-          "Type": "Close"
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Accepted"
+          }
         }
       ]
     },
