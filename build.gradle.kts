@@ -1,4 +1,5 @@
 plugins {
+    base
     idea
     id("com.azuredoom.hytale-workspace") version "1.+"
 }
@@ -66,7 +67,7 @@ tasks.matching { it.name == "runAllMods" }.configureEach {
 }
 // The server needs the game's Assets.zip, which CI does not have: run this locally after a codec change and
 // commit the result. Only our schemas are kept, with the shared definitions they reference.
-val assetSchemaDir = layout.projectDirectory.dir("agents/openquests-author/schemas")
+val assetSchemaDir = layout.projectDirectory.dir("agents/openquests-author/skills/openquests-author/schemas")
 val generateAssetSchemas by tasks.registering(JavaExec::class) {
     group = "hytale"
     description = "Writes the JSON schemas of the OpenQuests and OpenDialogues assets."
@@ -81,7 +82,12 @@ val generateAssetSchemas by tasks.registering(JavaExec::class) {
     argumentProviders.add(CommandLineArgumentProvider {
         listOf("--assets=" + run.fallbackAssetsZip.get().asFile.absolutePath, "--bare", "--disable-sentry", "--generate-asset-schema", raw.absolutePath)
     })
-    doFirst { raw.deleteRecursively() }
+    // The author skill documents the bridge quest types too: a run without them would drop them silently.
+    val withBridges = withMmoSkillTree && withLivingWorldQuests
+    doFirst {
+        if (!withBridges) throw GradleException("Run with -PwithMmoSkillTree -PwithLivingWorldQuests to keep the bridge types.")
+        raw.deleteRecursively()
+    }
     doLast {
         val slurper = groovy.json.JsonSlurper()
         val source = raw.resolve("Schema")
@@ -115,3 +121,52 @@ val generateAssetSchemas by tasks.registering(JavaExec::class) {
         target.resolve("common.json").writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mapOf("definitions" to kept))) + "\n")
     }
 }
+
+// The author plugin is installed as a sparse clone of agents/openquests-author, so it carries its own copy of the READMEs.
+val authorDocsDir = layout.projectDirectory.dir("agents/openquests-author/skills/openquests-author/docs")
+val authorDocs = mapOf(
+    layout.projectDirectory.file("README.md").asFile to authorDocsDir.file("openquests.md").asFile,
+    layout.projectDirectory.file("dialogues/README.md").asFile to authorDocsDir.file("opendialogues.md").asFile,
+)
+
+val syncAuthorDocs by tasks.registering(Copy::class) {
+    group = "documentation"
+    into(authorDocsDir)
+    authorDocs.forEach { (source, copy) ->
+        from(source) { rename { copy.name } }
+    }
+}
+
+val checkAuthorDocs by tasks.registering {
+    group = "verification"
+    mustRunAfter(syncAuthorDocs)
+    val docs = authorDocs
+    inputs.files(docs.keys, docs.values)
+    val marker = layout.buildDirectory.file("checks/author-docs.txt")
+    outputs.file(marker)
+    doLast {
+        docs.forEach { (source, copy) ->
+            if (!copy.isFile || !source.readBytes().contentEquals(copy.readBytes())) {
+                throw GradleException("${copy.name} is missing or out of date. Run ./gradlew syncAuthorDocs.")
+            }
+        }
+        marker.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText("Verified\n")
+        }
+    }
+}
+
+tasks.check { dependsOn(checkAuthorDocs) }
+
+// The skill folder alone, for agents that install a skill from a zip (claude.ai) rather than from the marketplace.
+val authorPlugin = layout.projectDirectory.dir("agents/openquests-author")
+val zipAuthorSkill by tasks.registering(Zip::class) {
+    group = "distribution"
+    val version = (groovy.json.JsonSlurper().parse(authorPlugin.file(".claude-plugin/plugin.json").asFile) as Map<*, *>)["version"]
+    archiveFileName = "openquests-author-$version.zip"
+    destinationDirectory = layout.buildDirectory.dir("distributions")
+    from(authorPlugin.dir("skills")) { exclude("**/node_modules/**") }
+}
+
+tasks.assemble { dependsOn(zipAuthorSkill) }

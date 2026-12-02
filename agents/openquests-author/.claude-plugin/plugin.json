@@ -1,0 +1,11 @@
+{
+  "name": "openquests-author",
+  "version": "0.1.0",
+  "description": "Write OpenQuests quests, assignments and translations for a Hytale asset pack from a plain description, then validate them.",
+  "author": {
+    "name": "MartelStudios",
+    "url": "https://github.com/MartelStudios"
+  },
+  "homepage": "https://github.com/MartelStudios/OpenQuests",
+  "license": "MIT"
+}
