@@ -10,11 +10,11 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.item.config.CraftingRecipe;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.asset.type.item.config.ResourceType;
+import com.hypixel.hytale.server.core.inventory.MaterialQuantity;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Collection;
 
 /**
  * What a quest counts: one item, every item under a tag, every item of a bench category (any rune),
@@ -30,7 +30,7 @@ public class QuestItemFilter {
                                                                           .documentation("Matches items carrying this asset tag.")
                                                                           .add()
                                                                           .append(new KeyedCodec<>("Category", Codec.STRING), (filter, category) -> filter.category = category, filter -> filter.category)
-                                                                          .documentation("Matches items whose own recipes appear in this crafting category.")
+                                                                          .documentation("Matches items made by any recipe, in the item or a separate recipe asset, at a bench listing this crafting category.")
                                                                           .add()
                                                                           .append(new KeyedCodec<>("ItemId", Codec.STRING), (filter, id) -> filter.itemId = id, filter -> filter.itemId)
                                                                           .addValidator(Item.VALIDATOR_CACHE.getValidator())
@@ -78,10 +78,9 @@ public class QuestItemFilter {
         if (id.equals(itemId)) return true;
         if (blockTagIndex != NO_TAG && Item.getAssetMap().getKeysForTag(blockTagIndex).contains(id)) return true;
 
-        Item item = Item.getAssetMap().getAsset(id);
-        if (category != null && isInCategory(item)) return true;
+        if (category != null && isInCategory(id, CraftingRecipe.getAssetMap().getAssetMap().values())) return true;
 
-        return resourceTypeId != null && isOfResourceType(item);
+        return resourceTypeId != null && isOfResourceType(Item.getAssetMap().getAsset(id));
     }
 
     /**
@@ -115,18 +114,29 @@ public class QuestItemFilter {
     }
 
     /**
-     * @param item the item asset, {@code null} for an id with none.
-     * @return whether a bench lists the item under the category, read off the recipe the item
-     * declares: an item's own {@code Categories} only place it in the creative library.
+     * Reads the recipe store, which also holds the recipes items declare: an item's own
+     * {@code Categories} only place it in the creative library.
+     *
+     * @param id      the item made.
+     * @param recipes every recipe loaded.
+     * @return whether a bench lists a recipe making the item under the category.
      */
-    private boolean isInCategory(@Nullable Item item) {
-        if (item == null) return false;
-
-        List<CraftingRecipe> recipes = new ArrayList<>();
-        item.collectRecipesToGenerate(recipes);
-
+    boolean isInCategory(String id, Collection<CraftingRecipe> recipes) {
         for (CraftingRecipe recipe : recipes) {
-            if (benchesList(recipe.getBenchRequirement())) return true;
+            if (produces(recipe, id) && benchesList(recipe.getBenchRequirement())) return true;
+        }
+        return false;
+    }
+
+    private static boolean produces(CraftingRecipe recipe, String id) {
+        MaterialQuantity primary = recipe.getPrimaryOutput();
+        if (primary != null && id.equals(primary.getItemId())) return true;
+
+        MaterialQuantity[] outputs = recipe.getOutputs();
+        if (outputs == null) return false;
+
+        for (MaterialQuantity output : outputs) {
+            if (id.equals(output.getItemId())) return true;
         }
         return false;
     }
