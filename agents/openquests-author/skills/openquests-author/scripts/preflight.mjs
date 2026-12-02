@@ -12,6 +12,7 @@ const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =
   return entry.isDirectory() ? walk(file) : [file];
 });
 const errors = [];
+const warnings = [];
 const expected = new Set();
 const ids = new Set();
 const strings = new Set();
@@ -83,11 +84,13 @@ for (const file of walk(server)) {
         definitions[option.$ref?.split('/').at(-1)]?.properties?.Type?.const).filter(Boolean);
       const validateType = branch && ajv.getSchema(branch.$ref);
       const diagnostics = validateType && !validateType(asset) ? validateType.errors : validate.errors;
-      errors.push(relative + ': ' + (!branch && typeof asset?.Type === 'string' && types.length
-        ? 'unknown Type "' + asset.Type + '", expected one of ' + types.join(', ')
-        : ajv.errorsText(diagnostics.map(error => error.keyword === 'additionalProperties'
+      // A Type another mod registers is not in the bundled schemas: only the server boot can check it.
+      if (!branch && typeof asset?.Type === 'string' && types.length) {
+        warnings.push(relative + ': Type "' + asset.Type + '" is not in the bundled schemas, only the server boot checks it.' +
+          ' Bundled types: ' + types.join(', '));
+      } else errors.push(relative + ': ' + ajv.errorsText(diagnostics.map(error => error.keyword === 'additionalProperties'
           ? { ...error, message: 'has unknown field "' + error.params.additionalProperty + '"' }
-          : error))));
+          : error)));
     }
     const row = [store, id].join('\t');
     if (expected.has(row)) errors.push(relative + ': duplicate ID in ' + store);
@@ -135,6 +138,7 @@ for (const [locale, keys] of languages) {
     if (!keys.has(key)) errors.push(locale + ': missing lang key ' + key);
   }
 }
+for (const warning of warnings) console.warn('WARNING: ' + warning);
 for (const key of defined) if (!used.has(key)) errors.push('Unused lang key: ' + key);
 if (!expected.size) errors.push('No assets found in the supported folders');
 if (errors.length) {

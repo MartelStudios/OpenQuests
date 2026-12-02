@@ -13,7 +13,8 @@ references and checks duplicate, missing and unused local lang keys, filename pr
 parity. Use one logical key list and translate its values into each locale. The checker uses pack
 IDs and known .lang prefixes to identify local references. Verify external references against
 the dependency assets or a server. Preflight covers the JSON schema, while game validators can
-apply additional rules and cross-store checks.
+apply additional rules and cross-store checks. A quest `Type` that another mod registers is not in
+the bundled schemas: preflight warns and skips it, and only the server boot checks that asset.
 
 These schemas were regenerated with Hytale 0.7.7, OpenQuests 5.7.0, OpenDialogues 3.0.1 and
 OpenQuestsDialogues 2.0.0. Match your target plugin versions to the fields you use.
