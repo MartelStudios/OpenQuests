@@ -28,6 +28,13 @@ jobs:
       - name: Build
         run: ./gradlew build
 
+      # A codec change that breaks the author skill's example pack fails here, not at a modder's
+      - name: Check the author skill example pack
+        working-directory: agents/openquests-author/skills/openquests-author
+        run: |
+          npm ci --prefix scripts --ignore-scripts
+          bash scripts/validate-pack.sh --preflight references/examples/ExampleQuests
+
       # The plugins, so a pull request can be tried without building it locally
       - name: Upload plugins
         uses: actions/upload-artifact@v4
