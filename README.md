@@ -515,8 +515,9 @@ comes back as soon as its asset does.
 
 The types counting items or blocks name them the same way, with one of four keys: `ItemId` for a
 single item, `BlockTag` for every item under a tag, `ResourceTypeId` for a family the game already
-defines, such as `Flowers` or `Meats`, or `Category` for every item whose own recipe a bench lists
-under that category, such as `GoblinLab_Runes` for any rune. A block is matched through the item it
+defines, such as `Flowers` or `Meats`, or `Category` for every item made by a recipe a bench lists
+under that category, such as `GoblinLab_Runes` for any rune. The recipe can sit in the item or in a
+separate recipe asset under `Server/Item/Recipes/`. A block is matched through the item it
 comes from.
 
 ```json
