@@ -30,6 +30,10 @@ on:
         description: 'Version of the Living World Quests pack to publish, or empty to leave it out'
         required: false
         default: ''
+      author_version:
+        description: 'Version of the openquests-author agent plugin to publish on GitHub, or empty to leave it out'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -53,6 +57,7 @@ jobs:
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
           PACK_VERSION: ${{ inputs.mmoskilltree_version }}
           LIVINGWORLDQUESTS_VERSION: ${{ inputs.livingworldquests_version }}
+          AUTHOR_VERSION: ${{ inputs.author_version }}
         run: |
           FILES=""
           TAGS=()
@@ -79,6 +84,10 @@ jobs:
           if [[ -n "$LIVINGWORLDQUESTS_VERSION" ]]; then
             TAGS+=("livingworldquests-v$LIVINGWORLDQUESTS_VERSION")
             FILES+=$'mods/livingworldevents/build/libs/*.jar\n'
+          fi
+          if [[ -n "$AUTHOR_VERSION" ]]; then
+            TAGS+=("openquests-author-v$AUTHOR_VERSION")
+            FILES+=$'build/distributions/openquests-author-*.zip\n'
           fi
           if [[ ${#TAGS[@]} -eq 0 ]]; then
             echo "::error::Give at least one version to release."
@@ -119,6 +128,7 @@ jobs:
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
           PACK_VERSION: ${{ inputs.mmoskilltree_version }}
           LIVINGWORLDQUESTS_VERSION: ${{ inputs.livingworldquests_version }}
+          AUTHOR_VERSION: ${{ inputs.author_version }}
         run: |
           if [[ -n "$VERSION" ]]; then
             sed -i "s/^version = .*/version = $VERSION/" gradle.properties
@@ -137,6 +147,13 @@ jobs:
           fi
           if [[ -n "$LIVINGWORLDQUESTS_VERSION" ]]; then
             sed -i "s/^livingworldevents_version = .*/livingworldevents_version = $LIVINGWORLDQUESTS_VERSION/" mods/livingworldevents/gradle.properties
+          fi
+          # The marketplace is read from main and installs the plugin as it stands at this tag
+          if [[ -n "$AUTHOR_VERSION" ]]; then
+            PLUGIN=agents/openquests-author/.claude-plugin/plugin.json
+            jq --arg v "$AUTHOR_VERSION" '.version = $v' "$PLUGIN" > plugin.tmp && mv plugin.tmp "$PLUGIN"
+            jq --arg r "openquests-author-v$AUTHOR_VERSION" '.plugins[0].source.ref = $r' .claude-plugin/marketplace.json > marketplace.tmp
+            mv marketplace.tmp .claude-plugin/marketplace.json
           fi
 
       # Regenerates every manifest.json from the property, so the tag carries a coherent tree

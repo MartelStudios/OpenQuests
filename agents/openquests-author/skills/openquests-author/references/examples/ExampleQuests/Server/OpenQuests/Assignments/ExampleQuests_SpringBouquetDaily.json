@@ -1,0 +1,6 @@
+{
+  "$Comment": "Offers the bouquet at each connection, again once the last one ended and its cooldown passed.",
+  "Trigger": { "Type": "PlayerConnect" },
+  "Repeat": { "Type": "AfterEnd" },
+  "QuestAssetIds": ["ExampleQuests_SpringBouquet"]
+}

@@ -24,6 +24,28 @@ grey lines are short descriptions, shown whenever a quest has one.
 Depending on `OpenQuestsCore` alone is enough to build your own quest types;
 `OpenQuests` is both a set of ready-made types and the reference for how to add one.
 
+## Writing quests with an AI agent
+
+The `openquests-author` skill turns a quest described in plain words ("a daily quest to collect
+15 flowers", "a blacksmith who asks for 10 iron bars") into the assets of an asset pack: quests,
+assignments, characters, dialogues, routers and lang files. It then checks the pack loads, and
+when something fails it drafts a GitHub issue holding what a maintainer needs.
+
+In Claude Code:
+
+```
+/plugin marketplace add https://raw.githubusercontent.com/MartelStudios/OpenQuests/main/.claude-plugin/marketplace.json
+/plugin install openquests-author@openquests
+```
+
+On claude.ai or another agent that reads skills from a folder, download
+`openquests-author-<version>.zip` from the latest `openquests-author-v*`
+[release](https://github.com/MartelStudios/OpenQuests/releases) and add it as a skill.
+
+Validation needs [Node.js](https://nodejs.org) 18 or later. The optional server check also needs
+Hytale installed, JDK 25, Git Bash on Windows, and the `mods/` folder of a server running the mods
+the pack depends on.
+
 ## Concepts
 
 | Piece | Role |
@@ -1085,11 +1107,10 @@ A quest, in `OpenQuests/Quests/CollectStick.json`:
   "TitleKey": "quest.collect-stick.title",
   "DescriptionKey": "quest.collect-stick.description",
   "ShortDescriptionKey": "quest.collect-stick.short",
-  "AutoClaim": true,
   "ItemToGather": { "ItemId": "Ingredient_Stick" },
   "TargetQuantity": 20,
   "SuccessfulRewards": [
-    { "Type": "Item", "ItemId": "Plant_Fruit_Berries_Red", "Quantity": 5 }
+    { "Type": "Item", "ItemId": "Plant_Fruit_Berries_Red", "Quantity": 5, "AutoClaim": true }
   ]
 }
 ```
@@ -1102,13 +1123,12 @@ completes:
   "Type": "Composite",
   "TitleKey": "quest.start-hatchet.title",
   "DescriptionKey": "quest.start-hatchet.description",
-  "AutoClaim": true,
   "QuestAssetIds": [
     "CollectStick",
     { "Type": "Gather", "TitleKey": "…", "DescriptionKey": "…", "ItemToGather": { "ItemId": "Ingredient_Fibre" }, "TargetQuantity": 5 }
   ],
   "SuccessfulRewards": [
-    { "Type": "GrantQuest", "QuestAssetIds": ["PickBerries"] }
+    { "Type": "GrantQuest", "QuestAssetIds": ["PickBerries"], "AutoClaim": true }
   ]
 }
 ```

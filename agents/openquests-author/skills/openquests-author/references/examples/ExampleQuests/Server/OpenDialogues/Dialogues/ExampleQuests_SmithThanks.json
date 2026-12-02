@@ -1,0 +1,10 @@
+{
+  "Character": "ExampleQuests_Smith",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "examplequests.dialogue.smith-thanks.page1" }
+  ],
+  "Responses": [
+    { "Text": "examplequests.dialogue.smith.bye", "Actions": [ { "Type": "Close" } ] }
+  ]
+}

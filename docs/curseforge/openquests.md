@@ -209,6 +209,10 @@ Underneath, a quest is a JSON asset, steps included:
 An assignment, beside it, says who gets it and when: on connection, on entering a world, or on a schedule, once or again
 and again.
 
+Rather describe it in plain words? The **openquests-author** skill writes the quest, its assignment, its NPC and its
+translations for Claude and other AI agents, then checks your pack loads.
+[Install it from GitHub](https://github.com/MartelStudios/OpenQuests#writing-quests-with-an-ai-agent).
+
 ### Commands
 
 | Command                                               | Effect                                                                       | Granted to                      |

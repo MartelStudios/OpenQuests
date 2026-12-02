@@ -1,0 +1,16 @@
+{
+  "$Comment": "Daily per player: pick any 15 flowers by hand, 3 gold ingots. Handed out by ExampleQuests_SpringBouquetDaily.",
+  "Type": "InteractivelyPickup",
+  "TitleKey": "examplequests.quest.spring-bouquet.title",
+  "ShortDescriptionKey": "examplequests.quest.spring-bouquet.short",
+  "DescriptionKey": "examplequests.quest.spring-bouquet.description",
+  "AutoTrack": true,
+  "ItemToPickup": { "ResourceTypeId": "Flowers" },
+  "TargetQuantity": 15,
+  "Constraints": [
+    { "Type": "Cooldown", "Seconds": 86400 }
+  ],
+  "SuccessfulRewards": [
+    { "Type": "Item", "ItemId": "Ingredient_Bar_Gold", "Quantity": 3, "AutoClaim": true }
+  ]
+}

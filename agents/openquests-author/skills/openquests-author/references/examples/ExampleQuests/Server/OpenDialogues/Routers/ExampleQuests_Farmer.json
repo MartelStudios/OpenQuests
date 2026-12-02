@@ -1,0 +1,142 @@
+{
+  "$Comment": "Resolve running commissions, tier completion, and item-aware offers in order.",
+  "Selector": {
+    "Type": "Sequence",
+    "Routes": [
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetIds": [
+            "ExampleQuests_FarmerHoe",
+            "ExampleQuests_FarmerBucket",
+            "ExampleQuests_FarmerSeeds"
+          ],
+          "States": [
+            "InProgress"
+          ],
+          "GivenBy": "Npc"
+        },
+        "Then": {
+          "Dialogue": "ExampleQuests_FarmerWaiting"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "ExampleQuests_FarmerSeeds",
+          "States": [
+            "Successful"
+          ],
+          "GivenBy": "Npc"
+        },
+        "Then": {
+          "Dialogue": "ExampleQuests_FarmerDone"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetIds": [
+                "ExampleQuests_FarmerHoe",
+                "ExampleQuests_FarmerBucket"
+              ],
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 2
+            },
+            {
+              "Type": "Opened",
+              "Dialogue": "ExampleQuests_FarmerToolsThanks",
+              "With": "Npc",
+              "Min": 0,
+              "Max": 0
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "ExampleQuests_FarmerToolsThanks"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "ExampleQuests_FarmerHoe",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 0,
+              "Max": 0
+            },
+            {
+              "Type": "Composite",
+              "Operator": "And",
+              "Conditions": [
+                {
+                  "Type": "Inventory",
+                  "Item": {
+                    "ResourceTypeId": "Wood_Trunk"
+                  },
+                  "Min": 4
+                },
+                {
+                  "Type": "Inventory",
+                  "Item": {
+                    "ResourceTypeId": "Rock"
+                  },
+                  "Min": 3
+                }
+              ]
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "ExampleQuests_FarmerHoeReady"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "ExampleQuests_FarmerHoe",
+          "States": [
+            "Successful"
+          ],
+          "GivenBy": "Npc",
+          "Min": 0,
+          "Max": 0
+        },
+        "Then": {
+          "Dialogue": "ExampleQuests_FarmerHoeOffer"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "ExampleQuests_FarmerBucket",
+          "States": [
+            "Successful"
+          ],
+          "GivenBy": "Npc",
+          "Min": 0,
+          "Max": 0
+        },
+        "Then": {
+          "Dialogue": "ExampleQuests_FarmerBucketOffer"
+        }
+      },
+      {
+        "Then": {
+          "Dialogue": "ExampleQuests_FarmerSeedsOffer"
+        }
+      }
+    ]
+  }
+}

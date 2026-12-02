@@ -1,0 +1,32 @@
+{
+  "$Comment": "Farmer conversation for bucket-handoff.",
+  "Character": "ExampleQuests_Farmer",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "examplequests.dialogue.farmer.bucket-handoff.page1"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "examplequests.dialogue.farmer.give",
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "ExampleQuests_FarmerBucket"
+        },
+        {
+          "Type": "Close"
+        }
+      ]
+    },
+    {
+      "Text": "examplequests.dialogue.farmer.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

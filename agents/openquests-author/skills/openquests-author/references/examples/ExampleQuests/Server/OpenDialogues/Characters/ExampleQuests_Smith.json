@@ -1,0 +1,9 @@
+{
+  "$Comment": "The village smith: one per world, talks through the router ExampleQuests_Smith.",
+  "Name": "examplequests.character.smith.name",
+  "Epithet": "examplequests.character.smith.epithet",
+  "Uniqueness": "Alive",
+  "Traits": [
+    { "Type": "Dialogue", "Dialogue": { "Router": "ExampleQuests_Smith" } }
+  ]
+}

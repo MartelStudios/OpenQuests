@@ -40,7 +40,7 @@ public class OpenDialoguesAnsweredCondition extends DialogueCondition {
                                                                             .documentation("Maximum number of selections allowed, with no upper limit by default.")
                                                                             .add()
                                                                             .append(new KeyedCodec<>("With", new EnumCodec<>(SourceScope.class)), (condition, with) -> condition.with = with, condition -> condition.with)
-                                                                            .documentation("Whose dialogues count: any NPC, the source's character, or the source NPC alone.")
+                                                                            .documentation("Whose dialogues count: Any (default), the source's Character, or the source Npc alone.")
                                                                             .add()
                                                                             .documentation("Tests how often the player chose a particular answer.")
                                                                             .build();

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "openquests",
+  "description": "Agent tools for the OpenQuests and OpenDialogues Hytale mods.",
+  "owner": {
+    "name": "MartelStudios",
+    "url": "https://github.com/MartelStudios"
+  },
+  "plugins": [
+    {
+      "name": "openquests-author",
+      "description": "Write OpenQuests quests, assignments and translations for a Hytale asset pack from a plain description, then validate them.",
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/MartelStudios/OpenQuests.git",
+        "path": "agents/openquests-author",
+        "ref": "main"
+      },
+      "homepage": "https://github.com/MartelStudios/OpenQuests"
+    }
+  ]
+}

@@ -16839,6 +16839,21 @@
                         "Result"
                     ]
                 },
+                "Boss": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "Boss ID for BossMade or BossDead, with ALL accepting any named boss and omission meaning the first boss.",
+                    "markdownDescription": "Boss ID for BossMade or BossDead, with ALL accepting any named boss and omission meaning the first boss.",
+                    "hytale": {
+                        "type": "string",
+                        "uiEditorComponent": {
+                            "component": "Text",
+                            "dataSet": "livingworldquests:bosses"
+                        }
+                    }
+                },
                 "MinValue": {
                     "type": "integer",
                     "description": "Inclusive minimum value for a numeric milestone, unset by default.",
@@ -26159,8 +26174,8 @@
                         "null"
                     ],
                     "title": "SourceScope",
-                    "description": "Whose dialogues count: any NPC, the source's character, or the source NPC alone.",
-                    "markdownDescription": "Whose dialogues count: any NPC, the source's character, or the source NPC alone.",
+                    "description": "Whose dialogues count: Any (default), the source's Character, or the source Npc alone.",
+                    "markdownDescription": "Whose dialogues count: Any (default), the source's Character, or the source Npc alone.",
                     "enumDescriptions": [
                         "",
                         "",
@@ -28560,8 +28575,8 @@
         "OpenDialoguesNearBlockCondition": {
             "type": "object",
             "title": "OpenDialoguesNearBlockCondition",
-            "description": "Tests for matching blocks near the player in loaded chunks.",
-            "markdownDescription": "Tests for matching blocks near the player in loaded chunks.",
+            "description": "Tests for matching blocks near the NPC talking, in loaded chunks.",
+            "markdownDescription": "Tests for matching blocks near the NPC talking, in loaded chunks.",
             "hytale": {
                 "type": "object",
                 "mergesProperties": true
@@ -28690,8 +28705,8 @@
                 },
                 "Radius": {
                     "type": "number",
-                    "description": "Search distance from the player in blocks, up to 128.",
-                    "markdownDescription": "Search distance from the player in blocks, up to 128.",
+                    "description": "Search distance from the NPC talking in blocks, up to 128.",
+                    "markdownDescription": "Search distance from the NPC talking in blocks, up to 128.",
                     "hytale": {
                         "type": "number"
                     },
@@ -28856,8 +28871,8 @@
         "OpenDialoguesNearNpcCondition": {
             "type": "object",
             "title": "OpenDialoguesNearNpcCondition",
-            "description": "Tests for living NPCs near the player, including the conversation source if it matches.",
-            "markdownDescription": "Tests for living NPCs near the player, including the conversation source if it matches.",
+            "description": "Tests for living NPCs near the NPC talking, including that NPC if it matches.",
+            "markdownDescription": "Tests for living NPCs near the NPC talking, including that NPC if it matches.",
             "hytale": {
                 "type": "object",
                 "mergesProperties": true
@@ -28986,8 +29001,8 @@
                 },
                 "Radius": {
                     "type": "number",
-                    "description": "Search distance from the player in blocks, up to 128.",
-                    "markdownDescription": "Search distance from the player in blocks, up to 128.",
+                    "description": "Search distance from the NPC talking in blocks, up to 128.",
+                    "markdownDescription": "Search distance from the NPC talking in blocks, up to 128.",
                     "hytale": {
                         "type": "number"
                     },
@@ -29539,8 +29554,8 @@
                         "null"
                     ],
                     "title": "SourceScope",
-                    "description": "Whose dialogues count: any NPC, the source's character, or the source NPC alone.",
-                    "markdownDescription": "Whose dialogues count: any NPC, the source's character, or the source NPC alone.",
+                    "description": "Whose dialogues count: Any (default), the source's Character, or the source Npc alone.",
+                    "markdownDescription": "Whose dialogues count: Any (default), the source's Character, or the source Npc alone.",
                     "enumDescriptions": [
                         "",
                         "",
@@ -29853,8 +29868,8 @@
         "OpenDialoguesRequiresQuestCondition": {
             "type": "object",
             "title": "OpenDialoguesRequiresQuestCondition",
-            "description": "Checks whether the player has the required number of quests from an asset in the specified states.",
-            "markdownDescription": "Checks whether the player has the required number of quests from an asset in the specified states.",
+            "description": "Checks whether the player has the required number of quests from one or more assets in the specified states.",
+            "markdownDescription": "Checks whether the player has the required number of quests from one or more assets in the specified states.",
             "hytale": {
                 "type": "object",
                 "mergesProperties": true

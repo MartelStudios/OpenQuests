@@ -1,0 +1,33 @@
+{
+  "$Comment": "Assign a farmer to an eligible overworld NPC away from other farmers.",
+  "Priority": 10,
+  "Filters": [
+    {
+      "Type": "Group",
+      "Groups": [
+        "ExampleQuests_FarmerCarriers"
+      ]
+    },
+    {
+      "Type": "World",
+      "Worlds": [
+        "instance-.*"
+      ],
+      "Not": true
+    },
+    {
+      "Type": "NearCharacter",
+      "Characters": [
+        "ExampleQuests_Farmer"
+      ],
+      "Radius": 64,
+      "Not": true
+    }
+  ],
+  "Characters": [
+    {
+      "Character": "ExampleQuests_Farmer",
+      "Weight": 1
+    }
+  ]
+}

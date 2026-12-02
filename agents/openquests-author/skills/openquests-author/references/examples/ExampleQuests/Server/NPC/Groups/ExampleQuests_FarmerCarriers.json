@@ -1,0 +1,6 @@
+{
+  "$Comment": "The vanilla role eligible for the farmer character.",
+  "IncludeRoles": [
+    "Kweebec_Sproutling"
+  ]
+}

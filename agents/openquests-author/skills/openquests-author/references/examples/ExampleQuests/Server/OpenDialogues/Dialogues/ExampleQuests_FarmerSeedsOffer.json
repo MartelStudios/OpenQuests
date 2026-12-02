@@ -1,0 +1,32 @@
+{
+  "$Comment": "Farmer conversation for seeds-offer.",
+  "Character": "ExampleQuests_Farmer",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "examplequests.dialogue.farmer.seeds-offer.page1"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "examplequests.dialogue.farmer.accept",
+      "Actions": [
+        {
+          "Type": "AssignQuest",
+          "Quest": "ExampleQuests_FarmerSeeds"
+        },
+        {
+          "Type": "Close"
+        }
+      ]
+    },
+    {
+      "Text": "examplequests.dialogue.farmer.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}
