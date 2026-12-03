@@ -134,3 +134,14 @@ feedback.abandoned = Quest abandoned
 
 team_type.party = Party
 
+commands.hud.desc = Shows, hides or moves your quest tracker
+commands.hud.default.desc = Changes the quest tracker of everyone who chose nothing
+commands.hud.show.desc = Shows the quest tracker
+commands.hud.hide.desc = Hides the quest tracker
+commands.hud.move.desc = Moves the quest tracker, keeping whatever is not given
+commands.hud.move.side.desc = The edge of the screen it hangs from: Left or Right
+commands.hud.move.offset.desc = How far from that edge, in UI pixels
+commands.hud.move.top.desc = How far from the top of the screen, in UI pixels
+commands.hud.reset.desc = Puts the quest tracker back to the defaults
+commands.hud.reset.defaults.desc = Puts the built-in defaults back
+commands.journal.desc = Opens your quest journal

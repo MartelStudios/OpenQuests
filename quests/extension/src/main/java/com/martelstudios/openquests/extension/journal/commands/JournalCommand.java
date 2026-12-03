@@ -23,7 +23,7 @@ import javax.annotation.Nonnull;
 public class JournalCommand extends AbstractPlayerCommand {
 
     public JournalCommand() {
-        super("ojournal", "Opens your quest journal");
+        super("ojournal", "openquests.commands.journal.desc");
         this.addAliases("journal", "quests");
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADVENTURER);
     }

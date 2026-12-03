@@ -11,7 +11,7 @@ import javax.annotation.Nonnull;
 
 public class CreateQuestCommand extends AbstractCommandCollection {
     public CreateQuestCommand(@Nonnull OpenQuestsServices services) {
-        super("create", "Creates a new quest progression");
+        super("create", "openquests.commands.quest.create.desc");
 
         // Named here rather than left to /quest, which is adventurer: creating a progression is the
         // administration this tree is mostly made of. Also covers the three scopes below, since a

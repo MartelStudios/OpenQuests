@@ -16,14 +16,14 @@ import static com.martelstudios.openquests.core.commands.OpenQuestArgTypes.QUEST
 public class CreatePlayerQuestCommand extends CommandBase {
 
     @Nonnull
-    private final RequiredArg<OpenQuestAsset> assetArg = withRequiredArg("assetId", "server.commands.openquests.quest.create.assetId.desc", QUEST_ASSET);
+    private final RequiredArg<OpenQuestAsset> assetArg = withRequiredArg("assetId", "openquests.commands.quest.create.assetId.desc", QUEST_ASSET);
 
     private final RequiredArg<ProfileServiceClient.PublicGameProfile> playerArg = withRequiredArg("player", "server.commands.argtype.player.desc", GAME_PROFILE_LOOKUP);
 
     private final QuestProgressionService progression;
 
     public CreatePlayerQuestCommand(@Nonnull QuestProgressionService progression) {
-        super("player", "Creates a new quest progression and adds it to the given player's store");
+        super("player", "openquests.commands.quest.create.player.desc");
         this.progression = progression;
     }
 

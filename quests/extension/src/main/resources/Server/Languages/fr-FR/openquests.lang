@@ -134,3 +134,14 @@ feedback.abandoned = Quête abandonnée
 
 team_type.party = Groupe
 
+commands.hud.desc = Affiche, masque ou déplace votre suivi des quêtes
+commands.hud.default.desc = Change le suivi des quêtes de tous ceux qui n'ont rien choisi
+commands.hud.show.desc = Affiche le suivi des quêtes
+commands.hud.hide.desc = Masque le suivi des quêtes
+commands.hud.move.desc = Déplace le suivi des quêtes, sans changer ce qui n'est pas donné
+commands.hud.move.side.desc = Le bord de l'écran où il s'accroche : Left ou Right
+commands.hud.move.offset.desc = Distance à ce bord, en pixels d'interface
+commands.hud.move.top.desc = Distance au haut de l'écran, en pixels d'interface
+commands.hud.reset.desc = Remet le suivi des quêtes par défaut
+commands.hud.reset.defaults.desc = Remet les valeurs par défaut d'origine
+commands.journal.desc = Ouvre votre journal de quêtes

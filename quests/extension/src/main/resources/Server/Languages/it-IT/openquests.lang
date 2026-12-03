@@ -133,3 +133,14 @@ feedback.failed = Missione fallita
 feedback.abandoned = Missione abbandonata
 
 team_type.party = Gruppo
+commands.hud.desc = Mostra, nasconde o sposta il tuo tracciatore missioni
+commands.hud.default.desc = Cambia il tracciatore missioni di chi non ha scelto nulla
+commands.hud.show.desc = Mostra il tracciatore missioni
+commands.hud.hide.desc = Nasconde il tracciatore missioni
+commands.hud.move.desc = Sposta il tracciatore missioni, mantenendo ciò che non viene indicato
+commands.hud.move.side.desc = Il bordo dello schermo a cui è agganciato: Left o Right
+commands.hud.move.offset.desc = Distanza da quel bordo, in pixel dell'interfaccia
+commands.hud.move.top.desc = Distanza dal margine superiore dello schermo, in pixel dell'interfaccia
+commands.hud.reset.desc = Riporta il tracciatore missioni ai valori predefiniti
+commands.hud.reset.defaults.desc = Ripristina i valori predefiniti originali
+commands.journal.desc = Apre il tuo diario delle missioni

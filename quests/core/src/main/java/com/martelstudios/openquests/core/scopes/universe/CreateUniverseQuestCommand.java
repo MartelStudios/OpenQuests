@@ -14,13 +14,13 @@ import static com.martelstudios.openquests.core.commands.OpenQuestArgTypes.QUEST
 public class CreateUniverseQuestCommand extends CommandBase {
 
     @Nonnull
-    private final RequiredArg<OpenQuestAsset> assetArg = withRequiredArg("assetId", "server.commands.openquests.quest.create.assetId.desc", QUEST_ASSET);
+    private final RequiredArg<OpenQuestAsset> assetArg = withRequiredArg("assetId", "openquests.commands.quest.create.assetId.desc", QUEST_ASSET);
 
     private final QuestProgressionService progression;
     private final UniverseQuestService universe;
 
     public CreateUniverseQuestCommand(@Nonnull QuestProgressionService progression, @Nonnull UniverseQuestService universe) {
-        super("universe", "Creates a new quest progression and adds it to the universe's store");
+        super("universe", "openquests.commands.quest.create.universe.desc");
         this.progression = progression;
         this.universe = universe;
     }
