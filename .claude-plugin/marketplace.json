@@ -15,7 +15,7 @@
         "source": "git-subdir",
         "url": "https://github.com/MartelStudios/OpenQuests.git",
         "path": "agents/openquests-author",
-        "ref": "main"
+        "ref": "openquests-author-v0.1.0"
       },
       "homepage": "https://github.com/MartelStudios/OpenQuests"
     }
