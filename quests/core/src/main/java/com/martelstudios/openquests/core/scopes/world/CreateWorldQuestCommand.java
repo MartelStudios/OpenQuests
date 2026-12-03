@@ -16,15 +16,15 @@ import static com.martelstudios.openquests.core.commands.OpenQuestArgTypes.QUEST
 public class CreateWorldQuestCommand extends CommandBase {
 
     @Nonnull
-    private final RequiredArg<OpenQuestAsset> assetArg = withRequiredArg("assetId", "server.commands.openquests.quest.create.assetId.desc", QUEST_ASSET);
+    private final RequiredArg<OpenQuestAsset> assetArg = withRequiredArg("assetId", "openquests.commands.quest.create.assetId.desc", QUEST_ASSET);
 
-    private final RequiredArg<World> worldArg = withRequiredArg("world", "server.commands.openquests.quest.create.world.desc", WORLD);
+    private final RequiredArg<World> worldArg = withRequiredArg("world", "openquests.commands.quest.create.world.world.desc", WORLD);
 
     private final QuestProgressionService progression;
     private final WorldQuestService worlds;
 
     public CreateWorldQuestCommand(@Nonnull QuestProgressionService progression, @Nonnull WorldQuestService worlds) {
-        super("world", "Creates a new quest progression and adds it to the given world's store");
+        super("world", "openquests.commands.quest.create.world.desc");
         this.progression = progression;
         this.worlds = worlds;
     }

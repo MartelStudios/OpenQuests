@@ -24,7 +24,7 @@ public class HudCommand extends AbstractCommandCollection {
     private final QuestHudSettings settings;
 
     public HudCommand(@Nonnull QuestHudSettings settings) {
-        super("ohud", "Shows, hides or moves your quest tracker");
+        super("ohud", "openquests.commands.hud.desc");
         this.settings = settings;
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADVENTURER);
 
@@ -34,15 +34,15 @@ public class HudCommand extends AbstractCommandCollection {
 
     private class DefaultsCommand extends AbstractCommandCollection {
         DefaultsCommand() {
-            super("default", "Changes the quest tracker of everyone who chose nothing");
+            super("default", "openquests.commands.hud.default.desc");
             setPermissionGroups(HytalePermissionsProvider.GROUP_WORLD_EDITOR);
             addTargetCommands(this, true, HytalePermissionsProvider.GROUP_WORLD_EDITOR);
         }
     }
 
     private void addTargetCommands(@Nonnull AbstractCommandCollection parent, boolean defaults, @Nonnull String permissionGroup) {
-        parent.addSubCommand(new VisibilityCommand("show", "Shows the quest tracker", true, defaults, permissionGroup));
-        parent.addSubCommand(new VisibilityCommand("hide", "Hides the quest tracker", false, defaults, permissionGroup));
+        parent.addSubCommand(new VisibilityCommand("show", "openquests.commands.hud.show.desc", true, defaults, permissionGroup));
+        parent.addSubCommand(new VisibilityCommand("hide", "openquests.commands.hud.hide.desc", false, defaults, permissionGroup));
         parent.addSubCommand(new MoveCommand(defaults, permissionGroup));
         parent.addSubCommand(new ResetCommand(defaults, permissionGroup));
     }
@@ -101,14 +101,14 @@ public class HudCommand extends AbstractCommandCollection {
     }
 
     private class MoveCommand extends CommandBase {
-        private final OptionalArg<HudSettings.Side> side = withOptionalArg("side", "The edge of the screen it hangs from: Left or Right", ArgTypes.forEnum("side", HudSettings.Side.class));
-        private final OptionalArg<Integer> offset = withOptionalArg("offset", "How far from that edge, in UI pixels", ArgTypes.INTEGER);
-        private final OptionalArg<Integer> top = withOptionalArg("top", "How far from the top of the screen, in UI pixels", ArgTypes.INTEGER);
+        private final OptionalArg<HudSettings.Side> side = withOptionalArg("side", "openquests.commands.hud.move.side.desc", ArgTypes.forEnum("side", HudSettings.Side.class));
+        private final OptionalArg<Integer> offset = withOptionalArg("offset", "openquests.commands.hud.move.offset.desc", ArgTypes.INTEGER);
+        private final OptionalArg<Integer> top = withOptionalArg("top", "openquests.commands.hud.move.top.desc", ArgTypes.INTEGER);
 
         private final boolean defaults;
 
         MoveCommand(boolean defaults, @Nonnull String permissionGroup) {
-            super("move", "Moves the quest tracker, keeping whatever is not given");
+            super("move", "openquests.commands.hud.move.desc");
             this.defaults = defaults;
             setPermissionGroups(permissionGroup);
         }
@@ -131,7 +131,7 @@ public class HudCommand extends AbstractCommandCollection {
         private final boolean defaults;
 
         ResetCommand(boolean defaults, @Nonnull String permissionGroup) {
-            super("reset", defaults ? "Puts the built-in defaults back" : "Puts the quest tracker back to the defaults");
+            super("reset", defaults ? "openquests.commands.hud.reset.defaults.desc" : "openquests.commands.hud.reset.desc");
             this.defaults = defaults;
             setPermissionGroups(permissionGroup);
         }

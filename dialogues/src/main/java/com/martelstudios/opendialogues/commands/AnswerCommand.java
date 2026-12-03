@@ -23,13 +23,13 @@ import static com.hypixel.hytale.server.core.command.system.arguments.types.ArgT
 public class AnswerCommand extends AbstractPlayerCommand {
 
     @Nonnull
-    private final RequiredArg<Integer> answerArg = withRequiredArg("answer", "Position of the answer, from 1", INTEGER);
+    private final RequiredArg<Integer> answerArg = withRequiredArg("answer", "opendialogues.commands.dialogues.answer.answer.desc", INTEGER);
 
     @Nonnull
     private final DialogueService dialogues;
 
     public AnswerCommand(@Nonnull String name, @Nonnull DialogueService dialogues) {
-        super(name, "Picks an answer of an open dialogue");
+        super(name, "opendialogues.commands.dialogues.answer.desc");
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADVENTURER);
         this.dialogues = dialogues;
     }

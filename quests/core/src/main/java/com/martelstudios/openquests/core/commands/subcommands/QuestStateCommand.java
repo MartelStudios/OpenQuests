@@ -30,7 +30,7 @@ import static com.martelstudios.openquests.core.commands.OpenQuestArgTypes.QUEST
 public class QuestStateCommand extends AbstractPlayerCommand {
 
     @Nonnull
-    private final RequiredArg<String> questArg = withRequiredArg("quest", "server.commands.openquests.quest.state.quest.desc", STRING)
+    private final RequiredArg<String> questArg = withRequiredArg("quest", "openquests.commands.quest.state.quest.desc", STRING)
         .withSuggestionOverride(QUEST_ASSET);
 
     @Nonnull

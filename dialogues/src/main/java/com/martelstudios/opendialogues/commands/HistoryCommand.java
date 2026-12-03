@@ -24,7 +24,7 @@ import static com.hypixel.hytale.server.core.command.system.arguments.types.ArgT
 public class HistoryCommand extends AbstractCommandCollection {
 
     public HistoryCommand(@Nonnull DialogueService dialogues, @Nonnull DialogueHistoryRecorder recorder) {
-        super("history", "Manages what players did with dialogues");
+        super("history", "opendialogues.commands.dialogues.history.desc");
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADMIN);
         addSubCommand(new ResetCommand(dialogues, recorder));
     }
@@ -35,8 +35,8 @@ public class HistoryCommand extends AbstractCommandCollection {
         private final RequiredArg<ProfileServiceClient.PublicGameProfile> playerArg = withRequiredArg("player", "server.commands.argtype.player.desc", GAME_PROFILE_LOOKUP);
 
         @Nonnull
-        private final OptionalArg<String> dialogueArg = withOptionalArg("dialogue", "Id of the one dialogue to forget, all of them when left out",
-            new ChoiceArgType("Dialogue", "Id of a dialogue", sender -> OpenDialogueAsset.getAssetStore().getAssetMap().getAssetMap().keySet().stream().sorted()));
+        private final OptionalArg<String> dialogueArg = withOptionalArg("dialogue", "opendialogues.commands.dialogues.history.reset.dialogue.desc",
+            new ChoiceArgType("opendialogues.commands.dialogues.argtype.dialogue.name", "opendialogues.commands.dialogues.argtype.dialogue.usage", sender -> OpenDialogueAsset.getAssetStore().getAssetMap().getAssetMap().keySet().stream().sorted()));
 
         @Nonnull
         private final DialogueService dialogues;
@@ -45,7 +45,7 @@ public class HistoryCommand extends AbstractCommandCollection {
         private final DialogueHistoryRecorder recorder;
 
         ResetCommand(@Nonnull DialogueService dialogues, @Nonnull DialogueHistoryRecorder recorder) {
-            super("reset", "Forgets a player's dialogue openings and answers");
+            super("reset", "opendialogues.commands.dialogues.history.reset.desc");
             this.dialogues = dialogues;
             this.recorder = recorder;
         }

@@ -41,7 +41,7 @@ import static com.martelstudios.openquests.core.commands.OpenQuestArgTypes.TEAM_
 public class TeamCommand extends AbstractCommandCollection {
 
     public TeamCommand(@Nonnull OpenQuestsServices services) {
-        super("team", "Manages the teams quests are shared in");
+        super("team", "openquests.commands.team.desc");
 
         // Named here: a command reads its parent's group one level up only
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADVENTURER);
@@ -136,7 +136,7 @@ public class TeamCommand extends AbstractCommandCollection {
     private abstract static class OwnTeamCommand extends AbstractPlayerCommand {
 
         @Nonnull
-        protected final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "Team type", TEAM_TYPE);
+        protected final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "openquests.commands.team.type.desc", TEAM_TYPE);
 
         @Nonnull
         protected final Tools tools;
@@ -168,7 +168,7 @@ public class TeamCommand extends AbstractCommandCollection {
         private final RequiredArg<ProfileServiceClient.PublicGameProfile> playerArg = withRequiredArg("player", "server.commands.argtype.player.desc", GAME_PROFILE_LOOKUP);
 
         InviteCommand(@Nonnull Tools tools) {
-            super("invite", "Invites a player into your team", tools);
+            super("invite", "openquests.commands.team.invite.desc", tools);
         }
 
         @Override
@@ -190,13 +190,13 @@ public class TeamCommand extends AbstractCommandCollection {
     private static class AcceptCommand extends OwnTeamCommand {
 
         @Nonnull
-        private final OptionalArg<ProfileServiceClient.PublicGameProfile> inviterArg = withOptionalArg("inviter", "The player who invited you, when several did", GAME_PROFILE_LOOKUP);
+        private final OptionalArg<ProfileServiceClient.PublicGameProfile> inviterArg = withOptionalArg("inviter", "openquests.commands.team.accept.inviter.desc", GAME_PROFILE_LOOKUP);
 
         @Nonnull
-        private final FlagArg confirmFlag = withFlagArg("confirm", "Goes on even if it disbands your current team and its quests");
+        private final FlagArg confirmFlag = withFlagArg("confirm", "openquests.commands.team.confirm.desc");
 
         AcceptCommand(@Nonnull Tools tools) {
-            super("accept", "Joins a team that invited you", tools);
+            super("accept", "openquests.commands.team.accept.desc", tools);
         }
 
         @Override
@@ -242,10 +242,10 @@ public class TeamCommand extends AbstractCommandCollection {
     private static class RenameCommand extends OwnTeamCommand {
 
         @Nonnull
-        private final RequiredArg<String> nameArg = withRequiredArg("name", "The new name", STRING);
+        private final RequiredArg<String> nameArg = withRequiredArg("name", "openquests.commands.team.rename.name.desc", STRING);
 
         RenameCommand(@Nonnull Tools tools) {
-            super("rename", "Renames your team", tools);
+            super("rename", "openquests.commands.team.rename.desc", tools);
         }
 
         @Override
@@ -265,7 +265,7 @@ public class TeamCommand extends AbstractCommandCollection {
     private static class LeaveCommand extends OwnTeamCommand {
 
         LeaveCommand(@Nonnull Tools tools) {
-            super("leave", "Leaves your team, keeping a copy of its quests in a party", tools);
+            super("leave", "openquests.commands.team.leave.desc", tools);
         }
 
         @Override
@@ -280,7 +280,7 @@ public class TeamCommand extends AbstractCommandCollection {
     private static class MembersCommand extends OwnTeamCommand {
 
         MembersCommand(@Nonnull Tools tools) {
-            super("members", "Lists your team's members", tools);
+            super("members", "openquests.commands.team.members.desc", tools);
         }
 
         @Override
@@ -302,7 +302,7 @@ public class TeamCommand extends AbstractCommandCollection {
     private static class AdminCommand extends AbstractCommandCollection {
 
         AdminCommand(@Nonnull Tools tools) {
-            super("admin", "Manages any player's team");
+            super("admin", "openquests.commands.team.admin.desc");
             setPermissionGroups(HytalePermissionsProvider.GROUP_WORLD_EDITOR);
             addSubCommand(new AdminCreateCommand(tools));
             addSubCommand(new AdminJoinCommand(tools));
@@ -330,22 +330,22 @@ public class TeamCommand extends AbstractCommandCollection {
     private static class AdminCreateCommand extends TeamAdminCommand {
 
         @Nonnull
-        private final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "Team type", TEAM_TYPE);
+        private final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "openquests.commands.team.type.desc", TEAM_TYPE);
 
         @Nonnull
         private final RequiredArg<ProfileServiceClient.PublicGameProfile> playerArg = withRequiredArg("player", "server.commands.argtype.player.desc", GAME_PROFILE_LOOKUP);
 
         @Nonnull
-        private final OptionalArg<String> nameArg = withOptionalArg("name", "The team's name, the player's team when left out", STRING);
+        private final OptionalArg<String> nameArg = withOptionalArg("name", "openquests.commands.team.admin.create.name.desc", STRING);
 
         @Nonnull
-        private final FlagArg confirmFlag = withFlagArg("confirm", "Goes on even if it disbands the player's current team and its quests");
+        private final FlagArg confirmFlag = withFlagArg("confirm", "openquests.commands.team.admin.confirm.desc");
 
         @Nonnull
         private final Tools tools;
 
         AdminCreateCommand(@Nonnull Tools tools) {
-            super("create", "Creates a team owned by a player", tools);
+            super("create", "openquests.commands.team.admin.create.desc", tools);
             this.tools = tools;
         }
 
@@ -366,19 +366,19 @@ public class TeamCommand extends AbstractCommandCollection {
         private final RequiredArg<ProfileServiceClient.PublicGameProfile> playerArg = withRequiredArg("player", "server.commands.argtype.player.desc", GAME_PROFILE_LOOKUP);
 
         @Nonnull
-        private final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "Team type", TEAM_TYPE);
+        private final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "openquests.commands.team.type.desc", TEAM_TYPE);
 
         @Nonnull
-        private final RequiredArg<String> teamArg = withRequiredArg("team", "A team id, or the name of one of its members", STRING);
+        private final RequiredArg<String> teamArg = withRequiredArg("team", "openquests.commands.team.admin.team.desc", STRING);
 
         @Nonnull
-        private final FlagArg confirmFlag = withFlagArg("confirm", "Goes on even if it disbands the player's current team and its quests");
+        private final FlagArg confirmFlag = withFlagArg("confirm", "openquests.commands.team.admin.confirm.desc");
 
         @Nonnull
         private final Tools tools;
 
         AdminJoinCommand(@Nonnull Tools tools) {
-            super("join", "Puts a player in a team", tools);
+            super("join", "openquests.commands.team.admin.join.desc", tools);
             this.tools = tools;
         }
 
@@ -401,13 +401,13 @@ public class TeamCommand extends AbstractCommandCollection {
         private final RequiredArg<ProfileServiceClient.PublicGameProfile> playerArg = withRequiredArg("player", "server.commands.argtype.player.desc", GAME_PROFILE_LOOKUP);
 
         @Nonnull
-        private final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "Team type", TEAM_TYPE);
+        private final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "openquests.commands.team.type.desc", TEAM_TYPE);
 
         @Nonnull
         private final Tools tools;
 
         AdminLeaveCommand(@Nonnull Tools tools) {
-            super("leave", "Takes a player out of their team", tools);
+            super("leave", "openquests.commands.team.admin.leave.desc", tools);
             this.tools = tools;
         }
 
@@ -428,16 +428,16 @@ public class TeamCommand extends AbstractCommandCollection {
     private static class AdminMembersCommand extends TeamAdminCommand {
 
         @Nonnull
-        private final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "Team type", TEAM_TYPE);
+        private final RequiredArg<OpenQuestTeamType> typeArg = withRequiredArg("type", "openquests.commands.team.type.desc", TEAM_TYPE);
 
         @Nonnull
-        private final RequiredArg<String> teamArg = withRequiredArg("team", "A team id, or the name of one of its members", STRING);
+        private final RequiredArg<String> teamArg = withRequiredArg("team", "openquests.commands.team.admin.team.desc", STRING);
 
         @Nonnull
         private final Tools tools;
 
         AdminMembersCommand(@Nonnull Tools tools) {
-            super("members", "Lists a team's members", tools);
+            super("members", "openquests.commands.team.admin.members.desc", tools);
             this.tools = tools;
         }
 

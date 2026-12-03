@@ -35,10 +35,10 @@ public class DialogueCommand extends AbstractCommandCollection {
      * Suggests every loaded dialogue, read from the store on each request so a reload is seen.
      */
     static final AssetArgumentType<OpenDialogueAsset, DefaultAssetMap<String, OpenDialogueAsset>> DIALOGUE_ASSET = new AssetArgumentType<>(
-        "Dialogue", OpenDialogueAsset.class, "Id of a dialogue");
+        "opendialogues.commands.dialogues.argtype.dialogue.name", OpenDialogueAsset.class, "opendialogues.commands.dialogues.argtype.dialogue.usage");
 
     public DialogueCommand(@Nonnull DialogueService dialogues, @Nonnull DialogueRegistry registry, @Nonnull Config<DisplayRules> displayRules, @Nonnull DialogueHistoryRecorder recorder) {
-        super("odialogues", "Opens and answers dialogues");
+        super("odialogues", "opendialogues.commands.dialogues.desc");
         addAliases("od");
 
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADVENTURER);
@@ -51,13 +51,13 @@ public class DialogueCommand extends AbstractCommandCollection {
     private static class OpenCommand extends AbstractPlayerCommand {
 
         @Nonnull
-        private final RequiredArg<String> dialogueArg = withRequiredArg("dialogue", "Id of the dialogue or router to open", new ChoiceArgType("Dialogue or router", "Id of a dialogue or a router", sender -> dialogueAndRouterIds()));
+        private final RequiredArg<String> dialogueArg = withRequiredArg("dialogue", "opendialogues.commands.dialogues.open.dialogue.desc", new ChoiceArgType("opendialogues.commands.dialogues.argtype.dialogueOrRouter.name", "opendialogues.commands.dialogues.argtype.dialogueOrRouter.usage", sender -> dialogueAndRouterIds()));
 
         @Nonnull
         private final DialogueService dialogues;
 
         OpenCommand(@Nonnull DialogueService dialogues) {
-            super("open", "Opens a dialogue by id");
+            super("open", "opendialogues.commands.dialogues.open.desc");
             setPermissionGroups(HytalePermissionsProvider.GROUP_WORLD_EDITOR);
             this.dialogues = dialogues;
         }
