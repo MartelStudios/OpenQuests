@@ -1,0 +1,12 @@
+{
+  "Type": "LootNpc",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-chief-axe.loot.title",
+  "ItemId": "Weapon_Axe_Stone_Trork",
+  "TargetQuantity": 1,
+  "Drops": [
+    {
+      "NpcGroupId": "Trork_Chieftain",
+      "Chance": 1
+    }
+  ]
+}
