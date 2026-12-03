@@ -1,0 +1,29 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Weapon_Axe_Stone_Trork.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-chief-axe.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.village-chief-axe.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.village-chief-axe.short",
+  "QuestAssetIds": [
+    "AdventureQuests_VillageChiefAxeLoot",
+    "AdventureQuests_VillageChiefAxeGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Leather_Heavy",
+      "Quantity": 5,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Fabric_Scrap_Cindercloth",
+      "Quantity": 1,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

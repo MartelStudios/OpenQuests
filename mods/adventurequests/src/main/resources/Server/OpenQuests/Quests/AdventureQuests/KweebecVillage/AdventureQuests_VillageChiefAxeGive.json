@@ -1,0 +1,22 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-chief-axe.give.title",
+  "Character": "AdventureQuests_KweebecChiefAxe",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Weapon_Axe_Stone_Trork"
+      },
+      "Quantity": 1
+    }
+  ],
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_VillageChiefAxeLoot",
+      "States": [
+        "Successful"
+      ]
+    }
+  ]
+}
