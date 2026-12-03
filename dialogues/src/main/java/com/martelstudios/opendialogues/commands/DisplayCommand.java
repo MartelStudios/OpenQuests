@@ -27,9 +27,9 @@ import static com.hypixel.hytale.server.core.command.system.arguments.types.ArgT
 public class DisplayCommand extends AbstractCommandCollection {
 
     public DisplayCommand(@Nonnull DialogueService dialogues, @Nonnull DialogueRegistry registry, @Nonnull Config<DisplayRules> rules) {
-        super("display", "Chooses which display draws which dialogues");
+        super("display", "opendialogues.commands.dialogues.display.desc");
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADMIN);
-        ChoiceArgType displays = new ChoiceArgType("Display", "Id of a registered display", sender -> registry.getDisplayIds().stream());
+        ChoiceArgType displays = new ChoiceArgType("opendialogues.commands.dialogues.argtype.display.name", "opendialogues.commands.dialogues.argtype.display.usage", sender -> registry.getDisplayIds().stream());
 
         addSubCommand(new DefaultCommand(registry, rules, displays));
         addSubCommand(new SetCommand(registry, rules, displays));
@@ -56,10 +56,10 @@ public class DisplayCommand extends AbstractCommandCollection {
         private final Config<DisplayRules> rules;
 
         DefaultCommand(@Nonnull DialogueRegistry registry, @Nonnull Config<DisplayRules> rules, @Nonnull ChoiceArgType displays) {
-            super("default", "Sets the display for dialogues naming none");
+            super("default", "opendialogues.commands.dialogues.display.default.desc");
             this.registry = registry;
             this.rules = rules;
-            this.displayArg = withRequiredArg("display", "Id of the display", displays);
+            this.displayArg = withRequiredArg("display", "opendialogues.commands.dialogues.display.display.desc", displays);
         }
 
         @Override
@@ -75,13 +75,13 @@ public class DisplayCommand extends AbstractCommandCollection {
     private static class SetCommand extends CommandBase {
 
         @Nonnull
-        private final RequiredArg<String> targetArg = withRequiredArg("target", "*, dialogue:<id>, tag:<tag> or pack:<pack>", STRING);
+        private final RequiredArg<String> targetArg = withRequiredArg("target", "opendialogues.commands.dialogues.display.target.desc", STRING);
 
         @Nonnull
         private final RequiredArg<String> displayArg;
 
         @Nonnull
-        private final OptionalArg<Integer> positionArg = withOptionalArg("position", "Place in the rule list, from 1, deciding which tag rule wins", INTEGER);
+        private final OptionalArg<Integer> positionArg = withOptionalArg("position", "opendialogues.commands.dialogues.display.position.desc", INTEGER);
 
         @Nonnull
         private final DialogueRegistry registry;
@@ -90,10 +90,10 @@ public class DisplayCommand extends AbstractCommandCollection {
         private final Config<DisplayRules> rules;
 
         SetCommand(@Nonnull DialogueRegistry registry, @Nonnull Config<DisplayRules> rules, @Nonnull ChoiceArgType displays) {
-            super("set", "Picks the display for some dialogues, over their own choice");
+            super("set", "opendialogues.commands.dialogues.display.set.desc");
             this.registry = registry;
             this.rules = rules;
-            this.displayArg = withRequiredArg("display", "Id of the display", displays);
+            this.displayArg = withRequiredArg("display", "opendialogues.commands.dialogues.display.display.desc", displays);
         }
 
         @Override
@@ -120,9 +120,9 @@ public class DisplayCommand extends AbstractCommandCollection {
         private final Config<DisplayRules> rules;
 
         UnsetCommand(@Nonnull Config<DisplayRules> rules) {
-            super("unset", "Removes the rule on a target");
+            super("unset", "opendialogues.commands.dialogues.display.unset.desc");
             this.rules = rules;
-            this.targetArg = withRequiredArg("target", "Target of the rule to remove", new ChoiceArgType("Rule target", "Target of a display rule", sender -> rules.get().getRules().stream().map(DisplayRule::getTarget)));
+            this.targetArg = withRequiredArg("target", "opendialogues.commands.dialogues.display.unset.target.desc", new ChoiceArgType("opendialogues.commands.dialogues.argtype.ruleTarget.name", "opendialogues.commands.dialogues.argtype.ruleTarget.usage", sender -> rules.get().getRules().stream().map(DisplayRule::getTarget)));
         }
 
         @Override
@@ -143,7 +143,7 @@ public class DisplayCommand extends AbstractCommandCollection {
         private final Config<DisplayRules> rules;
 
         ListCommand(@Nonnull Config<DisplayRules> rules) {
-            super("list", "Shows the display rules in the order they are tried");
+            super("list", "opendialogues.commands.dialogues.display.list.desc");
             this.rules = rules;
         }
 
@@ -161,14 +161,14 @@ public class DisplayCommand extends AbstractCommandCollection {
     private static class WhichCommand extends CommandBase {
 
         @Nonnull
-        private final RequiredArg<String> dialogueArg = withRequiredArg("dialogue", "Id of the dialogue", STRING)
+        private final RequiredArg<String> dialogueArg = withRequiredArg("dialogue", "opendialogues.commands.dialogues.display.which.dialogue.desc", STRING)
             .withSuggestionOverride(DialogueCommand.DIALOGUE_ASSET);
 
         @Nonnull
         private final DialogueService dialogues;
 
         WhichCommand(@Nonnull DialogueService dialogues) {
-            super("which", "Tells which display a dialogue opens in, and why");
+            super("which", "opendialogues.commands.dialogues.display.which.desc");
             this.dialogues = dialogues;
         }
 
