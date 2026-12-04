@@ -1,0 +1,28 @@
+{
+  "$Comment": "Deep Waters: craft a cobalt fishing rod; granted by CozyFishingQuests_ThoriumRod.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.cobalt-rod.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.cobalt-rod.short",
+  "DescriptionKey": "cozyfishingquests.quest.cobalt-rod.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Cobalt_Rod.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Cobalt_Rod"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 4,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_AdamantiteRod"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

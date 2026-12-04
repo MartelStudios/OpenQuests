@@ -1,0 +1,28 @@
+{
+  "$Comment": "Aquariums: craft 3 aquarium decorations at the fishing bench; granted by CozyFishingQuests_StockAquarium.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.decorate.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.decorate.short",
+  "DescriptionKey": "cozyfishingquests.quest.decorate.description",
+  "AutoTrack": true,
+  "Icon": "Icons/CraftingCategories/Fishing/Plant_Seaweed_Short.png",
+  "ItemToCraft": {
+    "Category": "Fishing_Decorations"
+  },
+  "TargetQuantity": 3,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Life_Essence",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_PlaceDecorations"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$Comment": "Scales and Iron: craft a fish processor at the fishing bench; granted by CozyFishingQuests_FullBasket.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.fish-processor.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.fish-processor.short",
+  "DescriptionKey": "cozyfishingquests.quest.fish-processor.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fish_Processor.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Fish_Processor"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Iron",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_ScaleHarvest"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

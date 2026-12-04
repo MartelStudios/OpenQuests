@@ -1,0 +1,58 @@
+{
+  "$Comment": "Journal chapter: Aquariums.",
+  "NameKey": "cozyfishingquests.chapter.aquariums.name",
+  "Group": "CozyFishingQuests_Fishing",
+  "Order": 4,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Aquarium_2x1.png",
+  "Quests": [
+    {
+      "Quest": "CozyFishingQuests_SmallAquarium",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_PlaceAquarium",
+      "Position": {
+        "X": 0,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_StockAquarium",
+      "Position": {
+        "X": 0,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_Decorate",
+      "Position": {
+        "X": 1,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_PlaceDecorations",
+      "Position": {
+        "X": 2,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_WideAquarium",
+      "Position": {
+        "X": 2,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_GrandAquarium",
+      "Position": {
+        "X": 2,
+        "Y": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$Comment": "Legends: craft a treasure bobber; granted by CozyFishingQuests_AdamantiteRod.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.treasure-bobber.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.treasure-bobber.short",
+  "DescriptionKey": "cozyfishingquests.quest.treasure-bobber.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Treasure.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Bobber_Treasure"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Gold",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

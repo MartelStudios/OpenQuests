@@ -1,0 +1,29 @@
+{
+  "$Comment": "Legends: catch a Lava Coelacanth in the lava of Zone 4; granted by CozyFishingQuests_FishFinder.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.lava-shellfish.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.lava-shellfish.short",
+  "DescriptionKey": "cozyfishingquests.quest.lava-shellfish.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/Fish_Shellfish_Lava_Item.png",
+  "CatchKind": "Fish",
+  "FishToCatch": {
+    "ItemId": "Fish_Shellfish_Lava_Item"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Legendary",
+      "Quantity": 2,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_LavaHaul"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

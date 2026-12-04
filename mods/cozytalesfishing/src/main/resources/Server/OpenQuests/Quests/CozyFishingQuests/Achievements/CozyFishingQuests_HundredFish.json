@@ -1,0 +1,19 @@
+{
+  "$Comment": "Achievements: catch 100 fish; handed out by CozyFishingQuests_Achievements at first connection.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.hundred-fish.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.hundred-fish.short",
+  "DescriptionKey": "cozyfishingquests.quest.hundred-fish.description",
+  "AutoTrack": false,
+  "Icon": "Icons/ItemsGenerated/Fish_Bluegill_Item.png",
+  "CatchKind": "Fish",
+  "TargetQuantity": 100,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Gold",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

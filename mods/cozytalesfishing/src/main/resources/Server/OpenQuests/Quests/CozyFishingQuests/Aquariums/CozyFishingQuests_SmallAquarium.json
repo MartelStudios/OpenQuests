@@ -1,0 +1,28 @@
+{
+  "$Comment": "Aquariums: craft a small aquarium at the fishing bench; granted by CozyFishingQuests_FullBasket.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.small-aquarium.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.small-aquarium.short",
+  "DescriptionKey": "cozyfishingquests.quest.small-aquarium.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Aquarium_Small.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Aquarium_Small"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Soil_Sand",
+      "Quantity": 4,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_PlaceAquarium"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

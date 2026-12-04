@@ -1,0 +1,29 @@
+{
+  "$Comment": "Legends: craft an adamantite fishing rod; granted by CozyFishingQuests_CobaltRod.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.adamantite-rod.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.adamantite-rod.short",
+  "DescriptionKey": "cozyfishingquests.quest.adamantite-rod.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Adamantite_Rod.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Adamantite_Rod"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Legendary",
+      "Quantity": 2,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_TreasureBobber",
+        "CozyFishingQuests_FishFinder"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

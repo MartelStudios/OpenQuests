@@ -1,0 +1,21 @@
+{
+  "$Comment": "Scales and Iron: craft a trap bobber; granted by CozyFishingQuests_SpinnerBobber.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.trap-bobber.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.trap-bobber.short",
+  "DescriptionKey": "cozyfishingquests.quest.trap-bobber.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Trap.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Bobber_Trap"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Common",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$Comment": "Deep Waters: craft a thorium fishing rod; granted by CozyFishingQuests_IronRod.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.thorium-rod.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.thorium-rod.short",
+  "DescriptionKey": "cozyfishingquests.quest.thorium-rod.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Thorium_Rod.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Thorium_Rod"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Cobalt",
+      "Quantity": 5,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_CobaltRod",
+        "CozyFishingQuests_QualityBobber"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

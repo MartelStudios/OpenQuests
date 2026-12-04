@@ -1,0 +1,28 @@
+{
+  "$Comment": "Aquariums: place a small aquarium; granted by CozyFishingQuests_SmallAquarium.",
+  "Type": "PlaceBlock",
+  "TitleKey": "cozyfishingquests.quest.place-aquarium.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.place-aquarium.short",
+  "DescriptionKey": "cozyfishingquests.quest.place-aquarium.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Aquarium_Small.png",
+  "BlockToPlace": {
+    "ItemId": "CozyFishing_Aquarium_Small"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Life_Essence",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_StockAquarium"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

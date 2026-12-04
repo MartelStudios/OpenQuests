@@ -1,0 +1,28 @@
+{
+  "$Comment": "Legends: craft a fish finder; granted by CozyFishingQuests_AdamantiteRod.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.fish-finder.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.fish-finder.short",
+  "DescriptionKey": "cozyfishingquests.quest.fish-finder.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fish_Finder.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Fish_Finder"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Silver",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_LavaShellfish"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$Comment": "Scales and Iron: craft a Spinner; granted by CozyFishingQuests_ScaleHarvest.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.spinner-bobber.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.spinner-bobber.short",
+  "DescriptionKey": "cozyfishingquests.quest.spinner-bobber.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Spinner.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Bobber_Spinner"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Common",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_TrapBobber",
+        "CozyFishingQuests_TrashBobber"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

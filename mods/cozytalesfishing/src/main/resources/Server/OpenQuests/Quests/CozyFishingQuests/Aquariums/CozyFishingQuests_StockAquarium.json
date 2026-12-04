@@ -1,0 +1,26 @@
+{
+  "$Comment": "Aquariums: put a fish in your small aquarium; granted by CozyFishingQuests_PlaceAquarium.",
+  "Type": "CozyFishingQuestsAquarium",
+  "TitleKey": "cozyfishingquests.quest.stock-aquarium.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.stock-aquarium.short",
+  "DescriptionKey": "cozyfishingquests.quest.stock-aquarium.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/Fish_Minnow_Item.png",
+  "Content": "Fish",
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Life_Essence",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_Decorate"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

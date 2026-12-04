@@ -1,0 +1,37 @@
+{
+  "$Comment": "Journal chapter: Deep Waters.",
+  "NameKey": "cozyfishingquests.chapter.deep-waters.name",
+  "Group": "CozyFishingQuests_Fishing",
+  "Order": 2,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Quality.png",
+  "Quests": [
+    {
+      "Quest": "CozyFishingQuests_ThoriumRod",
+      "Position": {
+        "X": 1,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_QualityBobber",
+      "Position": {
+        "X": 0,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_CobaltRod",
+      "Position": {
+        "X": 2,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_DecoratedSpinner",
+      "Position": {
+        "X": 1,
+        "Y": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$Comment": "Aquariums: craft a grand aquarium; granted by CozyFishingQuests_WideAquarium.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.grand-aquarium.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.grand-aquarium.short",
+  "DescriptionKey": "cozyfishingquests.quest.grand-aquarium.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Aquarium_3x2x2.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Aquarium_3x2x2"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

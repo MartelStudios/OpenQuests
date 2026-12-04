@@ -1,0 +1,22 @@
+{
+  "$Comment": "First Catches: craft a fishing bench at a workbench; handed out by CozyFishingQuests_Start at first connection.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.fishing-bench.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.fishing-bench.short",
+  "DescriptionKey": "cozyfishingquests.quest.fishing-bench.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fishing_Bench.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Fishing_Bench"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_WoodenRod"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

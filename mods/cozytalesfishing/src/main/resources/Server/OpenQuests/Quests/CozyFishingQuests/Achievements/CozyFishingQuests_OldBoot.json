@@ -1,0 +1,22 @@
+{
+  "$Comment": "Achievements: fish up some Leather Boots; handed out by CozyFishingQuests_Achievements at first connection.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.old-boot.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.old-boot.short",
+  "DescriptionKey": "cozyfishingquests.quest.old-boot.description",
+  "AutoTrack": false,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Leather_Boots.png",
+  "CatchKind": "Trash",
+  "FishToCatch": {
+    "ItemId": "CozyFishing_Leather_Boots"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Leather_Light",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$Comment": "Achievements: catch a legendary fish; handed out by CozyFishingQuests_Achievements at first connection.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.legendary-catch.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.legendary-catch.short",
+  "DescriptionKey": "cozyfishingquests.quest.legendary-catch.description",
+  "AutoTrack": false,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fish_Scale_Legendary.png",
+  "CatchKind": "Fish",
+  "FishToCatch": {
+    "ResourceTypeId": "Fish_Legendary"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Legendary",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}
