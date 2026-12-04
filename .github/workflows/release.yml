@@ -30,6 +30,10 @@ on:
         description: 'Version of the Living World Quests pack to publish, or empty to leave it out'
         required: false
         default: ''
+      cozyfishingquests_version:
+        description: 'Version of the Cozy Fishing Quests pack to publish, or empty to leave it out'
+        required: false
+        default: ''
       author_version:
         description: 'Version of the openquests-author agent plugin to publish on GitHub, or empty to leave it out'
         required: false
@@ -57,6 +61,7 @@ jobs:
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
           PACK_VERSION: ${{ inputs.mmoskilltree_version }}
           LIVINGWORLDQUESTS_VERSION: ${{ inputs.livingworldquests_version }}
+          COZYFISHINGQUESTS_VERSION: ${{ inputs.cozyfishingquests_version }}
           AUTHOR_VERSION: ${{ inputs.author_version }}
         run: |
           FILES=""
@@ -84,6 +89,11 @@ jobs:
           if [[ -n "$LIVINGWORLDQUESTS_VERSION" ]]; then
             TAGS+=("livingworldquests-v$LIVINGWORLDQUESTS_VERSION")
             FILES+=$'mods/livingworldevents/build/libs/*.jar\n'
+          fi
+          # GitHub only until its CurseForge project exists
+          if [[ -n "$COZYFISHINGQUESTS_VERSION" ]]; then
+            TAGS+=("cozyfishingquests-v$COZYFISHINGQUESTS_VERSION")
+            FILES+=$'mods/cozytalesfishing/build/libs/*.jar\n'
           fi
           if [[ -n "$AUTHOR_VERSION" ]]; then
             TAGS+=("openquests-author-v$AUTHOR_VERSION")
@@ -128,6 +138,7 @@ jobs:
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
           PACK_VERSION: ${{ inputs.mmoskilltree_version }}
           LIVINGWORLDQUESTS_VERSION: ${{ inputs.livingworldquests_version }}
+          COZYFISHINGQUESTS_VERSION: ${{ inputs.cozyfishingquests_version }}
           AUTHOR_VERSION: ${{ inputs.author_version }}
         run: |
           if [[ -n "$VERSION" ]]; then
@@ -147,6 +158,9 @@ jobs:
           fi
           if [[ -n "$LIVINGWORLDQUESTS_VERSION" ]]; then
             sed -i "s/^livingworldevents_version = .*/livingworldevents_version = $LIVINGWORLDQUESTS_VERSION/" mods/livingworldevents/gradle.properties
+          fi
+          if [[ -n "$COZYFISHINGQUESTS_VERSION" ]]; then
+            sed -i "s/^cozyfishingquests_version = .*/cozyfishingquests_version = $COZYFISHINGQUESTS_VERSION/" mods/cozytalesfishing/gradle.properties
           fi
           # The marketplace is read from main and installs the plugin as it stands at this tag
           if [[ -n "$AUTHOR_VERSION" ]]; then
@@ -242,6 +256,12 @@ jobs:
             changelog: livingworldquests
             file: mods/livingworldevents/build/libs/LivingWorldQuests-*.jar
             version_input: livingworldquests_version
+          - name: Cozy Fishing Quests
+            relations: cozy-tales-fishing:requiredDependency,openquests:requiredDependency,openquests-core:requiredDependency
+            project_id: '1851550'
+            changelog: cozyfishingquests
+            file: mods/cozytalesfishing/build/libs/CozyFishingQuests-*.jar
+            version_input: cozyfishingquests_version
 
     steps:
       # At the tag, so the changelog published is the one reviewed with the release
