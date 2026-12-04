@@ -11,13 +11,15 @@ tasks.withType<Javadoc>().configureEach {
 group = project.property("group").toString()
 
 // Integrations join the dev run only on request, so each one can be tried alone or all together:
-// -PwithMmoSkillTree and -PwithLivingWorldQuests.
+// -PwithMmoSkillTree, -PwithLivingWorldQuests and -PwithCozyFishingQuests.
 val withMmoSkillTree = providers.gradleProperty("withMmoSkillTree").isPresent
 val withLivingWorldQuests = providers.gradleProperty("withLivingWorldQuests").isPresent
+val withCozyFishingQuests = providers.gradleProperty("withCozyFishingQuests").isPresent
 
 hytaleWorkspace {
     modProjects = listOf(":quests:core", ":quests:extension", ":dialogues", ":mods:openquestsdialogues") +
-        listOfNotNull(":mods:mmoskilltree".takeIf { withMmoSkillTree }, ":mods:livingworldevents".takeIf { withLivingWorldQuests })
+        listOfNotNull(":mods:mmoskilltree".takeIf { withMmoSkillTree }, ":mods:livingworldevents".takeIf { withLivingWorldQuests },
+            ":mods:cozytalesfishing".takeIf { withCozyFishingQuests })
     hostProject = ":quests:extension"
 
     // Shared

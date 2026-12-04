@@ -1,0 +1,27 @@
+{
+    "Group": "MartelStudios",
+    "Name": "CozyFishingQuests",
+    "Version": "1.0.0",
+    "Description": "Quest chapters for Cozy Tales: Fishing.",
+    "Authors": [
+        {
+            "Name": "Hazard4U"
+        }
+    ],
+    "Website": "https://github.com/MartelStudios/OpenQuests",
+    "ServerVersion": "^0.7.0",
+    "Dependencies": {
+        "MartelStudios:OpenQuestsCore": "^5.7.0",
+        "MartelStudios:OpenQuests": "^5.7.2",
+        "Hexvane:CozyTalesFishing": "^1.5.3"
+    },
+    "OptionalDependencies": {
+        
+    },
+    "DisabledByDefault": false,
+    "Main": "com.martelstudios.openquests.cozyfishingquests.CozyFishingQuestsPlugin",
+    "IncludesAssetPack": true,
+    "UpdateChecker": {
+        "CurseForge": "1851550"
+    }
+}
