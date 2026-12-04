@@ -28305,8 +28305,8 @@
                         "string",
                         "null"
                     ],
-                    "description": "Accepts items whose recipes list this bench category.",
-                    "markdownDescription": "Accepts items whose recipes list this bench category.",
+                    "description": "Accepts items made by any recipe, in the item or a separate recipe asset, at a bench listing this crafting category.",
+                    "markdownDescription": "Accepts items made by any recipe, in the item or a separate recipe asset, at a bench listing this crafting category.",
                     "hytale": {
                         "type": "string"
                     }
@@ -35628,8 +35628,8 @@
                         "string",
                         "null"
                     ],
-                    "description": "Matches items whose own recipes appear in this crafting category.",
-                    "markdownDescription": "Matches items whose own recipes appear in this crafting category.",
+                    "description": "Matches items made by any recipe, in the item or a separate recipe asset, at a bench listing this crafting category.",
+                    "markdownDescription": "Matches items made by any recipe, in the item or a separate recipe asset, at a bench listing this crafting category.",
                     "hytale": {
                         "type": "string"
                     }
