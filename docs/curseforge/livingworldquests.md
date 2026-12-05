@@ -4,7 +4,7 @@
 
 [Living World Events](https://www.curseforge.com/hytale/mods/living-world-events) fills your world with Blood Moons, Scarak swarms around Sprocket's drills, bandit ambushes and runaway goblins. This pack gives each event a reason to go out and meet it: chains that walk you from a first blood shard to an awakened weapon, villagers with commissions and a secret of their own, and achievements for the rarest drops. Works in multiplayer and singleplayer, on new or existing worlds.
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/vtgfpA9nPQ) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MartelStudios/OpenQuests)
+[![Discord](<https://img.shields.io/badge/Discord-Join Server-5865F2?style=for-the-badge&logo=discord&logoColor=white>)](https://discord.gg/vtgfpA9nPQ) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MartelStudios/OpenQuests)
 
 ***
 
@@ -22,7 +22,7 @@ Same journal, same tracker, new stories. Click a pack to open its page.
 
 🖼️ **Every quest has its icon**, from a blood shard to the Crimson Scythe, and each chapter is drawn as a shape: the chronicles in rows, the legends as a diamond, the achievements as a compass and the watchers as a staircase of ranks.
 
-📝 **Two texts per quest.** The HUD says what to do: *Collect 20 Blood Shards*. The journal says how to get there: *Hold a Blood Moon to its last stage and a crowned Tyrant comes for you.*
+📝 **Two texts per quest.** The HUD says what to do: _Collect 20 Blood Shards_. The journal says how to get there: _Hold a Blood Moon to its last stage and a crowned Tyrant comes for you._
 
 🎁 **Every quest pays something from its own event**, often what the next step asks for: moonstones after the blood shards, deep ore after the drill, mithril for the awakened weapons.
 
@@ -52,12 +52,12 @@ Each sub-quest of an armor or a weapon names its bench, its tier and its ingredi
 
 Thirteen commissions from six characters. Each one takes on a villager of an early Kweebec village, or a Feran for Sena, a single person shared by the whole server, and hands out its quests only when you talk to it.
 
-* 📖 **Yselle, the Archivist**, keeps the ledger of the Blood Moons and writes nothing down without proof. One account in it has no name.
-* 🔧 **Rivet, the village mechanic**, hears a drill in trouble before anyone else, and worries most when it goes quiet.
-* 🧺 **Mado, the robbed merchant**, numbers every shelf, even the empty ones since a goblin ran off with his savings. He still keeps his shop.
-* 🪖 **Tavin, the road veteran**, still walks on the ditch side of every path.
-* ⚒️ **Sena, the armorer**, wants to see where the weight of a full Warlord suit really goes.
-* 🌿 **Brindle, the Kweebec scout**, looks for a place to root a sapling, where the Kweebec Saplings event runs.
+*   📖 **Yselle, the Archivist**, keeps the ledger of the Blood Moons and writes nothing down without proof. One account in it has no name.
+*   🔧 **Rivet, the village mechanic**, hears a drill in trouble before anyone else, and worries most when it goes quiet.
+*   🧺 **Mado, the robbed merchant**, numbers every shelf, even the empty ones since a goblin ran off with his savings. He still keeps his shop.
+*   🪖 **Tavin, the road veteran**, still walks on the ditch side of every path.
+*   ⚒️ **Sena, the armorer**, wants to see where the weight of a full Warlord suit really goes.
+*   🌿 **Brindle, the Kweebec scout**, looks for a place to root a sapling, where the Kweebec Saplings event runs.
 
 🔍 **Yselle's last three commissions are a small story of their own**, told across two characters. Her confession, what Tavin saw that night, and what she does about it.
 
@@ -85,13 +85,13 @@ Take part in events and climb five ranks: **Watcher**, **Sentinel**, **Warden**,
 
 The pack hears Living World Events as it happens and gives its tools to your own quests.
 
-| Type | Counts |
-| --- | --- |
-| <code>LivingWorldQuestsRunEnded</code> | events that end a given way: a Blood Moon held to dawn, a drill won, a goblin caught |
-| <code>LivingWorldQuestsRunStep</code> | moments inside an event: a stage reached, waves held, a boss down |
-| <code>LivingWorldQuestsPlayerAction</code> | what one player did: a tunnel sealed, the drill repaired, a sapling brought home |
-| <code>LivingWorldQuestsRunJoined</code> | events taken part in |
-| <code>LivingWorldQuestsRewardsPaid</code> | reward shares received |
+| Type                                       | Counts                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| <code>LivingWorldQuestsRunEnded</code>     | events that end a given way: a Blood Moon held to dawn, a drill won, a goblin caught |
+| <code>LivingWorldQuestsRunStep</code>      | moments inside an event: a stage reached, waves held, a boss down                    |
+| <code>LivingWorldQuestsPlayerAction</code> | what one player did: a tunnel sealed, the drill repaired, a sapling brought home     |
+| <code>LivingWorldQuestsRunJoined</code>    | events taken part in                                                                 |
+| <code>LivingWorldQuestsRewardsPaid</code>  | reward shares received                                                               |
 
 🌙 **Quests for one event.** The `LivingWorldQuestsRunStarted` trigger hands a quest out as an event begins, to the players taking part, late arrivals included. With the `LivingWorldQuestsDuringRun` constraint, only that event counts, and the quest fails when it ends unfinished.
 

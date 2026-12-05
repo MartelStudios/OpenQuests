@@ -1,23 +1,16 @@
 # OpenQuests
 
-⚔️ **A complete quest system for your Hytale server. Build quest lines in the Asset Editor, and your players get goals,
-a journal, a tracker and rewards to chase.**
+⚔️ **A complete quest system for your Hytale server. Build quest lines in the Asset Editor, and your players get goals, a journal, a tracker and rewards to chase.**
 
 No code required. Works in multiplayer and singleplayer, on new or existing worlds.
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/vtgfpA9nPQ) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MartelStudios/OpenQuests)
-
-![The quest tracker showing a composite quest: Introduction, holding Master the basics with its four gathering and crafting steps, an OR rule, and Skip Intro](https://github.com/MartelStudios/OpenQuests/blob/5298250c8df70e71b1956ce65d5b56d24f3eae3f/docs/images/quest-tracker.png?raw=true)
-
-_Combine quests as deep as you want and wire them together with AND and OR to get branching progression. Beat the
-guardian with a sword, or find another way around._
+[![Discord](<https://img.shields.io/badge/Discord-Join Server-5865F2?style=for-the-badge&logo=discord&logoColor=white>)](https://discord.gg/vtgfpA9nPQ) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MartelStudios/OpenQuests)
 
 ***
 
 ## 📦 Content packs
 
-Want to see it in action? Install a pack next to OpenQuests: ready-made quest lines, in English and French, handed to
-your players as soon as the server starts. Click a pack to open its page.
+Want to see it in action? Install a pack next to OpenQuests: ready-made quest lines, in English and French, handed to your players as soon as the server starts. Click a pack to open its page.
 
 [![Adventure Quests: 200+ quests for vanilla Hytale](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/adventurequests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/adventure-quests) [![Living World Quests: quests for Living World Events](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/livingworldquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/living-world-events-quests) [![Cozy Fishing Quests: quests for Cozy Tales: Fishing](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/cozyfishingquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/cozy-fishing-quests)
 
@@ -25,21 +18,17 @@ your players as soon as the server starts. Click a pack to open its page.
 
 ## ✨ What you get
 
-📝 **Everything in the Asset Editor.** Autocompletion, validation, and inline definitions so a whole chain fits in a
-single file.
+📝 **Everything in the Asset Editor.** Autocompletion, validation, and inline definitions so a whole chain fits in a single file.
 
-🧩 **Quests made of quests.** A step is a quest like any other, with its own rewards. Nest them as deep as your story
-needs.
+🧩 **Quests made of quests.** A step is a quest like any other, with its own rewards. Nest them as deep as your story needs.
 
 🔀 **Branching paths.** `OR` lets the player choose their way through a chapter, `AND` asks for everything.
 
-📖 **A quest journal with chapters.** `/ojournal` sorts your quests into chapters drawn as a map of how they lead into
-one another, and opens again right where you left it.
+📖 **A quest journal with chapters.** `/ojournal` sorts your quests into chapters drawn as a map of how they lead into one another, and opens again right where you left it.
 
 📊 **A tracker HUD.** Titles, counters, nesting and timers. Players can hide or move it, and the server picks where it starts.
 
-🎁 **Rewards to look forward to.** Items, the next quests, commands, a prize drawn at random, or a popup where the
-player picks their own.
+🎁 **Rewards to look forward to.** Items, the next quests, commands, a prize drawn at random, or a popup where the player picks their own.
 
 🗺️ **Quests on the map.** Every running quest shows where to go on the world map, and the tracked one on the compass.
 
@@ -59,35 +48,31 @@ player picks their own.
 
 ![The journal's Chapters tab: the Adventure group unfolds, then The Forgotten Temple and The Goblin Breach open one after the other, each drawn as a graph of quest icons](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/journal-chapters.gif?raw=true)
 
-Group your quests into **chapters**, and chapters into groups, each with its icon. A chapter is drawn as a map: every
-quest is a tile, and the arrows show which one opens the next.
+Group your quests into **chapters**, and chapters into groups, each with its icon. A chapter is drawn as a map: every quest is a tile, and the arrows show which one opens the next.
 
 ![Hovering The restless dead shows its tooltip and lights its two branches, then hovering Knights of the crypt shows its own](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/journal-graph-tooltip.gif?raw=true)
 
-* **Hover a quest** to read where it stands and what it asks, with the path leading to it lit up.
-* **A map as big as you need:** scroll it both ways, or switch to a plain list of the chapter in one click.
-* **Three tabs:** *Chapters*, *Quests* with a state filter and a search box, and *Rewards*, which turns gold when
-  something waits to be collected.
-* **Rows that open** on the story, every objective with its counter, and the rewards on offer.
-* **Tracking from the journal:** put a quest, or a single step of a long chain, on the HUD in one click.
+*   **Hover a quest** to read where it stands and what it asks, with the path leading to it lit up.
+*   **A map as big as you need:** scroll it both ways, or switch to a plain list of the chapter in one click.
+*   **Three tabs:** _Chapters_, _Quests_ with a state filter and a search box, and _Rewards_, which turns gold when something waits to be collected.
+*   **Rows that open** on the story, every objective with its counter, and the rewards on offer.
+*   **Tracking from the journal:** put a quest, or a single step of a long chain, on the HUD in one click.
 
 ![From the quest list, a reward link opens Bomb throwers, then Boom powder, Bangsticks and The Voidtaken Grizzly, the trail folding its oldest steps; a click on the trail goes back one step](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/journal-quest-links.gif?raw=true)
 
-* **Chains you can walk through:** a reward or an objective naming another quest is a link, and the trail at the top
-  takes you back.
-* **It remembers:** close the journal, open it again, and you are back on the same tab, chapter and quest.
+*   **Chains you can walk through:** a reward or an objective naming another quest is a link, and the trail at the top takes you back.
+*   **It remembers:** close the journal, open it again, and you are back on the same tab, chapter and quest.
 
 ![In edit mode, the Rune of fire tile is picked up and dropped one cell further right, then the edit is closed](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/journal-graph-edit.gif?raw=true)
 
-**Lay chapters out in game.** Players allowed to edit get an *Edit* button: pick a tile, drop it on another cell, and
-the chapter's file is written for you.
+**Lay chapters out in game.** Players allowed to edit get an _Edit_ button: pick a tile, drop it on another cell, and the chapter's file is written for you.
 
 ***
 
 ## 🎯 Quest types
 
 | Type                                                     | Completes on                                                       |
-|----------------------------------------------------------|--------------------------------------------------------------------|
+| -------------------------------------------------------- | ------------------------------------------------------------------ |
 | <code>Gather</code>                                      | Holding a quantity of an item                                      |
 | <code>InteractivelyPickup</code>                         | Picking a quantity up by hand                                      |
 | <code>Craft</code>                                       | Crafting a quantity of an item, whatever the recipe                |
@@ -115,30 +100,28 @@ the chapter's file is written for you.
 | <code>QuestState</code>                                  | Another quest reaching a state: a prerequisite                     |
 | <code>NoOp</code>                                        | Nothing on its own: a command, a reward or your own plugin ends it |
 
-Items and blocks are named by id, by tag, by family, such as any flower or any raw meat, or by crafting bench category. `"AntiAbuse": true` stops
-the same item thrown and picked up, or the same block placed and broken, from counting twice.
+Items and blocks are named by id, by tag, by family, such as any flower or any raw meat, or by crafting bench category. `"AntiAbuse": true` stops the same item thrown and picked up, or the same block placed and broken, from counting twice.
 
 ## 🎁 Rewards
 
-| Type                    | Effect                                                    |
-|-------------------------|-----------------------------------------------------------|
-| <code>Item</code>       | Gives items                                               |
-| <code>GrantQuest</code> | Hands the next quests over: this is how a chain continues |
-| <code>Command</code>    | Runs a server command, as the console or as the player    |
-| <code>Random</code>     | Draws one of its rewards, each with its own weight        |
-| <code>Choice</code>     | Opens a popup where the player picks what they get        |
-| <code>Effect</code>     | Puts an effect on the player, a food buff or a potion     |
+| Type                    | Effect                                                      |
+| ----------------------- | ----------------------------------------------------------- |
+| <code>Item</code>       | Gives items                                                 |
+| <code>GrantQuest</code> | Hands the next quests over: this is how a chain continues   |
+| <code>Command</code>    | Runs a server command, as the console or as the player      |
+| <code>Random</code>     | Draws one of its rewards, each with its own weight          |
+| <code>Choice</code>     | Opens a popup where the player picks what they get          |
+| <code>Effect</code>     | Puts an effect on the player, a food buff or a potion       |
 | <code>Droplist</code>   | Rolls one of the game's drop lists, such as a dungeon chest |
 
 ![In the Rewards tab, Claim on The veilbound coffer opens a Choose your reward popup, and picking Greater Health Potion closes it](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/journal-reward-choice.gif?raw=true)
 
-Rewards can be paid on success, on failure or on abandon, handed over at once or collected from the journal. If a
-reward cannot be delivered (full inventory, player offline), it waits. Nothing is lost.
+Rewards can be paid on success, on failure or on abandon, handed over at once or collected from the journal. If a reward cannot be delivered (full inventory, player offline), it waits. Nothing is lost.
 
 ## ⏳ Constraints
 
 | Type                          | Effect                                                         |
-|-------------------------------|----------------------------------------------------------------|
+| ----------------------------- | -------------------------------------------------------------- |
 | <code>TimeLimit</code>        | Ends the quest after a number of seconds, failed or successful |
 | <code>Deadline</code>         | Ends every quest from the asset at a set date                  |
 | <code>Within</code>           | Makes a count a combo: reach it in time or start again         |
@@ -157,23 +140,21 @@ The journal shows them with the time left, and a timed quest gets a countdown ba
 
 The same quest asset can be played five ways:
 
-* **👤 Player.** Everyone runs their own copy, at their own pace.
-* **🚪 World.** Shared by everyone inside a world, perfect for a dungeon: slay the boss, survive ten waves, light every
-  brazier. Whoever is there at the end gets the reward.
-* **🗺️ Worlds.** One quest across every copy of a dungeon: a daily hunt counting every run of the day.
-* **🌍 Universe.** One counter the whole community pushes. This is where a quest becomes a server event.
-* **🤝 Team.** One quest per party or faction, shared by every member, online or not: invite friends and play a story
-  together.
+*   **👤 Player.** Everyone runs their own copy, at their own pace.
+*   **🚪 World.** Shared by everyone inside a world, perfect for a dungeon: slay the boss, survive ten waves, light every brazier. Whoever is there at the end gets the reward.
+*   **🗺️ Worlds.** One quest across every copy of a dungeon: a daily hunt counting every run of the day.
+*   **🌍 Universe.** One counter the whole community pushes. This is where a quest becomes a server event.
+*   **🤝 Team.** One quest per party or faction, shared by every member, online or not: invite friends and play a story together.
 
 ## 🎨 Make it yours
 
-* **Icons** on every quest, chapter and group, taken from any item or model of the game or your own pack.
-* **Two texts per quest:** a short line saying what to do, shown on the HUD, and a description that tells the story.
-* **Categories** colour-code quests in the journal: *Dungeon*, *Server event*, *Side quest*…
-* **Secret quests** appear only once earned, with `"Visibility": "WhenCompleted"`.
-* **Sounds** per outcome, from the game or your own asset pack.
-* **Auto-tracking** puts a quest on the HUD the moment it is handed out.
-* **Default titles** when you write none: a `Gather` quest reads _Gather 2 Sticks_ by itself.
+*   **Icons** on every quest, chapter and group, taken from any item or model of the game or your own pack.
+*   **Two texts per quest:** a short line saying what to do, shown on the HUD, and a description that tells the story.
+*   **Categories** colour-code quests in the journal: _Dungeon_, _Server event_, _Side quest_…
+*   **Secret quests** appear only once earned, with `"Visibility": "WhenCompleted"`.
+*   **Sounds** per outcome, from the game or your own asset pack.
+*   **Auto-tracking** puts a quest on the HUD the moment it is handed out.
+*   **Default titles** when you write none: a `Gather` quest reads _Gather 2 Sticks_ by itself.
 
 ***
 
@@ -181,12 +162,11 @@ The same quest asset can be played five ways:
 
 ### Installing
 
-* ⚔️ **OpenQuests**: this project, the quest types, rewards, journal and HUD
-* ⚙️ **OpenQuests Core**: the system underneath, which CurseForge installs with it
-* 📦 **A content pack** (optional): the ready-made quest lines, listed above
+*   ⚔️ **OpenQuests**: this project, the quest types, rewards, journal and HUD
+*   ⚙️ **OpenQuests Core**: the system underneath, which CurseForge installs with it
+*   📦 **A content pack** (optional): the ready-made quest lines, listed above
 
-Installing by hand? Drop OpenQuests and OpenQuests Core in `mods/`. Nothing else to configure, and a missing reference
-or a loop between quests stops the server at boot with a clear reason, not in front of a player hours later.
+Installing by hand? Drop OpenQuests and OpenQuests Core in `mods/`. Nothing else to configure, and a missing reference or a loop between quests stops the server at boot with a clear reason, not in front of a player hours later.
 
 ### Writing a quest
 
@@ -211,40 +191,35 @@ Underneath, a quest is a JSON asset, steps included:
 }
 ```
 
-An assignment, beside it, says who gets it and when: on connection, on entering a world, or on a schedule, once or again
-and again.
+An assignment, beside it, says who gets it and when: on connection, on entering a world, or on a schedule, once or again and again.
 
-Rather describe it in plain words? The **openquests-author** skill writes the quest, its assignment, its NPC and its
-translations for Claude and other AI agents, then checks your pack loads.
-[Install it from GitHub](https://github.com/MartelStudios/OpenQuests#writing-quests-with-an-ai-agent).
+Rather describe it in plain words? The **openquests-author** skill writes the quest, its assignment, its NPC and its translations for Claude and other AI agents, then checks your pack loads. [Install it from GitHub](https://github.com/MartelStudios/OpenQuests#writing-quests-with-an-ai-agent).
 
 ### Commands
 
-| Command                                               | Effect                                                                       | Granted to                      |
-|-------------------------------------------------------|------------------------------------------------------------------------------|---------------------------------|
-| <code>/ojournal</code>                                | Opens the quest journal, also <code>/journal</code> and <code>/quests</code> | <code>hytale:Adventurer</code>  |
-| <code>/oquest abandon <quest></code>                  | Abandons your matching quests                                                | <code>hytale:Adventurer</code>  |
-| <code>/oquest complete <quest></code>                 | Completes them                                                               | <code>hytale:WorldEditor</code> |
-| <code>/oquest fail <quest></code>                     | Fails them                                                                   | <code>hytale:WorldEditor</code> |
-| <code>/oquest create player <assetId> <player></code> | Hands a quest to a player                                                    | <code>hytale:WorldEditor</code> |
-| <code>/oquest create world <assetId> <world></code>   | Shares a quest with a world                                                  | <code>hytale:WorldEditor</code> |
-| <code>/oquest create universe <assetId></code>        | Shares a quest with the whole server                                         | <code>hytale:WorldEditor</code> |
-| <code>/oquest team invite</code>, <code>accept</code>, <code>rename</code>, <code>leave</code>, <code>members</code> | Manages your own team                                   | <code>hytale:Adventurer</code>  |
-| <code>/oquest team admin create</code>, <code>join</code>, <code>leave</code>, <code>members</code> | Manages anyone's team, online or not                   | <code>hytale:WorldEditor</code> |
-| <code>/ohud show</code>, <code>/ohud hide</code>      | Shows or hides your quest tracker                                            | <code>hytale:Adventurer</code>  |
-| <code>/ohud move --side=<side> --top=<n></code>       | Moves it, also <code>--offset=<n></code> from the side                       | <code>hytale:Adventurer</code>  |
-| <code>/ohud reset</code>                              | Puts it back where the server wants it                                       | <code>hytale:Adventurer</code>  |
-| <code>/ohud default show</code> and so on             | The same for everyone who chose nothing, kept in <code>hud.json</code>       | <code>hytale:WorldEditor</code> |
+| Command                                                                                                              | Effect                                                                       | Granted to                      |
+| -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------- |
+| <code>/ojournal</code>                                                                                               | Opens the quest journal, also <code>/journal</code> and <code>/quests</code> | <code>hytale:Adventurer</code>  |
+| <code>/oquest abandon &lt;quest&gt;</code>                                                                           | Abandons your matching quests                                                | <code>hytale:Adventurer</code>  |
+| <code>/oquest complete &lt;quest&gt;</code>                                                                          | Completes them                                                               | <code>hytale:WorldEditor</code> |
+| <code>/oquest fail &lt;quest&gt;</code>                                                                              | Fails them                                                                   | <code>hytale:WorldEditor</code> |
+| <code>/oquest create player &lt;assetId&gt; &lt;player&gt;</code>                                                    | Hands a quest to a player                                                    | <code>hytale:WorldEditor</code> |
+| <code>/oquest create world &lt;assetId&gt; &lt;world&gt;</code>                                                      | Shares a quest with a world                                                  | <code>hytale:WorldEditor</code> |
+| <code>/oquest create universe &lt;assetId&gt;</code>                                                                 | Shares a quest with the whole server                                         | <code>hytale:WorldEditor</code> |
+| <code>/oquest team invite</code>, <code>accept</code>, <code>rename</code>, <code>leave</code>, <code>members</code> | Manages your own team                                                        | <code>hytale:Adventurer</code>  |
+| <code>/oquest team admin create</code>, <code>join</code>, <code>leave</code>, <code>members</code>                  | Manages anyone's team, online or not                                         | <code>hytale:WorldEditor</code> |
+| <code>/ohud show</code>, <code>/ohud hide</code>                                                                     | Shows or hides your quest tracker                                            | <code>hytale:Adventurer</code>  |
+| <code>/ohud move --side=&lt;side&gt; --top=&lt;n&gt;</code>                                                          | Moves it, also <code>--offset=&lt;n&gt;</code> from the side                 | <code>hytale:Adventurer</code>  |
+| <code>/ohud reset</code>                                                                                             | Puts it back where the server wants it                                       | <code>hytale:Adventurer</code>  |
+| <code>/ohud default show</code> and so on                                                                            | The same for everyone who chose nothing, kept in <code>hud.json</code>       | <code>hytale:WorldEditor</code> |
 
-`<quest>` is a quest id or an asset id, and asset ids are suggested as you type. `/oquest` also answers to `/quest`
-and `/q`.
+`<quest>` is a quest id or an asset id, and asset ids are suggested as you type. `/oquest` also answers to `/quest` and `/q`.
 
 ### Storage
 
-Quests are saved as JSON under your universe, with nothing to set up. For a large server, or several servers sharing
-their players, use a database in `mods/MartelStudios_OpenQuestsCore/config.json`:
+Quests are saved as JSON under your universe, with nothing to set up. For a large server, or several servers sharing their players, use a database in `mods/MartelStudios_OpenQuestsCore/config.json`:
 
-```json
+```
 {
   "Storage": {
     "Type": "Jdbc",
@@ -256,16 +231,13 @@ their players, use a database in `mods/MartelStudios_OpenQuestsCore/config.json`
 }
 ```
 
-PostgreSQL, MySQL, MariaDB and SQLite are supported; drop your database's driver beside the server. Servers sharing a
-database share server-wide quests and those spanning several worlds, and a player switching servers picks up where they
-left off. To keep the password out of `mods/`, point the `OPENQUESTS_CONFIG` environment variable at a file elsewhere.
+PostgreSQL, MySQL, MariaDB and SQLite are supported; drop your database's driver beside the server. Servers sharing a database share server-wide quests and those spanning several worlds, and a player switching servers picks up where they left off. To keep the password out of `mods/`, point the `OPENQUESTS_CONFIG` environment variable at a file elsewhere.
 
 ***
 
 ## 💻 For developers
 
-**OpenQuests Core** is the system on its own, with no quest type, and **OpenQuests** adds the quest types, rewards,
-journal and HUD, one package per feature: the reference for writing your own. A new quest type is one call:
+**OpenQuests Core** is the system on its own, with no quest type, and **OpenQuests** adds the quest types, rewards, journal and HUD, one package per feature: the reference for writing your own. A new quest type is one call:
 
 ```
 QuestProgressionService.get().registerQuestType(
@@ -275,9 +247,7 @@ QuestProgressionService.get().registerQuestType(
 );
 ```
 
-Rewards, constraints, HUD and journal renderers are one line each, and the tracker and journal draw your type without
-ever learning it exists. Declare `"MartelStudios:OpenQuestsCore"` or `"MartelStudios:OpenQuests"` in your
-`manifest.json`.
+Rewards, constraints, HUD and journal renderers are one line each, and the tracker and journal draw your type without ever learning it exists. Declare `"MartelStudios:OpenQuestsCore"` or `"MartelStudios:OpenQuests"` in your `manifest.json`.
 
 ***
 

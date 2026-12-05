@@ -4,7 +4,7 @@
 
 Vanilla Hytale leaves you wondering what to do next. This pack gives you goals: a campaign through the Goblin Breach, a trial in the Forgotten Temple, a farmer in every Kweebec village, villagers with a favour to ask, characters who remember you, and achievements for every way you move. [OpenQuests](https://www.curseforge.com/hytale/mods/openquests) ships with no quests of its own: this pack is the content. Works in multiplayer and singleplayer, on new or existing worlds.
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/vtgfpA9nPQ) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MartelStudios/OpenQuests)
+[![Discord](<https://img.shields.io/badge/Discord-Join Server-5865F2?style=for-the-badge&logo=discord&logoColor=white>)](https://discord.gg/vtgfpA9nPQ) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MartelStudios/OpenQuests)
 
 ***
 
@@ -22,7 +22,7 @@ Over 200 quests in English, French and Italian, across ten chapters, dozens of v
 
 🖼️ **Every quest has its icon**, from a crude hatchet to the breach's portal key, so the journal and its chapter graphs read at a glance.
 
-📝 **Two texts per quest.** The HUD shows a short line saying exactly what to do: *Kill 3 skeleton knights in the crypt*. The journal keeps the lore: *Armoured knights bar the way to the deepest tombs. Break through.*
+📝 **Two texts per quest.** The HUD shows a short line saying exactly what to do: _Kill 3 skeleton knights in the crypt_. The journal keeps the lore: _Armoured knights bar the way to the deepest tombs. Break through._
 
 ***
 
@@ -34,7 +34,7 @@ Over 200 quests in English, French and Italian, across ten chapters, dozens of v
 
 ⛓️ **Then a chain that hands itself along.** Tools, a workbench, then **Choose your weapon**: four crude weapons, any one of which ends it.
 
-🤝 **Play it as a party.** The story, from the introduction to the Forgotten Temple, is shared by your party: invite friends with <code>/oquest team invite party <player></code> and every step counts for all of you.
+🤝 **Play it as a party.** The story, from the introduction to the Forgotten Temple, is shared by your party: invite friends with `/oquest team invite party <player>` and every step counts for all of you.
 
 ### 🏛️ The Forgotten Temple
 
@@ -46,14 +46,11 @@ Over 200 quests in English, French and Italian, across ten chapters, dozens of v
 
 👥 **The temple has its people**, each a single character shared by the whole server:
 
-* 🌱 **A curious seedling** who has never been outside wants feathers, then crystal shards of every colour, and pays in
-  trinkets he pilfered from the elders and the goblins.
-* 🦌 **An enchanted stag** with a strange gaze eats the seeds you bring. As they get rarer, he sheds a hide more precious each time.
-* 😟 **A young Kweebec** tells you about the goblin lab and its broken generator, and sends you looking for scrap.
-* 🔧 **The goblin scientist** runs the lab repairs and wants a report after each: the gateway to the breach, the teleporter, the boiler, the engine, the compressor.
-  Talk to her before she leaves.
-* 🛡️ **A dreaming guard** wants to hear how you beat each boss of the breach, then to see a rune you forged and a spell cast, and sends
-  you back through with a fragment.
+*   🌱 **A curious seedling** who has never been outside wants feathers, then crystal shards of every colour, and pays in trinkets he pilfered from the elders and the goblins.
+*   🦌 **An enchanted stag** with a strange gaze eats the seeds you bring. As they get rarer, he sheds a hide more precious each time.
+*   😟 **A young Kweebec** tells you about the goblin lab and its broken generator, and sends you looking for scrap.
+*   🔧 **The goblin scientist** runs the lab repairs and wants a report after each: the gateway to the breach, the teleporter, the boiler, the engine, the compressor. Talk to her before she leaves.
+*   🛡️ **A dreaming guard** wants to hear how you beat each boss of the breach, then to see a rune you forged and a spell cast, and sends you back through with a fragment.
 
 ### 🏡 Kweebec villages
 
@@ -111,7 +108,7 @@ Five quests told entirely through dialogues, with no NPC at all: the chapter tha
 
 👂 **A voice in the pocket.** Use it and it rustles in gibberish. Ask what that was, and **Grizzle** introduces itself over several pages: a miner's plush, left behind when the breach swallowed its camp.
 
-🍽️ **Miner's appetite.** Grizzle wants ten copper, ten iron and ten gold ore. *Here, eat.* only shows once your bag holds all thirty, and takes them in one go. Wave gold under its nose before that and it sniffs at it. Refuse to feed it and the quest is abandoned on the spot.
+🍽️ **Miner's appetite.** Grizzle wants ten copper, ten iron and ten gold ore. _Here, eat._ only shows once your bag holds all thirty, and takes them in one go. Wave gold under its nose before that and it sniffs at it. Refuse to feed it and the quest is abandoned on the spot.
 
 ⬆️ **Well fed, it changes its tune.** A new title, new answers, and a way back to the surface whenever you are lost underground. Its story waits behind an answer that remembers you already heard it. Now and then you find it asleep, mumbling about gold.
 
@@ -151,7 +148,7 @@ Five quests told entirely through dialogues, with no NPC at all: the chapter tha
 
 Almost every quest type, constraint and reward is in there, along with the four scopes, rewards for failing, the three visibility modes, categories and chapters.
 
-⛏️ Running **MMO Skill Tree**? The **[OpenQuests MMOSkillTree](https://www.curseforge.com/hytale/mods/openquests-mmoskilltree)** plugin brings a chapter of its own, *The prospector's path*, from a first bit of XP to Mining mastery.
+⛏️ Running **MMO Skill Tree**? The **[OpenQuests MMOSkillTree](https://www.curseforge.com/hytale/mods/openquests-mmoskilltree)** plugin brings a chapter of its own, _The prospector's path_, from a first bit of XP to Mining mastery.
 
 ***
 
