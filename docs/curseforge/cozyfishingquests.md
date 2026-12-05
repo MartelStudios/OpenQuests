@@ -18,9 +18,9 @@ Same journal, same tracker, new stories. Click a pack to open its page.
 
 ## ✨ What is inside
 
-36 quests in English and French, across six chapters of a **Cozy Tales: Fishing** group in the journal. The first quest comes to every player when they join: craft a Fishing Bench.
+39 quests in English and French, across six chapters of a **Cozy Tales: Fishing** group in the journal. The first quest comes to every player when they join: craft a Fishing Bench.
 
-🪝 **The chapters follow the Fishing Bench tiers.** Scales and Iron, Deep Waters and Legends each open with a quest that tells you which bench upgrade comes first, so no recipe catches you locked out.
+🪝 **The chapters follow the Fishing Bench tiers.** Scales and Iron, Deep Waters and Legends each open by upgrading the Fishing Bench to the tier their recipes need, so no recipe catches you locked out.
 
 🖼️ **Every quest has its icon**, and each chapter is drawn as a shape: a hook, a fishbone, an anchor, a flame, a fish tank and a fish.
 
@@ -35,9 +35,9 @@ Same journal, same tracker, new stories. Click a pack to open its page.
 | Chapter | Bench tier | What you do |
 | --- | --- | --- |
 | 🪝 **First Catches** | 1 | Build the Fishing Bench, craft a wooden rod, then catch your first fish, ten more, five species and a rare one. |
-| 🐟 **Scales and Iron** | 2 | Craft a Fish Processor, gather scales, then an Iron Rod and the Spinner, Trap and Trash bobbers. |
-| ⚓ **Deep Waters** | 3 | Thorium and Cobalt rods, the Quality Bobber and a Decorated Spinner. |
-| 🔥 **Legends** | 4 | The Adamantite Rod, a Treasure Bobber, a Fish Finder, then the Lava Coelacanth from the volcanic caves of Zone 4. |
+| 🐟 **Scales and Iron** | 2 | Upgrade the bench to tier 2, craft a Fish Processor, gather scales, then an Iron Rod and the Spinner, Trap and Trash bobbers. |
+| ⚓ **Deep Waters** | 3 | Upgrade the bench to tier 3 for Thorium and Cobalt rods, the Quality Bobber and a Decorated Spinner. |
+| 🔥 **Legends** | 4 | Upgrade the bench to tier 4 for the Adamantite Rod, a Treasure Bobber and a Fish Finder, then the Lava Coelacanth from the volcanic caves of Zone 4. |
 | 🐠 **Aquariums** | 1 | From your tenth fish: craft, place, stock and decorate a Small Aquarium, then build the Medium and Grand ones. |
 | 🏆 **Achievements** | any | Eight goals from the first day: Sunken Treasure, a Message in a Bottle, Leather Boots, 25 pieces of trash, a monster, a legendary fish, 15 species and 100 fish. |
 

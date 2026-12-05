@@ -33,28 +33,40 @@ quest.rare-catch.title = Something Shiny
 quest.rare-catch.short = Catch a rare fish
 quest.rare-catch.description = Old anglers swear the rare ones only bite when nobody is bragging. Keep quiet and keep casting.
 
+quest.bench-tier2.title = A Bigger Bench
+quest.bench-tier2.short = Upgrade the Fishing Bench to tier 2
+quest.bench-tier2.description = A better bench opens new recipes, starting with a machine that turns fish into scales.
+
 quest.fish-processor.title = Waste Not
-quest.fish-processor.short = Upgrade the Fishing Bench to tier 2, then craft a Fish Processor
+quest.fish-processor.short = Craft a Fish Processor
 quest.fish-processor.description = A good catch feeds you twice: once at the table, once at the bench, where its scales become better gear.
 
 quest.scale-harvest.title = A Handful of Scales
 quest.scale-harvest.short = Have 10 Common Fish Scales
 quest.scale-harvest.description = They glitter like coins and are worth nearly as much to a rod maker.
 
+quest.bench-tier3.title = Master Workshop
+quest.bench-tier3.short = Upgrade the Fishing Bench to tier 3
+quest.bench-tier3.description = The finest bobbers and rods need a workshop worthy of them.
+
 quest.iron-rod.title = Iron Will
 quest.iron-rod.short = Craft an Iron Fishing Rod
 quest.iron-rod.description = Wood bends, iron holds. The bigger fish have been waiting for someone with a stronger rod.
 
 quest.thorium-rod.title = Desert Steel
-quest.thorium-rod.short = Upgrade the Fishing Bench to tier 3, then craft a Thorium Fishing Rod
+quest.thorium-rod.short = Craft a Thorium Fishing Rod
 quest.thorium-rod.description = Thorium keeps its temper under strain, which is more than most anglers can say.
 
 quest.cobalt-rod.title = Deep Blue
 quest.cobalt-rod.short = Craft a Cobalt Fishing Rod
 quest.cobalt-rod.description = A rod for waters most people only look at from a safe distance.
 
+quest.bench-tier4.title = Legendary Workshop
+quest.bench-tier4.short = Upgrade the Fishing Bench to tier 4
+quest.bench-tier4.description = Adamantite and legendary scales: the last bench of all, for gear that braves even the lava.
+
 quest.adamantite-rod.title = The Last Rod
-quest.adamantite-rod.short = Upgrade the Fishing Bench to tier 4, then craft an Adamantite Fishing Rod
+quest.adamantite-rod.short = Craft an Adamantite Fishing Rod
 quest.adamantite-rod.description = Forged with legendary scales, it is said to bend for nothing that swims, or burns.
 
 quest.spinner-bobber.title = Spin to Win

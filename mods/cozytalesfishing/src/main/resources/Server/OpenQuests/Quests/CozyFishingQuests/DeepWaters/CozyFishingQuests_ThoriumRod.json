@@ -1,5 +1,5 @@
 {
-  "$Comment": "Deep Waters: craft a thorium fishing rod; granted by CozyFishingQuests_IronRod.",
+  "$Comment": "Deep Waters: craft a thorium fishing rod; granted by CozyFishingQuests_BenchTier3.",
   "Type": "Craft",
   "TitleKey": "cozyfishingquests.quest.thorium-rod.title",
   "ShortDescriptionKey": "cozyfishingquests.quest.thorium-rod.short",
@@ -20,8 +20,7 @@
     {
       "Type": "GrantQuest",
       "QuestAssetIds": [
-        "CozyFishingQuests_CobaltRod",
-        "CozyFishingQuests_QualityBobber"
+        "CozyFishingQuests_CobaltRod"
       ],
       "AutoClaim": true
     }

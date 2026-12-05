@@ -14,7 +14,8 @@
     {
       "Type": "GrantQuest",
       "QuestAssetIds": [
-        "CozyFishingQuests_WoodenRod"
+        "CozyFishingQuests_WoodenRod",
+        "CozyFishingQuests_BenchTier2"
       ],
       "AutoClaim": true
     }

@@ -1,5 +1,5 @@
 {
-  "$Comment": "First Catches: catch a rare fish; granted by CozyFishingQuests_NewSpecies.",
+  "$Comment": "First Catches: catch a rare fish; granted by CozyFishingQuests_WoodenRod.",
   "Type": "CozyFishingQuestsCatch",
   "TitleKey": "cozyfishingquests.quest.rare-catch.title",
   "ShortDescriptionKey": "cozyfishingquests.quest.rare-catch.short",

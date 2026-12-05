@@ -1,5 +1,5 @@
 {
-  "$Comment": "First Catches: discover 5 fish species; granted by CozyFishingQuests_FullBasket.",
+  "$Comment": "First Catches: discover 5 fish species; granted by CozyFishingQuests_WoodenRod.",
   "Type": "CozyFishingQuestsCatch",
   "TitleKey": "cozyfishingquests.quest.new-species.title",
   "ShortDescriptionKey": "cozyfishingquests.quest.new-species.short",
@@ -14,13 +14,6 @@
       "Type": "Item",
       "ItemId": "CozyFishing_Fish_Scale_Rare",
       "Quantity": 2,
-      "AutoClaim": true
-    },
-    {
-      "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_RareCatch"
-      ],
       "AutoClaim": true
     }
   ]

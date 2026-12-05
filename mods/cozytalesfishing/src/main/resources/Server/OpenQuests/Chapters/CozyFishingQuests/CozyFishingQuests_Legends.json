@@ -1,15 +1,14 @@
 {
-  "$Comment": "Journal chapter: Legends.",
   "NameKey": "cozyfishingquests.chapter.legends.name",
   "Group": "CozyFishingQuests_Fishing",
   "Order": 3,
   "Icon": "Icons/ItemsGenerated/Fish_Shellfish_Lava_Item.png",
   "Quests": [
     {
-      "Quest": "CozyFishingQuests_TreasureBobber",
+      "Quest": "CozyFishingQuests_BenchTier4",
       "Position": {
         "X": 0,
-        "Y": 0
+        "Y": 1
       }
     },
     {
@@ -17,6 +16,13 @@
       "Position": {
         "X": 1,
         "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_TreasureBobber",
+      "Position": {
+        "X": 2,
+        "Y": 2
       }
     },
     {
@@ -30,7 +36,7 @@
       "Quest": "CozyFishingQuests_LavaShellfish",
       "Position": {
         "X": 3,
-        "Y": 1
+        "Y": 0
       }
     },
     {

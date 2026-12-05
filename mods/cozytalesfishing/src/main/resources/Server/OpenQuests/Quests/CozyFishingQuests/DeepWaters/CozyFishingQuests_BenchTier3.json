@@ -1,0 +1,31 @@
+{
+  "$Comment": "Deep Waters: upgrade the fishing bench to tier 3; granted by CozyFishingQuests_BenchTier2.",
+  "Type": "ReachValue",
+  "TitleKey": "cozyfishingquests.quest.bench-tier3.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.bench-tier3.short",
+  "DescriptionKey": "cozyfishingquests.quest.bench-tier3.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fishing_Bench.png",
+  "Source": {
+    "Type": "BenchTier",
+    "Bench": "Fishing_Bench"
+  },
+  "TargetQuantity": 3,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 2,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_ThoriumRod",
+        "CozyFishingQuests_QualityBobber",
+        "CozyFishingQuests_BenchTier4"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

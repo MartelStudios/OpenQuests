@@ -16,14 +16,6 @@
       "ItemId": "CozyFishing_Fish_Scale_Common",
       "Quantity": 3,
       "AutoClaim": true
-    },
-    {
-      "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_TrapBobber",
-        "CozyFishingQuests_TrashBobber"
-      ],
-      "AutoClaim": true
     }
   ]
 }

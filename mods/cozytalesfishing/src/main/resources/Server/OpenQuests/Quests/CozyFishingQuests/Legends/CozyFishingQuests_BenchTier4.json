@@ -1,0 +1,29 @@
+{
+  "$Comment": "Legends: upgrade the fishing bench to tier 4; granted by CozyFishingQuests_BenchTier3.",
+  "Type": "ReachValue",
+  "TitleKey": "cozyfishingquests.quest.bench-tier4.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.bench-tier4.short",
+  "DescriptionKey": "cozyfishingquests.quest.bench-tier4.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fishing_Bench.png",
+  "Source": {
+    "Type": "BenchTier",
+    "Bench": "Fishing_Bench"
+  },
+  "TargetQuantity": 4,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Fabric_Scrap_Cindercloth",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_AdamantiteRod"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}
