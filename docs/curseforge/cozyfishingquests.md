@@ -18,7 +18,7 @@ Same journal, same tracker, new stories. Click a pack to open its page.
 
 ## ✨ What is inside
 
-39 quests in English and French, across six chapters of a **Cozy Tales: Fishing** group in the journal. The first quest comes to every player when they join: craft a Fishing Bench.
+39 quests in English, French and Italian, across six chapters of a **Cozy Tales: Fishing** group in the journal. The first quest comes to every player when they join: craft a Fishing Bench.
 
 🪝 **The chapters follow the Fishing Bench tiers.** Scales and Iron, Deep Waters and Legends each open by upgrading the Fishing Bench to the tier their recipes need, so no recipe catches you locked out.
 
