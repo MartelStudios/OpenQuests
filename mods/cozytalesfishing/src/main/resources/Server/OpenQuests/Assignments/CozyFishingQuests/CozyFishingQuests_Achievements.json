@@ -1,0 +1,19 @@
+{
+  "$Comment": "Gives each player every fishing achievement once, at their first connection.",
+  "Trigger": {
+    "Type": "PlayerConnect"
+  },
+  "Repeat": {
+    "Type": "Once"
+  },
+  "QuestAssetIds": [
+    "CozyFishingQuests_SunkenTreasure",
+    "CozyFishingQuests_MessageInBottle",
+    "CozyFishingQuests_OldBoot",
+    "CozyFishingQuests_RiverCleaner",
+    "CozyFishingQuests_SomethingBitBack",
+    "CozyFishingQuests_LegendaryCatch",
+    "CozyFishingQuests_Collector",
+    "CozyFishingQuests_HundredFish"
+  ]
+}

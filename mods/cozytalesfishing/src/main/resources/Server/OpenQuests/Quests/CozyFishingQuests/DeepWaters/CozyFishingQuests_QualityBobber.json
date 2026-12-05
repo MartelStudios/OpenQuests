@@ -1,0 +1,28 @@
+{
+  "$Comment": "Deep Waters: craft a quality bobber; granted by CozyFishingQuests_ThoriumRod.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.quality-bobber.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.quality-bobber.short",
+  "DescriptionKey": "cozyfishingquests.quest.quality-bobber.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Quality.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Bobber_Quality"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_DecoratedSpinner"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

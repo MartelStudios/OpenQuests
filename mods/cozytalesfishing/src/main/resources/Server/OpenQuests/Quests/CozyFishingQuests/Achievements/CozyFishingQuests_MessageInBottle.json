@@ -1,0 +1,22 @@
+{
+  "$Comment": "Achievements: fish up a Message in a Bottle; handed out by CozyFishingQuests_Achievements at first connection.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.message-in-bottle.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.message-in-bottle.short",
+  "DescriptionKey": "cozyfishingquests.quest.message-in-bottle.description",
+  "AutoTrack": false,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Message_In_A_Bottle.png",
+  "CatchKind": "Treasure",
+  "FishToCatch": {
+    "ItemId": "CozyFishing_Message_In_A_Bottle"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

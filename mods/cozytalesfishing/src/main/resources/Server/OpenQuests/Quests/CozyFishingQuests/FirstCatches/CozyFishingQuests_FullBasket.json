@@ -1,0 +1,28 @@
+{
+  "$Comment": "First Catches: catch 10 fish; granted by CozyFishingQuests_FirstCatch.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.full-basket.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.full-basket.short",
+  "DescriptionKey": "cozyfishingquests.quest.full-basket.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/Fish_Bluegill_Item.png",
+  "CatchKind": "Fish",
+  "TargetQuantity": 10,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Thorium",
+      "Quantity": 4,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_NewSpecies",
+        "CozyFishingQuests_FishProcessor",
+        "CozyFishingQuests_SmallAquarium"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

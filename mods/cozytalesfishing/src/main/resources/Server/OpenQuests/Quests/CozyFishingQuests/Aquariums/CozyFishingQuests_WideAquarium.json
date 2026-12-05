@@ -1,0 +1,28 @@
+{
+  "$Comment": "Aquariums: craft a medium aquarium; granted by CozyFishingQuests_PlaceDecorations.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.wide-aquarium.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.wide-aquarium.short",
+  "DescriptionKey": "cozyfishingquests.quest.wide-aquarium.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Aquarium_2x1.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Aquarium_2x1"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Iron",
+      "Quantity": 6,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_GrandAquarium"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

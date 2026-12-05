@@ -1,0 +1,21 @@
+{
+  "$Comment": "Scales and Iron: craft a trash bobber; granted by CozyFishingQuests_SpinnerBobber.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.trash-bobber.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.trash-bobber.short",
+  "DescriptionKey": "cozyfishingquests.quest.trash-bobber.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Trash.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Bobber_Trash"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Common",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

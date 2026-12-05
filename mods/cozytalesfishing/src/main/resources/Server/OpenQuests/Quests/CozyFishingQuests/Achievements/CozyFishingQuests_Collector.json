@@ -1,0 +1,20 @@
+{
+  "$Comment": "Achievements: discover 15 fish species; handed out by CozyFishingQuests_Achievements at first connection.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.collector.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.collector.short",
+  "DescriptionKey": "cozyfishingquests.quest.collector.description",
+  "AutoTrack": false,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fishing_Journal.png",
+  "CatchKind": "Fish",
+  "NewSpeciesOnly": true,
+  "TargetQuantity": 15,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 5,
+      "AutoClaim": true
+    }
+  ]
+}

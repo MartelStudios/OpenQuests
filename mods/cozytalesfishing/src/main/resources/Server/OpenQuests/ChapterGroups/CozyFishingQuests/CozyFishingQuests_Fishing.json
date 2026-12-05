@@ -1,0 +1,6 @@
+{
+  "$Comment": "Journal group holding every Cozy Tales: Fishing chapter.",
+  "NameKey": "cozyfishingquests.chapter-group.fishing.name",
+  "Order": 0,
+  "Icon": "Icons/ItemCategories/CozyTalesFishing.png"
+}

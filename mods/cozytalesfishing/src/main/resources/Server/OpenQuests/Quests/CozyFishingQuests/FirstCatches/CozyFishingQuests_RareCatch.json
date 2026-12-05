@@ -1,0 +1,22 @@
+{
+  "$Comment": "First Catches: catch a rare fish; granted by CozyFishingQuests_NewSpecies.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.rare-catch.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.rare-catch.short",
+  "DescriptionKey": "cozyfishingquests.quest.rare-catch.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fish_Scale_Rare.png",
+  "CatchKind": "Fish",
+  "FishToCatch": {
+    "ResourceTypeId": "Fish_Rare"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

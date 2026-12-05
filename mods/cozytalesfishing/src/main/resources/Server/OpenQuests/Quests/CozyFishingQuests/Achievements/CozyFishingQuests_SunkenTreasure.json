@@ -1,0 +1,22 @@
+{
+  "$Comment": "Achievements: fish up a Sunken Treasure; handed out by CozyFishingQuests_Achievements at first connection.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.sunken-treasure.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.sunken-treasure.short",
+  "DescriptionKey": "cozyfishingquests.quest.sunken-treasure.description",
+  "AutoTrack": false,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Sunken_Treasure.png",
+  "CatchKind": "Treasure",
+  "FishToCatch": {
+    "ItemId": "CozyFishing_Sunken_Treasure"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Gold",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

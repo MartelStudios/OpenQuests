@@ -1,0 +1,51 @@
+{
+  "$Comment": "Journal chapter: First Catches.",
+  "NameKey": "cozyfishingquests.chapter.first-catches.name",
+  "Group": "CozyFishingQuests_Fishing",
+  "Order": 0,
+  "Icon": "Icons/ItemsGenerated/Tool_Cozy_Fishing_Rod.png",
+  "Quests": [
+    {
+      "Quest": "CozyFishingQuests_FishingBench",
+      "Position": {
+        "X": 2,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_WoodenRod",
+      "Position": {
+        "X": 2,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_FirstCatch",
+      "Position": {
+        "X": 2,
+        "Y": 2
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_FullBasket",
+      "Position": {
+        "X": 2,
+        "Y": 3
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_NewSpecies",
+      "Position": {
+        "X": 1,
+        "Y": 4
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_RareCatch",
+      "Position": {
+        "X": 0,
+        "Y": 3
+      }
+    }
+  ]
+}

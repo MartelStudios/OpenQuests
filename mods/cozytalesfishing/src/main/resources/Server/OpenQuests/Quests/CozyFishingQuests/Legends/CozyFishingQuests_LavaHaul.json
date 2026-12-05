@@ -1,0 +1,28 @@
+{
+  "$Comment": "Legends: catch 3 Lava Coelacanths; granted by CozyFishingQuests_LavaShellfish.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.lava-haul.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.lava-haul.short",
+  "DescriptionKey": "cozyfishingquests.quest.lava-haul.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fish_Scale_Legendary.png",
+  "CatchKind": "Fish",
+  "FishToCatch": {
+    "ItemId": "Fish_Shellfish_Lava_Item"
+  },
+  "TargetQuantity": 3,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Legendary",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Gold",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$Comment": "First Catches: catch a fish; granted by CozyFishingQuests_WoodenRod.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.first-catch.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.first-catch.short",
+  "DescriptionKey": "cozyfishingquests.quest.first-catch.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/Tool_Cozy_Fishing_Rod.png",
+  "CatchKind": "Fish",
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Common",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_FullBasket"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

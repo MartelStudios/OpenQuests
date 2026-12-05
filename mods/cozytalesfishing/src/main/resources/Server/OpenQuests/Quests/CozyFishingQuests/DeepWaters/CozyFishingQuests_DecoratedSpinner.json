@@ -1,0 +1,21 @@
+{
+  "$Comment": "Deep Waters: craft a Decorated Spinner; granted by CozyFishingQuests_QualityBobber.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.decorated-spinner.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.decorated-spinner.short",
+  "DescriptionKey": "cozyfishingquests.quest.decorated-spinner.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Decorated_Spinner.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Bobber_Decorated_Spinner"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ]
+}

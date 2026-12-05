@@ -1,0 +1,26 @@
+{
+  "$Comment": "Aquariums: place 3 decorations in your aquariums; granted by CozyFishingQuests_Decorate.",
+  "Type": "CozyFishingQuestsAquarium",
+  "TitleKey": "cozyfishingquests.quest.place-decorations.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.place-decorations.short",
+  "DescriptionKey": "cozyfishingquests.quest.place-decorations.description",
+  "AutoTrack": true,
+  "Icon": "Icons/CraftingCategories/Fishing/Plant_Seaweed_Short.png",
+  "Content": "Decoration",
+  "TargetQuantity": 3,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Iron",
+      "Quantity": 4,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_WideAquarium"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

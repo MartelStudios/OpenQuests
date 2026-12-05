@@ -1,0 +1,159 @@
+# Cozy Tales: Fishing quest chapters (OpenQuests).
+
+chapter-group.fishing.name = Cozy Tales: Fishing
+
+chapter.first-catches.name = First Catches
+chapter.scales-and-iron.name = Scales and Iron
+chapter.deep-waters.name = Deep Waters
+chapter.legends.name = Legends
+chapter.aquariums.name = Aquariums
+chapter.achievements.name = Achievements
+
+quest.fishing-bench.title = A Place by the Water
+quest.fishing-bench.short = Craft a Fishing Bench at a workbench
+quest.fishing-bench.description = Every angler starts somewhere. Most start with a sturdy bench, a coil of rope and a lot of patience.
+
+quest.wooden-rod.title = Sticks and String
+quest.wooden-rod.short = Craft a Wooden Fishing Rod at the Fishing Bench
+quest.wooden-rod.description = Three sticks, some rope, and suddenly every pond looks like an invitation.
+
+quest.first-catch.title = The First Bite
+quest.first-catch.short = Catch a fish
+quest.first-catch.description = Watch for the shadows under the surface, cast close, and wait for the tug. The journal keeps a page warm for your first catch.
+
+quest.full-basket.title = A Full Basket
+quest.full-basket.short = Catch 10 fish
+quest.full-basket.description = One fish is luck. Ten is the beginning of a habit.
+
+quest.new-species.title = Pages to Fill
+quest.new-species.short = Discover 5 fish species
+quest.new-species.description = Ponds, rivers and the open sea each hide their own residents. Your journal wants to meet them all.
+
+quest.rare-catch.title = Something Shiny
+quest.rare-catch.short = Catch a rare fish
+quest.rare-catch.description = Old anglers swear the rare ones only bite when nobody is bragging. Keep quiet and keep casting.
+
+quest.fish-processor.title = Waste Not
+quest.fish-processor.short = Upgrade the Fishing Bench to tier 2, then craft a Fish Processor
+quest.fish-processor.description = A good catch feeds you twice: once at the table, once at the bench, where its scales become better gear.
+
+quest.scale-harvest.title = A Handful of Scales
+quest.scale-harvest.short = Have 10 Common Fish Scales
+quest.scale-harvest.description = They glitter like coins and are worth nearly as much to a rod maker.
+
+quest.iron-rod.title = Iron Will
+quest.iron-rod.short = Craft an Iron Fishing Rod
+quest.iron-rod.description = Wood bends, iron holds. The bigger fish have been waiting for someone with a stronger rod.
+
+quest.thorium-rod.title = Desert Steel
+quest.thorium-rod.short = Upgrade the Fishing Bench to tier 3, then craft a Thorium Fishing Rod
+quest.thorium-rod.description = Thorium keeps its temper under strain, which is more than most anglers can say.
+
+quest.cobalt-rod.title = Deep Blue
+quest.cobalt-rod.short = Craft a Cobalt Fishing Rod
+quest.cobalt-rod.description = A rod for waters most people only look at from a safe distance.
+
+quest.adamantite-rod.title = The Last Rod
+quest.adamantite-rod.short = Upgrade the Fishing Bench to tier 4, then craft an Adamantite Fishing Rod
+quest.adamantite-rod.description = Forged with legendary scales, it is said to bend for nothing that swims, or burns.
+
+quest.spinner-bobber.title = Spin to Win
+quest.spinner-bobber.short = Craft a Spinner
+quest.spinner-bobber.description = A little flash on the water draws curious fish from farther away.
+
+quest.trap-bobber.title = Hold Fast
+quest.trap-bobber.short = Craft a Trap Bobber
+quest.trap-bobber.description = Some fish fight like they mean it. This bobber gives you the upper hand once one is hooked.
+
+quest.quality-bobber.title = Picky Eater
+quest.quality-bobber.short = Craft a Quality Bobber
+quest.quality-bobber.description = Why settle for a minnow when the lake keeps its best for the patient?
+
+quest.trash-bobber.title = One Angler's Trash
+quest.trash-bobber.short = Craft a Trash Bobber
+quest.trash-bobber.description = Old boots and soggy junk have their uses, and someone has to clean the river.
+
+quest.treasure-bobber.title = X Marks the Bobber
+quest.treasure-bobber.short = Craft a Treasure Bobber
+quest.treasure-bobber.description = Sunken treasure and bottled messages drift along the bottom, waiting for the right lure.
+
+quest.decorated-spinner.title = Feathers and Flair
+quest.decorated-spinner.short = Craft a Decorated Spinner
+quest.decorated-spinner.description = Copper and feathers turn a plain spinner into something no fish can ignore.
+
+quest.small-aquarium.title = A Window to the Water
+quest.small-aquarium.short = Craft a Small Aquarium at the Fishing Bench
+quest.small-aquarium.description = Some catches are too pretty to eat. An aquarium lets you keep them close.
+
+quest.place-aquarium.title = Home Sweet Tank
+quest.place-aquarium.short = Place a Small Aquarium
+quest.place-aquarium.description = Find it a quiet corner with good light. Fish appreciate a view too.
+
+quest.stock-aquarium.title = First Resident
+quest.stock-aquarium.short = Put a fish in your Small Aquarium
+quest.stock-aquarium.description = An empty tank is just a very wet box.
+
+quest.decorate.title = Coral Gardener
+quest.decorate.short = Craft 3 aquarium decorations at the Fishing Bench
+quest.decorate.description = Coral, seaweed and a little imagination turn a tank into a reef.
+
+quest.place-decorations.title = Reef Keeper
+quest.place-decorations.short = Place 3 decorations in your aquariums
+quest.place-decorations.description = Fish sulk in a bare tank. Give them something to hide behind.
+
+quest.wide-aquarium.title = Room to Swim
+quest.wide-aquarium.short = Craft a Medium Aquarium
+quest.wide-aquarium.description = Longer fish deserve longer tanks. Your eels have been complaining.
+
+quest.grand-aquarium.title = The Grand Tank
+quest.grand-aquarium.short = Craft a Grand Aquarium
+quest.grand-aquarium.description = Big enough for the giants of the deep, and for the stories that come with them.
+
+quest.fish-finder.title = Reading the Heat
+quest.fish-finder.short = Craft a Fish Finder
+quest.fish-finder.description = Point it at water, or at lava, and it tells you what could bite there right now. Some answers will surprise you.
+
+quest.lava-shellfish.title = Out of the Fire
+quest.lava-shellfish.short = Catch a Lava Coelacanth in the lava of Zone 4
+quest.lava-shellfish.description = Deep in the volcanic caves, an ancient fish older than the rock itself swims through molten stone.
+
+quest.lava-haul.title = Master of Embers
+quest.lava-haul.short = Catch 3 Lava Coelacanths
+quest.lava-haul.description = Few anglers have fished the lava once. Fewer still come back for more.
+
+quest.sunken-treasure.title = Sunken Fortune
+quest.sunken-treasure.short = Fish up a Sunken Treasure
+quest.sunken-treasure.description = Somewhere a sailor is still cursing the day this chest went overboard.
+
+quest.message-in-bottle.title = Letters from Afar
+quest.message-in-bottle.short = Fish up a Message in a Bottle
+quest.message-in-bottle.description = The ink has run, but someone clearly wanted this found.
+
+quest.old-boot.title = If the Boot Fits
+quest.old-boot.short = Fish up some Leather Boots
+quest.old-boot.description = Only the left one. The right one is still out there, waiting.
+
+quest.river-cleaner.title = River Cleaner
+quest.river-cleaner.short = Fish up 25 pieces of trash
+quest.river-cleaner.description = The fish will not thank you, but the river looks better already.
+
+quest.something-bit-back.title = Something Bit Back
+quest.something-bit-back.short = Reel in a monster
+quest.something-bit-back.description = Not every shadow under the water is a fish. Some of them have teeth, and opinions.
+
+quest.legendary-catch.title = Stuff of Legends
+quest.legendary-catch.short = Catch a legendary fish
+quest.legendary-catch.description = Nobody will believe you. Good thing the journal keeps records.
+
+quest.collector.title = The Naturalist
+quest.collector.short = Discover 15 fish species
+quest.collector.description = Half the journal is filled with sketches and notes in your hand now.
+
+quest.hundred-fish.title = Old Salt
+quest.hundred-fish.short = Catch 100 fish
+quest.hundred-fish.description = Your hands smell of the lake and your stories have started to grow.
+
+# Default titles of the Cozy OpenQuests quest types.
+quest.default.catch = Catch {quantity, plural, one {a fish} other {{quantity, number} fish}}
+quest.default.catch-item = Catch {quantity, plural, one {a {item}} other {{quantity, number} {item}}}
+quest.default.aquarium = Put {quantity, plural, one {something} other {{quantity, number} things}} in an aquarium

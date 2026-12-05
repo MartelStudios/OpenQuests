@@ -1,0 +1,19 @@
+{
+  "$Comment": "Achievements: reel in a monster; handed out by CozyFishingQuests_Achievements at first connection.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.something-bit-back.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.something-bit-back.short",
+  "DescriptionKey": "cozyfishingquests.quest.something-bit-back.description",
+  "AutoTrack": false,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Trap.png",
+  "CatchKind": "Monster",
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Rare",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ]
+}

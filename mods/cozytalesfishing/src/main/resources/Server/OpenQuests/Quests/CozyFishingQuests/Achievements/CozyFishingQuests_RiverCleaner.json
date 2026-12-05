@@ -1,0 +1,19 @@
+{
+  "$Comment": "Achievements: fish up 25 pieces of trash; handed out by CozyFishingQuests_Achievements at first connection.",
+  "Type": "CozyFishingQuestsCatch",
+  "TitleKey": "cozyfishingquests.quest.river-cleaner.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.river-cleaner.short",
+  "DescriptionKey": "cozyfishingquests.quest.river-cleaner.description",
+  "AutoTrack": false,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Bobber_Trash.png",
+  "CatchKind": "Trash",
+  "TargetQuantity": 25,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fish_Scale_Common",
+      "Quantity": 5,
+      "AutoClaim": true
+    }
+  ]
+}

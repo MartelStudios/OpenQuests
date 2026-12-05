@@ -1,0 +1,28 @@
+{
+  "$Comment": "First Catches: craft a wooden fishing rod at the fishing bench; granted by CozyFishingQuests_FishingBench.",
+  "Type": "Craft",
+  "TitleKey": "cozyfishingquests.quest.wooden-rod.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.wooden-rod.short",
+  "DescriptionKey": "cozyfishingquests.quest.wooden-rod.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Wooden_Rod.png",
+  "ItemToCraft": {
+    "ItemId": "CozyFishing_Wooden_Rod"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "CozyFishing_Fishing_Journal",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_FirstCatch"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

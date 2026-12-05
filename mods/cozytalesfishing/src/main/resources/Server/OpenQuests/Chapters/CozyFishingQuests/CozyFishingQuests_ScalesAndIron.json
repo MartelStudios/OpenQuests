@@ -1,0 +1,51 @@
+{
+  "$Comment": "Journal chapter: Scales and Iron.",
+  "NameKey": "cozyfishingquests.chapter.scales-and-iron.name",
+  "Group": "CozyFishingQuests_Fishing",
+  "Order": 1,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fish_Scale_Common.png",
+  "Quests": [
+    {
+      "Quest": "CozyFishingQuests_FishProcessor",
+      "Position": {
+        "X": 0,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_ScaleHarvest",
+      "Position": {
+        "X": 1,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_IronRod",
+      "Position": {
+        "X": 1,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_SpinnerBobber",
+      "Position": {
+        "X": 2,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_TrapBobber",
+      "Position": {
+        "X": 3,
+        "Y": 1
+      }
+    },
+    {
+      "Quest": "CozyFishingQuests_TrashBobber",
+      "Position": {
+        "X": 2,
+        "Y": 2
+      }
+    }
+  ]
+}
