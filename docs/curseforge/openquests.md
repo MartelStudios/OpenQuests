@@ -12,9 +12,14 @@ No code required. Works in multiplayer and singleplayer, on new or existing worl
 _Combine quests as deep as you want and wire them together with AND and OR to get branching progression. Beat the
 guardian with a sword, or find another way around._
 
-> 📦 **Want to see it in action?** Install
-> **[Adventure Quests](https://www.curseforge.com/hytale/mods/adventure-quests)** next to OpenQuests: ready-made
-> quest lines, in English and French, handed to your players as soon as the server starts.
+***
+
+## 📦 Content packs
+
+Want to see it in action? Install a pack next to OpenQuests: ready-made quest lines, in English and French, handed to
+your players as soon as the server starts. Click a pack to open its page.
+
+[![Adventure Quests: 200+ quests for vanilla Hytale](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/adventurequests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/adventure-quests) [![Living World Quests: quests for Living World Events](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/livingworldquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/living-world-events-quests) [![Cozy Fishing Quests: quests for Cozy Tales: Fishing](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/cozyfishingquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/cozy-fishing-quests)
 
 ***
 
@@ -178,7 +183,7 @@ The same quest asset can be played five ways:
 
 * ⚔️ **OpenQuests**: this project, the quest types, rewards, journal and HUD
 * ⚙️ **OpenQuests Core**: the system underneath, which CurseForge installs with it
-* 📦 **Adventure Quests** (optional): the ready-made quest lines
+* 📦 **A content pack** (optional): the ready-made quest lines, listed above
 
 Installing by hand? Drop OpenQuests and OpenQuests Core in `mods/`. Nothing else to configure, and a missing reference
 or a loop between quests stops the server at boot with a clear reason, not in front of a player hours later.

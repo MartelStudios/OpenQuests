@@ -13,9 +13,14 @@ singleplayer, on new or existing worlds.
 _A character with a name, a title and a portrait, answers with icons and colours, and a story that remembers what you
 said last time._
 
-> 📦 **Want to see it in action?** Install
-> **[Adventure Quests](https://www.curseforge.com/hytale/mods/adventure-quests)**: *The strange plush* chapter hands
-> you a hungry goblin plush that talks, begs for ore and changes its tune once fed.
+***
+
+## 📦 Content packs
+
+Want to see it in action? Install a pack: in Adventure Quests, *The strange plush* chapter hands you a hungry goblin
+plush that talks, begs for ore and changes its tune once fed. Click a pack to open its page.
+
+[![Adventure Quests: 200+ quests for vanilla Hytale](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/adventurequests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/adventure-quests) [![Living World Quests: quests for Living World Events](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/livingworldquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/living-world-events-quests) [![Cozy Fishing Quests: quests for Cozy Tales: Fishing](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/cozyfishingquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/cozy-fishing-quests)
 
 ***
 
