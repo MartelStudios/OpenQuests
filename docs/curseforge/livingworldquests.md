@@ -18,7 +18,7 @@ Same journal, same tracker, new stories. Click a pack to open its page.
 
 ## ✨ What is inside
 
-54 quests in English and French, across four chapters of a **Living World Events** group in the journal, and six village characters.
+54 quests in English, French and Italian, across four chapters of a **Living World Events** group in the journal, and six village characters.
 
 🖼️ **Every quest has its icon**, from a blood shard to the Crimson Scythe, and each chapter is drawn as a shape: the chronicles in rows, the legends as a diamond, the achievements as a compass and the watchers as a staircase of ranks.
 
