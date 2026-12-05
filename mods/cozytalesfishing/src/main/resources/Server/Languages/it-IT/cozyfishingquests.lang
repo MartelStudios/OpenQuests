@@ -1,0 +1,171 @@
+# Cozy Tales: Fishing quest chapters (OpenQuests).
+
+chapter-group.fishing.name = Cozy Tales: Pesca
+
+chapter.first-catches.name = Prime catture
+chapter.scales-and-iron.name = Squame e ferro
+chapter.deep-waters.name = Acque profonde
+chapter.legends.name = Leggende
+chapter.aquariums.name = Acquari
+chapter.achievements.name = Traguardi
+
+quest.fishing-bench.title = Un posto in riva all'acqua
+quest.fishing-bench.short = Fabbrica un banco da pesca al banco da lavoro
+quest.fishing-bench.description = Ogni pescatore comincia da qualche parte. Ai più bastano un banco robusto, una matassa di corda e tanta pazienza.
+
+quest.wooden-rod.title = Bastoncini e spago
+quest.wooden-rod.short = Fabbrica una canna da pesca di legno al banco da pesca
+quest.wooden-rod.description = Tre bastoncini, un po' di corda e all'improvviso ogni stagno sembra un invito.
+
+quest.first-catch.title = La prima abboccata
+quest.first-catch.short = Pesca un pesce
+quest.first-catch.description = Aguzza la vista in cerca di ombre sott'acqua, lancia lì vicino e aspetta lo strattone. Nel diario c'è già una pagina che aspetta il tuo primo pesce.
+
+quest.full-basket.title = Un cestino pieno
+quest.full-basket.short = Pesca 10 pesci
+quest.full-basket.description = Un pesce è questione di fortuna. Dieci sono l'inizio di un'abitudine.
+
+quest.new-species.title = Pagine da riempire
+quest.new-species.short = Scopri 5 specie di pesci
+quest.new-species.description = Stagni, fiumi e mare aperto hanno ciascuno i propri abitanti. Il tuo diario vuole conoscerli tutti.
+
+quest.rare-catch.title = Qualcosa che luccica
+quest.rare-catch.short = Pesca un pesce raro
+quest.rare-catch.description = I vecchi pescatori giurano che i pesci rari abboccano solo quando nessuno si vanta. Fa' silenzio e continua a lanciare.
+
+quest.bench-tier2.title = Un banco più grande
+quest.bench-tier2.short = Potenzia il banco da pesca al livello 2
+quest.bench-tier2.description = Un banco migliore sblocca nuove ricette, a partire da un attrezzo per ricavare le squame dai pesci.
+
+quest.fish-processor.title = Non si butta niente
+quest.fish-processor.short = Fabbrica una squamatrice
+quest.fish-processor.description = Una buona pescata ti torna utile due volte: a tavola e al banco da lavoro, dove con le squame puoi farti un'attrezzatura migliore.
+
+quest.scale-harvest.title = Una manciata di squame
+quest.scale-harvest.short = Tieni con te 10 squame di pesce comuni
+quest.scale-harvest.description = Brillano come monete e, per chi fabbrica canne da pesca, valgono quasi altrettanto.
+
+quest.bench-tier3.title = Un'officina da maestro
+quest.bench-tier3.short = Potenzia il banco da pesca al livello 3
+quest.bench-tier3.description = Le canne e i galleggianti migliori meritano un'officina all'altezza.
+
+quest.iron-rod.title = Volontà di ferro
+quest.iron-rod.short = Fabbrica una canna da pesca di ferro
+quest.iron-rod.description = Il legno si piega, il ferro tiene. I pesci più grossi aspettavano qualcuno con una canna più robusta.
+
+quest.thorium-rod.title = Acciaio del deserto
+quest.thorium-rod.short = Fabbrica una canna da pesca di torio
+quest.thorium-rod.description = Il torio tiene duro sotto sforzo, più di quanto si possa dire di molti pescatori.
+
+quest.cobalt-rod.title = Blu profondo
+quest.cobalt-rod.short = Fabbrica una canna da pesca di cobalto
+quest.cobalt-rod.description = Una canna per acque che quasi tutti preferiscono ammirare a distanza di sicurezza.
+
+quest.bench-tier4.title = Un'officina leggendaria
+quest.bench-tier4.short = Potenzia il banco da pesca al livello 4
+quest.bench-tier4.description = Adamantite e squame leggendarie: ecco il banco definitivo, per un'attrezzatura che sfida persino la lava.
+
+quest.adamantite-rod.title = La canna definitiva
+quest.adamantite-rod.short = Fabbrica una canna da pesca di adamantite
+quest.adamantite-rod.description = Forgiata con squame leggendarie, si dice che non si pieghi davanti a nulla che nuoti o bruci.
+
+quest.spinner-bobber.title = Un'esca che gira
+quest.spinner-bobber.short = Fabbrica un cucchiaino rotante
+quest.spinner-bobber.description = Basta un guizzo di luce sull'acqua per attirare i pesci curiosi anche da lontano.
+
+quest.trap-bobber.title = Tieni duro
+quest.trap-bobber.short = Fabbrica un galleggiante a trappola
+quest.trap-bobber.description = Certi pesci lottano sul serio. Con questo galleggiante sei in vantaggio appena abboccano.
+
+quest.quality-bobber.title = Palato fine
+quest.quality-bobber.short = Fabbrica un galleggiante di qualità
+quest.quality-bobber.description = Perché accontentarti di un pesciolino quando il lago riserva le prede migliori a chi sa aspettare?
+
+quest.trash-bobber.title = Quel che il fiume restituisce
+quest.trash-bobber.short = Fabbrica un galleggiante per rifiuti
+quest.trash-bobber.description = Anche i vecchi stivali e le cianfrusaglie fradice possono tornare utili. E poi qualcuno dovrà pur ripulire il fiume.
+
+quest.treasure-bobber.title = Il galleggiante del tesoro
+quest.treasure-bobber.short = Fabbrica un galleggiante per tesori
+quest.treasure-bobber.description = Sul fondo, tesori sommersi e messaggi in bottiglia aspettano l'esca giusta.
+
+quest.decorated-spinner.title = Piume e fantasia
+quest.decorated-spinner.short = Fabbrica un cucchiaino rotante decorato
+quest.decorated-spinner.description = Con rame e piume, un semplice cucchiaino rotante diventa un'esca a cui nessun pesce sa resistere.
+
+quest.small-aquarium.title = Una finestra sott'acqua
+quest.small-aquarium.short = Fabbrica un acquario piccolo al banco da pesca
+quest.small-aquarium.description = Alcuni pesci sono troppo belli per finire in padella. In un acquario puoi tenerli vicino a te.
+
+quest.place-aquarium.title = Casa dolce acquario
+quest.place-aquarium.short = Posiziona un acquario piccolo
+quest.place-aquarium.description = Trovagli un angolo tranquillo e luminoso. Anche ai pesci piace avere una bella vista.
+
+quest.stock-aquarium.title = Il primo inquilino
+quest.stock-aquarium.short = Metti un pesce nel tuo acquario piccolo
+quest.stock-aquarium.description = Un acquario vuoto è solo una scatola piena d'acqua.
+
+quest.decorate.title = Giardiniere dei coralli
+quest.decorate.short = Fabbrica 3 decorazioni per acquari al banco da pesca
+quest.decorate.description = Coralli, alghe e un pizzico di fantasia trasformano una vasca in una barriera corallina.
+
+quest.place-decorations.title = Custode della barriera
+quest.place-decorations.short = Posiziona 3 decorazioni nei tuoi acquari
+quest.place-decorations.description = In una vasca spoglia i pesci tengono il muso. Dagli qualcosa dietro cui nascondersi.
+
+quest.wide-aquarium.title = Spazio per nuotare
+quest.wide-aquarium.short = Fabbrica un acquario medio
+quest.wide-aquarium.description = I pesci più lunghi meritano vasche più lunghe. Le tue anguille si stanno già lamentando.
+
+quest.grand-aquarium.title = Il grande acquario
+quest.grand-aquarium.short = Fabbrica un acquario grande
+quest.grand-aquarium.description = Abbastanza grande per i giganti degli abissi e per le storie che si portano dietro.
+
+quest.fish-finder.title = A pesca col sonar
+quest.fish-finder.short = Fabbrica un ecoscandaglio
+quest.fish-finder.description = Puntalo verso l'acqua o la lava e ti dirà cosa potrebbe abboccare proprio lì, in quel momento. Qualche risposta ti sorprenderà.
+
+quest.lava-shellfish.title = Fuori dal fuoco
+quest.lava-shellfish.short = Pesca un celacanto di lava nella lava della zona 4
+quest.lava-shellfish.description = Nelle profondità delle grotte vulcaniche, un pesce più antico della roccia stessa nuota nella pietra fusa.
+
+quest.lava-haul.title = Maestro delle braci
+quest.lava-haul.short = Pesca 3 celacanti di lava
+quest.lava-haul.description = Pochi pescatori hanno gettato la lenza nella lava anche solo una volta. Ancora meno ci tornano.
+
+quest.sunken-treasure.title = Fortuna sommersa
+quest.sunken-treasure.short = Ripesca un tesoro sommerso
+quest.sunken-treasure.description = Da qualche parte, un marinaio maledice ancora il giorno in cui quel forziere finì fuori bordo.
+
+quest.message-in-bottle.title = Lettere da lontano
+quest.message-in-bottle.short = Ripesca un messaggio in bottiglia
+quest.message-in-bottle.description = L'inchiostro si è sciolto, ma chi ha scritto il messaggio voleva proprio che qualcuno lo trovasse.
+
+quest.old-boot.title = Lo stivale spaiato
+quest.old-boot.short = Ripesca degli stivali di cuoio
+quest.old-boot.description = Solo il sinistro. Il destro è ancora là fuori, che aspetta.
+
+quest.river-cleaner.title = Un fiume più pulito
+quest.river-cleaner.short = Ripesca 25 rifiuti
+quest.river-cleaner.description = I pesci non ti ringrazieranno, ma il fiume ha già un aspetto migliore.
+
+quest.something-bit-back.title = Qualcosa ha risposto al morso
+quest.something-bit-back.short = Tira su un mostro con la lenza
+quest.something-bit-back.description = Non tutte le ombre sott'acqua sono pesci. Alcune hanno i denti e un bel caratterino.
+
+quest.legendary-catch.title = Una pesca da leggenda
+quest.legendary-catch.short = Pesca un pesce leggendario
+quest.legendary-catch.description = Non ti crederà nessuno. Per fortuna il diario tiene traccia delle tue catture.
+
+quest.collector.title = Il naturalista
+quest.collector.short = Scopri 15 specie di pesci
+quest.collector.description = Ormai metà del diario è piena di schizzi e appunti scritti di tuo pugno.
+
+quest.hundred-fish.title = Vecchio lupo di mare
+quest.hundred-fish.short = Pesca 100 pesci
+quest.hundred-fish.description = Le tue mani odorano di lago e, a ogni racconto, i tuoi pesci diventano un po' più grandi.
+
+# Default titles of the Cozy OpenQuests quest types.
+quest.default.catch = Pesca {quantity, plural, one {un pesce} other {{quantity, number} pesci}}
+quest.default.catch-item = Pesca {quantity, number} {item}
+quest.default.aquarium = Metti {quantity, plural, one {qualcosa} other {{quantity, number} elementi}} in un acquario
