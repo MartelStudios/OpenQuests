@@ -1,5 +1,5 @@
 {
-  "$Comment": "Scales and Iron: craft a trap bobber; granted by CozyFishingQuests_SpinnerBobber.",
+  "$Comment": "Scales and Iron: craft a trap bobber; granted by CozyFishingQuests_ScaleHarvest.",
   "Type": "Craft",
   "TitleKey": "cozyfishingquests.quest.trap-bobber.title",
   "ShortDescriptionKey": "cozyfishingquests.quest.trap-bobber.short",

@@ -1,5 +1,5 @@
 {
-  "$Comment": "Scales and Iron: craft a trash bobber; granted by CozyFishingQuests_SpinnerBobber.",
+  "$Comment": "Scales and Iron: craft a trash bobber; granted by CozyFishingQuests_ScaleHarvest.",
   "Type": "Craft",
   "TitleKey": "cozyfishingquests.quest.trash-bobber.title",
   "ShortDescriptionKey": "cozyfishingquests.quest.trash-bobber.short",

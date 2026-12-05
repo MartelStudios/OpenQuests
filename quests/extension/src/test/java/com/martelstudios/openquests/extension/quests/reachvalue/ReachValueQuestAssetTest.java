@@ -39,6 +39,20 @@ class ReachValueQuestAssetTest {
     }
 
     @Test
+    void aBenchTierSourceReadsItsBench() {
+        ReachValueQuestAsset asset = decode("\"Source\": { \"Type\": \"BenchTier\", \"Bench\": \"Fishing_Bench\" }, \"TargetQuantity\": 2");
+
+        assertNotNull(asset);
+        assertEquals(2, asset.getTargetQuantity());
+        assertEquals("Fishing_Bench", assertInstanceOf(BenchTierSource.class, asset.getSource()).getBench());
+    }
+
+    @Test
+    void aBenchTierSourceNeedsItsBench() {
+        assertNull(decode("\"Source\": { \"Type\": \"BenchTier\" }"));
+    }
+
+    @Test
     void aSourceIsRequired() {
         assertNull(decode("\"TargetQuantity\": 1"));
     }

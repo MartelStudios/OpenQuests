@@ -24,6 +24,7 @@ quest.default.reach-location = Raggiungi {x, number}, {y, number}, {z, number}
 quest.default.reach-path = Raggiungi in ordine {quantity, plural, one {a spot} other {{quantity, number} spots}}
 quest.default.enter-world = Entra in un mondo corrispondente a {world}
 quest.default.reach-value.game-flag = Raggiungi il livello {quantity, number} di {flag}
+quest.default.reach-value.bench-tier = Migliora {bench} al livello {quantity, number}
 quest.default.reach-value.memories.unlocked = Sblocca ricordi alla statua dei ricordi
 quest.default.reach-value.memories.carried = Porta con te {quantity, plural, one {a memory} other {{quantity, number} memories}}
 quest.default.reach-value.memories.restored = Ripristina {quantity, plural, one {a memory} other {{quantity, number} memories}} alla statua dei ricordi

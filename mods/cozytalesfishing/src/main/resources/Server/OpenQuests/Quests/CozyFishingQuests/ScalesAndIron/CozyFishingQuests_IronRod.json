@@ -1,5 +1,5 @@
 {
-  "$Comment": "Scales and Iron: craft an iron fishing rod; granted by CozyFishingQuests_ScaleHarvest.",
+  "$Comment": "Scales and Iron: craft an iron fishing rod; granted by CozyFishingQuests_BenchTier2.",
   "Type": "Craft",
   "TitleKey": "cozyfishingquests.quest.iron-rod.title",
   "ShortDescriptionKey": "cozyfishingquests.quest.iron-rod.short",
@@ -15,13 +15,6 @@
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Thorium",
       "Quantity": 4,
-      "AutoClaim": true
-    },
-    {
-      "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_ThoriumRod"
-      ],
       "AutoClaim": true
     }
   ]

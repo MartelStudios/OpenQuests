@@ -24,6 +24,7 @@ quest.default.reach-location = Reach {x, number}, {y, number}, {z, number}
 quest.default.reach-path = Reach {quantity, plural, one {a spot} other {{quantity, number} spots}} in order
 quest.default.enter-world = Enter a world matching {world}
 quest.default.reach-value.game-flag = Reach level {quantity, number} of {flag}
+quest.default.reach-value.bench-tier = Upgrade {bench} to tier {quantity, number}
 quest.default.reach-value.memories.unlocked = Unlock memories at the memories statue
 quest.default.reach-value.memories.carried = Carry {quantity, plural, one {a memory} other {{quantity, number} memories}}
 quest.default.reach-value.memories.restored = Restore {quantity, plural, one {a memory} other {{quantity, number} memories}} at the memories statue

@@ -1,0 +1,32 @@
+{
+  "$Comment": "Scales and Iron: upgrade the fishing bench to tier 2; granted by CozyFishingQuests_FishingBench.",
+  "Type": "ReachValue",
+  "TitleKey": "cozyfishingquests.quest.bench-tier2.title",
+  "ShortDescriptionKey": "cozyfishingquests.quest.bench-tier2.short",
+  "DescriptionKey": "cozyfishingquests.quest.bench-tier2.description",
+  "AutoTrack": true,
+  "Icon": "Icons/ItemsGenerated/CozyFishing_Fishing_Bench.png",
+  "Source": {
+    "Type": "BenchTier",
+    "Bench": "Fishing_Bench"
+  },
+  "TargetQuantity": 2,
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Crystal_Cyan",
+      "Quantity": 4,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "QuestAssetIds": [
+        "CozyFishingQuests_FishProcessor",
+        "CozyFishingQuests_IronRod",
+        "CozyFishingQuests_ScaleHarvest",
+        "CozyFishingQuests_BenchTier3"
+      ],
+      "AutoClaim": true
+    }
+  ]
+}

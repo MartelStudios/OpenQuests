@@ -16,13 +16,6 @@
       "ItemId": "CozyFishing_Fish_Scale_Rare",
       "Quantity": 4,
       "AutoClaim": true
-    },
-    {
-      "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_AdamantiteRod"
-      ],
-      "AutoClaim": true
     }
   ]
 }

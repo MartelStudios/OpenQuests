@@ -1,5 +1,5 @@
 {
-  "$Comment": "Scales and Iron: have 10 Common Fish Scales; granted by CozyFishingQuests_FishProcessor.",
+  "$Comment": "Scales and Iron: have 10 Common Fish Scales; granted by CozyFishingQuests_BenchTier2.",
   "Type": "Gather",
   "TitleKey": "cozyfishingquests.quest.scale-harvest.title",
   "ShortDescriptionKey": "cozyfishingquests.quest.scale-harvest.short",
@@ -20,8 +20,9 @@
     {
       "Type": "GrantQuest",
       "QuestAssetIds": [
-        "CozyFishingQuests_IronRod",
-        "CozyFishingQuests_SpinnerBobber"
+        "CozyFishingQuests_SpinnerBobber",
+        "CozyFishingQuests_TrapBobber",
+        "CozyFishingQuests_TrashBobber"
       ],
       "AutoClaim": true
     }

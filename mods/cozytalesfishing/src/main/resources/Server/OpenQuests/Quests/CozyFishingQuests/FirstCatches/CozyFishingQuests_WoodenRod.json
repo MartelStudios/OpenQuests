@@ -20,7 +20,9 @@
     {
       "Type": "GrantQuest",
       "QuestAssetIds": [
-        "CozyFishingQuests_FirstCatch"
+        "CozyFishingQuests_FirstCatch",
+        "CozyFishingQuests_NewSpecies",
+        "CozyFishingQuests_RareCatch"
       ],
       "AutoClaim": true
     }

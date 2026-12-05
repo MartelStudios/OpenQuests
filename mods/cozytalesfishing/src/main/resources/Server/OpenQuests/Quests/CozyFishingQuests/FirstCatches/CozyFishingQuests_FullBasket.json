@@ -18,8 +18,6 @@
     {
       "Type": "GrantQuest",
       "QuestAssetIds": [
-        "CozyFishingQuests_NewSpecies",
-        "CozyFishingQuests_FishProcessor",
         "CozyFishingQuests_SmallAquarium"
       ],
       "AutoClaim": true

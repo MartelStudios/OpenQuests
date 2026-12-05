@@ -219,6 +219,118 @@
             },
             "additionalProperties": false
         },
+        "BenchTierSource": {
+            "type": "object",
+            "title": "BenchTierSource",
+            "description": "Reads the tier a bench reaches by an upgrade made while the player keeps it open.",
+            "markdownDescription": "Reads the tier a bench reaches by an upgrade made while the player keeps it open.",
+            "hytale": {
+                "type": "object",
+                "mergesProperties": true
+            },
+            "properties": {
+                "Type": {
+                    "type": "string",
+                    "description": "This field controls the type, it must be set to the constant value \"BenchTier\" to function as this type.",
+                    "markdownDescription": "This field controls the type, it must be set to the constant value \"BenchTier\" to function as this type.",
+                    "hytale": {
+                        "type": "string"
+                    },
+                    "const": "BenchTier"
+                },
+                "$Title": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$Comment": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$Author": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$TODO": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$Position": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$FloatingFunctionNodes": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$Groups": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$WorkspaceID": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$NodeId": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "$NodeEditorMetadata": {
+                    "description": "Comments don't have any function other than allowing users to add certain internal comments or notes to an asset",
+                    "doNotSuggest": true,
+                    "hytale": {
+                        "uiDisplayMode": "Hidden",
+                        "uiPropertyTitle": "Comment"
+                    }
+                },
+                "Bench": {
+                    "type": "string",
+                    "description": "Bench id from the block's Bench.Id, such as Workbench or Fishing_Bench.",
+                    "markdownDescription": "Bench id from the block's Bench.Id, such as Workbench or Fishing_Bench.",
+                    "hytale": {
+                        "type": "string"
+                    },
+                    "pattern": "[^\\s]",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
         "BreakBlockQuestAsset": {
             "type": "object",
             "title": "BreakBlockQuestAsset",
@@ -39051,6 +39163,9 @@
                     "markdownDescription": "Game value to read, such as a flag level or memory count.",
                     "anyOf": [
                         {
+                            "$ref": "common.json#/definitions/BenchTierSource"
+                        },
+                        {
                             "$ref": "common.json#/definitions/GameFlagSource"
                         },
                         {
@@ -39060,6 +39175,7 @@
                     "hytaleSchemaTypeField": {
                         "property": "Type",
                         "values": [
+                            "BenchTier",
                             "GameFlag",
                             "Memories"
                         ]

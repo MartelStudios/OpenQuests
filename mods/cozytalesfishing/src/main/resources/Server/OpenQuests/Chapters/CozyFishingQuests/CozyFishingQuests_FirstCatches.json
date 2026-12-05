@@ -1,5 +1,4 @@
 {
-  "$Comment": "Journal chapter: First Catches.",
   "NameKey": "cozyfishingquests.chapter.first-catches.name",
   "Group": "CozyFishingQuests_Fishing",
   "Order": 0,
@@ -36,15 +35,15 @@
     {
       "Quest": "CozyFishingQuests_NewSpecies",
       "Position": {
-        "X": 1,
-        "Y": 4
+        "X": 3,
+        "Y": 2
       }
     },
     {
       "Quest": "CozyFishingQuests_RareCatch",
       "Position": {
-        "X": 0,
-        "Y": 3
+        "X": 1,
+        "Y": 2
       }
     }
   ]

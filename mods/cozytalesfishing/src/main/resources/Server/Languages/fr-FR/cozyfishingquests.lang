@@ -33,28 +33,40 @@ quest.rare-catch.title = Quelque chose qui brille
 quest.rare-catch.short = Pêchez un poisson rare
 quest.rare-catch.description = Les vieux pêcheurs jurent que les poissons rares ne mordent que quand personne ne se vante. Restez discret et continuez de lancer.
 
+quest.bench-tier2.title = Un établi plus grand
+quest.bench-tier2.short = Améliorez l'établi de pêche au niveau 2
+quest.bench-tier2.description = Un meilleur établi ouvre de nouvelles recettes, à commencer par une machine qui transforme les poissons en écailles.
+
 quest.fish-processor.title = Rien ne se perd
-quest.fish-processor.short = Améliorez l'établi de pêche au niveau 2, puis fabriquez un transformateur à poissons
+quest.fish-processor.short = Fabriquez un transformateur à poissons
 quest.fish-processor.description = Une belle prise nourrit deux fois : une fois à table, une fois à l'établi, où ses écailles deviennent du meilleur matériel.
 
 quest.scale-harvest.title = Une poignée d'écailles
 quest.scale-harvest.short = Ayez 10 écailles de poisson communes
 quest.scale-harvest.description = Elles brillent comme des pièces et valent presque autant aux yeux d'un fabricant de cannes.
 
+quest.bench-tier3.title = Atelier de maître
+quest.bench-tier3.short = Améliorez l'établi de pêche au niveau 3
+quest.bench-tier3.description = Les meilleurs flotteurs et les meilleures cannes exigent un atelier à leur hauteur.
+
 quest.iron-rod.title = Volonté de fer
 quest.iron-rod.short = Fabriquez une canne à pêche en fer
 quest.iron-rod.description = Le bois plie, le fer tient. Les gros poissons attendaient quelqu'un avec une canne plus solide.
 
 quest.thorium-rod.title = Acier du désert
-quest.thorium-rod.short = Améliorez l'établi de pêche au niveau 3, puis fabriquez une canne à pêche en thorium
+quest.thorium-rod.short = Fabriquez une canne à pêche en thorium
 quest.thorium-rod.description = Le thorium garde son sang-froid sous la tension, ce qui n'est pas le cas de tous les pêcheurs.
 
 quest.cobalt-rod.title = Bleu profond
 quest.cobalt-rod.short = Fabriquez une canne à pêche en cobalt
 quest.cobalt-rod.description = Une canne pour des eaux que la plupart des gens ne regardent que de loin.
 
+quest.bench-tier4.title = Atelier légendaire
+quest.bench-tier4.short = Améliorez l'établi de pêche au niveau 4
+quest.bench-tier4.description = De l'adamantite et des écailles légendaires : le dernier établi, pour du matériel qui brave jusqu'à la lave.
+
 quest.adamantite-rod.title = L'ultime canne
-quest.adamantite-rod.short = Améliorez l'établi de pêche au niveau 4, puis fabriquez une canne à pêche en adamantite
+quest.adamantite-rod.short = Fabriquez une canne à pêche en adamantite
 quest.adamantite-rod.description = Forgée avec des écailles légendaires, on dit qu'elle ne plie devant rien de ce qui nage, ni de ce qui brûle.
 
 quest.spinner-bobber.title = Ça tourne
