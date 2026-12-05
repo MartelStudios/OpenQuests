@@ -32,6 +32,7 @@ public final class ReachValueFeature {
     public static void registerSources() {
         ValueSource.CODEC.register(GameFlagSource.TYPE, GameFlagSource.class, GameFlagSource.CODEC);
         ValueSource.CODEC.register(MemoriesSource.TYPE, MemoriesSource.class, MemoriesSource.CODEC);
+        ValueSource.CODEC.register(BenchTierSource.TYPE, BenchTierSource.class, BenchTierSource.CODEC);
     }
 
     /**
