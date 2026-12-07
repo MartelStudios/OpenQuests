@@ -1,0 +1,16 @@
+// One chapter group in the table of contents: a band row in caps that folds its chapters.
+$P = "QuestPageCommon.ui";
+
+Button #Group {
+  LayoutMode: Left;
+  Anchor: (Height: 34, Top: 8);
+  Padding: (Horizontal: 8);
+  Style: $P.@ChapterGroupStyle;
+
+  AssetImage #Icon { Anchor: (Width: 22, Height: 22, Right: 8); Visible: false; }
+
+  Label #Name { Text: ""; FlexWeight: 1; Style: $P.@ChapterGroupLabelStyle; }
+
+  // At the right end, out of the way of the names
+  Label #Fold { Text: ""; Anchor: (Width: 16); Style: (...$P.@ChapterGroupLabelStyle, TextColor: #8e9aab, HorizontalAlignment: Center); }
+}

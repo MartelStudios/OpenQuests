@@ -1,0 +1,13 @@
+// One entry of the filter menu: the gem of the state it lists, then its name in cream caps, gold
+// once chosen, on the amber band under the mouse.
+$P = "QuestPageCommon.ui";
+
+Button #FilterEntry {
+  LayoutMode: Left;
+  Anchor: (Height: 36);
+  Padding: (Horizontal: 18);
+  Style: $P.@HeaderStyle;
+
+  Group #Gem { Anchor: (Width: 12, Height: 12, Top: 12, Right: 12); }
+  Label #Label { Text: ""; FlexWeight: 1; Style: $P.@FilterEntryLabelStyle; }
+}

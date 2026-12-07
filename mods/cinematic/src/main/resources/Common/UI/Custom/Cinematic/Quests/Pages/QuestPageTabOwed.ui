@@ -1,0 +1,14 @@
+// The rewards tab while something is waiting on it: amber over a short rule, then a gem and how
+// many rewards wait. A button rather than a text button, which takes no child.
+$P = "QuestPageCommon.ui";
+
+Button #Tab {
+  LayoutMode: Left;
+  Anchor: (MinWidth: 120, Height: 34, Right: 6);
+  Padding: (Horizontal: 18);
+  Style: $P.@OwedTabStyle;
+
+  Label #Label { Text: ""; Anchor: (Height: 34); Style: $P.@OwedLabelStyle; }
+  Group { Anchor: (Width: 12, Height: 12, Top: 11, Left: 8, Right: 5); Background: (TexturePath: "../Textures/GemDefault.png"); }
+  Label #Count { Text: ""; Anchor: (Height: 34); Style: (...$P.@OwedLabelStyle, LetterSpacing: 0); }
+}

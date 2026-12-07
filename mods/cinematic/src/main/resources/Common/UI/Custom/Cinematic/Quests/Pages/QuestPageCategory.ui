@@ -1,0 +1,18 @@
+// A category chip after a quest title. The page writes the category's colour over the chip; the
+// shade inside, inset by the padding, leaves it a 1 px border and darkens the fill.
+$P = "QuestPageCommon.ui";
+
+Group #Category {
+  LayoutMode: Left;
+  Anchor: (Height: 18, Top: 5, Bottom: 3, Right: 6);
+  Padding: (Full: 1);
+  Background: #2c3a52;
+
+  Group {
+    LayoutMode: Left;
+    Padding: (Horizontal: 7);
+    Background: #05080c(0.59);
+
+    Label #Name { Text: ""; Style: $P.@CategoryStyle; }
+  }
+}

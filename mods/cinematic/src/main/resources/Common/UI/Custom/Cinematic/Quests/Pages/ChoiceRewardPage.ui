@@ -1,0 +1,47 @@
+// The choice of a reward as a journal page: the same fade over the game, a title block with what
+// is left to pick under it, then one row per reward. A reward has no speaker, so no dialogue bar.
+$C = "../../../Common.ui";
+$P = "QuestPageCommon.ui";
+
+Group {
+  Background: #05080c(0.8);
+
+  // The bottom of the screen darker still, as under the journal
+  Group { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 360); Background: "../../Shared/Backdrop.png"; }
+
+  Group #Content {
+    Anchor: (Width: 760, Top: 120, Bottom: 80);
+    LayoutMode: Top;
+
+    Group #HeaderRow {
+      LayoutMode: Left;
+      Anchor: (Height: 62);
+
+      Group {
+        FlexWeight: 1;
+        LayoutMode: Top;
+
+        Label #PageTitle { Text: ""; Anchor: (Height: 38); Style: (...$P.@PageTitleStyle, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 16); }
+        Label #ChoicesLeft { Text: ""; Anchor: (Height: 18); Style: $P.@EpithetStyle; }
+        Group { Anchor: (Height: 2, Top: 6, Width: 440, Left: 0); Background: $P.@Rule; }
+      }
+
+      Button #CloseButton {
+        Anchor: (Width: 32, Height: 32, Top: 4);
+        Style: (
+          Default: (Background: "../../../Common/ContainerCloseButton.png"),
+          Hovered: (Background: "../../../Common/ContainerCloseButtonHovered.png"),
+          Pressed: (Background: "../../../Common/ContainerCloseButtonPressed.png"),
+        );
+      }
+    }
+
+    Group #Options {
+      FlexWeight: 1;
+      Anchor: (Top: 24);
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Padding: (Right: 8);
+    }
+  }
+}

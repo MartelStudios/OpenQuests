@@ -1,0 +1,14 @@
+// Between the steps of an OR composite, where only one has to succeed: the word between two gold
+// rules fading at both ends, as above the answers of a dialogue.
+$P = "QuestPageCommon.ui";
+
+Group #Separator {
+  LayoutMode: Left;
+  Anchor: (Top: 6, Bottom: 6, Height: 12);
+
+  Group { FlexWeight: 1; Anchor: (Top: 5, Height: 2); Background: $P.@RuleCentered; }
+
+  Label #Label { Text: %openquests.page.or; Anchor: (Width: 48); Style: $P.@SeparatorLabelStyle; }
+
+  Group { FlexWeight: 1; Anchor: (Top: 5, Height: 2); Background: $P.@RuleCentered; }
+}
