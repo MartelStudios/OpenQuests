@@ -1,0 +1,18 @@
+// A line waiting on other quests, read as a sentence: "Requires:", their names as a link to them,
+// then what is asked of them. Each part is as wide as its words.
+$P = "QuestPageCommon.ui";
+
+Group #RequirementLine {
+  LayoutMode: Left;
+  Anchor: (Height: 28, Top: 2);
+
+  Group #IconSlot {
+    Anchor: (Width: 24, Height: 24, Top: 2, Right: 6);
+
+    Group #Icon { Anchor: (Width: 12, Height: 12, Top: 6, Left: 6); }
+  }
+
+  Label #Before { Text: %openquests.page.requirement.lead; Anchor: (Right: 5); Style: $P.@RequirementLabelStyle; }
+  TextButton #Link { Text: ""; Style: $P.@RequirementLinkStyle; }
+  Label #After { Text: ""; Anchor: (Left: 5); Style: $P.@RequirementLabelStyle; }
+}

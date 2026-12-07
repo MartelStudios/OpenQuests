@@ -34,6 +34,9 @@ public class QuestHudTickingSystem extends EntityTickingSystem<EntityStore> {
     private final QuestProgressionService progression;
     private final QuestThemes themes;
 
+    /**
+     * @param themes the display and theme each tracker is drawn with, read on every draw
+     */
     public QuestHudTickingSystem(@Nonnull QuestProgressionService progression, @Nonnull QuestThemes themes) {
         this.progression = progression;
         this.themes = themes;

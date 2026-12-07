@@ -41,11 +41,36 @@ public interface QuestConstraintRenderer {
     /**
      * A label on the left and, when the rule has a figure to give, that figure on the right. A
      * figure counting down is given as a countdown rather than a value, and keeps running.
+     *
+     * @param label       what the rule asks, or for a requirement the quests waited on
+     * @param value       the figure, or for a requirement what is asked of those quests
+     * @param countdown   a figure counting down, drawn in place of {@code value}
+     * @param requirement whether the line reads as a sentence about other quests
+     * @param link        the quest the requirement's names open, {@code null} for none
      */
-    record Line(@Nonnull Message label, @Nullable Message value, @Nullable QuestCountdown countdown) {
+    record Line(@Nonnull Message label, @Nullable Message value, @Nullable QuestCountdown countdown,
+                boolean requirement, @Nullable String link) {
+
+        /**
+         * A rule line, read as a label and its figure.
+         */
+        public Line(@Nonnull Message label, @Nullable Message value, @Nullable QuestCountdown countdown) {
+            this(label, value, countdown, false, null);
+        }
 
         public Line(@Nonnull Message label, @Nullable Message value) {
             this(label, value, null);
+        }
+
+        /**
+         * @param quests the quests waited on, named
+         * @param link the quest or asset id the names lead to, {@code null} for names leading nowhere
+         * @param state what is asked of them, read after their names
+         * @return a line read as a sentence, "Requires: the quests finished", whose names open the quest.
+         */
+        @Nonnull
+        public static Line requiring(@Nonnull Message quests, @Nullable String link, @Nonnull Message state) {
+            return new Line(quests, state, null, true, link);
         }
 
         /**

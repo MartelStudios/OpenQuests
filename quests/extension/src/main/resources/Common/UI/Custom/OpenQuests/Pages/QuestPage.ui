@@ -35,10 +35,17 @@ $C.@DecoratedContainer {
       Anchor: (Height: 32, Top: 8);
       Visible: false;
 
-      // Which quest states the open list shows, hidden where there is no such list
-      $C.@DropdownBox #QuestFilter {
+      // Which quest states the open list shows, hidden where there is no such list. Opens #FilterMenu,
+      // drawn over the page below, rather than the client's dropdown, whose entries take no gem.
+      Button #QuestFilter {
+        LayoutMode: Left;
         Anchor: (Width: 200, Height: 32, Right: 8);
+        Padding: (Left: 10, Right: 8);
+        Style: $P.@FilterButtonStyle;
         Visible: false;
+
+        Label #FilterLabel { Text: ""; FlexWeight: 1; Style: $P.@FilterLabelStyle; }
+        Group { Anchor: (Width: 13, Height: 18, Top: 7); Background: "../../Common/DropdownCaret.png"; }
       }
 
       Group { FlexWeight: 1; }
@@ -124,5 +131,21 @@ $C.@DecoratedContainer {
         }
       }
     }
+  }
+}
+
+// The filter's menu, over the page and under #QuestFilter: the container's frame is mirrored so the
+// panel lines up with the button (title 38, padding 17, the header, rule, tabs and tools rows).
+Group {
+  Anchor: (Width: 900, Height: 700);
+
+  // Height fits one 31-high entry per value of the journal's Filter (7) plus padding: grow it with Filter
+  Group #FilterMenu {
+    Anchor: (Left: 17, Top: 178, Width: 200, Height: 229);
+    Padding: (Full: 6);
+    Background: (TexturePath: "../../Common/DropdownBox.png", Border: 16);
+    Visible: false;
+
+    Group #FilterEntries { LayoutMode: Top; }
   }
 }

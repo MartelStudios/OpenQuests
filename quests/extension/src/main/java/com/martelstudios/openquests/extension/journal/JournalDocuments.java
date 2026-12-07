@@ -1,6 +1,8 @@
 package com.martelstudios.openquests.extension.journal;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The documents the Classic journal draws, by the key a theme replaces them under.
@@ -21,6 +23,8 @@ public final class JournalDocuments {
     public static final String ITEM_LINE = "ItemLine";
     public static final String IMAGE_LINE = "ImageLine";
     public static final String CONDITION_LINE = "ConditionLine";
+    public static final String FILTER_ENTRY = "FilterEntry";
+    public static final String REQUIREMENT_LINE = "RequirementLine";
     public static final String COMMON = "Common";
     public static final String SEPARATOR = "Separator";
     public static final String GRAPH_NODE = "GraphNode";
@@ -48,6 +52,8 @@ public final class JournalDocuments {
             Map.entry(ITEM_LINE, "OpenQuests/Pages/QuestPageItemLine.ui"),
             Map.entry(IMAGE_LINE, "OpenQuests/Pages/QuestPageImageLine.ui"),
             Map.entry(CONDITION_LINE, "OpenQuests/Pages/QuestPageConditionLine.ui"),
+            Map.entry(FILTER_ENTRY, "OpenQuests/Pages/QuestPageFilterEntry.ui"),
+            Map.entry(REQUIREMENT_LINE, "OpenQuests/Pages/QuestPageRequirementLine.ui"),
             Map.entry(COMMON, "OpenQuests/Pages/QuestPageCommon.ui"),
             Map.entry(SEPARATOR, "OpenQuests/Pages/QuestPageSeparator.ui"),
             Map.entry(GRAPH_NODE, "OpenQuests/Pages/QuestPageGraphNode.ui"),
@@ -56,6 +62,18 @@ public final class JournalDocuments {
             Map.entry(GRAPH_CELL, "OpenQuests/Pages/QuestPageGraphCell.ui"),
             Map.entry(CHOICE_PAGE, "OpenQuests/Pages/ChoiceRewardPage.ui"),
             Map.entry(CHOICE_OPTION, "OpenQuests/Pages/ChoiceRewardOption.ui"));
+
+    /**
+     * @return every named value the Classic journal reads from the {@link #COMMON} document. A theme
+     * replacing {@code Common} defines each of them: the client cannot fall back on Classic for one name.
+     */
+    public static Set<String> commonNames() {
+        Set<String> names = new HashSet<>(QuestPageRows.COMMON_NAMES);
+        names.addAll(QuestRowDressing.COMMON_NAMES);
+        names.addAll(ChapterGraphView.commonNames());
+        names.addAll(QuestPage.COMMON_NAMES);
+        return Set.copyOf(names);
+    }
 
     private JournalDocuments() {}
 }

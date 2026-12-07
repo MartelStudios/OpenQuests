@@ -99,6 +99,13 @@ public final class QuestHudContext {
         }
     }
 
+    /**
+     * @return whether rows now go under another quest, as the steps of a group do.
+     */
+    public boolean isNested() {
+        return !ROOT_CONTAINER.equals(container);
+    }
+
     public int getRowCount() {
         return rowCount;
     }

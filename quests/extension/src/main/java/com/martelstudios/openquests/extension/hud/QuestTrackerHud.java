@@ -14,6 +14,7 @@ import com.martelstudios.openquests.extension.track.QuestTrackService;
 
 import javax.annotation.Nonnull;
 import java.util.Collection;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -36,6 +37,13 @@ public class QuestTrackerHud extends CustomUIHud {
      * hints stand 50 from the edge, about 45 for each of up to five lines.
      */
     private static final int PANEL_BOTTOM = 280;
+
+    /** Named values of the tracker's {@code Common}: a theme may shade the panel towards the screen edge it hangs from. */
+    private static final String PANEL_LEFT = "PanelBackgroundLeft";
+    private static final String PANEL_RIGHT = "PanelBackgroundRight";
+
+    /** The named values of the theme's common document the panel reads. */
+    static final Set<String> COMMON_NAMES = Set.of(PANEL_LEFT, PANEL_RIGHT);
 
     /**
      * A floor between two pushes, not a heartbeat: the panel is redrawn when something changed,
@@ -140,6 +148,7 @@ public class QuestTrackerHud extends CustomUIHud {
         HudSettings placement = settings.resolve(viewer);
         builder.set("#QuestTrackerPanel.Visible", placement.getVisible() && context.getRowCount() > 0);
         builder.setObject("#QuestTrackerViewport.Anchor", anchorOf(placement));
+        builder.set("#QuestTrackerPanel.Background", Value.ref(theme.document(HudDocuments.COMMON), placement.getSide() == HudSettings.Side.LEFT ? PANEL_LEFT : PANEL_RIGHT));
         update(true, builder);
 
         long refreshMillis = context.getRefreshMillis();

@@ -35,7 +35,8 @@ public final class RequiresQuestRenderer implements QuestConstraintRenderer {
             if (!titles.isEmpty()) titles.add(Message.raw(", "));
             titles.add(titleOf(assetId));
         }
-        return new Line(Message.join(titles.toArray(Message[]::new)), requirement.describe());
+        List<String> ids = requirement.getQuestAssetIds();
+        return Line.requiring(Message.join(titles.toArray(Message[]::new)), ids.size() == 1 ? ids.get(0) : null, requirement.describe());
     }
 
     @Nonnull
