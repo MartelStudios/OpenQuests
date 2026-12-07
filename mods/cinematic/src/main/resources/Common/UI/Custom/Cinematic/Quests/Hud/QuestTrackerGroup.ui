@@ -24,7 +24,11 @@ Group #QuestGroup {
   }
 
   // Shown only for a quest with a short description
-  Label #Description { Text: ""; Anchor: (Left: 22, Right: 0, Top: 1); Style: $Rows.@DescriptionStyle; Visible: false; }
+  Group {
+    LayoutMode: Top;
+    Padding: (Left: 22);
+    Label #Description { Text: ""; Anchor: (Top: 1); Style: $Rows.@DescriptionStyle; Visible: false; }
+  }
 
   // Shown only for a quest running against the clock: a thin amber gauge emptying, the time beside it
   Group #Timer {
