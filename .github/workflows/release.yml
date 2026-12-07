@@ -34,6 +34,10 @@ on:
         description: 'Version of the Cozy Fishing Quests pack to publish, or empty to leave it out'
         required: false
         default: ''
+      cinematictheme_version:
+        description: 'Version of the OpenSeries Cinematic Theme pack to publish, or empty to leave it out'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -58,6 +62,7 @@ jobs:
           PACK_VERSION: ${{ inputs.mmoskilltree_version }}
           LIVINGWORLDQUESTS_VERSION: ${{ inputs.livingworldquests_version }}
           COZYFISHINGQUESTS_VERSION: ${{ inputs.cozyfishingquests_version }}
+          CINEMATICTHEME_VERSION: ${{ inputs.cinematictheme_version }}
         run: |
           FILES=""
           TAGS=()
@@ -89,6 +94,10 @@ jobs:
           if [[ -n "$COZYFISHINGQUESTS_VERSION" ]]; then
             TAGS+=("cozyfishingquests-v$COZYFISHINGQUESTS_VERSION")
             FILES+=$'mods/cozytalesfishing/build/libs/*.jar\n'
+          fi
+          if [[ -n "$CINEMATICTHEME_VERSION" ]]; then
+            TAGS+=("cinematictheme-v$CINEMATICTHEME_VERSION")
+            FILES+=$'mods/cinematic/build/libs/*.jar\n'
           fi
           if [[ ${#TAGS[@]} -eq 0 ]]; then
             echo "::error::Give at least one version to release."
@@ -130,6 +139,7 @@ jobs:
           PACK_VERSION: ${{ inputs.mmoskilltree_version }}
           LIVINGWORLDQUESTS_VERSION: ${{ inputs.livingworldquests_version }}
           COZYFISHINGQUESTS_VERSION: ${{ inputs.cozyfishingquests_version }}
+          CINEMATICTHEME_VERSION: ${{ inputs.cinematictheme_version }}
         run: |
           if [[ -n "$VERSION" ]]; then
             sed -i "s/^version = .*/version = $VERSION/" gradle.properties
@@ -151,6 +161,9 @@ jobs:
           fi
           if [[ -n "$COZYFISHINGQUESTS_VERSION" ]]; then
             sed -i "s/^cozyfishingquests_version = .*/cozyfishingquests_version = $COZYFISHINGQUESTS_VERSION/" mods/cozytalesfishing/gradle.properties
+          fi
+          if [[ -n "$CINEMATICTHEME_VERSION" ]]; then
+            sed -i "s/^cinematic_version = .*/cinematic_version = $CINEMATICTHEME_VERSION/" mods/cinematic/gradle.properties
           fi
 
       # Regenerates every manifest.json from the property, so the tag carries a coherent tree
@@ -209,7 +222,7 @@ jobs:
             changelog: openquests-core
             file: quests/core/build/libs/OpenQuestsCore-*.jar
           - name: Adventure Quests
-            relations: openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
+            relations: openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency,openseries-cinematic-theme:requiredDependency
             project_id: '1680200'
             changelog: adventurequests
             file: mods/adventurequests/build/distributions/AdventureQuests-*.zip
@@ -245,6 +258,12 @@ jobs:
             changelog: cozyfishingquests
             file: mods/cozytalesfishing/build/libs/CozyFishingQuests-*.jar
             version_input: cozyfishingquests_version
+          - name: OpenSeries Cinematic Theme
+            relations: openquests:optionalDependency,opendialogues:optionalDependency
+            project_id: '1858780'
+            changelog: cinematictheme
+            file: mods/cinematic/build/libs/OpenSeriesCinematicTheme-*.jar
+            version_input: cinematictheme_version
 
     steps:
       # At the tag, so the changelog published is the one reviewed with the release
