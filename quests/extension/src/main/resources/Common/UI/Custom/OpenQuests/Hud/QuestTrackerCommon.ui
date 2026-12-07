@@ -24,5 +24,15 @@ $Common = "../../Common.ui";
 
 @QuestIconFailed = PatchStyle(TexturePath: "ObjectiveTaskIconFailed.png");
 
+@QuestIconAbandoned = PatchStyle(TexturePath: "ObjectiveTaskIconAbandoned.png");
+
 // The groove a time bar empties along. The border keeps its one pixel of gold at any width.
 @TimerTrack = PatchStyle(TexturePath: "TimerBarTrack.png", Border: 2);
+
+// The panel's frame, read by the tracker for the side it hangs from. Classic frames both alike.
+@PanelBackgroundLeft = PatchStyle(TexturePath: "ObjectivePanelContainer.png", Border: 15);
+@PanelBackgroundRight = @PanelBackgroundLeft;
+
+// A line drawn under a quest that lists it, read by the tracker. Classic draws it as any quest.
+@ChildTitleStyle = @QuestTitleStyle;
+@ColorQuestChildTitle = @ColorQuestTitle;

@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.hud;
 
+import com.martelstudios.openquests.extension.themes.HudDisplay;
+import com.martelstudios.openquests.extension.themes.QuestThemes;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Store;
@@ -11,7 +13,6 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.services.QuestProgressionService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
-import com.martelstudios.openquests.extension.track.QuestTrackService;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
@@ -31,13 +32,14 @@ import java.util.UUID;
 public class QuestHudTickingSystem extends EntityTickingSystem<EntityStore> {
 
     private final QuestProgressionService progression;
-    private final QuestTrackService tracks;
-    private final QuestHudSettings settings;
+    private final QuestThemes themes;
 
-    public QuestHudTickingSystem(@Nonnull QuestProgressionService progression, @Nonnull QuestTrackService tracks, @Nonnull QuestHudSettings settings) {
+    /**
+     * @param themes the display and theme each tracker is drawn with, read on every draw
+     */
+    public QuestHudTickingSystem(@Nonnull QuestProgressionService progression, @Nonnull QuestThemes themes) {
         this.progression = progression;
-        this.tracks = tracks;
-        this.settings = settings;
+        this.themes = themes;
     }
 
     @Nonnull
@@ -53,23 +55,19 @@ public class QuestHudTickingSystem extends EntityTickingSystem<EntityStore> {
         var questStoreComponent = archetypeChunk.getComponent(index, QuestStoreComponent.getComponentType());
         if (playerRef == null || player == null || questStoreComponent == null) return;
 
-        if (!QuestHudRefresh.consume(playerRef.getUuid()) && !QuestTrackerHud.isDue(player)) return;
-
-        QuestTrackerHud hud = QuestTrackerHud.get(player, playerRef, tracks, settings);
+        HudDisplay display = themes.hudDisplay();
+        if (!QuestHudRefresh.consume(playerRef.getUuid()) && !display.isDue(player)) return;
 
         // Gathering is pointless while the HUD would throttle the push away, and the mark is put
         // back so that what happened is drawn once the floor has passed rather than dropped
-        if (!hud.shouldUpdate()) {
-            QuestHudRefresh.mark(playerRef.getUuid());
-            return;
-        }
-
-        List<AbstractQuestProgression<?>> quests = new ArrayList<>();
-        for (UUID questId : questStoreComponent.getQuestIds()) {
-            var quest = progression.getQuest(questId);
-            if (quest != null) quests.add(quest);
-        }
-
-        hud.pushUpdate(quests);
+        boolean drawn = display.draw(player, playerRef, () -> {
+            List<AbstractQuestProgression<?>> quests = new ArrayList<>();
+            for (UUID questId : questStoreComponent.getQuestIds()) {
+                var quest = progression.getQuest(questId);
+                if (quest != null) quests.add(quest);
+            }
+            return quests;
+        }, themes.hudTheme());
+        if (!drawn) QuestHudRefresh.mark(playerRef.getUuid());
     }
 }

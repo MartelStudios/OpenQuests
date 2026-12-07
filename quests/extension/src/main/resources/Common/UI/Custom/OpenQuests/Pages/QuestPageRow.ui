@@ -9,6 +9,9 @@ Group #QuestPageRow {
   Padding: (Full: 12);
   Anchor: (Bottom: 4);
 
+  // Lit by the journal on a tracked quest; Classic draws nothing there
+  Group #TrackedBar { Visible: false; }
+
   // No height of its own: categories that do not fit beside the title wrap under it and the header
   // grows with them, while everything either side keeps to the first line. The whole header is the
   // fold button, so the mark inside it is a label: a button in a button would toggle twice.
@@ -63,7 +66,7 @@ Group #QuestPageRow {
     LayoutMode: Top;
     Visible: false;
 
-    Label #ObjectivesHeader { Text: ""; Anchor: (Height: 16, Top: 6); Style: $P.@SectionStyle; Visible: false; }
+    Label #ObjectivesHeader { Text: %openquests.page.objectives; Anchor: (Height: 16, Top: 6); Style: $P.@SectionStyle; Visible: false; }
     Group #Objectives { LayoutMode: Top; }
 
     Group #ConditionsSection {
@@ -71,11 +74,11 @@ Group #QuestPageRow {
       Anchor: (Top: 6);
       Visible: false;
 
-      Label #ConditionsHeader { Text: ""; Anchor: (Height: 16); Style: $P.@SectionStyle; }
+      Label #ConditionsHeader { Text: %openquests.page.conditions; Anchor: (Height: 16); Style: $P.@SectionStyle; }
       Group #Conditions { LayoutMode: Top; }
     }
 
-    Label #RewardsHeader { Text: ""; Anchor: (Height: 16, Top: 6); Style: $P.@SectionStyle; Visible: false; }
+    Label #RewardsHeader { Text: %openquests.page.rewards; Anchor: (Height: 16, Top: 6); Style: $P.@SectionStyle; Visible: false; }
     Group #Rewards { LayoutMode: Top; }
 
     // No height of its own: it is as tall as the buttons shown, and nothing at all without one

@@ -45,6 +45,8 @@ import com.martelstudios.openquests.extension.rewards.effect.EffectRewardFeature
 import com.martelstudios.openquests.extension.rewards.grantquest.GrantQuestRewardFeature;
 import com.martelstudios.openquests.extension.rewards.item.ItemRewardFeature;
 import com.martelstudios.openquests.extension.rewards.random.RandomRewardFeature;
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.ThemesFeature;
 import com.martelstudios.openquests.extension.track.QuestTrackService;
 import com.martelstudios.openquests.extension.map.MapFeature;
 import com.martelstudios.openquests.extension.map.QuestTargets;
@@ -62,6 +64,8 @@ public class OpenQuestsPlugin extends JavaPlugin {
     private QuestTrackService tracks;
 
     private MapFeature map;
+
+    private QuestThemes themes;
 
     public OpenQuestsPlugin(@Nonnull JavaPluginInit init) {
         super(init);
@@ -91,6 +95,14 @@ public class OpenQuestsPlugin extends JavaPlugin {
         return map.targets();
     }
 
+    /**
+     * @return the journal and HUD displays and the themes they are drawn with, for mods adding a display.
+     */
+    @Nonnull
+    public QuestThemes getThemes() {
+        return themes;
+    }
+
     @Override
     protected void shutdown() {
         if (map != null) map.shutdown();
@@ -103,6 +115,8 @@ public class OpenQuestsPlugin extends JavaPlugin {
 
         // Set up by OpenQuestsCore, which this plugin depends on and which sets up first
         OpenQuestsServices services = OpenQuestsServices.installed();
+
+        themes = ThemesFeature.register(this, services);
 
         // Shared machinery, before the types that declare themselves to it
         ListenerFeature.register(this, services);
@@ -118,8 +132,8 @@ public class OpenQuestsPlugin extends JavaPlugin {
         ReachValueFeature.register(this, services);
         TriggerVolumeFeature.register(this, services);
         CompositeFeature.register(this, services);
-        HudFeature.register(this, services, tracks);
-        JournalFeature.register(this, services, tracks);
+        HudFeature.register(this, services, tracks, themes);
+        JournalFeature.register(this, services, tracks, themes);
         map = new MapFeature(this, services, tracks);
         FeedbackFeature.register(this, services);
         KillFeature.register(this, services);
