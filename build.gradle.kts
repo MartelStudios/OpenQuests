@@ -68,7 +68,7 @@ tasks.matching { it.name == "runAllMods" }.configureEach {
     dependsOn(linkAdventureQuests)
 }
 // The server needs the game's Assets.zip, which CI does not have: run this locally after a codec change and
-// commit the result. Only our schemas are kept, with the shared definitions they reference.
+// commit the result in the private author skill clone. Only our schemas are kept, with the shared definitions they reference.
 val assetSchemaDir = layout.projectDirectory.dir("agents/openquests-author/skills/openquests-author/schemas")
 val generateAssetSchemas by tasks.registering(JavaExec::class) {
     group = "hytale"
@@ -124,7 +124,7 @@ val generateAssetSchemas by tasks.registering(JavaExec::class) {
     }
 }
 
-// The author plugin is installed as a sparse clone of agents/openquests-author, so it carries its own copy of the READMEs.
+// The author skill lives in a private repo cloned at agents/openquests-author; it carries its own copy of the READMEs.
 val authorDocsDir = layout.projectDirectory.dir("agents/openquests-author/skills/openquests-author/docs")
 val authorDocs = mapOf(
     layout.projectDirectory.file("README.md").asFile to authorDocsDir.file("openquests.md").asFile,
@@ -159,7 +159,9 @@ val checkAuthorDocs by tasks.registering {
     }
 }
 
-tasks.check { dependsOn(checkAuthorDocs) }
+// Absent on CI and in public clones, so its checks and zip only run where the private clone exists
+val hasAuthorSkill = layout.projectDirectory.dir("agents/openquests-author").asFile.isDirectory
+if (hasAuthorSkill) tasks.check { dependsOn(checkAuthorDocs) }
 
 // The skill folder alone, for agents that install a skill from a zip (claude.ai) rather than from the marketplace.
 val authorPlugin = layout.projectDirectory.dir("agents/openquests-author")
@@ -171,4 +173,4 @@ val zipAuthorSkill by tasks.registering(Zip::class) {
     from(authorPlugin.dir("skills")) { exclude("**/node_modules/**") }
 }
 
-tasks.assemble { dependsOn(zipAuthorSkill) }
+if (hasAuthorSkill) tasks.assemble { dependsOn(zipAuthorSkill) }

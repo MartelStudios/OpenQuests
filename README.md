@@ -31,16 +31,8 @@ The `openquests-author` skill turns a quest described in plain words ("a daily q
 assignments, characters, dialogues, routers and lang files. It then checks the pack loads, and
 when something fails it drafts a GitHub issue holding what a maintainer needs.
 
-In Claude Code:
-
-```
-/plugin marketplace add https://raw.githubusercontent.com/MartelStudios/OpenQuests/main/.claude-plugin/marketplace.json
-/plugin install openquests-author@openquests
-```
-
-On claude.ai or another agent that reads skills from a folder, download
-`openquests-author-<version>.zip` from the latest `openquests-author-v*`
-[release](https://github.com/MartelStudios/OpenQuests/releases) and add it as a skill.
+The skill is kept for supporters: after a donation on Ko-fi, you get access to its private GitHub
+repository, which explains how to install it in Claude Code, claude.ai or another agent.
 
 Validation needs [Node.js](https://nodejs.org) 18 or later. The optional server check also needs
 Hytale installed, JDK 25, Git Bash on Windows, and the `mods/` folder of a server running the mods
