@@ -1,4 +1,4 @@
-package com.martelstudios.cinematictheme;
+package com.martelstudios.openseries.cinematictheme;
 
 import org.junit.jupiter.api.Test;
 

@@ -1,4 +1,4 @@
-package com.martelstudios.cinematictheme;
+package com.martelstudios.openseries.cinematictheme;
 
 import com.martelstudios.openquests.extension.hud.HudDocuments;
 import com.martelstudios.openquests.extension.journal.JournalDocuments;
