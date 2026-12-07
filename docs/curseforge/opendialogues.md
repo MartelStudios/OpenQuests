@@ -20,7 +20,7 @@ Want to see it in action? Install a pack: in Adventure Quests, _The strange plus
 
 📝 **Everything in the Asset Editor.** Dialogues, characters and routers are assets, checked as you type. Nest a whole conversation in a single file, or split it as you like.
 
-🎭 **Three displays, or your own.** A framed panel, a cinematic band across the bottom of the screen, or plain chat. Each dialogue picks its own, the server owner has the last word, and a mod can add a display matching its server's UI.
+🎭 **Two displays, a third in a free pack, or your own.** A framed panel or plain chat, and a cinematic band across the bottom of the screen with the [Cinematic Theme](https://github.com/MartelStudios/OpenQuests/tree/main/mods/cinematic) pack. Each dialogue picks its own, the server owner has the last word, and a mod can add a display matching its server's UI.
 
 🗣️ **Characters who speak.** A name, a title and a portrait, written once on the character and shared by every dialogue it speaks. A villager dialogue can speak as whichever NPC the player talks to.
 
@@ -60,7 +60,7 @@ Long texts are cut into pages, with an arrow to turn them and a counter of where
 
 ![The cinematic display after Grizzle was fed: the epithet now reads Well-fed plush, and four new answers are offered](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/dialogue-cinematic-fed.png?raw=true)
 
-The character's portrait, large, over a band darkening the bottom of the screen, and the answers on the right. The world stays in view: made for characters you meet.
+The character's portrait, large, over a band darkening the bottom of the screen, and the answers on the right. The world stays in view: made for characters you meet. It comes with the free **Cinematic Theme** pack, which dresses the quest journal and tracker in the same style.
 
 ### 💬 Chat
 
@@ -181,7 +181,7 @@ Rather describe it in plain words? The **openquests-author** skill writes charac
 
 Other mods plug in through `OpenDialoguesPlugin.get().getRegistry()`: answer actions, conditions, router selectors and whole new displays are one line each. `DialogueEvent.Opened`, `Answered` and `Closed` tell you what players do.
 
-A display in your server's style reuses the panel with your own layout, the way _Cinematic_ does:
+A display in your server's style reuses the panel with your own layout, the way the Cinematic Theme pack does:
 
 ```
 public class MyDialoguePage extends DialogueCustomPage {

@@ -1,0 +1,30 @@
+{
+  "Display": "Classic",
+  "Contract": 1,
+  "Documents": {
+    "Page": "Cinematic/Quests/Pages/QuestPage.ui",
+    "Tab": "Cinematic/Quests/Pages/QuestPageTab.ui",
+    "TabOwed": "Cinematic/Quests/Pages/QuestPageTabOwed.ui",
+    "Crumb": "Cinematic/Quests/Pages/QuestPageCrumb.ui",
+    "CrumbMore": "Cinematic/Quests/Pages/QuestPageCrumbMore.ui",
+    "Category": "Cinematic/Quests/Pages/QuestPageCategory.ui",
+    "Row": "Cinematic/Quests/Pages/QuestPageRow.ui",
+    "LineRow": "Cinematic/Quests/Pages/QuestPageLineRow.ui",
+    "QuestLine": "Cinematic/Quests/Pages/QuestPageQuestLine.ui",
+    "ItemLine": "Cinematic/Quests/Pages/QuestPageItemLine.ui",
+    "ImageLine": "Cinematic/Quests/Pages/QuestPageImageLine.ui",
+    "ConditionLine": "Cinematic/Quests/Pages/QuestPageConditionLine.ui",
+    "RequirementLine": "Cinematic/Quests/Pages/QuestPageRequirementLine.ui",
+    "FilterEntry": "Cinematic/Quests/Pages/QuestPageFilterEntry.ui",
+    "Common": "Cinematic/Quests/Pages/QuestPageCommon.ui",
+    "Separator": "Cinematic/Quests/Pages/QuestPageSeparator.ui",
+    "ChapterGroup": "Cinematic/Quests/Pages/QuestPageChapterGroup.ui",
+    "Chapter": "Cinematic/Quests/Pages/QuestPageChapter.ui",
+    "GraphNode": "Cinematic/Quests/Pages/QuestPageGraphNode.ui",
+    "GraphLine": "Cinematic/Quests/Pages/QuestPageGraphLine.ui",
+    "GraphArrow": "Cinematic/Quests/Pages/QuestPageGraphArrow.ui",
+    "GraphCell": "Cinematic/Quests/Pages/QuestPageGraphCell.ui",
+    "ChoicePage": "Cinematic/Quests/Pages/ChoiceRewardPage.ui",
+    "ChoiceOption": "Cinematic/Quests/Pages/ChoiceRewardOption.ui"
+  }
+}

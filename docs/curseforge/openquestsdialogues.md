@@ -76,7 +76,7 @@ full. Its Kweebec farmers show the rest: one per village, each with its own stor
 
 ## 🛠️ Installing
 
-Requires **OpenQuests** and **OpenQuests Core** 5.4.0 or newer, and **OpenDialogues** 3.0.0 or newer. CurseForge
+Requires **OpenQuests** and **OpenQuests Core** 5.4.0 or newer, and **OpenDialogues** 4.0.0 or newer. CurseForge
 installs them with it; by hand, drop them all in `mods/`.
 
 ***

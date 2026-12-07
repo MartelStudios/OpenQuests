@@ -1,0 +1,31 @@
+// Shared by the cinematic tracker documents, each importing what it needs since an appended
+// document is parsed on its own. Colours follow the cinematic dialogue: gold names, slate text.
+// QuestHudRows overwrites the title and progress colours at runtime, so those here are a fallback.
+@TitleStyle = (FontSize: 15, FontName: "Secondary", RenderBold: true, RenderUppercase: true, LetterSpacing: 0.6, TextColor: #f4d58a, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13);
+@DescriptionStyle = (FontSize: 13, TextColor: #a9b3c1, VerticalAlignment: Center, Wrap: true);
+@ProgressStyle = (FontSize: 14, RenderBold: true, TextColor: #ece2c8, HorizontalAlignment: End, VerticalAlignment: Center);
+@TimerStyle = (FontSize: 12, RenderBold: true, TextColor: #ece2c8, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9);
+@OrStyle = (FontSize: 11, RenderBold: true, LetterSpacing: 2.5, TextColor: #a9b3c1, HorizontalAlignment: Center, VerticalAlignment: Center);
+// The gold gem of the heading: the frame and its tinted core
+@GemFrame = PatchStyle(TexturePath: "../../Shared/GemFrame.png");
+@CoreDefault = PatchStyle(TexturePath: "../../Shared/GemCore.png", Color: #e8a93b);
+// The state gems of a line, the journal's: gold while running, dark once abandoned
+@IconDefault = PatchStyle(TexturePath: "../Textures/GemDefault.png");
+@IconComplete = PatchStyle(TexturePath: "../Textures/GemComplete.png");
+@IconFailed = PatchStyle(TexturePath: "../Textures/GemFailed.png");
+@IconAbandoned = PatchStyle(TexturePath: "../Textures/GemAbandoned.png");
+@Rule = PatchStyle(TexturePath: "../../Shared/RuleCentered.png");
+// The epigraph above the list, muted caps followed by a gold rule fading out
+@HeadStyle = (FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 2.5, TextColor: #8e9aab, VerticalAlignment: Center);
+@HeadRule = PatchStyle(TexturePath: "../../Shared/Rule.png");
+// Read by the tracker as a line's quest runs and ends
+@ColorQuestTitle = #f4d58a;
+@ColorQuestProgress = #ece2c8;
+@ColorQuestComplete = #8e9aab;
+// A step under its quest: cream and in sentence case, so only quests wear the gold caps
+@ChildTitleStyle = (FontSize: 14, RenderBold: true, TextColor: #ece2c8, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+@ColorQuestChildTitle = #ece2c8;
+// A soft veil behind the list, even across and fading out on all four edges, so the words read
+// on a day sky without a dark slab. Both sides take the same one.
+@PanelBackgroundLeft = PatchStyle(TexturePath: "../Textures/HudVeil.png", Border: 28);
+@PanelBackgroundRight = @PanelBackgroundLeft;

@@ -1,0 +1,9 @@
+// One tab of the journal: a caps word lit by a band, the open one disabled and gold.
+$P = "QuestPageCommon.ui";
+
+TextButton #Tab {
+  Text: "";
+  Anchor: (MinWidth: 120, Height: 34, Right: 6);
+  Padding: (Horizontal: 18);
+  Style: $P.@TabStyle;
+}
