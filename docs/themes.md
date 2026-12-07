@@ -3,7 +3,7 @@
 A server picks the look of the quest journal and of the quest tracker (HUD) separately. A look is a
 **theme**: a small asset that dresses one **display**, the Java code that organizes the screen.
 Packs add themes with JSON and `.ui` documents only, no Java. OpenQuests ships `Classic`; the
-`Cinematic` look comes with the separate Cinematic Theme pack, installed beside OpenQuests.
+`Cinematic` look comes with the separate OpenSeries Cinematic Theme pack, installed beside OpenQuests.
 
 ## Choosing a theme
 
@@ -143,10 +143,10 @@ The tracker's `Common` holds the colours a line takes: `ColorQuestTitle`, `Color
 - The look of a display is the theme's; what it does is the display's: a reward choice picks on one
   click under every theme, a two-step choice would be a display of its own.
 
-## Worked example: the Cinematic Theme pack
+## Worked example: the OpenSeries Cinematic Theme pack
 
 `mods/cinematic` is a third-party theme pack as a server owner gets it: one jar, mod id
-`CinematicTheme`, holding the `Cinematic` journal and tracker themes of OpenQuests and the
+`OpenSeriesCinematicTheme`, holding the `Cinematic` journal and tracker themes of OpenQuests and the
 `Cinematic` dialogue display of OpenDialogues. A server that does not want the look does not install
 it, and its clients never download those textures.
 
