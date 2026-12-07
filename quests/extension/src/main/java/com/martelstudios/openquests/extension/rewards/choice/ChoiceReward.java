@@ -1,5 +1,8 @@
 package com.martelstudios.openquests.extension.rewards.choice;
 
+import com.martelstudios.openquests.extension.OpenQuestsPlugin;
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -60,8 +63,17 @@ public class ChoiceReward extends QuestReward {
         PlayerRef playerRef = playerComponents.getComponent(PlayerRef.getComponentType());
         if (reference == null || player == null || playerRef == null) return false;
 
-        player.getPageManager().openCustomPage(reference, reference.getStore(), new ChoiceRewardPage(services, playerRef, sourceQuestId, this));
+        player.getPageManager().openCustomPage(reference, reference.getStore(), new ChoiceRewardPage(services, playerRef, sourceQuestId, this, journalTheme()));
         return false;
+    }
+
+    /**
+     * @return the journal theme the server draws with, Classic before the plugin is up.
+     */
+    @Nonnull
+    private static Theme journalTheme() {
+        OpenQuestsPlugin plugin = OpenQuestsPlugin.get();
+        return plugin == null || plugin.getThemes() == null ? QuestThemes.classicJournalTheme() : plugin.getThemes().journalTheme();
     }
 
     /**

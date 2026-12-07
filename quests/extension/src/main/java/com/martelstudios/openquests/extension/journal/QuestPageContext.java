@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.journal;
 
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
@@ -37,6 +39,8 @@ public final class QuestPageContext {
      * running for the others, so what it is worth is only ever asked on their behalf.
      */
     private final UUID viewer;
+
+    private final Theme theme;
 
     private String container = ROOT_CONTAINER;
     private int rowCount;
@@ -94,10 +98,18 @@ public final class QuestPageContext {
      * other than the journal places the lines.
      */
     public QuestPageContext(@Nonnull UICommandBuilder builder, @Nonnull UIEventBuilder eventBuilder, @Nonnull QuestLookup lookup, @Nonnull UUID viewer) {
+        this(builder, eventBuilder, lookup, viewer, QuestThemes.classicJournalTheme());
+    }
+
+    /**
+     * Same, drawing the documents of that theme.
+     */
+    public QuestPageContext(@Nonnull UICommandBuilder builder, @Nonnull UIEventBuilder eventBuilder, @Nonnull QuestLookup lookup, @Nonnull UUID viewer, @Nonnull Theme theme) {
         this.builder = builder;
         this.eventBuilder = eventBuilder;
         this.lookup = lookup;
         this.viewer = viewer;
+        this.theme = theme;
     }
 
     /**
@@ -107,6 +119,23 @@ public final class QuestPageContext {
     @Nonnull
     public UUID getViewer() {
         return viewer;
+    }
+
+    /**
+     * @return the theme this page is drawn with.
+     */
+    @Nonnull
+    public Theme getTheme() {
+        return theme;
+    }
+
+    /**
+     * @return the path of the themed document under that key of {@link JournalDocuments}, for a
+     * renderer appending a line of the journal's own look.
+     */
+    @Nonnull
+    public String document(@Nonnull String key) {
+        return theme.document(key);
     }
 
     @Nonnull

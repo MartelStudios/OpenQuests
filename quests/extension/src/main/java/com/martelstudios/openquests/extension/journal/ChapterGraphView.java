@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.journal;
 
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.ui.Anchor;
@@ -28,10 +30,6 @@ import java.util.*;
 final class ChapterGraphView {
     static final String CONTAINER = "#Graph";
 
-    private static final String COMMON_DOCUMENT = "OpenQuests/Pages/QuestPageCommon.ui";
-    private static final String NODE_DOCUMENT = "OpenQuests/Pages/QuestPageGraphNode.ui";
-    private static final String LINE_DOCUMENT = "OpenQuests/Pages/QuestPageGraphLine.ui";
-    private static final String ARROW_DOCUMENT = "OpenQuests/Pages/QuestPageGraphArrow.ui";
 
     /**
      * One cell of the grid, in UI pixels.
@@ -52,12 +50,10 @@ final class ChapterGraphView {
      */
     private static final int ARROW_STEP = 16;
 
-    private static final Value<String> TINT_NONE = Value.ref(COMMON_DOCUMENT, "GraphTintNone");
-    private static final Value<String> TINT_NEXT = Value.ref(COMMON_DOCUMENT, "GraphTintNext");
-    private static final Value<String> TINT_PREVIOUS = Value.ref(COMMON_DOCUMENT, "GraphTintPrevious");
-    private static final Value<String> TINT_SELECTED = Value.ref(COMMON_DOCUMENT, "GraphTintSelected");
-
-    private static final String CELL_DOCUMENT = "OpenQuests/Pages/QuestPageGraphCell.ui";
+    private static final String TINT_NONE = "GraphTintNone";
+    private static final String TINT_NEXT = "GraphTintNext";
+    private static final String TINT_PREVIOUS = "GraphTintPrevious";
+    private static final String TINT_SELECTED = "GraphTintSelected";
 
     /**
      * Empty columns and rows drawn past the last quest in edit mode, to move a quest out there.
@@ -74,10 +70,10 @@ final class ChapterGraphView {
     private enum Direction {
         RIGHT("GraphArrowRight"), LEFT("GraphArrowLeft"), DOWN("GraphArrowDown"), UP("GraphArrowUp");
 
-        private final Value<String> style;
+        private final String style;
 
         Direction(String style) {
-            this.style = Value.ref(COMMON_DOCUMENT, style);
+            this.style = style;
         }
     }
 
@@ -130,14 +126,21 @@ final class ChapterGraphView {
     private ChapterGraph graph;
 
     /**
+     * The theme the graph was last drawn with, so hovering repaints with the values of the same documents.
+     */
+    @Nonnull
+    private Theme theme = QuestThemes.classicJournalTheme();
+
+    /**
      * Draws the graph: the grid when editing, then the lines, the dots joining them, and the tiles
      * over their ends.
      *
      * @param editing whether every cell is drawn with its coordinates, a click on a tile picking it
      *                up and a click on a cell putting it down, rather than opening the quest.
      */
-    void render(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull ChapterGraph graph, boolean editing) {
+    void render(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull ChapterGraph graph, boolean editing, @Nonnull Theme theme) {
         this.graph = graph;
+        this.theme = theme;
         hovered = null;
         if (!editing) selected = null;
 
@@ -172,7 +175,7 @@ final class ChapterGraphView {
                 for (int column = 0; column < columns; column++) {
                     String selector = CONTAINER + "[" + index++ + "]";
 
-                    commandBuilder.append(CONTAINER, CELL_DOCUMENT)
+                    commandBuilder.append(CONTAINER, theme.document(JournalDocuments.GRAPH_CELL))
                                   .setObject(selector + ".Anchor", anchor(column * CELL + 1, row * CELL + 1, CELL - 2, CELL - 2))
                                   .set(selector + " #Coordinates.Text", column + ", " + row);
 
@@ -194,7 +197,7 @@ final class ChapterGraphView {
             int[] rect = piece.horizontal() ? new int[]{left, top, CELL, LINE} : new int[]{left, top, LINE, CELL};
 
             String selector = CONTAINER + "[" + index++ + "]";
-            commandBuilder.append(CONTAINER, LINE_DOCUMENT)
+            commandBuilder.append(CONTAINER, theme.document(JournalDocuments.GRAPH_LINE))
                           .setObject(selector + ".Anchor", anchor(rect[0], rect[1], rect[2], rect[3]));
             paint(commandBuilder, selector, color(run));
             arrows(commandBuilder, selector, rect, run.direction);
@@ -213,7 +216,7 @@ final class ChapterGraphView {
             int row = entry.getKey().intValue();
 
             String selector = CONTAINER + "[" + index + "]";
-            commandBuilder.append(CONTAINER, LINE_DOCUMENT)
+            commandBuilder.append(CONTAINER, theme.document(JournalDocuments.GRAPH_LINE))
                           .setObject(selector + ".Anchor", anchor(centre(column) - LINE / 2, centre(row) - LINE / 2, LINE, LINE));
 
             Junction junction = new Junction(index++, entry.getValue());
@@ -228,13 +231,13 @@ final class ChapterGraphView {
             String selector = CONTAINER + "[" + index++ + "]";
             int offset = (CELL - NODE) / 2;
 
-            commandBuilder.append(CONTAINER, NODE_DOCUMENT)
+            commandBuilder.append(CONTAINER, theme.document(JournalDocuments.GRAPH_NODE))
                           .setObject(selector + ".Anchor", anchor(node.column() * CELL + offset, node.row() * CELL + offset, NODE, NODE))
-                          .set(selector + " #Mark.Background", QuestPageRows.iconOf(node.mark()))
+                          .set(selector + " #Mark.Background", QuestPageRows.iconOf(theme, node.mark()))
                           .set(selector + ".TooltipTextSpans", tooltip(node));
 
             commandBuilder.set(selector + " #Icon.AssetPath", node.icon());
-            if (node.assetId().equals(selected)) commandBuilder.set(selector + " #Tint.Background", TINT_SELECTED);
+            if (node.assetId().equals(selected)) commandBuilder.set(selector + " #Tint.Background", QuestPageRows.common(theme, TINT_SELECTED));
 
             String click = editing ? QuestPageEventData.ACTION_SELECT : QuestPageEventData.ACTION_OPEN;
             eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, selector, EventData.of(QuestPageEventData.KEY_ACTION, click)
@@ -324,7 +327,7 @@ final class ChapterGraphView {
     /**
      * Lays chevrons along a line, pointing the way it runs.
      */
-    private static void arrows(@Nonnull UICommandBuilder commandBuilder, @Nonnull String lineSelector, @Nonnull int[] rect, @Nonnull Direction direction) {
+    private void arrows(@Nonnull UICommandBuilder commandBuilder, @Nonnull String lineSelector, @Nonnull int[] rect, @Nonnull Direction direction) {
         boolean horizontal = direction == Direction.RIGHT || direction == Direction.LEFT;
         int length = horizontal ? rect[2] : rect[3];
 
@@ -332,9 +335,9 @@ final class ChapterGraphView {
         for (int at = (length % ARROW_STEP) / 2; at + LINE <= length; at += ARROW_STEP) {
             String selector = lineSelector + "[" + index++ + "]";
 
-            commandBuilder.append(lineSelector, ARROW_DOCUMENT)
+            commandBuilder.append(lineSelector, theme.document(JournalDocuments.GRAPH_ARROW))
                           .setObject(selector + ".Anchor", horizontal ? anchor(at, 0, LINE, LINE) : anchor(0, at, LINE, LINE))
-                          .set(selector + ".Background", direction.style);
+                          .set(selector + ".Background", QuestPageRows.common(theme, direction.style));
         }
     }
 
@@ -395,7 +398,7 @@ final class ChapterGraphView {
     }
 
     private void repaint(@Nonnull UICommandBuilder commandBuilder) {
-        Map<String, Value<String>> tints = new HashMap<>();
+        Map<String, String> tints = new HashMap<>();
         for (String assetId : tiles.keySet()) tints.put(assetId, assetId.equals(selected) ? TINT_SELECTED : TINT_NONE);
 
         for (Run run : runs) {

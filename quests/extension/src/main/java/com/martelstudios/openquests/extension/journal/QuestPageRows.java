@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.extension.journal;
 
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.martelstudios.openquests.core.constraints.QuestConstraint;
@@ -17,28 +18,38 @@ import java.time.Instant;
  * append its own document, but one that only has a label and a figure to show gets it from here.
  */
 public final class QuestPageRows {
+    /** @deprecated a theme may replace it: ask {@link QuestPageContext#document} for {@link JournalDocuments#ROW}. */
+    @Deprecated
     public static final String ROW_DOCUMENT = "OpenQuests/Pages/QuestPageRow.ui";
+    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#LINE_ROW}. */
+    @Deprecated
     public static final String LINE_DOCUMENT = "OpenQuests/Pages/QuestPageLineRow.ui";
+    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#QUEST_LINE}. */
+    @Deprecated
     public static final String QUEST_LINE_DOCUMENT = "OpenQuests/Pages/QuestPageQuestLine.ui";
+    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#ITEM_LINE}. */
+    @Deprecated
     public static final String ITEM_LINE_DOCUMENT = "OpenQuests/Pages/QuestPageItemLine.ui";
+    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#IMAGE_LINE}. */
+    @Deprecated
     public static final String IMAGE_LINE_DOCUMENT = "OpenQuests/Pages/QuestPageImageLine.ui";
+    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#CONDITION_LINE}. */
+    @Deprecated
     public static final String CONDITION_LINE_DOCUMENT = "OpenQuests/Pages/QuestPageConditionLine.ui";
-
-    private static final String COMMON_DOCUMENT = "OpenQuests/Pages/QuestPageCommon.ui";
 
     /** The mark of a detail line, one level in: the column around it keeps the labels aligned. */
     private static final String LINE_ICON = "#IconSlot #Icon";
 
-    /** Kept as references so the shade and the marks stay in the markup, next to the palette. */
-    private static final Value<String> STRIPE_BACKGROUND = Value.ref(COMMON_DOCUMENT, "StripeBackground");
-    private static final Value<String> TRACKED_BACKGROUND = Value.ref(COMMON_DOCUMENT, "TrackedRowBackground");
-    private static final Value<String> ICON_IN_PROGRESS = Value.ref(COMMON_DOCUMENT, "QuestIconDefault");
-    private static final Value<String> ICON_COMPLETED = Value.ref(COMMON_DOCUMENT, "QuestIconComplete");
-    private static final Value<String> ICON_FAILED = Value.ref(COMMON_DOCUMENT, "QuestIconFailed");
-    private static final Value<String> ICON_ABANDONED = Value.ref(COMMON_DOCUMENT, "QuestIconAbandoned");
-    private static final Value<String> ICON_LOCKED = Value.ref(COMMON_DOCUMENT, "QuestIconLocked");
-    private static final Value<String> ICON_LOST = Value.ref(COMMON_DOCUMENT, "QuestIconLost");
-    private static final Value<String> ICON_NEXT = Value.ref(COMMON_DOCUMENT, "QuestIconNext");
+    /** Names of values kept in the theme's common document, so the shade and the marks stay next to the palette. */
+    private static final String STRIPE_BACKGROUND = "StripeBackground";
+    private static final String TRACKED_BACKGROUND = "TrackedRowBackground";
+    private static final String ICON_IN_PROGRESS = "QuestIconDefault";
+    private static final String ICON_COMPLETED = "QuestIconComplete";
+    private static final String ICON_FAILED = "QuestIconFailed";
+    private static final String ICON_ABANDONED = "QuestIconAbandoned";
+    private static final String ICON_LOCKED = "QuestIconLocked";
+    private static final String ICON_LOST = "QuestIconLost";
+    private static final String ICON_NEXT = "QuestIconNext";
 
     /** Largest first, the order a duration is read in. */
     private static final String[] DURATION_UNITS = {
@@ -92,7 +103,7 @@ public final class QuestPageRows {
      */
     @Nonnull
     public static String appendItemLine(@Nonnull QuestPageContext context, @Nullable String itemId, @Nonnull Message label, @Nullable String value) {
-        String lineSelector = context.appendRow(ITEM_LINE_DOCUMENT);
+        String lineSelector = context.appendRow(context.document(JournalDocuments.ITEM_LINE));
 
         if (itemId != null) context.getBuilder().set(lineSelector + "#Icon.ItemId", itemId);
 
@@ -112,7 +123,7 @@ public final class QuestPageRows {
      */
     @Nonnull
     public static String appendImageLine(@Nonnull QuestPageContext context, @Nullable String assetPath, @Nonnull Message label, @Nullable Message value) {
-        String lineSelector = context.appendRow(IMAGE_LINE_DOCUMENT);
+        String lineSelector = context.appendRow(context.document(JournalDocuments.IMAGE_LINE));
 
         if (assetPath != null) {
             context.getBuilder().set(lineSelector + "#Icon.AssetPath", assetPath)
@@ -132,7 +143,7 @@ public final class QuestPageRows {
      * The caret the client puts on a dropdown, borrowed to say that a quest opens onto another.
      */
     public static void setNextIcon(@Nonnull QuestPageContext context, @Nonnull String lineSelector) {
-        context.getBuilder().set(lineSelector + LINE_ICON + ".Background", ICON_NEXT);
+        context.getBuilder().set(lineSelector + LINE_ICON + ".Background", common(context.getTheme(), ICON_NEXT));
     }
 
     /**
@@ -146,10 +157,10 @@ public final class QuestPageRows {
         String lineSelector;
 
         if (target == null) {
-            lineSelector = context.appendRow(LINE_DOCUMENT);
+            lineSelector = context.appendRow(context.document(JournalDocuments.LINE_ROW));
             context.getBuilder().set(lineSelector + "#Label.TextSpans", label);
         } else {
-            lineSelector = context.appendRow(QUEST_LINE_DOCUMENT);
+            lineSelector = context.appendRow(context.document(JournalDocuments.QUEST_LINE));
 
             context.getBuilder().set(lineSelector + "#Link.TextSpans", label);
             context.openOnActivating(lineSelector + "#Link", target);
@@ -177,7 +188,7 @@ public final class QuestPageRows {
      * Puts the mark on a row, wherever the row keeps its icon slot.
      */
     public static void setIcon(@Nonnull QuestPageContext context, @Nonnull String iconSelector, @Nonnull QuestMark mark) {
-        context.getBuilder().set(iconSelector + ".Background", iconOf(mark));
+        context.getBuilder().set(iconSelector + ".Background", iconOf(context.getTheme(), mark));
     }
 
     /**
@@ -186,15 +197,23 @@ public final class QuestPageRows {
      * step of a chain as a defeat says something about the player that is not true.
      */
     @Nonnull
-    static Value<String> iconOf(@Nonnull QuestMark mark) {
-        return switch (mark) {
+    static Value<String> iconOf(@Nonnull Theme theme, @Nonnull QuestMark mark) {
+        return common(theme, switch (mark) {
             case SUCCESSFUL -> ICON_COMPLETED;
             case FAILED -> ICON_FAILED;
             case ABANDONED -> ICON_ABANDONED;
             case LOCKED -> ICON_LOCKED;
             case LOST -> ICON_LOST;
             default -> ICON_IN_PROGRESS;
-        };
+        });
+    }
+
+    /**
+     * @return a named value of the theme's common document, read by the client when it draws.
+     */
+    @Nonnull
+    static Value<String> common(@Nonnull Theme theme, @Nonnull String name) {
+        return Value.ref(theme.document(JournalDocuments.COMMON), name);
     }
 
     /**
@@ -207,14 +226,14 @@ public final class QuestPageRows {
      */
     public static void setTracked(@Nonnull QuestPageContext context, @Nonnull String rowSelector) {
         // The selector trails a space so a child appends to it. The row itself takes none.
-        context.getBuilder().set(rowSelector.stripTrailing() + ".Background", TRACKED_BACKGROUND);
+        context.getBuilder().set(rowSelector.stripTrailing() + ".Background", common(context.getTheme(), TRACKED_BACKGROUND));
     }
 
     private static void stripe(@Nonnull QuestPageContext context, @Nonnull String lineSelector) {
         if (!context.nextStripe()) return;
 
         // The selector trails a space so a child appends to it. The line itself takes none.
-        context.getBuilder().set(lineSelector.stripTrailing() + ".Background", STRIPE_BACKGROUND);
+        context.getBuilder().set(lineSelector.stripTrailing() + ".Background", common(context.getTheme(), STRIPE_BACKGROUND));
     }
 
     /**
@@ -325,7 +344,7 @@ public final class QuestPageRows {
      */
     @Nonnull
     private static String appendConditionLine(@Nonnull QuestPageContext context, @Nonnull Message label, @Nullable Message value) {
-        String lineSelector = context.appendRow(CONDITION_LINE_DOCUMENT);
+        String lineSelector = context.appendRow(context.document(JournalDocuments.CONDITION_LINE));
 
         context.getBuilder().set(lineSelector + "#Label.TextSpans", label);
         if (value != null) context.getBuilder().set(lineSelector + "#Value.TextSpans", value);

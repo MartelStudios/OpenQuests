@@ -13,6 +13,8 @@ import java.time.Instant;
  * but a quest that only has a title to show gets it from here.
  */
 public final class QuestHudRows {
+    /** @deprecated a theme may replace it: ask {@link QuestHudContext#document} for {@link HudDocuments#ROW}. */
+    @Deprecated
     public static final String ROW_DOCUMENT = "OpenQuests/Hud/QuestTrackerRow.ui";
 
     // The values of @ColorGoldHighlight, @ColorButtonText and @ColorDisabled, which the documents
@@ -62,12 +64,12 @@ public final class QuestHudRows {
 
     @Nonnull
     public static String appendRow(@Nonnull QuestHudContext context, @Nonnull Message title, @Nullable QuestState state) {
-        return appendRow(context, ROW_DOCUMENT, title, state);
+        return appendRow(context, context.document(HudDocuments.ROW), title, state);
     }
 
     @Nonnull
     public static String appendRow(@Nonnull QuestHudContext context, @Nonnull AbstractQuestProgression<?> quest) {
-        String rowSelector = appendRow(context, ROW_DOCUMENT, quest.getTitle(), quest.getStateFor(context.getViewer()));
+        String rowSelector = appendRow(context, context.document(HudDocuments.ROW), quest.getTitle(), quest.getStateFor(context.getViewer()));
         appendDescription(context, rowSelector, quest);
         appendTimer(context, rowSelector, quest);
 

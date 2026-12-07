@@ -2,6 +2,7 @@ package com.martelstudios.openquests.extension.hud;
 
 import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
+import com.martelstudios.openquests.extension.themes.QuestThemes;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.events.QuestStateChangedEvent;
 import com.martelstudios.openquests.core.events.QuestUpdatedEvent;
@@ -22,12 +23,16 @@ public final class HudFeature {
 
     private HudFeature() {}
 
-    public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestTrackService tracks) {
+    /**
+     * Registers the Classic display and draws the tracker through whichever display the server's theme dresses.
+     */
+    public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestTrackService tracks, @Nonnull QuestThemes themes) {
         QuestHudDefaults defaults = new QuestHudDefaults(services.getPlatform().players());
         defaults.load(plugin.getDataDirectory());
         QuestHudSettings settings = new QuestHudSettings(defaults, services.getQuestPlayerStateService());
+        themes.registerHudDisplay(new ClassicHudDisplay(tracks, settings));
 
-        plugin.getEntityStoreRegistry().registerSystem(new QuestHudTickingSystem(services.getQuestProgressionService(), tracks, settings));
+        plugin.getEntityStoreRegistry().registerSystem(new QuestHudTickingSystem(services.getQuestProgressionService(), themes));
         plugin.getCommandRegistry().registerCommand(new HudCommand(settings));
 
         plugin.getEventRegistry().registerGlobal(PlayerConnectEvent.class, QuestHudRefresh::handlePlayerConnect);
