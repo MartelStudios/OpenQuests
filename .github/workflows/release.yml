@@ -68,7 +68,7 @@ jobs:
           TAGS=()
           if [[ -n "$VERSION" ]]; then
             TAGS+=("v$VERSION")
-            FILES+=$'quests/core/build/libs/*.jar\nquests/extension/build/libs/*.jar\n'
+            FILES+=$'quests/build/libs/*.jar\n'
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             TAGS+=("dialogues-v$DIALOGUES_VERSION")
@@ -212,15 +212,10 @@ jobs:
       matrix:
         include:
           - name: OpenQuests
-            relations: openquests-core:requiredDependency,opennavigation:requiredDependency
+            relations: opennavigation:requiredDependency
             project_id: '1678106'
             changelog: openquests
-            file: quests/extension/build/libs/OpenQuests-*.jar
-          - name: OpenQuests Core
-            relations: ''
-            project_id: '1678101'
-            changelog: openquests-core
-            file: quests/core/build/libs/OpenQuestsCore-*.jar
+            file: quests/build/libs/OpenQuests-*.jar
           - name: Adventure Quests
             relations: openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency,openseries-cinematic-theme:requiredDependency
             project_id: '1680200'
@@ -247,13 +242,13 @@ jobs:
             # Versioned on its own, and only published when a version is given for it
             version_input: mmoskilltree_version
           - name: Living World Quests
-            relations: living-world-events:requiredDependency,openquests:requiredDependency,openquests-core:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
+            relations: living-world-events:requiredDependency,openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
             project_id: '1831460'
             changelog: livingworldquests
             file: mods/livingworldevents/build/libs/LivingWorldQuests-*.jar
             version_input: livingworldquests_version
           - name: Cozy Fishing Quests
-            relations: cozy-tales-fishing:requiredDependency,openquests:requiredDependency,openquests-core:requiredDependency
+            relations: cozy-tales-fishing:requiredDependency,openquests:requiredDependency
             project_id: '1851550'
             changelog: cozyfishingquests
             file: mods/cozytalesfishing/build/libs/CozyFishingQuests-*.jar
