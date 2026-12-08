@@ -17,7 +17,6 @@ import com.martelstudios.openquests.core.assignments.pick.AllPick;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
@@ -217,7 +216,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
         if (error == null && !(chance >= 0 && chance <= 1)) error = "Chance must be between 0 and 1";
         if (error == null) error = pick.findInconsistency(questAssetIds);
         if (error == null && line == Line.CONTINUE) error = findContinuationInconsistency();
-        if (error == null && line != Line.CONTINUE && scope instanceof ChainAssignmentScope) error = "The Chain scope needs Line Continue: only a follow-up has a chain to share";
+        if (error == null && line != Line.CONTINUE && scope.sharesChain()) error = "The Chain scope needs Line Continue: only a follow-up has a chain to share";
         return error;
     }
 
@@ -227,7 +226,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
      */
     @Nullable
     private String findContinuationInconsistency() {
-        if (!(scope instanceof PlayerAssignmentScope || scope instanceof ChainAssignmentScope)) return "Line Continue needs the Player or the Chain scope";
+        if (!scope.continuesChains()) return "Line Continue needs the Player or the Chain scope";
         if (policy.isWhileRunningWritten()) return "Line Continue cannot set WhileRunning: the assignment that opened the chain does";
         return null;
     }

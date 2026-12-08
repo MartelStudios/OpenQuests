@@ -54,4 +54,19 @@ public abstract class AssignmentScope {
     public String findInconsistency(@Nonnull AssignmentSource source) {
         return null;
     }
+
+    /**
+     * Whether a follow-up ({@code Line: Continue}) may use this scope: only one that reaches the
+     * holders of the chain it continues can.
+     */
+    public boolean continuesChains() {
+        return false;
+    }
+
+    /**
+     * Whether the holders reached share the chain they continue, which makes its rewards collective.
+     */
+    public boolean sharesChain() {
+        return false;
+    }
 }

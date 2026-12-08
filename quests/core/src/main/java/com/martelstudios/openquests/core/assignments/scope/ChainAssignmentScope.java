@@ -23,4 +23,14 @@ public class ChainAssignmentScope extends AssignmentScope {
     public void reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, @Nonnull AssignmentTargets targets) {
         targets.chain();
     }
+
+    @Override
+    public boolean continuesChains() {
+        return true;
+    }
+
+    @Override
+    public boolean sharesChain() {
+        return true;
+    }
 }

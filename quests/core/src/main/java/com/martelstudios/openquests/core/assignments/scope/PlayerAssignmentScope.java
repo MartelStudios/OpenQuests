@@ -31,4 +31,9 @@ public class PlayerAssignmentScope extends AssignmentScope {
             targets.onlinePlayers();
         }
     }
+
+    @Override
+    public boolean continuesChains() {
+        return true;
+    }
 }

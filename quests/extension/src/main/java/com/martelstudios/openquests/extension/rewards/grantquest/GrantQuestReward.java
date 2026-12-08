@@ -9,7 +9,6 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
-import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.rewards.QuestReward;
 import com.martelstudios.openquests.core.utils.EntityComponents;
@@ -78,7 +77,7 @@ public class GrantQuestReward extends QuestReward {
     @Override
     public boolean isCollective() {
         OpenQuestAssignment assignment = OpenQuestAssignment.getAsset(assignmentId);
-        return assignment != null && assignment.getScope() instanceof ChainAssignmentScope;
+        return assignment != null && assignment.getScope().sharesChain();
     }
 
     /**

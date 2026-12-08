@@ -250,6 +250,25 @@ class OpenQuestAssignmentTest {
     }
 
     @Test
+    void aModScopeThatContinuesChainsIsAccepted() {
+        AssignmentScope modScope = new AssignmentScope() {
+            @Override public void reach(OpenQuestAssignment a, Occasion o, AssignmentTargets t) {}
+            @Override public boolean continuesChains() { return true; }
+        };
+        assertNull(continuing(modScope, new AssignmentPolicy()).findInconsistency());
+    }
+
+    @Test
+    void aScopeSayingNothingContinuesNoChain() {
+        AssignmentScope modScope = new AssignmentScope() {
+            @Override public void reach(OpenQuestAssignment a, Occasion o, AssignmentTargets t) {}
+        };
+        assertFalse(modScope.continuesChains());
+        assertFalse(modScope.sharesChain());
+        assertNotNull(continuing(modScope, new AssignmentPolicy()).findInconsistency());
+    }
+
+    @Test
     void aContinuationSayingWhatToDoWhileItsLineRunsIsRefused() throws IOException {
         assertNotNull(continuing(new PlayerAssignmentScope(), new AssignmentPolicy(PerOccasion.ONCE, WhileRunning.STACK, 0)).findInconsistency());
         assertNull(continuing(new PlayerAssignmentScope(), decode("{\"Source\": { \"Type\": \"Connect\" }, \"Policy\": { \"Max\": 1 }}", new ExtraInfo()).getPolicy()).findInconsistency());
