@@ -72,6 +72,14 @@ public class AssignmentPolicy {
     }
 
     /**
+     * Whether a draw for this occasion is spent already: a lasting occasion is drawn once, and
+     * {@code Once} draws an instant one once. Reads the draw record only, never the line.
+     */
+    public boolean isOccasionSpent(@Nonnull AssignmentHistory history) {
+        return (history.isLasting() || perOccasion == PerOccasion.ONCE) && history.isHandedAlready();
+    }
+
+    /**
      * The decision without the cap, for a history read at the assignment level, where the cap
      * still counts per quest.
      */

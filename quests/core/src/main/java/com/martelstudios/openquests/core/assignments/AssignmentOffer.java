@@ -6,7 +6,6 @@ import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentHistory;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.Decision;
-import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -160,18 +159,18 @@ public final class AssignmentOffer {
         AssignmentPick pick = assignment.getPick();
         AssignmentRecord drawn = holder.getRecord(assignmentId, DRAWN);
 
+        AssignmentHistory drawHistory = new AssignmentHistory(drawn, occasion, lasting, () -> readLine(holder, assignment, null, occasion));
         // shortcut: the draw record keeps the last occasion only, so a miss in a world entered before may be drawn again there; keep every occasion drawn if authors rely on it
-        if ((lasting || policy.getPerOccasion() == PerOccasion.ONCE) && drawn != null && occasion.equals(drawn.getOccasion())) return settled(lasting, true);
+        if (policy.isOccasionSpent(drawHistory)) return settled(lasting, true);
 
         // By quest id, in the assignment's order: the line each hand-out replaces
         Map<String, List<UUID>> eligible = new LinkedHashMap<>();
         Map<String, OpenQuestAsset> byId = new HashMap<>();
         if (pick.decidesPerAssignment()) {
-            AssignmentHistory history = new AssignmentHistory(drawn, occasion, lasting, () -> readLine(holder, assignment, null, occasion));
-            Decision decision = policy.decideOccasion(history);
-            if (decision == Decision.SKIP) return settled(lasting, history.isHandedAlready());
+            Decision decision = policy.decideOccasion(drawHistory);
+            if (decision == Decision.SKIP) return settled(lasting, drawHistory.isHandedAlready());
 
-            List<UUID> line = decision == Decision.REPLACE ? history.getRunningLine() : List.of();
+            List<UUID> line = decision == Decision.REPLACE ? drawHistory.getRunningLine() : List.of();
             for (OpenQuestAsset asset : assets) {
                 if (policy.isCapped(holder.getRecord(assignmentId, asset.getId())) || !holder.isEligible(asset)) continue;
                 eligible.put(asset.getId(), line);

@@ -138,6 +138,36 @@ class AssignmentPolicyTest {
         assertEquals(1, reads.get());
     }
 
+    @Test
+    void onceSpendsAnInstantOccasionDrawnAlready() {
+        assertEquals(true, ONCE.isOccasionSpent(drawnHistory(handed(1, "connect"), "connect", false)));
+    }
+
+    @Test
+    void eachTimeLeavesAnInstantOccasionOpen() {
+        assertEquals(false, AFTER_END.isOccasionSpent(drawnHistory(handed(1, "connect"), "connect", false)));
+    }
+
+    @Test
+    void eachTimeStillSpendsALastingOccasion() {
+        assertEquals(true, AFTER_END.isOccasionSpent(drawnHistory(handed(1, WEEK_ONE), WEEK_ONE, true)));
+    }
+
+    @Test
+    void anotherOccasionIsNotSpent() {
+        assertEquals(false, ONCE.isOccasionSpent(drawnHistory(handed(1, "connect"), "enter", false)));
+    }
+
+    @Test
+    void nothingDrawnSpendsNothing() {
+        assertEquals(false, ONCE.isOccasionSpent(drawnHistory(null, "connect", false)));
+    }
+
+    /** The spent check runs before any line is read, so reading one fails the test. */
+    private static AssignmentHistory drawnHistory(AssignmentRecord record, String occasion, boolean lasting) {
+        return new AssignmentHistory(record, occasion, lasting, () -> { throw new AssertionError("line read"); });
+    }
+
     private static AssignmentPolicy capped(PerOccasion perOccasion, WhileRunning whileRunning) {
         return new AssignmentPolicy(perOccasion, whileRunning, 7);
     }
