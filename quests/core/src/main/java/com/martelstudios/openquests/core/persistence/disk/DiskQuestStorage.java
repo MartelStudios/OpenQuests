@@ -177,7 +177,7 @@ public class DiskQuestStorage implements QuestStorage {
             }
 
             current = marker;
-            Files.writeString(marker, "7");
+            Files.writeString(marker, Integer.toString(STORAGE_VERSION));
         } catch (IOException | RuntimeException e) {
             throw new QuestStorageException("Could not rewrite the v5 occasion keys at " + current, e);
         }

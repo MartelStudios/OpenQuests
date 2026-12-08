@@ -57,11 +57,6 @@ public class JdbcQuestStorage implements QuestStorage {
     public static final String ID = "Jdbc";
 
     /**
-     * The layout this version writes. Tables written by another are refused rather than misread.
-     */
-    private static final int SCHEMA_VERSION = 7;
-
-    /**
      * The layout v5 wrote, read as is until {@link #migrateOccasionKeys} rewrites its occasion keys.
      */
     private static final int V6_PENDING_VERSION = 6;
@@ -244,7 +239,7 @@ public class JdbcQuestStorage implements QuestStorage {
             }
 
             try (Statement statement = connection.createStatement()) {
-                statement.executeUpdate("UPDATE " + versionTable + " SET version = " + SCHEMA_VERSION);
+                statement.executeUpdate("UPDATE " + versionTable + " SET version = " + STORAGE_VERSION);
             }
             return rows;
         });
@@ -1251,15 +1246,15 @@ public class JdbcQuestStorage implements QuestStorage {
             if (version == null && tableExists(connection, questTable)) {
                 throw new QuestStorageException("The tables under the prefix '" + settings.tablePrefix() + "' were written by OpenQuests 3, and 4.0 lays quests out anew. Drop them or name another TablePrefix.");
             }
-            if (version != null && version != SCHEMA_VERSION && version != V6_PENDING_VERSION) {
-                throw new QuestStorageException("The tables under the prefix '" + settings.tablePrefix() + "' are at layout " + version + ", this build reads layout " + SCHEMA_VERSION + ".");
+            if (version != null && version != STORAGE_VERSION && version != V6_PENDING_VERSION) {
+                throw new QuestStorageException("The tables under the prefix '" + settings.tablePrefix() + "' are at layout " + version + ", this build reads layout " + STORAGE_VERSION + ".");
             }
 
             if (settings.createSchema()) createSchema(connection);
 
             if (version == null && settings.createSchema()) {
                 try (Statement statement = connection.createStatement()) {
-                    statement.executeUpdate("INSERT INTO " + versionTable + " (version) VALUES (" + SCHEMA_VERSION + ")");
+                    statement.executeUpdate("INSERT INTO " + versionTable + " (version) VALUES (" + STORAGE_VERSION + ")");
                 }
             }
             return null;
