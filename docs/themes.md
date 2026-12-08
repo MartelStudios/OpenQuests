@@ -2,14 +2,15 @@
 
 A server picks the look of the quest journal and of the quest tracker (HUD) separately. A look is a
 **theme**: a small asset that dresses one **display**, the Java code that organizes the screen.
-Packs add themes with JSON and `.ui` documents only, no Java. OpenQuests ships `Classic`.
+Packs add themes with JSON and `.ui` documents only, no Java. OpenQuests ships `Classic`; the
+`Cinematic` look comes with the separate Cinematic Theme pack, installed beside OpenQuests.
 
 ## Choosing a theme
 
 ```
 /otheme journal                    shows the journal theme and the available ones
-/otheme journal --theme=MyTheme    switches the journal theme
-/otheme hud --theme=MyTheme        switches the tracker theme
+/otheme journal --theme=Cinematic  switches the journal theme
+/otheme hud --theme=Cinematic      switches the tracker theme
 ```
 
 The choice is saved in `themes.json` in the OpenQuests data directory:
@@ -141,6 +142,32 @@ The tracker's `Common` holds the colours a line takes: `ColorQuestTitle`, `Color
 - A journal page already open keeps its theme until it closes.
 - The look of a display is the theme's; what it does is the display's: a reward choice picks on one
   click under every theme, a two-step choice would be a display of its own.
+
+## Worked example: the Cinematic Theme pack
+
+`mods/cinematic` is a third-party theme pack as a server owner gets it: one jar, mod id
+`CinematicTheme`, holding the `Cinematic` journal and tracker themes of OpenQuests and the
+`Cinematic` dialogue display of OpenDialogues. A server that does not want the look does not install
+it, and its clients never download those textures.
+
+- **No hard dependency.** OpenQuests and OpenDialogues are `OptionalDependencies` of its
+  `manifest.json`, so either mod alone is enough and the optional one sets up first.
+- **Quest themes are assets only.** `Server/OpenQuests/JournalThemes/Cinematic.json` and
+  `HudThemes/Cinematic.json` point at documents under `Common/UI/Custom/Cinematic/Quests/`. The
+  server loads a `Server/` folder only for an asset store some mod registered, so without OpenQuests
+  these files are never read and log nothing.
+- **The dialogue display is Java.** `CinematicThemePlugin` asks `PluginManager.get().getPlugin(...)`
+  whether OpenDialogues is loaded and enabled, and only then calls `CinematicDialogues.register()`,
+  which registers a `PageDisplay` drawing `CinematicDialoguePage`, a `DialogueCustomPage` over the
+  pack's own `.ui` files. The plugin class never names an OpenDialogues type, so a server without it
+  never loads one.
+- **Shared textures.** Images both looks draw (gems, backdrop, halo, rules) exist once, in
+  `Common/UI/Custom/Cinematic/Shared/`.
+- **Checks.** `ThemeCommonTest` runs the `Common` contract check above on the pack's themes, and
+  `ThemeDocumentsTest` checks every document and texture path the pack names.
+
+A dialogue naming `Cinematic` on a server without the pack opens in the default display, with a
+warning in the log. A saved `/otheme` choice of `Cinematic` falls back to `Classic` the same way.
 
 ## For mod authors
 

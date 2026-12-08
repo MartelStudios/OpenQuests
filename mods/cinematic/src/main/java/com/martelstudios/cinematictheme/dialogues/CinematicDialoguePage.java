@@ -1,9 +1,10 @@
-package com.martelstudios.opendialogues.displays.impl.page;
+package com.martelstudios.cinematictheme.dialogues;
 
 import com.hypixel.hytale.protocol.Color;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.opendialogues.displays.AnswerTints;
+import com.martelstudios.opendialogues.displays.impl.page.DialogueCustomPage;
 import com.martelstudios.opendialogues.services.DialogueService;
 import com.martelstudios.opendialogues.sessions.DialogueSession;
 
@@ -14,9 +15,12 @@ import javax.annotation.Nonnull;
  */
 public class CinematicDialoguePage extends DialogueCustomPage {
 
-    private static final String PAGE_DOCUMENT = "OpenDialogues/Cinematic/CinematicPage.ui";
-    private static final String ANSWER_DOCUMENT = "OpenDialogues/Cinematic/CinematicAnswer.ui";
+    private static final String PAGE_DOCUMENT = "Cinematic/Dialogues/CinematicPage.ui";
+    private static final String ANSWER_DOCUMENT = "Cinematic/Dialogues/CinematicAnswer.ui";
 
+    /**
+     * Draws one dialogue in the pack's two documents, which keep the element ids of the OpenDialogues default page.
+     */
     public CinematicDialoguePage(@Nonnull PlayerRef playerRef, @Nonnull DialogueSession session, @Nonnull DialogueService dialogues) {
         super(playerRef, session, dialogues, PAGE_DOCUMENT, ANSWER_DOCUMENT);
     }

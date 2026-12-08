@@ -21,12 +21,12 @@ Group {
 
   Group #Bar {
     Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 360);
-    Background: "Backdrop.png";
+    Background: "../Shared/Backdrop.png";
 
     Group #Portrait {
       Anchor: (Left: 60, Bottom: 0, Width: 420, Height: 340);
       LayoutMode: Center;
-      Background: "Halo.png";
+      Background: "../Shared/Halo.png";
       Visible: false;
 
       AssetImage #PortraitImage { Anchor: (Width: 250, Height: 250); }
@@ -39,7 +39,7 @@ Group {
 
       Label #SideName { Anchor: (Height: 42); Text: ""; Style: @NameStyle; }
       Label #SideEpithet { Anchor: (Height: 16); Text: ""; Style: @EpithetStyle; }
-      Group { Anchor: (Height: 2, Top: 10, Bottom: 18, Right: 120); Background: "Rule.png"; }
+      Group { Anchor: (Height: 2, Top: 10, Bottom: 18, Right: 120); Background: "../Shared/Rule.png"; }
 
       Label #SideText { FlexWeight: 1; Text: ""; Style: @SpeechStyle; }
     }
@@ -51,7 +51,7 @@ Group {
 
       Label #CenteredName { Anchor: (Height: 42); Text: ""; Style: @NameStyle; }
       Label #CenteredEpithet { Anchor: (Height: 16); Text: ""; Style: @EpithetStyle; }
-      Group { Anchor: (Height: 2, Top: 10, Bottom: 18, Right: 120); Background: "Rule.png"; }
+      Group { Anchor: (Height: 2, Top: 10, Bottom: 18, Right: 120); Background: "../Shared/Rule.png"; }
 
       Label #CenteredText { FlexWeight: 1; Text: ""; Style: @SpeechStyle; }
     }
@@ -66,7 +66,7 @@ Group {
 
       Sprite #NextArrow {
         Anchor: (Width: 48, Height: 48);
-        TexturePath: "../Pages/NextArrow.png";
+        TexturePath: "../../OpenDialogues/Pages/NextArrow.png";
         Frame: (Width: 48, Height: 48, PerRow: 8, Count: 48);
         FramesPerSecond: 20;
       }
@@ -78,7 +78,7 @@ Group {
       LayoutMode: Top;
       Visible: false;
 
-      Group { Anchor: (Height: 2, Left: 60, Bottom: 14); Background: "RuleCentered.png"; }
+      Group { Anchor: (Height: 2, Left: 60, Bottom: 14); Background: "../Shared/RuleCentered.png"; }
 
       Group #Answers {
         FlexWeight: 1;

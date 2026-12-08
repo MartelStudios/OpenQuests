@@ -13,7 +13,7 @@
     "Dependencies": {
         "MartelStudios:OpenQuestsCore": "^5.7.0",
         "MartelStudios:OpenQuests": "^5.7.0",
-        "MartelStudios:OpenDialogues": "^3.0.0",
+        "MartelStudios:OpenDialogues": "^4.0.0",
         "MartelStudios:OpenQuestsDialogues": "^2.0.0",
         "NoeKing:LivingWorldEvents": "^1.10.0"
     },

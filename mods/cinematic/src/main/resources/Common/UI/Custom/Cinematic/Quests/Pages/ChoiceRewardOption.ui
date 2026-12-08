@@ -1,0 +1,31 @@
+// One reward of a choice, as a row of the journal: a gem, its preview as the journal draws it, how
+// many times it can still be picked, and a caps action to take it. A faint rule under each row.
+$P = "QuestPageCommon.ui";
+
+Group #ChoiceRewardOption {
+  LayoutMode: Top;
+  Anchor: (Bottom: 4);
+
+  Group {
+    LayoutMode: Left;
+    Padding: (Left: 14, Right: 4, Vertical: 6);
+
+    Group { Anchor: (Width: 16, Height: 16, Top: 12, Right: 14); Background: (TexturePath: "../Textures/GemDefault.png"); }
+
+    Group #Preview {
+      LayoutMode: Top;
+      FlexWeight: 1;
+    }
+
+    Label #Count { Text: ""; Anchor: (Width: 48, Height: 40, Left: 8, Right: 8); Style: (...$P.@ProgressStyle, TextColor: #8e9aab); }
+
+    TextButton #Choose {
+      Text: "";
+      Anchor: (MinWidth: 120, Height: 34, Top: 3);
+      Padding: (Horizontal: 18);
+      Style: $P.@OwedButtonStyle;
+    }
+  }
+
+  Group { Anchor: (Height: 1, Top: 6, Horizontal: 40); Background: (TexturePath: "../../Shared/RuleCentered.png", Color: #ffffff(0.28)); }
+}
