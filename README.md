@@ -18,11 +18,11 @@ grey lines are short descriptions, shown whenever a quest has one.
 
 | Module | Plugin | Role |
 | --- | --- | --- |
-| `core` | `OpenQuestsCore` | The system itself. Ships no quest type, only the core system: assets, progression, scopes, history, rewards. |
-| `extension` | `OpenQuests` | The implementation: quest types, rewards and tracker HUD shipped on top, one package per feature. |
+| `quests` | `OpenQuests` | The system (assets, progression, scopes, history, rewards) in `...openquests.core`, and the quest types, rewards, tracker HUD and journal shipped on top in `...openquests.extension`, one package per feature. |
 
-Depending on `OpenQuestsCore` alone is enough to build your own quest types;
-`OpenQuests` is both a set of ready-made types and the reference for how to add one.
+Built-in quest types only run for assets that use them, so a mod can build its own types on
+`OpenQuests` and ignore the rest; the `extension` packages are the reference for how to add one.
+Up to v5 the system shipped apart as `OpenQuestsCore`; OpenQuests 6 replaces both.
 
 ## Writing quests with an AI agent
 
@@ -449,9 +449,10 @@ copy of the whole quest.
 
 #### Where the config file lives
 
-`config.json` sits in the plugin data directory, which is `mods/MartelStudios_OpenQuestsCore/` on an
-installed server. Two cases where that is the wrong place, and both are answered by naming another
-file:
+`config.json` sits in the plugin data directory, which is `mods/MartelStudios_OpenQuests/` on an
+installed server. Up to v5 it lived in `mods/MartelStudios_OpenQuestsCore/`: OpenQuests 6 copies it
+from there on its first start when the new one is missing, and leaves the old file alone. Two cases
+where the data directory is the wrong place, and both are answered by naming another file:
 
 - the Gradle workspace deletes and re-links that directory on every `runAllMods`, so nothing written
   there survives to the next launch;
@@ -943,7 +944,7 @@ that is about holding out (survive for five minutes), or `Abandoned`.
 
 ## Extending
 
-The services come from OpenQuestsCore, which sets up before any plugin depending on it. Read them
+The services come from OpenQuests, which sets up before any plugin depending on it. Read them
 once in your plugin's `setup()` and hand each feature what it needs; nothing looks a service up
 afterwards:
 
@@ -1201,7 +1202,7 @@ Enum values are written in CamelCase: `Successfully`, `InProgress`, `And`, `Or`.
 Text lives in `Server/Languages/<locale>/*.lang`, whose file name is the first segment of every key
 it holds: `hud.or` in `openquests.lang` answers to `openquests.hud.or`. The server loads them and
 pushes them to clients, so they resolve from markup as `%openquests.hud.or` and from code as
-`Message.translation(...)` alike. OpenQuests, OpenQuests Core, OpenDialogues, OpenQuests Dialogues, and AdventureQuests ship English, French, and Italian (`it-IT`). Italian translation by **Peppe73**. Cozy Fishing Quests and Living World Quests also ship English, French, and Italian.
+`Message.translation(...)` alike. OpenQuests, OpenDialogues, OpenQuests Dialogues, and AdventureQuests ship English, French, and Italian (`it-IT`). Italian translation by **Peppe73**. Cozy Fishing Quests and Living World Quests also ship English, French, and Italian.
 
 A quest says what it is in three texts. `ShortDescriptionKey` states the concrete action (what the
 HUD shows and the journal puts under the title), and `DescriptionKey` tells the story, drawn in
@@ -1240,14 +1241,14 @@ The persistence backends have tests of their own, run against H2 and SQLite, whi
 started:
 
 ```bash
-./gradlew :quests:core:test
+./gradlew :quests:test
 ```
 
 Against PostgreSQL, with the compose file this repository ships:
 
 ```bash
 docker compose -f docker/postgres.yml up -d
-./gradlew :quests:core:test -Popenquests.jdbc.url=jdbc:postgresql://localhost:5433/openquests -Popenquests.jdbc.user=openquests -Popenquests.jdbc.password=openquests
+./gradlew :quests:test -Popenquests.jdbc.url=jdbc:postgresql://localhost:5433/openquests -Popenquests.jdbc.user=openquests -Popenquests.jdbc.password=openquests
 ```
 
 The same compose file brings up Adminer to read and edit what the server wrote, on

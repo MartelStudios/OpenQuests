@@ -4,8 +4,8 @@ Project rules for coding agents working in this repo. Generic Hytale platform le
 
 ## Shape
 
-- Three CurseForge projects, all plural: OpenQuests (`extension`), OpenQuests Core, OpenQuests Examples. A dependency targets a project and pulls its main file, so a pack like Undercover can depend on the plugin without the shipped quest line. Version floors go in the pack's generated `manifest.json`, hardcoded.
-- Integration packs for other mods are Gradle subprojects `mods/<mod>`, each its own plugin and CurseForge project, `compileOnly` against `:quests:core` and `:quests:extension`, using public API only. Release wiring waits until the pack has a type. The MMOSkillTree pack is planned to leave the repo after its first release, since building it on every unrelated OpenQuests release feels wrong.
+- Two CurseForge projects, all plural: OpenQuests (`quests`) and OpenQuests Examples. OpenQuests Core (1678101) was merged into OpenQuests in v6; its project is kept as a pointer, to become OpenSeries if a shared library ever has three real users. A dependency targets a project and pulls its main file, so a pack like Undercover can depend on the plugin without the shipped quest line. Version floors go in the pack's generated `manifest.json`, hardcoded.
+- Integration packs for other mods are Gradle subprojects `mods/<mod>`, each its own plugin and CurseForge project, `compileOnly` against `:quests`, using public API only. Release wiring waits until the pack has a type. The MMOSkillTree pack is planned to leave the repo after its first release, since building it on every unrelated OpenQuests release feels wrong.
 - OpenDialogues lives in `dialogues/` (own `dialogues_version`, tag `dialogues-v<x>`). Bridges to OpenQuests are `mods/` plugins holding bridge code only.
 
 ## Design rules

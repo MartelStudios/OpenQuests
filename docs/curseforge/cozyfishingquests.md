@@ -56,7 +56,7 @@ The pack listens to the catch and aquarium events of Cozy Tales: Fishing and add
 
 ## 🛠️ Installing
 
-Requires **Cozy Tales: Fishing** 1.5.3 or newer, **OpenQuests** 5.7.2 or newer and **OpenQuests Core** 5.7.0 or newer. CurseForge installs them with it.
+Requires **Cozy Tales: Fishing** 1.5.3 or newer, **OpenQuests** 6.0.0 or newer. CurseForge installs them with it.
 
 By hand, drop the jar in `mods/` next to the jars of the mods above, and of **OpenNavigation**, which OpenQuests needs.
 

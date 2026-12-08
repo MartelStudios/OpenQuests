@@ -4,7 +4,7 @@ Hytale quest and dialogue mods by MartelStudios (OpenQuests, OpenDialogues and t
 
 ## Build and run
 
-- Gradle modules: `quests:core`, `quests:extension`, `dialogues`, `mods:<mod>` (integration packs and bridges).
+- Gradle modules: `quests`, `dialogues`, `mods:<mod>` (integration packs and bridges).
 - `./gradlew build` before every push or merge; add `clean` when release artifacts look stale (`verifyReleaseArtifacts` fails on old jars).
 - `runAllMods` rebuilds `run/mods/`, so files a mod writes there (such as `hud.json`) reset on each run.
 - Integrations join `runAllMods` only on request: `-PwithMmoSkillTree`, `-PwithLivingWorldQuests` (puts the pinned Living World Events jar on the dev server classpath), `-PwithCozyFishingQuests` (same for Cozy Tales: Fishing), or any mix.

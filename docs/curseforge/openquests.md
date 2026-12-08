@@ -163,10 +163,9 @@ The same quest asset can be played five ways:
 ### Installing
 
 *   ⚔️ **OpenQuests**: this project, the quest types, rewards, journal and HUD
-*   ⚙️ **OpenQuests Core**: the system underneath, which CurseForge installs with it
 *   📦 **A content pack** (optional): the ready-made quest lines, listed above
 
-Installing by hand? Drop OpenQuests and OpenQuests Core in `mods/`. Nothing else to configure, and a missing reference or a loop between quests stops the server at boot with a clear reason, not in front of a player hours later.
+Installing by hand? Drop OpenQuests in `mods/`. Nothing else to configure, and a missing reference or a loop between quests stops the server at boot with a clear reason, not in front of a player hours later.
 
 ### Writing a quest
 
@@ -217,7 +216,7 @@ Rather describe it in plain words? The **openquests-author** skill writes the qu
 
 ### Storage
 
-Quests are saved as JSON under your universe, with nothing to set up. For a large server, or several servers sharing their players, use a database in `mods/MartelStudios_OpenQuestsCore/config.json`:
+Quests are saved as JSON under your universe, with nothing to set up. For a large server, or several servers sharing their players, use a database in `mods/MartelStudios_OpenQuests/config.json`:
 
 ```
 {
@@ -237,7 +236,7 @@ PostgreSQL, MySQL, MariaDB and SQLite are supported; drop your database's driver
 
 ## 💻 For developers
 
-**OpenQuests Core** is the system on its own, with no quest type, and **OpenQuests** adds the quest types, rewards, journal and HUD, one package per feature: the reference for writing your own. A new quest type is one call:
+**OpenQuests** is the quest system with its quest types, rewards, journal and HUD, one package per feature: the reference for writing your own. A new quest type is one call:
 
 ```
 QuestProgressionService.get().registerQuestType(
@@ -247,7 +246,7 @@ QuestProgressionService.get().registerQuestType(
 );
 ```
 
-Rewards, constraints, HUD and journal renderers are one line each, and the tracker and journal draw your type without ever learning it exists. Declare `"MartelStudios:OpenQuestsCore"` or `"MartelStudios:OpenQuests"` in your `manifest.json`.
+Rewards, constraints, HUD and journal renderers are one line each, and the tracker and journal draw your type without ever learning it exists. Declare `"MartelStudios:OpenQuests"` in your `manifest.json`.
 
 ***
 
