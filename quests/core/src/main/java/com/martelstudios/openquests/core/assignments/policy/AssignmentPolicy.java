@@ -73,7 +73,7 @@ public class AssignmentPolicy {
 
     /**
      * Whether a draw for this occasion is spent already: a lasting occasion is drawn once, and
-     * {@code Once} draws an instant one once. Reads the draw record only, never the line.
+     * {@code Once} draws an instant one once. Reads the history's record only, never the line.
      */
     public boolean isOccasionSpent(@Nonnull AssignmentHistory history) {
         return (history.isLasting() || perOccasion == PerOccasion.ONCE) && history.isHandedAlready();

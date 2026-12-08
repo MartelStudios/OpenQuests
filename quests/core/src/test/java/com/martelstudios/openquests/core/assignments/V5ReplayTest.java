@@ -1,8 +1,8 @@
 package com.martelstudios.openquests.core.assignments;
 
-import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.martelstudios.openquests.core.QuestHarness;
+import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;

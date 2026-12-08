@@ -20,8 +20,8 @@ import javax.annotation.Nonnull;
 public interface QuestStorage extends ProgressionStore, IndexStore, PlayerStore, AssignmentStore, TeamStore, AutoCloseable {
 
     /**
-     * The store version both backends mark once the v6 occasion keys are rewritten; a store at
-     * another version is refused rather than misread.
+     * The store version both backends mark once the v6 occasion keys are rewritten. JDBC refuses
+     * tables at another version; the disk store only checks that its marker exists.
      */
     int STORAGE_VERSION = 7;
 
