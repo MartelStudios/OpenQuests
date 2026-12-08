@@ -197,6 +197,23 @@ quest aimed at a `Forever` + `Universe` character fails once that character is l
 `NearCharacter` constraint counts any quest's progress only near an NPC carrying a character. See the
 Forgotten Temple and Kweebec village characters in the Adventure Quests pack.
 
+An answer action of type `AssignQuest` asks an `OnDemand` assignment to hand quests out.
+`Assignment` takes the id of an assignment file or an assignment written inline:
+
+```json
+{
+  "Type": "AssignQuest",
+  "Assignment": {
+    "Source": { "Type": "OnDemand" },
+    "QuestAssetIds": ["Elder_Potion"]
+  }
+}
+```
+
+The default policy hands out once for good per player. Use
+`"Policy": { "PerOccasion": "EachTime" }` inside the assignment to offer on every use. A source
+other than `OnDemand` is refused when the action is used. The server logs it and hands nothing out.
+
 A quest handed out by `AssignQuest` in a conversation with an NPC carries that NPC as its giver:
 the quest's `Giver` field, of type `Character`, holding the NPC, its character, its displayed name
 (the `{giver}` text parameter) and when it took that character. `GrantQuest` follow-ups keep it. `Dialogue`, `Deliver`

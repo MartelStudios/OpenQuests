@@ -29,7 +29,8 @@ import java.util.UUID;
 
 /**
  * An interaction items call to hand the player quests through an {@code OnDemand} assignment. A
- * use that hands nothing out fails, so the chain keeps the item; a missed chance still spends it.
+ * use that hands nothing out fails, so its {@code Next}, where the item is consumed, does not run;
+ * a missed chance still succeeds.
  */
 public class OpenQuestsAssignInteraction extends SimpleInstantInteraction {
 
@@ -47,7 +48,7 @@ public class OpenQuestsAssignInteraction extends SimpleInstantInteraction {
                                                                                       .addValidator(Validators.nonNull())
                                                                                       .documentation("OnDemand assignment handing the quests out, by id or written inline.")
                                                                                       .add()
-                                                                                      .documentation("Hands the player quests through an assignment when they use this item; nothing to hand out keeps the item.")
+                                                                                      .documentation("Hands the player quests through an assignment when they use this item; nothing to hand out fails, so its Next (a ModifyInventory consuming the item) does not run.")
                                                                                       .build();
 
     @Nullable

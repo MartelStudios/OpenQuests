@@ -57,11 +57,9 @@ A quest is handed out in one of three ways, and the prerequisites of a quest are
 
 - **By an assignment**: an `OpenQuestAssignment` asset names quests, the moment they are handed
   out and who to ([assignments](#assignments)).
-- **As a reward**: the `GrantQuest` reward hands further quests over when a quest completes. This
-  is how a chain is written: finishing A grants B. Each player paid gets their own, unless the
-  reward is `Shared`: the quest then hands it on once, in its own scope, so a chain a world or the
-  universe shares goes on shared. A follow-up keeps the giver of its chain, the NPC that handed
-  the first quest out, so its texts and targets still name that NPC.
+- **On demand**: a dialogue answer (`AssignQuest`), a quest reward (`GrantQuest`), or an item
+  interaction (`OpenQuestsAssign`) asks an assignment to hand quests out. A `GrantQuest`
+  follow-up keeps the chain's giver, so its texts and targets can still name the same NPC.
 - **Explicitly**: `QuestProgressionService.assignQuest(asset, playerId)`, from a command or from
   your own plugin.
 
@@ -76,37 +74,44 @@ that decides on its own.
 
 #### Assignments
 
-An `OpenQuestAssignment`, under `OpenQuests/Assignments/`, hands quests out by itself. It is made
-of three parts, each registered under a `"Type"` so a plugin can add its own: a `Trigger` saying
-when an occasion comes, a `Scope` saying who it is for, and a `Repeat` saying whether it hands the
-quest out again. Several assignments can name the same quest, which is how one quest is played
-several ways.
+An `OpenQuestAssignment` under `OpenQuests/Assignments/` names the quests to hand out in
+`QuestAssetIds`. Its required `Source` says when an occasion comes, its `Scope` says who it is
+for, and its `Policy` says how often. `Pick` and `Chance` control the draw, and `Line` says
+whether the quest starts a line or continues one. Several assignments can name the same quest.
+
+For v5 packs, see [Moving a pack to OpenQuests 6](https://github.com/MartelStudios/OpenQuests/blob/main/docs/migration-v6.md) before starting v6.
 
 ```json
 {
-  "Trigger": { "Type": "PlayerEnterWorld", "WorldNamePattern": "instance-Dungeons-Dungeon_Goblin-.*" },
+  "Source": { "Type": "EnterWorld", "WorldNamePattern": "instance-Dungeons-Dungeon_Goblin-.*" },
   "Scope": { "Type": "World" },
   "QuestAssetIds": ["GoblinLairRats"]
 }
 ```
 
-| Part | `"Type"` | Meaning |
+| Part | Value | Meaning |
 | --- | --- | --- |
-| `Trigger` | `PlayerConnect` | as a player connects |
-| | `PlayerEnterWorld` | as a player enters a world whose whole name matches its `WorldNamePattern`, any world without one; connecting into a world counts |
+| `Source` | `Connect` | as a player connects |
+| | `EnterWorld` | as a player enters a world whose whole name matches its `WorldNamePattern`, any world without one; connecting into a world counts |
 | | `Schedule` | on the date and time `At` (ISO, with its offset) and, given `Every` (an ISO duration), on every period from it |
+| | `OnDemand` | when a dialogue action, reward or item interaction asks |
+| | `LivingWorldQuestsRunStarted`, `LivingWorldQuestsForecastChanged` | occasions added by the Living World Quests integration |
 | `Scope` | `Player` (default) | a quest of their own for the player the occasion concerns, theirs to keep |
 | | `World` | one quest per world, shared by everyone inside: the world entered, or each open world its own `WorldNamePattern` names |
-| | `Worlds` | one quest shared by a whole group of worlds: those its own `WorldNamePattern` names, or those its trigger happens in |
+| | `Worlds` | one quest shared by a whole group of worlds: those its own `WorldNamePattern` names, or those its source happens in |
 | | `Universe` | one quest for the whole server |
 | | `Team` | one quest per team of its `TeamType`, shared by every member online or not: the occasion's player's team, or on a schedule each team with a member online, once |
-| `Repeat` | `Once` (default) | once per occasion |
-| | `AfterEnd` | again on the next occasion once what the last one opened has ended, done, failed or given up |
-| | `Replace` | anew on every occasion, what the last one opened failing if it is still running |
+| | `Chain` | one follow-up shared the way the parent chain is, with `Line: Continue` |
+| `Policy.PerOccasion` | `Once` (default), `EachTime` | once per occasion or at every happening. A lasting occasion is offered at most once per holder either way |
+| `Policy.WhileRunning` | `Stack` (default), `Wait`, `Replace` | hand out while an earlier line runs, skip while it runs, or fail it and hand out again |
+| `Policy.Max` | integer, `0` by default | maximum hand-outs per holder and quest from this assignment. Zero means no limit |
+| `Pick` | `All` (default), `One` | offer every eligible quest, or draw one by `Weights` keyed by quest id. An omitted weight is 1 |
+| `Chance` | 0 to 1, default 1 | probability of handing anything out, rolled once per holder per occasion |
+| `Line` | `New` (default), `Continue` | open a new line or inherit the parent quest's chain origin and giver |
 
-What counts as the same occasion depends on the scope: for a player the world they entered is part
-of it, since they move, while for a world or the server it is not. `Once` hands a quest out for
-good on connection, and once per player and world entered, or once per world.
+What counts as the same occasion depends on the scope. For a player the world they entered is
+part of it, since they move, while for a world or the server it is not. `Once` hands a quest out
+for good on connection, and once per player and world entered, or once per world.
 
 Under a `Schedule` the period is part of the occasion too, so `Once` hands each period out once. A
 period is handed to the holders reached while it lasts: those online as it begins, a player as they
@@ -116,15 +121,14 @@ period that began while the server was down is handed out as it comes back.
 
 ```json
 {
-  "Trigger": { "Type": "Schedule", "At": "2026-10-10T18:00:00Z", "Every": "P7D" },
+  "Source": { "Type": "Schedule", "At": "2026-10-10T18:00:00Z", "Every": "P7D" },
   "Scope": { "Type": "Universe" },
-  "Repeat": { "Type": "Replace" },
+  "Policy": { "PerOccasion": "EachTime", "WhileRunning": "Replace" },
   "QuestAssetIds": ["WeeklyHunt"]
 }
 ```
 
-Every `Repeat` takes a `Max`, the most times a holder is handed the quest by this assignment. The
-quest's own constraints still decide whether a player takes it, and one refused is offered again
+The quest's own constraints still decide whether a player takes it, and one refused is offered again
 next time: `Max` counts what this assignment handed out, `MaxQuests` how many quests from the
 asset the player has had, wherever they came from.
 
@@ -134,26 +138,55 @@ a store of their own, keyed like their index and written conditionally, so serve
 database never hand the same occasion out twice. Those records are read once and kept in memory: a
 copy another server made stale only loses its claim, which reads them again and decides once more.
 The record is written before the quest is created, so a server stopping in between loses that
-occasion rather than handing it out twice. The quest carries its `Origin` (assignment, quest
-and occasion), which `GrantQuest` passes down its chain: everything one occasion opened is one
-line, the line `AfterEnd` waits for and `Replace` fails.
+occasion rather than handing it out twice. A quest's `Origin` records the assignment, quest and
+occasion that opened its line. `Wait` waits for that line to end and `Replace` fails it.
+`Line: Continue` inherits the parent chain's origin and giver. It needs `Player` or `Chain`
+scope and leaves `WhileRunning` unset because the assignment that opened the line controls it.
 
 A `Worlds` group is named after its assignment and kept as an index of its own, `worlds:<id>`, next
 to the worlds'. Each world of the group takes its running quests up as someone enters it, whatever
-the trigger, so entering a second arena joins the quest the first one started, and a schedule
+the source, so entering a second arena joins the quest the first one started, and a schedule
 reaches arenas opened mid-period. A group never closes: its quests outlive every one of its worlds
 closing, wait in its index for the next one entered, and end on their own terms (completed, a
 `TimeLimit` or a `Deadline`) or as the assignment replaces them.
 
 An assignment that cannot mean anything is refused as it loads: a malformed pattern, a malformed
-date, or a `World` or `Worlds` scope naming no worlds under a trigger that happens in none.
+date, or a `World` or `Worlds` scope naming no worlds under a source that happens in none.
+Load checks also reject a negative `Max`, a `Chance` outside 0 to 1, any nonpositive weight or
+weight for an unlisted quest, and incompatible `Line` and `Scope` settings.
 
-Each part is a type a plugin can add to, registered on `AssignmentTrigger.CODEC`,
-`AssignmentScope.CODEC` or `AssignmentRepeat.CODEC`. A trigger turns what happens into an
-`Occasion`; a scope picks among the `AssignmentTargets` it is given (the player concerned, every
-player online, a world, a group, the server) and never reaches them itself, the thread and the
-periods already settled being taken care of behind; a repeat decides on an `AssignmentHistory`,
-which reads the line off the holder only when asked.
+`OnDemand` assignments are named by `Assignment` on `AssignQuest`, `GrantQuest` or
+`OpenQuestsAssign`. That field takes an assignment id or an assignment written inline. Over the
+occasion "use", `PerOccasion: Once` hands out once for good per holder (once per parent quest for
+a continuation), and `EachTime` offers at every use. A caller naming another source is refused
+when used. The server logs it and hands nothing out.
+
+`OpenQuestsAssign` is an item interaction. It does not take the item itself: put a
+`ModifyInventory` in its `Next`, which runs only when the use succeeds.
+
+```json
+{
+  "Type": "OpenQuestsAssign",
+  "Assignment": "MyPack_QuestScrollOffer",
+  "Next": { "Type": "ModifyInventory", "AdjustHeldItemQuantity": -1 }
+}
+```
+
+A use that hands out a quest or misses its `Chance` succeeds, so `Next` consumes the item. If
+nothing is eligible, the interaction fails: `Next` does not run, the player keeps the item and
+receives a message. A `ModifyInventory` placed after it in the same list runs either way. For `Line: Continue` the interaction reads the
+parent quest's UUID from the item metadata key `OpenQuestsParentQuest`.
+
+An inline assignment gets the id of its position in the containing asset, such as
+`*Quest_SuccessfulRewards_1_Assignment`. Moving it in a list or inserting a reward before it
+restarts its records. Give an assignment its own file if its records matter or it is reused.
+
+Plugins register source, scope and pick types on `AssignmentSource.CODEC`,
+`AssignmentScope.CODEC` and `AssignmentPick.CODEC`. `AssignmentPolicy` is a plain object. Register
+arrival handlers with `QuestAssignmentService.onArrival(type, handler)` and push occasions with
+`occur(type, occasionOf)`. For on-demand calls use `assignOnDemand(assignment, occasion)` or
+`previewOnDemand(assignment, occasion)` to see what the next hand-out would do. A scope reaches
+holders through its `AssignmentTargets`, and the policy decides from the `AssignmentHistory`.
 
 A quest gating on another one is a `QuestState` quest, usually as the child of a composite. Since a
 quest holds a state rather than a boolean, "not yet" and "failed" stay distinct, which is what
@@ -185,9 +218,8 @@ A scope sharing a quest writes itself on it as `getScope()`, data the quest neve
 `QuestScope` registered under a `"Type"` (`World` with its worlds, `Worlds` with its group as well,
 `Universe`, `Team` with its team id), `null` for a quest
 its players hold on their own. Each kind says how a quest it holds is shared, let go of, and
-whether it outlives a world closing, so a shared `GrantQuest` keeps a chain in its scope, a quest leaving for
-good leaves its indexes, and a closing world settles its quests without anything telling the kinds
-apart. A plugin adds its own by registering it on `QuestScope.CODEC`.
+whether it outlives a world closing. A `GrantQuest` with `Chain` scope keeps a chain in its
+scope, a quest leaving for good leaves its indexes, and a closing world settles its quests. A plugin adds its own by registering it on `QuestScope.CODEC`.
 
 #### Player scope
 Quests assigned to named players, the default path.
@@ -204,8 +236,8 @@ instanced events:
 - Reach the 10th zombie wave
 
 A world quest is created with `/oquest create world`, or by an [assignment](#assignments) with the
-`World` scope, which is how every copy of an instance opens with its own. A `Shared` `GrantQuest`
-paid by a world quest hands its follow-ups to the same world, once as the quest ends, which keeps a
+`World` scope, which is how every copy of an instance opens with its own. A `GrantQuest` with
+`Chain` scope paid by a world quest hands its follow-ups to the same world, once as the quest ends, which keeps a
 dungeon line shared from its first quest to its last. A step of a `Composite` hands its follow-ups
 on the way its outermost quest is shared. A chain whose world has closed in the meantime hands each
 of its players their own.
@@ -243,8 +275,8 @@ first member left. Leaving a `PersonalTeam` type gives the player a new team of 
 a copy of the running quests, so they go on alone from where they were; one already alone in it
 stays where they are. A team left empty is
 disbanded, its running quests and records with it, which is why joining another team from one the
-player is alone in asks for `--confirm`. A `Shared` `GrantQuest` hands a team chain's follow-ups to
-the same team, once.
+player is alone in asks for `--confirm`. A `GrantQuest` with `Chain` scope hands a team chain's
+follow-ups to the same team, once.
 
 Teams are sized for parties and small factions, up to about 50 members. Every shared quest binds
 each member, a member joining binds every running quest, and an ending leaves a message for each
@@ -707,7 +739,7 @@ Each entry of `Quests` names a quest and may give it a `Position` in the chapter
 column and `Y` the row of an invisible grid counted from the top left. A quest given none is put one
 column right of the quest handing it out, in the first free row. Its `Icon` overrides the quest's
 own `Icon` in this chapter; a quest with neither is drawn as a book. Links between quests come from
-their `GrantQuest` rewards, nothing more to write.
+the assignment's `QuestAssetIds` in each `GrantQuest` reward.
 
 A player holding `martelstudios.openquests.journal.edit`, granted to `hytale:WorldEditor`, gets an
 Edit button over the graph. Edit mode draws the grid with each cell's coordinates and every quest of
@@ -758,10 +790,11 @@ same words for everyone's defaults, granted to `hytale:WorldEditor`.
 ## Built-in rewards
 
 - `Item`: gives items, hotbar first, all or nothing.
-- `GrantQuest`: hands further quests over, linked by id or written inline: to each player paid,
-  or with `"Shared": true` once by the quest as it ends, in the scope of its chain (the world, the
-  group of worlds or the universe sharing it). A shared one is never owed nor claimed, so
-  `AutoClaim` does not apply to it.
+- `GrantQuest`: hands further quests over through its `Assignment`, an id or an inline assignment
+  with `Source: OnDemand` and `Line: Continue`. The default `Player` scope gives each player paid
+  their own. `Chain` scope hands the follow-up out once as the quest ends, shared by the same
+  world, group, universe or team. `AutoClaim` applies to individual rewards. Collective rewards
+  are granted directly when the quest ends.
 - `Command`: runs a server or player command. `{player}` is replaced by the username, so
   `"Command": "give {player} Ingredient_Stick --quantity=5"` works; the optional arguments of a
   server command are named, never positional. A leading slash is optional. Runs as the console
@@ -976,7 +1009,7 @@ lists. `ALL`, or a field left out, accepts any value.
 | `LivingWorldQuestsRewardsPaid` | `Event`, `Source`, `Item` | the player paid |
 
 A quest for a single run is handed out by an assignment with the `LivingWorldQuestsRunStarted`
-trigger (`Event`, optional `Step`, `Boss` and `MinValue`), which reaches each participant once per run,
+source (`Event`, optional `Step`, `Boss` and `MinValue`), which reaches each participant once per run,
 late arrivals on connect (a `BossMade` step holds only while that boss lives). The `LivingWorldQuestsDuringRun` constraint then counts that run alone,
 for the quest and every step of it, and fails the quest when the run ends unfinished. A participant
 offline at the end gets its final credit from the recorded result on return, before that check:
@@ -995,7 +1028,7 @@ offline at the end gets its final credit from the recorded result on return, bef
 A reward share names no run, so `LivingWorldQuestsRewardsPaid` never counts under
 `LivingWorldQuestsDuringRun`; the boot log names any quest written that way.
 
-The `LivingWorldQuestsForecastChanged` trigger (`Event`, `Kinds`, `MinChance` from 0 to 1) reaches
+The `LivingWorldQuestsForecastChanged` source (`Event`, `Kinds`, `MinChance` from 0 to 1) reaches
 the players of a world when an event's forecast starts to match, once per stretch of matching
 forecast, players arriving during it included. Kinds are `Chance`, `Called`, `Overdue`, `Running`,
 `Roll`, `Calm`, `OwnGap`, `WorldRests`, `Crowded`, `NotByItself` and `Off`; an empty list accepts any.
@@ -1121,7 +1154,15 @@ completes:
     { "Type": "Gather", "TitleKey": "…", "DescriptionKey": "…", "ItemToGather": { "ItemId": "Ingredient_Fibre" }, "TargetQuantity": 5 }
   ],
   "SuccessfulRewards": [
-    { "Type": "GrantQuest", "QuestAssetIds": ["PickBerries"], "AutoClaim": true }
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": { "Type": "OnDemand" },
+        "Line": "Continue",
+        "QuestAssetIds": ["PickBerries"]
+      }
+    }
   ]
 }
 ```
@@ -1129,7 +1170,7 @@ completes:
 And what hands it to every player on connection, in `OpenQuests/Assignments/Welcome.json`:
 
 ```json
-{ "Trigger": { "Type": "PlayerConnect" }, "QuestAssetIds": ["StartHatchet"] }
+{ "Source": { "Type": "Connect" }, "QuestAssetIds": ["StartHatchet"] }
 ```
 
 A quest targeting NPCs takes an `NPCGroup` the same way, so a single role does not need a group
@@ -1151,8 +1192,8 @@ fourth kill in a row without one always does:
 }
 ```
 
-Each entry of `QuestAssetIds` is either the id of an existing asset or an inline definition, which
-is registered as an asset of its own under a generated id. The same goes for `GrantQuest`.
+Each entry of a composite quest's `QuestAssetIds` is either the id of an existing asset or an inline definition, which
+is registered as an asset of its own under a generated id. An assignment lists quest ids only.
 
 Enum values are written in CamelCase: `Successfully`, `InProgress`, `And`, `Or`.
 

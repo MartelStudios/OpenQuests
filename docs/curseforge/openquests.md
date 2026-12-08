@@ -186,12 +186,12 @@ Underneath, a quest is a JSON asset, steps included:
   ],
   "SuccessfulRewards": [
     { "Type": "Item", "ItemId": "Ingredient_Life_Essence", "Quantity": 25, "AutoClaim": true },
-    { "Type": "GrantQuest", "QuestAssetIds": ["DefeatTheGuardian"] }
+    { "Type": "GrantQuest", "Assignment": { "Source": { "Type": "OnDemand" }, "Line": "Continue", "QuestAssetIds": ["DefeatTheGuardian"] } }
   ]
 }
 ```
 
-An assignment, beside it, says who gets it and when: on connection, on entering a world, or on a schedule, once or again and again.
+An assignment, beside it, says who gets it and when: on connection, on entering a world, on a schedule, or when a dialogue, a reward or an item asks. Once or again and again, every quest listed or one drawn at random, always or by chance.
 
 Rather describe it in plain words? The **openquests-author** skill writes the quest, its assignment, its NPC and its translations for Claude and other AI agents, then checks your pack loads. [See how to get it](https://github.com/MartelStudios/OpenQuests#writing-quests-with-an-ai-agent).
 
