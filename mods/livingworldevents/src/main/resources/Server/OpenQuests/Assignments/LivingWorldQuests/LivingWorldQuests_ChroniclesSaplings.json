@@ -4,8 +4,7 @@
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "kweebec_saplings"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

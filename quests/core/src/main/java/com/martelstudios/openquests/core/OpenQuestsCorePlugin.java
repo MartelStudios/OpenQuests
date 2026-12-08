@@ -11,10 +11,6 @@ import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
-import com.martelstudios.openquests.core.assignments.repeat.AfterEndRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.OnceRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.ReplaceRepeat;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.TeamAssignmentScope;
@@ -40,6 +36,7 @@ import com.martelstudios.openquests.core.persistence.disk.DiskQuestStorage;
 import com.martelstudios.openquests.core.persistence.disk.DiskQuestStorageProvider;
 import com.martelstudios.openquests.core.persistence.jdbc.JdbcQuestStorage;
 import com.martelstudios.openquests.core.persistence.jdbc.JdbcQuestStorageProvider;
+import com.martelstudios.openquests.core.persistence.migration.V6Migration;
 import com.martelstudios.openquests.core.rewards.stores.PendingRewardStoreComponent;
 import com.martelstudios.openquests.core.scopes.team.TeamQuestScope;
 import com.martelstudios.openquests.core.scopes.universe.UniverseQuestScope;
@@ -85,6 +82,8 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
 
     private QuestStorage questStorage;
     private OpenQuestsServices services;
+
+    private boolean savedKeysMigrated;
 
     public OpenQuestsCorePlugin(@Nonnull JavaPluginInit init) {
         super(init);
@@ -140,9 +139,6 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         AssignmentScope.CODEC.register(WorldsAssignmentScope.TYPE, WorldsAssignmentScope.class, WorldsAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(UniverseAssignmentScope.TYPE, UniverseAssignmentScope.class, UniverseAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(TeamAssignmentScope.TYPE, TeamAssignmentScope.class, TeamAssignmentScope.CODEC);
-        AssignmentRepeat.CODEC.register(OnceRepeat.TYPE, OnceRepeat.class, OnceRepeat.CODEC);
-        AssignmentRepeat.CODEC.register(AfterEndRepeat.TYPE, AfterEndRepeat.class, AfterEndRepeat.CODEC);
-        AssignmentRepeat.CODEC.register(ReplaceRepeat.TYPE, ReplaceRepeat.class, ReplaceRepeat.CODEC);
 
         services.listen(getEventRegistry());
 
@@ -191,10 +187,24 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
                                                     .build());
 
         getEventRegistry().registerGlobal(LoadAssetEvent.PRIORITY_LOAD_LATE, LoadAssetEvent.class, QuestConstraintValidator::handleLoadAsset);
+        // Worlds start before this plugin does, so the saved keys are rewritten as soon as the assignments load
+        getEventRegistry().registerGlobal(LoadAssetEvent.PRIORITY_LOAD_LATE, LoadAssetEvent.class, event -> {
+            try {
+                migrateSavedKeys();
+            } catch (RuntimeException e) {
+                // The dispatcher only logs a throw: failing the event is what stops the boot
+                getLogger().atSevere().withCause(e).log("The v6 save migration failed");
+                event.failed(true, "OpenQuests could not migrate its saves to v6: " + e.getMessage());
+            }
+        });
     }
 
     @Override
     protected void start() {
+        // Done already at asset load; run here only when that was skipped, a throw stopping the start
+        if (migrateSavedKeys()) {
+            getLogger().atWarning().log("The v6 save migration ran at start, not at asset load: worlds may have preloaded saved keys before it");
+        }
         services.getUniverseQuestService().loadQuests();
         services.getWorldGroupIndex().preload(groupsOfAssignments());
         services.getQuestAssignmentService().start();
@@ -204,6 +214,18 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         HytaleServer.SCHEDULED_EXECUTOR.scheduleWithFixedDelay(() -> saveEverything(false), interval, interval, TimeUnit.MINUTES);
 
         services.getQuestSyncService().start();
+    }
+
+    /**
+     * Once per process, after the assignments load and before anything reads a saved key.
+     *
+     * @return whether this call ran it, {@code false} when an earlier one had
+     */
+    private boolean migrateSavedKeys() {
+        if (savedKeysMigrated) return false;
+        V6Migration.run(questStorage, OpenQuestAssignment.getAssetMap().getAssetMap().values());
+        savedKeysMigrated = true;
+        return true;
     }
 
     /**

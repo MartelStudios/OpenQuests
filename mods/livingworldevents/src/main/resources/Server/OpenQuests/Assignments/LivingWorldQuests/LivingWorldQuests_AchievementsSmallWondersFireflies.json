@@ -4,8 +4,7 @@
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "firefly_migration"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

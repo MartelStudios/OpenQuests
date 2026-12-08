@@ -5,8 +5,7 @@
     "Event": "treasure_goblin",
     "Step": "QuarrySpotted"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

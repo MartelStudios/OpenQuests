@@ -15,6 +15,9 @@ import com.martelstudios.openquests.core.persistence.QuestStorageException;
 import com.martelstudios.openquests.core.persistence.TeamRecord;
 import com.martelstudios.openquests.core.persistence.TeamTransaction;
 import com.martelstudios.openquests.core.persistence.TeamChangePersistence;
+import com.martelstudios.openquests.core.persistence.migration.V6Migration;
+import com.martelstudios.openquests.core.persistence.migration.V6OccasionKeys;
+import org.bson.BsonDocument;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -56,7 +59,12 @@ public class JdbcQuestStorage implements QuestStorage {
     /**
      * The layout this version writes. Tables written by another are refused rather than misread.
      */
-    private static final int SCHEMA_VERSION = 6;
+    private static final int SCHEMA_VERSION = 7;
+
+    /**
+     * The layout v5 wrote, read as is until {@link #migrateOccasionKeys} rewrites its occasion keys.
+     */
+    private static final int V6_PENDING_VERSION = 6;
 
     /**
      * How many ids go into one {@code IN (…)} list, past which another round trip is cheaper.
@@ -174,6 +182,73 @@ public class JdbcQuestStorage implements QuestStorage {
     @Override
     public boolean isShared() {
         return true;
+    }
+
+    /**
+     * One transaction, the layout raised last: a failure rolls every row back, and a server
+     * migrating alongside rewrites keys already rewritten, which changes nothing.
+     */
+    @Override
+    public void migrateOccasionKeys(@Nonnull V6OccasionKeys keys) {
+        Integer version = pool.with(this::readSchemaVersion);
+        if (version == null || version != V6_PENDING_VERSION) return;
+
+        LOGGER.atWarning().log("Rewriting the v5 occasion keys under the prefix '%s'. Back the database up first if it is not.", settings.tablePrefix());
+        int rewritten = pool.inTransaction(connection -> {
+            int rows = 0;
+            List<String[]> records = new ArrayList<>();
+            try (Statement statement = connection.createStatement();
+                 ResultSet results = statement.executeQuery("SELECT holder_key, assignment_id, quest_asset_id, occasion FROM " + assignmentTable)) {
+                while (results.next()) records.add(new String[] {results.getString(1), results.getString(2), results.getString(3), results.getString(4)});
+            }
+            try (PreparedStatement update = connection.prepareStatement("UPDATE " + assignmentTable + " SET occasion = ? WHERE holder_key = ? AND assignment_id = ? AND quest_asset_id = ?")) {
+                for (String[] record : records) {
+                    String next = keys.rewrite(record[1], record[3]);
+                    if (next.equals(record[3])) continue;
+                    update.setString(1, next);
+                    update.setString(2, record[0]);
+                    update.setString(3, record[1]);
+                    update.setString(4, record[2]);
+                    rows += update.executeUpdate();
+                }
+            }
+
+            Map<String, String> quests = new HashMap<>();
+            try (Statement statement = connection.createStatement();
+                 ResultSet results = statement.executeQuery("SELECT id, data FROM " + questTable + " WHERE data LIKE '%\"Origin\"%'")) {
+                while (results.next()) quests.put(results.getString(1), results.getString(2));
+            }
+            try (PreparedStatement update = connection.prepareStatement("UPDATE " + questTable + " SET data = ? WHERE id = ?")) {
+                for (Map.Entry<String, String> quest : quests.entrySet()) {
+                    BsonDocument record = BsonDocument.parse(quest.getValue());
+                    if (!V6Migration.rewriteOrigin(record, keys)) continue;
+                    update.setString(1, CodecJson.write(record));
+                    update.setString(2, quest.getKey());
+                    rows += update.executeUpdate();
+                }
+            }
+
+            Map<String, String> players = new HashMap<>();
+            try (Statement statement = connection.createStatement();
+                 ResultSet results = statement.executeQuery("SELECT player_id, data FROM " + playerTable + " WHERE data LIKE '%\"Assignments\"%'")) {
+                while (results.next()) players.put(results.getString(1), results.getString(2));
+            }
+            try (PreparedStatement update = connection.prepareStatement("UPDATE " + playerTable + " SET data = ? WHERE player_id = ?")) {
+                for (Map.Entry<String, String> player : players.entrySet()) {
+                    BsonDocument record = BsonDocument.parse(player.getValue());
+                    if (!V6Migration.rewriteAssignments(record, keys)) continue;
+                    update.setString(1, CodecJson.write(record));
+                    update.setString(2, player.getKey());
+                    rows += update.executeUpdate();
+                }
+            }
+
+            try (Statement statement = connection.createStatement()) {
+                statement.executeUpdate("UPDATE " + versionTable + " SET version = " + SCHEMA_VERSION);
+            }
+            return rows;
+        });
+        LOGGER.atInfo().log("Rewrote the v5 occasion keys in %d rows under the prefix '%s'", rewritten, settings.tablePrefix());
     }
 
     @Nullable
@@ -1176,7 +1251,7 @@ public class JdbcQuestStorage implements QuestStorage {
             if (version == null && tableExists(connection, questTable)) {
                 throw new QuestStorageException("The tables under the prefix '" + settings.tablePrefix() + "' were written by OpenQuests 3, and 4.0 lays quests out anew. Drop them or name another TablePrefix.");
             }
-            if (version != null && version != SCHEMA_VERSION) {
+            if (version != null && version != SCHEMA_VERSION && version != V6_PENDING_VERSION) {
                 throw new QuestStorageException("The tables under the prefix '" + settings.tablePrefix() + "' are at layout " + version + ", this build reads layout " + SCHEMA_VERSION + ".");
             }
 

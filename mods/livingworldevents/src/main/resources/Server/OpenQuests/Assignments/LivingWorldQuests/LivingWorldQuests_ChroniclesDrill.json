@@ -4,8 +4,7 @@
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "drill_defense"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

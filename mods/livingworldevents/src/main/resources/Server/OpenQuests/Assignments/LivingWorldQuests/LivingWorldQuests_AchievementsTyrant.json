@@ -6,8 +6,7 @@
     "Step": "BossMade",
     "Boss": "tyrant"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

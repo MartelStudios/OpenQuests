@@ -44,7 +44,7 @@ import java.util.function.Function;
 
 /**
  * Hands out what the {@link OpenQuestAssignment} assets ask for. Each part of an assignment does
- * its share: the source brings an occasion, the scope picks its holders, the repeat weighs
+ * its share: the source brings an occasion, the scope picks its holders, the policy weighs
  * what was handed before. This brings occasions to them and reaches the holders picked.
  */
 public class QuestAssignmentService {

@@ -1,6 +1,8 @@
 package com.martelstudios.openquests.core.assignments;
 
-import com.martelstudios.openquests.core.assignments.repeat.OnceRepeat;
+import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
+import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.UniverseAssignmentScope;
@@ -18,6 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -67,7 +70,27 @@ class OpenQuestAssignmentTest {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
 
         assertInstanceOf(PlayerAssignmentScope.class, assignment.getScope());
-        assertInstanceOf(OnceRepeat.class, assignment.getRepeat());
+        assertEquals(PerOccasion.ONCE, assignment.getPolicy().getPerOccasion());
+    }
+
+    @Test
+    void anAssignmentWithoutAPolicyTakesTheDefaults() throws IOException {
+        AssignmentPolicy policy = decode("{\"Source\": { \"Type\": \"Connect\" }}", new ExtraInfo()).getPolicy();
+
+        assertEquals(PerOccasion.ONCE, policy.getPerOccasion());
+        assertEquals(WhileRunning.STACK, policy.getWhileRunning());
+        assertEquals(0, policy.getMax());
+    }
+
+    @Test
+    void anAssignmentReadsItsPolicy() throws IOException {
+        ExtraInfo info = new ExtraInfo();
+        AssignmentPolicy policy = decode("{\"Source\": { \"Type\": \"Connect\" }, \"Policy\": { \"PerOccasion\": \"EachTime\", \"WhileRunning\": \"Wait\", \"Max\": 2 }}", info).getPolicy();
+
+        assertEquals(PerOccasion.EACH_TIME, policy.getPerOccasion());
+        assertEquals(WhileRunning.WAIT, policy.getWhileRunning());
+        assertEquals(2, policy.getMax());
+        assertFalse(info.getValidationResults().hasFailed());
     }
 
     @Test

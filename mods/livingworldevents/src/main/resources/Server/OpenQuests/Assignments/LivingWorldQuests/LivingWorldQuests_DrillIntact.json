@@ -4,8 +4,9 @@
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "drill_defense"
   },
-  "Repeat": {
-    "Type": "AfterEnd"
+  "Policy": {
+    "PerOccasion": "EachTime",
+    "WhileRunning": "Wait"
   },
   "QuestAssetIds": [
     "LivingWorldQuests_DrillIntact"

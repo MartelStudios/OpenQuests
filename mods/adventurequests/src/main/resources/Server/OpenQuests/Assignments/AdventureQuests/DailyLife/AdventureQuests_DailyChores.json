@@ -2,8 +2,9 @@
   "Source": {
     "Type": "Connect"
   },
-  "Repeat": {
-    "Type": "AfterEnd"
+  "Policy": {
+    "PerOccasion": "EachTime",
+    "WhileRunning": "Wait"
   },
   "QuestAssetIds": [
     "AdventureQuests_DailyChores"

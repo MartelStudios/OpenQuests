@@ -1,9 +1,8 @@
 package com.martelstudios.openquests.core.assignments;
 
-import com.martelstudios.openquests.core.assignments.repeat.AfterEndRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.OnceRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.ReplaceRepeat;
+import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
+import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
@@ -38,7 +37,7 @@ class AssignmentOfferTest {
 
     @Test
     void anOccasionIsHandedOutOnceAndRecorded() {
-        OpenQuestAssignment assignment = assignment(new OnceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
         assertTrue(offer.offer(assignment, asset, holder, "connect", false));
@@ -51,7 +50,7 @@ class AssignmentOfferTest {
 
     @Test
     void aWorldEnteredBeforeIsKnownByItsQuestsWhenTheRecordMovedOn() {
-        OpenQuestAssignment assignment = assignment(new OnceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
         offer.offer(assignment, asset, holder, "enter@world:lair", false);
@@ -63,7 +62,7 @@ class AssignmentOfferTest {
 
     @Test
     void afterEndWaitsForTheLineToEnd() {
-        OpenQuestAssignment assignment = assignment(new AfterEndRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
         FakeHolder holder = new FakeHolder();
 
         offer.offer(assignment, asset, holder, "connect", false);
@@ -77,7 +76,7 @@ class AssignmentOfferTest {
 
     @Test
     void aReplacementFailsWhatIsStillRunningOnceTheNewQuestIsOut() {
-        OpenQuestAssignment assignment = assignment(new ReplaceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         FakeHolder holder = new FakeHolder();
 
         offer.offer(assignment, asset, holder, WEEK_ONE, true);
@@ -90,7 +89,7 @@ class AssignmentOfferTest {
 
     @Test
     void aRefusedReplacementLeavesTheLineBe() {
-        OpenQuestAssignment assignment = assignment(new ReplaceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         FakeHolder holder = new FakeHolder();
 
         offer.offer(assignment, asset, holder, WEEK_ONE, true);
@@ -102,7 +101,7 @@ class AssignmentOfferTest {
 
     @Test
     void aClaimAnotherServerWonIsDecidedOnceMoreOnWhatItWrote() {
-        OpenQuestAssignment assignment = assignment(new OnceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
         holder.shared = true;
         holder.rival = AssignmentRecord.next(null, "connect", Instant.now());
@@ -115,7 +114,7 @@ class AssignmentOfferTest {
 
     @Test
     void aPlayerRefusedIsNotAskedTwice() {
-        OpenQuestAssignment assignment = assignment(new OnceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
         holder.refusing = true;
 
@@ -123,11 +122,11 @@ class AssignmentOfferTest {
         assertEquals(1, holder.handOuts);
     }
 
-    private static OpenQuestAssignment assignment(AssignmentRepeat repeat) {
+    private static OpenQuestAssignment assignment(AssignmentPolicy policy) {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
         assignment.id = "Daily";
         assignment.source = new ConnectSource();
-        assignment.repeat = repeat;
+        assignment.policy = policy;
         return assignment;
     }
 

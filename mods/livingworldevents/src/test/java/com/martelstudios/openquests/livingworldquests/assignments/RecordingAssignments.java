@@ -4,9 +4,9 @@ import com.martelstudios.openquests.core.assignments.Arrival;
 import com.martelstudios.openquests.core.assignments.ArrivalHandler;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.QuestAssignmentService;
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentHistory;
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.OnceRepeat;
+import com.martelstudios.openquests.core.assignments.policy.AssignmentHistory;
+import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.Decision;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 
@@ -31,7 +31,7 @@ final class RecordingAssignments extends QuestAssignmentService {
         this.source = source;
     }
 
-    /** Uses the core's repeat decision without a loaded assignment asset store. */
+    /** Uses the core's policy decision without a loaded assignment asset store. */
     @Override
     public <T extends AssignmentSource> void occur(Class<T> type, Function<T, Optional<Occasion>> occasionOf) {
         if (!type.isInstance(source)) return;
@@ -57,7 +57,7 @@ final class RecordingAssignments extends QuestAssignmentService {
         // The identity is the key of a holder that does not move, read without a running world.
         var key = occasion.getIdentity();
         var history = new AssignmentHistory(record, key, !source.instant(), () -> new AssignmentHistory.Line(false, List.of()));
-        if (new OnceRepeat().decide(history) == AssignmentRepeat.Decision.HAND_OUT) {
+        if (new AssignmentPolicy().decide(history) == Decision.HAND_OUT) {
             offers.add(occasion);
             record = AssignmentRecord.next(record, key, Instant.EPOCH);
         }

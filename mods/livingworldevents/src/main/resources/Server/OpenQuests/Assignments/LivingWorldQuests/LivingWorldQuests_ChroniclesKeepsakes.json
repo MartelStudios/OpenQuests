@@ -4,8 +4,7 @@
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "treasure_goblin"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

@@ -6,8 +6,7 @@
     "Step": "Stage",
     "MinValue": 4
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

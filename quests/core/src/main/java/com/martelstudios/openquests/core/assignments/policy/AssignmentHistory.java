@@ -1,4 +1,4 @@
-package com.martelstudios.openquests.core.assignments.repeat;
+package com.martelstudios.openquests.core.assignments.policy;
 
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 
@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 /**
  * What one holder already had of one assignment's quest when an occasion comes: the record written
  * on the last hand-out, and the line earlier ones opened. The line costs a pass over the holder's
- * quests, so it is only read for a repeat that asks, and only once.
+ * quests, so it is only read for a policy that asks, and only once.
  */
 public final class AssignmentHistory {
 
@@ -60,8 +60,8 @@ public final class AssignmentHistory {
      * A lasting occasion, a period or an event, is handed out once however often its holder is
      * reached during it; an instant one, a connection or an entry, is a new occasion every time.
      */
-    public boolean isSameLastingOccasion() {
-        return lasting && isHandedAlready();
+    public boolean isLasting() {
+        return lasting;
     }
 
     /**

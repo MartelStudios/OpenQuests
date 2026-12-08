@@ -5,8 +5,7 @@
     "Event": "drill_defense",
     "Step": "BossMade"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

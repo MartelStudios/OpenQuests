@@ -1,7 +1,7 @@
 package com.martelstudios.openquests.core.assignments;
 
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentHistory;
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentRepeat;
+import com.martelstudios.openquests.core.assignments.policy.AssignmentHistory;
+import com.martelstudios.openquests.core.assignments.policy.Decision;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -16,7 +16,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * Offers one quest of an assignment to one holder: lets the repeat decide on what the holder
+ * Offers one quest of an assignment to one holder: lets the policy decide on what the holder
  * already had, then carries the decision out. The same for every kind of holder.
  */
 public final class AssignmentOffer {
@@ -64,11 +64,11 @@ public final class AssignmentOffer {
         AssignmentRecord record = holder.getRecord(assignmentId, questAssetId);
         AssignmentHistory history = new AssignmentHistory(record, occasion, lasting, () -> readLine(holder, assignmentId, questAssetId, occasion));
 
-        AssignmentRepeat.Decision decision = assignment.getRepeat().decide(history);
-        if (decision == AssignmentRepeat.Decision.SKIP) return history.isHandedAlready();
+        Decision decision = assignment.getPolicy().decide(history);
+        if (decision == Decision.SKIP) return history.isHandedAlready();
 
         // Read before the new quest is out, which would otherwise count as part of the line
-        List<UUID> replaced = decision == AssignmentRepeat.Decision.REPLACE ? history.getRunningLine() : List.of();
+        List<UUID> replaced = decision == Decision.REPLACE ? history.getRunningLine() : List.of();
 
         AbstractQuestProgression<?> quest = asset.builder().origin(new QuestOrigin(assignmentId, questAssetId, occasion)).build();
 

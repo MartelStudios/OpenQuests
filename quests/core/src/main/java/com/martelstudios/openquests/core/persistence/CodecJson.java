@@ -46,6 +46,12 @@ public final class CodecJson {
         BsonDocument document = codec.encode(value, extraInfo).asDocument();
         extraInfo.getValidationResults().logOrThrowValidatorExceptions(LOGGER);
 
+        return write(document);
+    }
+
+    /** Writes a document as {@link #encode} does, for a migration editing stored JSON in place. */
+    @Nonnull
+    public static String write(@Nonnull BsonDocument document) {
         StringWriter writer = new StringWriter();
         DOCUMENT_CODEC.encode(new JsonWriter(writer, SETTINGS), document, ENCODER_CONTEXT);
 

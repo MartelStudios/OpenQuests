@@ -3,9 +3,6 @@
   "Source": {
     "Type": "Connect"
   },
-  "Repeat": {
-    "Type": "Once"
-  },
   "QuestAssetIds": [
     "CozyFishingQuests_SunkenTreasure",
     "CozyFishingQuests_MessageInBottle",

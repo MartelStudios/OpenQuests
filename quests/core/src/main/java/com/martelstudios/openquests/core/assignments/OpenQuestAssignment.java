@@ -10,8 +10,7 @@ import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.Validators;
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.OnceRepeat;
+import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
@@ -22,7 +21,7 @@ import javax.annotation.Nullable;
 
 /**
  * Who is handed which quests, and when: a {@code Source} says where occasions come from, a
- * {@code Scope} who it is for, a {@code Repeat} whether it hands the quest out again. Kept apart
+ * {@code Scope} who it is for, a {@code Policy} whether it hands the quest out again. Kept apart
  * from the quests, which describe what is asked and nothing of who plays it.
  */
 public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAssetMap<String, OpenQuestAssignment>> {
@@ -37,8 +36,8 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
                                                                                                 .append(new KeyedCodec<>("Scope", AssignmentScope.CODEC), (assignment, scope) -> assignment.scope = scope, assignment -> assignment.scope)
                                                                                                 .documentation("Recipients who receive or share each quest, defaulting to Player.")
                                                                                                 .add()
-                                                                                                .append(new KeyedCodec<>("Repeat", AssignmentRepeat.CODEC), (assignment, repeat) -> assignment.repeat = repeat, assignment -> assignment.repeat)
-                                                                                                .documentation("Rule for handing out a quest again, defaulting to Once.")
+                                                                                                .append(new KeyedCodec<>("Policy", AssignmentPolicy.CODEC), (assignment, policy) -> assignment.policy = policy, assignment -> assignment.policy)
+                                                                                                .documentation("Rule for handing out a quest again, defaulting to once per occasion, stacking, uncapped.")
                                                                                                 .add()
                                                                                                 .append(new KeyedCodec<>("QuestAssetIds", new ArrayCodec<>(Codec.STRING, String[]::new)), (assignment, ids) -> assignment.questAssetIds = ids, assignment -> assignment.questAssetIds)
                                                                                                 .addValidator(Validators.nonEmptyArray())
@@ -60,7 +59,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
     protected AssignmentScope scope = new PlayerAssignmentScope();
 
     @Nonnull
-    protected AssignmentRepeat repeat = new OnceRepeat();
+    protected AssignmentPolicy policy = new AssignmentPolicy();
 
     @Nonnull
     protected String[] questAssetIds = NO_QUESTS;
@@ -91,8 +90,8 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
      * @return whether the quests are handed out again, once per occasion when unwritten.
      */
     @Nonnull
-    public AssignmentRepeat getRepeat() {
-        return repeat;
+    public AssignmentPolicy getPolicy() {
+        return policy;
     }
 
     /**
@@ -115,7 +114,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
 
         String error = source.findInconsistency();
         if (error == null) error = scope.findInconsistency(source);
-        if (error == null) error = repeat.findInconsistency();
+        if (error == null) error = policy.findInconsistency();
         return error;
     }
 

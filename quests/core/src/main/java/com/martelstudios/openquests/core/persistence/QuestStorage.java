@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.core.persistence;
 
+import com.martelstudios.openquests.core.persistence.migration.V6OccasionKeys;
+
 import javax.annotation.Nonnull;
 
 /**
@@ -42,4 +44,10 @@ public interface QuestStorage extends ProgressionStore, IndexStore, PlayerStore,
      * looking for their writes worth it.
      */
     boolean isShared();
+
+    /**
+     * Rewrites the v5 occasion keys of the records, player records included, and quest origins, once: later calls change nothing.
+     * Any failure throws, so the server never runs on half-migrated saves. Removed in v7.
+     */
+    void migrateOccasionKeys(@Nonnull V6OccasionKeys keys);
 }

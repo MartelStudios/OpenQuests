@@ -6,8 +6,9 @@
     "Step": "BossMade",
     "Boss": "champion"
   },
-  "Repeat": {
-    "Type": "AfterEnd"
+  "Policy": {
+    "PerOccasion": "EachTime",
+    "WhileRunning": "Wait"
   },
   "QuestAssetIds": [
     "LivingWorldQuests_TheChampion"

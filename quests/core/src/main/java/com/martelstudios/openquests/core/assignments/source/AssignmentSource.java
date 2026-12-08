@@ -10,7 +10,7 @@ import javax.annotation.Nullable;
 /**
  * Where an assignment's occasions come from: a connection, a world entered, a schedule, a plugin
  * event. Who receives the quest is the scope's to say, and whether it is handed out again the
- * repeat's.
+ * policy's.
  */
 public abstract class AssignmentSource {
 

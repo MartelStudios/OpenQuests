@@ -4,8 +4,7 @@
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "blood_moon"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

@@ -15,6 +15,10 @@ import com.martelstudios.openquests.core.persistence.QuestStorageException;
 import com.martelstudios.openquests.core.persistence.TeamRecord;
 import com.martelstudios.openquests.core.persistence.TeamTransaction;
 import com.martelstudios.openquests.core.persistence.TeamChangePersistence;
+import com.martelstudios.openquests.core.persistence.migration.V6Migration;
+import com.martelstudios.openquests.core.persistence.migration.V6OccasionKeys;
+import com.hypixel.hytale.server.core.util.BsonUtil;
+import org.bson.BsonDocument;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -127,6 +131,81 @@ public class DiskQuestStorage implements QuestStorage {
     @Override
     public boolean isShared() {
         return false;
+    }
+
+    /**
+     * A backup of the whole store first, the marker last: a start failing in between runs the
+     * idempotent rewrite again and keeps the first, untouched backup.
+     */
+    @Override
+    public void migrateOccasionKeys(@Nonnull V6OccasionKeys keys) {
+        Path root = progressions.getPath().getParent();
+        Path marker = root.resolve("storage-version");
+        if (Files.exists(marker)) return;
+
+        // Named in the failure, so an admin knows which file to fix or remove
+        Path current = root;
+        try {
+            // A fresh install has nothing to back up nor rewrite
+            boolean saved;
+            try (var paths = Files.walk(root)) {
+                saved = paths.anyMatch(Files::isRegularFile);
+            }
+            if (saved) {
+                Path backup = root.resolveSibling(root.getFileName() + "-v5-backup");
+                backUp(root, backup);
+
+                int rewritten = 0;
+                // Player records hold their assignments the way shared assignment files do
+                for (Path directory : List.of(assignments.getPath(), players.getPath())) {
+                    for (Path file : jsonFiles(directory)) {
+                        current = file;
+                        BsonDocument document = BsonDocument.parse(Files.readString(file));
+                        if (!V6Migration.rewriteAssignments(document, keys)) continue;
+                        BsonUtil.writeDocument(file, document).join();
+                        rewritten++;
+                    }
+                }
+                for (Path file : jsonFiles(progressions.getPath())) {
+                    current = file;
+                    BsonDocument document = BsonDocument.parse(Files.readString(file));
+                    if (!V6Migration.rewriteOrigin(document, keys)) continue;
+                    BsonUtil.writeDocument(file, document).join();
+                    rewritten++;
+                }
+                LOGGER.atInfo().log("Rewrote the v5 occasion keys in %d files, the v5 store backed up at %s", rewritten, backup);
+            }
+
+            current = marker;
+            Files.writeString(marker, "7");
+        } catch (IOException | RuntimeException e) {
+            throw new QuestStorageException("Could not rewrite the v5 occasion keys at " + current, e);
+        }
+    }
+
+    /** Copied under a temporary name then renamed, so a backup that exists is whole. */
+    private static void backUp(@Nonnull Path root, @Nonnull Path backup) throws IOException {
+        if (Files.exists(backup)) return;
+
+        Path partial = backup.resolveSibling(backup.getFileName() + ".partial");
+        if (Files.exists(partial)) {
+            try (var paths = Files.walk(partial)) {
+                for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) Files.delete(path);
+            }
+        }
+        try (var paths = Files.walk(root)) {
+            for (Path path : paths.toList()) Files.copy(path, partial.resolve(root.relativize(path).toString()));
+        }
+        Files.move(partial, backup);
+    }
+
+    @Nonnull
+    private static List<Path> jsonFiles(@Nonnull Path directory) throws IOException {
+        try (var files = Files.newDirectoryStream(directory, "*.json")) {
+            List<Path> list = new ArrayList<>();
+            files.forEach(list::add);
+            return list;
+        }
     }
 
     @Nullable

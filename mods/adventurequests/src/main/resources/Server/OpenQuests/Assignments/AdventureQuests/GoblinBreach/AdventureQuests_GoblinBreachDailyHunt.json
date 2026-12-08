@@ -8,8 +8,9 @@
     "Type": "Worlds",
     "WorldNamePattern": "instance-Portals-Portals_Goblins-.*"
   },
-  "Repeat": {
-    "Type": "Replace"
+  "Policy": {
+    "PerOccasion": "EachTime",
+    "WhileRunning": "Replace"
   },
   "QuestAssetIds": [
     "AdventureQuests_GoblinBreachDailyHunt"
