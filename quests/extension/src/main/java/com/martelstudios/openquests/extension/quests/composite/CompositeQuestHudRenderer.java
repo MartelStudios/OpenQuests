@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.extension.quests.composite;
 
+import com.martelstudios.openquests.extension.hud.HudDocuments;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.extension.hud.QuestHudContext;
 import com.martelstudios.openquests.extension.hud.QuestHudRenderer;
@@ -19,12 +20,6 @@ public final class CompositeQuestHudRenderer implements QuestHudRenderer {
         this.steps = steps;
     }
 
-    /** Carries the composite line and, under it, the container its children draw into. */
-    private static final String GROUP_DOCUMENT = "OpenQuests/Hud/QuestTrackerGroup.ui";
-
-    /** Between the children of an OR composite: only one of them has to succeed. */
-    private static final String SEPARATOR_DOCUMENT = "OpenQuests/Hud/QuestTrackerSeparator.ui";
-
     @Nonnull
     @Override
     public Class<?> getQuestType() {
@@ -35,7 +30,7 @@ public final class CompositeQuestHudRenderer implements QuestHudRenderer {
     public void render(@Nonnull QuestHudContext context, @Nonnull AbstractQuestProgression<?> quest) {
         var composite = (CompositeQuestProgression) quest;
 
-        String rowSelector = QuestHudRows.appendRow(context, GROUP_DOCUMENT, quest.getTitle(), quest.getState());
+        String rowSelector = QuestHudRows.appendRow(context, context.document(HudDocuments.GROUP), quest.getTitle(), quest.getState());
         QuestHudRows.appendDescription(context, rowSelector, quest);
         QuestHudRows.appendTimer(context, rowSelector, quest);
 
@@ -54,7 +49,7 @@ public final class CompositeQuestHudRenderer implements QuestHudRenderer {
         boolean drawnOne = false;
 
         for (CompositeStep step : steps.listedIn(composite)) {
-            if (separated && drawnOne) context.appendRow(SEPARATOR_DOCUMENT);
+            if (separated && drawnOne) context.appendRow(context.document(HudDocuments.SEPARATOR));
             drawnOne = true;
 
             if (step.run() != null) QuestHudRows.render(context, step.run());

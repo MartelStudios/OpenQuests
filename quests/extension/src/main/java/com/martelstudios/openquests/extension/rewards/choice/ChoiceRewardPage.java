@@ -1,5 +1,8 @@
 package com.martelstudios.openquests.extension.rewards.choice;
 
+import com.martelstudios.openquests.extension.journal.JournalDocuments;
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -32,8 +35,6 @@ import java.util.UUID;
  * is written back into what the player is owed at once, so closing the popup loses nothing.
  */
 public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.EventDataModel> {
-    private static final String PAGE_DOCUMENT = "OpenQuests/Pages/ChoiceRewardPage.ui";
-    private static final String OPTION_DOCUMENT = "OpenQuests/Pages/ChoiceRewardOption.ui";
     private static final String OPTIONS_CONTAINER = "#Options";
 
     private final OpenQuestsServices services;
@@ -48,33 +49,44 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
     @Nonnull
     private ChoiceReward reward;
 
+    /** Kept for the page's whole life: its redraws land in the root document it opened with. */
+    private final Theme theme;
+
     /**
      * @param sourceQuestId the completion paying the choice
      * @param reward        the choice as it stands in what the player is owed
      */
     public ChoiceRewardPage(@Nonnull OpenQuestsServices services, @Nonnull PlayerRef playerRef, @Nonnull UUID sourceQuestId, @Nonnull ChoiceReward reward) {
+        this(services, playerRef, sourceQuestId, reward, QuestThemes.classicJournalTheme());
+    }
+
+    /**
+     * Same, drawn with the documents of that journal theme.
+     */
+    public ChoiceRewardPage(@Nonnull OpenQuestsServices services, @Nonnull PlayerRef playerRef, @Nonnull UUID sourceQuestId, @Nonnull ChoiceReward reward, @Nonnull Theme theme) {
         super(playerRef, CustomPageLifetime.CanDismiss, EventDataModel.CODEC);
 
         this.services = services;
+        this.theme = theme;
         this.sourceQuestId = sourceQuestId;
         this.reward = reward;
     }
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull Store<EntityStore> store) {
-        commandBuilder.append(PAGE_DOCUMENT);
+        commandBuilder.append(theme.document(JournalDocuments.CHOICE_PAGE));
 
         commandBuilder.set("#PageTitle.TextSpans", Message.translation("openquests.choice.title"));
         commandBuilder.set("#ChoicesLeft.TextSpans", Message.translation("openquests.choice.left").param("count", reward.getChoices()));
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#CloseButton", EventData.of(EventDataModel.KEY_ACTION, EventDataModel.ACTION_CLOSE), false);
 
-        var context = new QuestPageContext(commandBuilder, eventBuilder, QuestPageContext.NO_LOOKUP, playerRef.getUuid());
+        var context = new QuestPageContext(commandBuilder, eventBuilder, QuestPageContext.NO_LOOKUP, playerRef.getUuid(), theme);
         ChoiceReward.Entry[] entries = reward.getEntries();
 
         for (int index = 0; index < entries.length; index++) {
             ChoiceReward.Entry entry = entries[index];
             String optionSelector = OPTIONS_CONTAINER + "[" + index + "] ";
-            commandBuilder.append(OPTIONS_CONTAINER, OPTION_DOCUMENT);
+            commandBuilder.append(OPTIONS_CONTAINER, theme.document(JournalDocuments.CHOICE_OPTION));
 
             context.into(optionSelector + "#Preview", () -> QuestPageRows.renderReward(context, entry.getReward()));
 

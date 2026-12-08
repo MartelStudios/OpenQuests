@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.hud;
 
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.hud.CustomUIHud;
 import com.hypixel.hytale.server.core.ui.Anchor;
@@ -51,6 +53,9 @@ public class QuestTrackerHud extends CustomUIHud {
     private final QuestTrackService tracks;
     private final QuestHudSettings settings;
 
+    /** The theme of the last push, which the root document is sent again with. */
+    private volatile Theme theme = QuestThemes.classicHudTheme();
+
     public QuestTrackerHud(@Nonnull PlayerRef playerRef, @Nonnull QuestTrackService tracks, @Nonnull QuestHudSettings settings) {
         super(playerRef, KEY);
         this.tracks = tracks;
@@ -86,7 +91,7 @@ public class QuestTrackerHud extends CustomUIHud {
 
     @Override
     protected void build(@Nonnull UICommandBuilder commandBuilder) {
-        commandBuilder.append("OpenQuests/Hud/QuestTrackerHud.ui");
+        commandBuilder.append(theme.document(HudDocuments.HUD));
     }
 
     /**
@@ -103,17 +108,25 @@ public class QuestTrackerHud extends CustomUIHud {
      * every quest says for itself whether it belongs here.
      */
     public void pushUpdate(@Nonnull Collection<AbstractQuestProgression<?>> quests) {
+        pushUpdate(quests, theme);
+    }
+
+    /**
+     * Same, drawn with the documents of that theme from now on.
+     */
+    public void pushUpdate(@Nonnull Collection<AbstractQuestProgression<?>> quests, @Nonnull Theme theme) {
         long now = System.currentTimeMillis();
         long last = lastPushedMs.get();
         if (now - last < UPDATE_INTERVAL_MS) return;
         if (!lastPushedMs.compareAndSet(last, now)) return;
+        this.theme = theme;
 
         UUID viewer = getPlayerRef().getUuid();
 
         var builder = new UICommandBuilder();
         build(builder);
 
-        var context = new QuestHudContext(builder, getPlayerRef().getUuid());
+        var context = new QuestHudContext(builder, getPlayerRef().getUuid(), theme);
         int shown = 0;
 
         for (AbstractQuestProgression<?> quest : quests) {
