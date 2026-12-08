@@ -29,6 +29,7 @@ import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapterGroup;
 import com.martelstudios.openquests.core.commands.QuestCommand;
+import com.martelstudios.openquests.core.config.LegacyConfig;
 import com.martelstudios.openquests.core.config.OpenQuestsConfig;
 import com.martelstudios.openquests.core.constraints.QuestConstraintValidator;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -68,8 +69,8 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * The quest system itself: definitions as assets, per-instance runtime progression, scopes and
- * rewards. Ships no quest type of its own: those are registered on top, by
- * {@code OpenQuestsPlugin} or by any other plugin.
+ * rewards. Ships no quest type of its own: {@code OpenQuestsPlugin} extends it with its own, and
+ * any other plugin registers more through {@link OpenQuestsServices#installed()}.
  */
 public class OpenQuestsCorePlugin extends JavaPlugin {
 
@@ -96,6 +97,8 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         QuestStorageProvider.CODEC.register(DiskQuestStorage.ID, DiskQuestStorageProvider.class, DiskQuestStorageProvider.CODEC);
         QuestStorageProvider.CODEC.register(JdbcQuestStorage.ID, JdbcQuestStorageProvider.class, JdbcQuestStorageProvider.CODEC);
 
+        // Here, since the server reads every config before setup
+        LegacyConfig.carryOver(getDataDirectory());
         config = withConfig(OpenQuestsConfig.CODEC);
     }
 

@@ -1,7 +1,7 @@
 package com.martelstudios.openquests.extension;
 
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
-import com.hypixel.hytale.server.core.plugin.JavaPlugin;
+import com.martelstudios.openquests.core.OpenQuestsCorePlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.extension.assign.OpenQuestsAssignInteraction;
@@ -56,10 +56,11 @@ import com.martelstudios.openquests.extension.map.QuestTargets;
 import javax.annotation.Nonnull;
 
 /**
- * The quest and reward types shipped on top of OpenQuestsCore. Each feature registers itself, so
- * this class only lists them, which is also the shape another plugin should copy to add its own.
+ * OpenQuests: the quest core it extends, then the quest and reward types it ships. Each feature
+ * registers itself, so this class only lists them, which is also the shape another plugin should
+ * copy to add its own.
  */
-public class OpenQuestsPlugin extends JavaPlugin {
+public class OpenQuestsPlugin extends OpenQuestsCorePlugin {
 
     private static OpenQuestsPlugin instance;
 
@@ -115,7 +116,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
     protected void setup() {
         super.setup();
 
-        // Set up by OpenQuestsCore, which this plugin depends on and which sets up first
+        // Set up by the core in super.setup()
         OpenQuestsServices services = OpenQuestsServices.installed();
 
         themes = ThemesFeature.register(this, services);
