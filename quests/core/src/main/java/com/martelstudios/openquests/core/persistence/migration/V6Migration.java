@@ -32,9 +32,8 @@ public final class V6Migration {
         Map<String, String> sourceTypes = new HashMap<>();
         Set<String> v5 = new TreeSet<>(refusedAsV5);
         for (OpenQuestAssignment assignment : assignments) {
-            AssignmentSource source = assignment.getSource();
-            if (source == null) v5.add(assignment.getId());
-            else sourceTypes.put(assignment.getId(), sourceTypeOf(source));
+            if (assignment.isSourceMissing()) v5.add(assignment.getId());
+            else sourceTypes.put(assignment.getId(), sourceTypeOf(assignment.getSource()));
         }
         if (!v5.isEmpty()) {
             throw new IllegalStateException("Assignments " + v5 + " have no Source: migrate their packs to v6 (see docs/migration-v6.md) before the first v6 start");

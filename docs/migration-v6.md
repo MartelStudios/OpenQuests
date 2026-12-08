@@ -85,7 +85,7 @@ v5 handed the quest at every answer and let the quest's constraints decide. The 
 }
 ```
 
-`Assignment` takes the id of an assignment file or an assignment written in place, as above. Drop the `Policy` to hand the quest once for good per player. The NPC answering is written on the quest as its giver.
+`Assignment` takes the id of an assignment file or an assignment written in place, as above. Drop the `Policy` to hand the quest once for good per player. The NPC answering is written on the quest as its giver. Written in place, it may leave `Source` out: it is then `OnDemand`.
 
 ## Rewards: `GrantQuest`
 

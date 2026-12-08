@@ -156,7 +156,8 @@ Load checks also reject a negative `Max`, a `Chance` outside 0 to 1, any nonposi
 weight for an unlisted quest, and incompatible `Line` and `Scope` settings.
 
 `OnDemand` assignments are named by `Assignment` on `AssignQuest`, `GrantQuest` or
-`OpenQuestsAssign`. That field takes an assignment id or an assignment written inline. Over the
+`OpenQuestsAssign`. That field takes an assignment id or an assignment written inline, whose
+`Source` may be left out: it is then `OnDemand`. An assignment file always names its `Source`. Over the
 occasion "use", `PerOccasion: Once` hands out once for good per holder (once per parent quest for
 a continuation), and `EachTime` offers at every use. A caller naming another source is refused
 when used. The server logs it and hands nothing out.

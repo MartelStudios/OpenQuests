@@ -11,6 +11,7 @@ import com.hypixel.hytale.codec.util.RawJsonReader;
 import com.hypixel.hytale.event.EventBus;
 import com.hypixel.hytale.server.core.Options;
 import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
+import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -19,7 +20,11 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * An assignment written where it is used takes the id of its place in the containing asset, which
@@ -73,9 +78,30 @@ class InlineAssignmentTest {
         assertEquals("Notice", decode("[" + BY_ID + "]")[0].assignment);
     }
 
+    @Test
+    void anAssignmentWrittenInPlaceIsOnDemandWithoutASource() {
+        AssetExtraInfo<String> info = story();
+        String id = decode("[{ \"Assignment\": { \"QuestAssetIds\": [\"Next\"] } }]", info)[0].assignment;
+        info.getData().loadContainedAssets(false);
+
+        OpenQuestAssignment assignment = store.getAssetMap().getAsset(id);
+        assertNotNull(assignment);
+        assertTrue(assignment.isInline());
+        assertInstanceOf(OnDemandSource.class, assignment.getSource());
+        assertNull(assignment.findInconsistency());
+    }
+
     private static Reward[] decode(String rewards) {
+        return decode(rewards, story());
+    }
+
+    private static AssetExtraInfo<String> story() {
+        return new AssetExtraInfo<>(new AssetExtraInfo.Data(OpenQuestAsset.class, "Story", null));
+    }
+
+    private static Reward[] decode(String rewards, AssetExtraInfo<String> info) {
         try (RawJsonReader reader = RawJsonReader.fromBuffer(("{ \"Rewards\": " + rewards + " }").toCharArray())) {
-            return Holder.CODEC.decodeJson(reader, new AssetExtraInfo<>(new AssetExtraInfo.Data(OpenQuestAsset.class, "Story", null))).rewards;
+            return Holder.CODEC.decodeJson(reader, info).rewards;
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }

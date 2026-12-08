@@ -66,10 +66,10 @@ class OpenQuestAssignmentTest {
     }
 
     @Test
-    void anAssignmentWithoutASourceIsRefused() {
-        var error = assertThrows(CodecValidationException.class, () -> decode("{}", new ExtraInfo()));
+    void anAssignmentFileWithoutASourceIsRefused() {
+        var error = assertThrows(CodecValidationException.class, () -> decode("{\"QuestAssetIds\": [\"Q\"]}", new ExtraInfo()));
 
-        assertTrue(error.getMessage().contains("Key: Source"));
+        assertTrue(error.getMessage().contains("Source is required in an assignment file"), error.getMessage());
     }
 
     @Test

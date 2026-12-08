@@ -20,6 +20,7 @@ import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
+import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.utils.V5Fields;
 import org.bson.BsonDocument;
@@ -39,6 +40,8 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
 
     private static final String[] NO_QUESTS = new String[0];
 
+    private static final OnDemandSource ON_DEMAND = new OnDemandSource();
+
     public static final AssetBuilderCodec<String, OpenQuestAssignment> CODEC = AssetBuilderCodec.builder(OpenQuestAssignment.class, OpenQuestAssignment::new, Codec.STRING, (assignment, id) -> assignment.id = id, assignment -> assignment.id, (assignment, data) -> assignment.data = data, assignment -> assignment.data)
                                                                                                 .append(new KeyedCodec<>("Trigger", Codec.BSON_DOCUMENT), (assignment, trigger, info) -> assignment.v5Trigger = refuseAsV5(trigger, info), (assignment, info) -> assignment.v5Trigger)
                                                                                                 .addValidator(V5Fields.movedInV6("Trigger is now Source"))
@@ -49,8 +52,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
                                                                                                 .documentation("Removed in v6: write Policy.")
                                                                                                 .add()
                                                                                                 .append(new KeyedCodec<>("Source", AssignmentSource.CODEC), (assignment, source) -> assignment.source = source, assignment -> assignment.source)
-                                                                                                .addValidator(Validators.nonNull())
-                                                                                                .documentation("Event or schedule the occasions to offer the quests come from.")
+                                                                                                .documentation("Event or schedule the occasions to offer the quests come from; required in an assignment file, OnDemand when left out of one written where it is used.")
                                                                                                 .add()
                                                                                                 .append(new KeyedCodec<>("Scope", AssignmentScope.CODEC), (assignment, scope) -> assignment.scope = scope, assignment -> assignment.scope)
                                                                                                 .documentation("Recipients who receive or share each quest, defaulting to Player.")
@@ -121,10 +123,26 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
     }
 
     /**
-     * @return where the occasions to hand the quests out come from.
+     * @return where the occasions to hand the quests out come from, on demand when unwritten.
      */
+    @Nonnull
     public AssignmentSource getSource() {
-        return source;
+        return source == null ? ON_DEMAND : source;
+    }
+
+    /**
+     * @return whether it is written inside another asset, an item, an answer or a reward.
+     */
+    public boolean isInline() {
+        return data != null && data.getContainerData() != null;
+    }
+
+    /**
+     * @return whether an assignment file names no source, as a v5 one read without its
+     * {@code Trigger} does.
+     */
+    public boolean isSourceMissing() {
+        return source == null && !isInline();
     }
 
     /**
@@ -190,8 +208,9 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
      */
     @Nullable
     String findInconsistency() {
-        if (source == null) return null;
+        if (isSourceMissing()) return "Source is required in an assignment file: only one written where it is used may leave it out, meaning OnDemand";
 
+        AssignmentSource source = getSource();
         String error = source.findInconsistency();
         if (error == null) error = scope.findInconsistency(source);
         if (error == null) error = policy.findInconsistency();
