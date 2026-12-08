@@ -5,19 +5,15 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.opendialogues.actions.DialogueAction;
 import com.martelstudios.opendialogues.api.DialogueContext;
-import com.martelstudios.opendialogues.sessions.DialogueSource;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
-import com.martelstudios.openquests.core.utils.EntityComponents;
 import com.martelstudios.openquests.core.utils.V5Fields;
 import com.martelstudios.openquests.dialogues.givers.CharacterGiver;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 /**
  * Hands the player quests through an {@code OnDemand} assignment, which decides whether they get
@@ -49,25 +45,12 @@ public class OpenDialoguesAssignQuestAction extends DialogueAction {
     @Override
     public void execute(@Nonnull DialogueContext context) {
         OpenQuestAssignment asset = OpenQuestAssignment.getAsset(assignment);
-        Occasion occasion = occasion(context.player(), context.session().source());
-        if (asset == null || occasion == null) {
+        Occasion use = Occasion.usedBy(context.player());
+        if (asset == null || use == null) {
             LOGGER.atWarning().log("Assignment '%s' is not loaded or %s is between worlds: nothing assigned.", assignment, context.player().getUsername());
             return;
         }
-        OpenQuestsServices.installed().getQuestAssignmentService().assignOnDemand(asset, occasion);
-    }
-
-    /**
-     * The occasion an answer brings, which a preview must ask about too to draw the same quest.
-     *
-     * @return {@code null} while the player is between a store and a holder.
-     */
-    @Nullable
-    public static Occasion occasion(@Nonnull PlayerRef player, @Nullable DialogueSource source) {
-        EntityComponents components = EntityComponents.of(player);
-        if (components == null) return null;
-
-        return Occasion.of(Occasion.USE).concerning(player.getUuid(), components).givenBy(CharacterGiver.of(source));
+        OpenQuestsServices.installed().getQuestAssignmentService().assignOnDemand(asset, use.givenBy(CharacterGiver.of(context.session().source())));
     }
 
     /**

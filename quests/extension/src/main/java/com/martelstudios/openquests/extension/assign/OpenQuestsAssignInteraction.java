@@ -18,7 +18,6 @@ import com.martelstudios.openquests.core.assignments.Line;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
-import com.martelstudios.openquests.core.utils.EntityComponents;
 import org.bson.BsonDocument;
 import org.bson.BsonString;
 import org.bson.BsonValue;
@@ -65,14 +64,13 @@ public class OpenQuestsAssignInteraction extends SimpleInstantInteraction {
     @Nonnull
     private AssignmentResult assign(@Nonnull PlayerRef player, @Nullable ItemStack item) {
         OpenQuestAssignment asset = OpenQuestAssignment.getAsset(assignment);
-        EntityComponents components = EntityComponents.of(player);
-        if (asset == null || components == null) {
+        Occasion occasion = Occasion.usedBy(player);
+        if (asset == null || occasion == null) {
             LOGGER.atWarning().log("Interaction '%s': assignment '%s' is not loaded or %s is between worlds, nothing handed out", getId(), assignment, player.getUsername());
             return AssignmentResult.NOTHING_ELIGIBLE;
         }
 
         OpenQuestsServices services = OpenQuestsServices.installed();
-        Occasion occasion = Occasion.of(Occasion.USE).concerning(player.getUuid(), components);
         if (asset.getLine() == Line.CONTINUE) {
             UUID parentId = parentOf(item == null ? null : item.getMetadata());
             AbstractQuestProgression<?> parent = parentId == null ? null : services.getQuestProgressionService().loadQuest(parentId);

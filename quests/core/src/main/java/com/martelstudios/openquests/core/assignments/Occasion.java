@@ -1,6 +1,9 @@
 package com.martelstudios.openquests.core.assignments;
 
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.QuestGiver;
 import com.martelstudios.openquests.core.utils.EntityComponents;
@@ -65,6 +68,21 @@ public final class Occasion {
     @Nonnull
     public static Occasion of(@Nonnull String identity) {
         return new Occasion(null, null, null, null, null, identity);
+    }
+
+    /**
+     * Something that player uses on demand, an item or an answer, in the world they stand in.
+     *
+     * @return {@code null} while the player is between stores and their components cannot be read.
+     */
+    @Nullable
+    public static Occasion usedBy(@Nonnull PlayerRef player) {
+        EntityComponents components = EntityComponents.of(player);
+        if (components == null) return null;
+
+        Occasion use = of(USE).concerning(player.getUuid(), components);
+        Ref<EntityStore> ref = player.getReference();
+        return ref == null || !ref.isValid() ? use : use.in(ref.getStore().getExternalData().getWorld());
     }
 
     /** Gives a plugin event a stable identity across repeated delivery. */

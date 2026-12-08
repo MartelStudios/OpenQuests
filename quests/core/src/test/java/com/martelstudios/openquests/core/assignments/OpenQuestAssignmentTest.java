@@ -15,6 +15,7 @@ import com.martelstudios.openquests.core.assignments.scope.WorldsAssignmentScope
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
 import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.hypixel.hytale.assetstore.AssetExtraInfo;
 import com.hypixel.hytale.codec.ExtraInfo;
@@ -152,6 +153,12 @@ class OpenQuestAssignmentTest {
         assertNull(assignment(new EnterWorldSource("Arena_.*"), new WorldsAssignmentScope(null)).findInconsistency());
         assertNull(assignment(new ScheduleSource("2026-10-04T00:00:00Z", "P1D"), new WorldsAssignmentScope("Arena_.*")).findInconsistency());
         assertNotNull(assignment(new ScheduleSource("2026-10-04T00:00:00Z", "P1D"), new WorldsAssignmentScope(null)).findInconsistency());
+    }
+
+    @Test
+    void anItemOrAnAnswerSharesTheQuestInTheWorldItIsUsedIn() {
+        assertNull(assignment(new OnDemandSource(), new WorldAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new OnDemandSource(), new WorldsAssignmentScope(null)).findInconsistency());
     }
 
     @Test

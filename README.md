@@ -94,10 +94,10 @@ For v5 packs, see [Moving a pack to OpenQuests 6](https://github.com/MartelStudi
 | `Source` | `Connect` | as a player connects |
 | | `EnterWorld` | as a player enters a world whose whole name matches its `WorldNamePattern`, any world without one; connecting into a world counts |
 | | `Schedule` | on the date and time `At` (ISO, with its offset) and, given `Every` (an ISO duration), on every period from it |
-| | `OnDemand` | when a dialogue action, reward or item interaction asks |
+| | `OnDemand` | when a dialogue action, reward or item interaction asks; an item or an answer happens in the world the player stands in, any world for `Worlds` |
 | | `LivingWorldQuestsRunStarted`, `LivingWorldQuestsForecastChanged` | occasions added by the Living World Quests integration |
 | `Scope` | `Player` (default) | a quest of their own for the player the occasion concerns, theirs to keep |
-| | `World` | one quest per world, shared by everyone inside: the world entered, or each open world its own `WorldNamePattern` names |
+| | `World` | one quest per world, shared by everyone inside: the world entered or used in, or each open world its own `WorldNamePattern` names |
 | | `Worlds` | one quest shared by a whole group of worlds: those its own `WorldNamePattern` names, or those its source happens in |
 | | `Universe` | one quest for the whole server |
 | | `Team` | one quest per team of its `TeamType`, shared by every member online or not: the occasion's player's team, or on a schedule each team with a member online, once |

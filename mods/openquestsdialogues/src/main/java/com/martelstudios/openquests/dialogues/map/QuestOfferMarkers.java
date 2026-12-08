@@ -89,17 +89,16 @@ public final class QuestOfferMarkers implements CharacterStatusProvider {
 
         Store<EntityStore> store = ref.getStore();
         World world = store.getExternalData().getWorld();
+        // The occasion an answer brings; its giver changes neither its key nor the draw, so one serves every NPC
+        Occasion use = Occasion.usedBy(player);
+        if (use == null) return Map.of();
+
         ConditionContext context = ConditionContext.of(player, store.getComponent(ref, OpenDialoguesPlugin.get().getHistoryType()));
+        Predicate<DialogueAction> offered = action -> action instanceof OpenDialoguesAssignQuestAction assign && hands(assign, use);
         return npcStatuses(OpenDialoguesPlugin.get().getCharacterPositions().positions(store).view(), this::gives, npc -> {
             Ref<EntityStore> entity = world.getEntityRef(npc);
             return entity != null && entity.isValid();
-        }, (characterId, spot) -> {
-            DialogueSource source = new DialogueSource(spot.npc(), characterId, spot.name(), null);
-            // The occasion the answer would bring, so the preview draws what the answer will
-            Occasion occasion = OpenDialoguesAssignQuestAction.occasion(player, source);
-            Predicate<DialogueAction> offered = action -> action instanceof OpenDialoguesAssignQuestAction assign && occasion != null && hands(assign, occasion);
-            return preview.offers(context.withSource(source), offered);
-        });
+        }, (characterId, spot) -> preview.offers(context.withSource(new DialogueSource(spot.npc(), characterId, spot.name(), null)), offered));
     }
 
     /**
