@@ -1,8 +1,8 @@
 # OpenSeries Cinematic Theme
 
-🎬 **One look for your quests and your dialogues: gold on black, a band across the bottom of the screen, and the world kept in view.**
+🎬 **One look for your quests and your dialogues: gold on black.**
 
-OpenSeries Cinematic Theme dresses the [OpenQuests](https://www.curseforge.com/hytale/mods/openquests) journal and tracker and the [OpenDialogues](https://www.curseforge.com/hytale/mods/opendialogues) dialogues in the same cinematic style. Install it with either mod or both: each part wakes only when its mod is there. Works in multiplayer and singleplayer, on new or existing worlds.
+OpenSeries Cinematic Theme dresses the [OpenQuests](https://www.curseforge.com/hytale/mods/openquests) journal and tracker and the [OpenDialogues](https://www.curseforge.com/hytale/mods/opendialogues) dialogues in the same cinematic style. Install it with either mod or both: each part wakes only when its mod is there.
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/vtgfpA9nPQ) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MartelStudios/OpenQuests)
 
@@ -11,8 +11,6 @@ OpenSeries Cinematic Theme dresses the [OpenQuests](https://www.curseforge.com/h
 ## ✨ What is inside
 
 💬 **The Cinematic dialogue.** The character's portrait, large, over a band darkening the bottom of the screen, and the answers on the right, lit by a gold band on hover.
-
-![The cinematic display after Grizzle was fed: the epithet now reads Well-fed plush, and four new answers are offered](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/dialogue-cinematic-fed.png?raw=true)
 
 📜 **The Cinematic journal.** A full-screen column over a strong fade, quests as band rows marked by state gems, a gold bar down the tracked quest, chapters and quest graphs framed in amber, and reward choices as a page of their own.
 
