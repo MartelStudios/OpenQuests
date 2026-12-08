@@ -143,5 +143,6 @@ For plugins built on OpenQuests:
 | deprecated `Occasion` methods (`getPeriod`, `isTimed`, `timeKey`, `placeKey`) | `Occasion.of(identity)`, `pushed(key)`, `concerning`, `in`, `givenBy`, `continuing` |
 | `GrantQuestReward.isShared`, `createFrom` | the assignment's scope (`isCollective()` is true for `Chain`) |
 | `OpenDialoguesAssignQuestAction.getQuest` | `getAssignment()` |
+| `QuantityQuestProgression.Count` | `HeldQuantityQuestProgression.Count` on a held quantity quest |
 
 `GrantQuestReward.getQuestAssetIds()` stays and now reads the quests of its loaded assignment (empty while it is not loaded). To hand quests out from code, call `QuestAssignmentService.assignOnDemand(assignment, occasion)`; `previewOnDemand` tells what the next call would do without doing it.
