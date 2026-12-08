@@ -22,7 +22,7 @@ OpenSeries Cinematic Theme dresses the [OpenQuests](https://www.curseforge.com/h
 
 ## 🛠️ Installing
 
-Drop **OpenSeries Cinematic Theme** in `mods/` next to **OpenQuests** 5.9.0 or newer, **OpenDialogues** 4.0.0 or newer, or both. Then pick the look:
+Drop **OpenSeries Cinematic Theme** in `mods/` next to **OpenQuests** 6.0.0 or newer, **OpenDialogues** 4.0.0 or newer, or both. Then pick the look:
 
 | Command | Effect |
 | --- | --- |
