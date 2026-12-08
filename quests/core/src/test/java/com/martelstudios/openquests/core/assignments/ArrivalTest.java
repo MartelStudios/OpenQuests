@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.core.assignments;
 
+import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.martelstudios.openquests.core.QuestHarness;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
@@ -171,7 +172,7 @@ class ArrivalTest {
             UUID arena = UUID.randomUUID();
 
             for (UUID worldId : List.of(lair, arena, lair)) {
-                offer.offer(entry, asset, holders.player(playerId, harness.players().of(playerId)), Occasion.key(Occasion.ENTER, worldId, true), false);
+                offer.offer(Handout.of(entry, holders.player(playerId, harness.players().of(playerId)), Occasion.key(Occasion.ENTER, worldId, true)), asset);
             }
 
             assertEquals(2, harness.questsOf(playerId).size());

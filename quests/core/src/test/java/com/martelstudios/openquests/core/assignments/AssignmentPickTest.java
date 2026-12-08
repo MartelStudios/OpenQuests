@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.core.assignments;
 
+import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
 import com.martelstudios.openquests.core.assignments.AssignmentOfferTest.FakeHolder;
 import com.martelstudios.openquests.core.assignments.AssignmentOfferTest.StepAsset;
 import com.martelstudios.openquests.core.assignments.pick.AllPick;
@@ -9,6 +10,7 @@ import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import org.junit.jupiter.api.Test;
@@ -39,9 +41,10 @@ class AssignmentPickTest {
     @Test
     void reachingAPeriodAgainDrawsNothingNew() {
         OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy());
+        assignment.source = new ScheduleSource("2026-01-05T00:00Z", "P7D");
 
-        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(assignment, assets, holder, WEEK_ONE, true));
-        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(assignment, assets, holder, WEEK_ONE, true));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(Handout.of(assignment, holder, WEEK_ONE), assets));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(Handout.of(assignment, holder, WEEK_ONE), assets));
 
         assertEquals(1, drawn().getCount());
         assertEquals(1, holder.quests.size());
@@ -51,7 +54,7 @@ class AssignmentPickTest {
     void eachConnectionDrawsAnew() {
         OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0));
 
-        for (int i = 0; i < 3; i++) offer.offerDrawn(assignment, assets, holder, "connect", false);
+        for (int i = 0; i < 3; i++) offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
 
         assertEquals(3, drawn().getCount());
         assertEquals(3, holder.quests.size());
@@ -61,8 +64,8 @@ class AssignmentPickTest {
     void aMissIsFinalForTheOccasion() {
         OpenQuestAssignment assignment = assignment(new AllPick(), 0, new AssignmentPolicy());
 
-        assertEquals(AssignmentResult.MISSED, offer.offerDrawn(assignment, assets, holder, "connect", false));
-        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(assignment, assets, holder, "connect", false));
+        assertEquals(AssignmentResult.MISSED, offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets));
 
         assertEquals(1, drawn().getCount());
         assertTrue(holder.quests.isEmpty());
@@ -74,8 +77,8 @@ class AssignmentPickTest {
         holder.records.put("Daily/Common", AssignmentRecord.next(null, "connect", Instant.EPOCH));
         holder.ineligible.add("Rare");
 
-        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(capped, assets, holder, "connect", false));
-        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(assignment(new AllPick(), 0.5, new AssignmentPolicy()), assets, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(Handout.of(capped, holder, "connect"), assets));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(Handout.of(assignment(new AllPick(), 0.5, new AssignmentPolicy()), holder, "connect"), assets));
 
         assertNull(drawn());
         assertTrue(holder.quests.isEmpty());
@@ -85,24 +88,24 @@ class AssignmentPickTest {
     void waitHoldsWhileAnyListedQuestRuns() {
         OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
 
-        offer.offerDrawn(assignment, assets, holder, "connect", false);
-        offer.offerDrawn(assignment, assets, holder, "connect", false);
+        offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
+        offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
         assertEquals(1, holder.quests.size());
         assertEquals(1, drawn().getCount());
 
         holder.running.clear();
-        offer.offerDrawn(assignment, assets, holder, "connect", false);
+        offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
         assertEquals(2, holder.quests.size());
     }
 
     @Test
     void replaceFailsEveryRunningLineOfTheAssignment() {
         OpenQuestAssignment every = assignment(new AllPick(), 1, new AssignmentPolicy());
-        for (OpenQuestAsset asset : assets) offer.offer(every, asset, holder, "connect", false);
+        for (OpenQuestAsset asset : assets) offer.offer(Handout.of(every, holder, "connect"), asset);
         Set<UUID> running = new HashSet<>(holder.running);
 
         OpenQuestAssignment one = assignment(new OnePick(Map.of("Rare", 5.0)), 1, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
-        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(one, assets, holder, "connect", false));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(Handout.of(one, holder, "connect"), assets));
 
         assertEquals(1, failed.size());
         assertEquals(running, new HashSet<>(failed.getFirst()));
@@ -114,8 +117,8 @@ class AssignmentPickTest {
         OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy());
         FakeHolder other = new FakeHolder();
 
-        offer.offerDrawn(assignment, assets, holder, "connect", false);
-        offer.offerDrawn(assignment, assets, other, "connect", false);
+        offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
+        offer.offerDrawn(Handout.of(assignment, other, "connect"), assets);
 
         assertEquals(holder.quests.getFirst().getOrigin().getQuestAssetId(), other.quests.getFirst().getOrigin().getQuestAssetId());
     }

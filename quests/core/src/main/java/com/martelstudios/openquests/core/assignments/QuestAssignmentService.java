@@ -502,8 +502,9 @@ public class QuestAssignmentService {
          */
         private void offerAll(@Nonnull AssignmentHolder holder, @Nonnull String key) {
             try {
+                AssignmentOffer.Handout handout = new AssignmentOffer.Handout(assignment, holder, key, chain, occasion.getGiver());
                 if (assignment.draws()) {
-                    offerDrawn(holder, key);
+                    offerDrawn(handout);
                     return;
                 }
                 for (String questAssetId : assignment.getQuestAssetIds()) {
@@ -511,8 +512,8 @@ public class QuestAssignmentService {
                     if (asset == null) continue;
 
                     AssignmentResult offered = preview
-                        ? offer.preview(assignment, asset, holder, key, lasting)
-                        : offer.offer(assignment, asset, holder, key, lasting, chain, occasion.getGiver());
+                        ? offer.preview(handout, asset)
+                        : offer.offer(handout, asset);
                     result = result.or(offered);
                     if (offered != AssignmentResult.NOTHING_ELIGIBLE && lasting && !preview) {
                         settled.settle(holder.getKey(), assignment.getId(), questAssetId, key);
@@ -526,7 +527,7 @@ public class QuestAssignmentService {
         /**
          * A draw settles the whole assignment for that holder, hit or miss.
          */
-        private void offerDrawn(@Nonnull AssignmentHolder holder, @Nonnull String key) {
+        private void offerDrawn(@Nonnull AssignmentOffer.Handout handout) {
             List<OpenQuestAsset> assets = new ArrayList<>();
             for (String questAssetId : assignment.getQuestAssetIds()) {
                 OpenQuestAsset asset = asset(questAssetId);
@@ -534,11 +535,11 @@ public class QuestAssignmentService {
             }
 
             AssignmentResult drawn = preview
-                ? offer.previewDrawn(assignment, assets, holder, key, lasting)
-                : offer.offerDrawn(assignment, assets, holder, key, lasting, chain, occasion.getGiver());
+                ? offer.previewDrawn(handout, assets)
+                : offer.offerDrawn(handout, assets);
             result = result.or(drawn);
             if (drawn != AssignmentResult.NOTHING_ELIGIBLE && lasting && !preview) {
-                settled.settle(holder.getKey(), assignment.getId(), AssignmentOffer.DRAWN, key);
+                settled.settle(handout.holder().getKey(), assignment.getId(), AssignmentOffer.DRAWN, handout.occasion());
             }
         }
     }

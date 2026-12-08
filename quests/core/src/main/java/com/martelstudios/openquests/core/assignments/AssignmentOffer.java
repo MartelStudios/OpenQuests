@@ -57,27 +57,15 @@ public final class AssignmentOffer {
      * A replaced line fails only once the new quest is out, so a refused hand-out leaves it be. A
      * hand-out another server wrote first is decided once more, on what it wrote.
      *
-     * @param occasion the key of the occasion, as that holder tells hand-outs apart
-     * @param lasting whether the occasion lasts, as a period or an event does, reaching the holder again
      * @return what this call handed out; a lasting occasion handed out earlier reports
      * {@link AssignmentResult#HANDED_OUT}, which settles it, an instant one nothing eligible.
      */
     @Nonnull
-    public AssignmentResult offer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
-        return offer(assignment, asset, holder, occasion, lasting, null, null);
-    }
-
-    /**
-     * @param chain the chain the quest carries on, {@code null} for a quest opening its own line
-     * @param giver who hands a quest opening its own line out, {@code null} for nobody in particular
-     * @see #offer(OpenQuestAssignment, OpenQuestAsset, AssignmentHolder, String, boolean)
-     */
-    @Nonnull
-    public AssignmentResult offer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting, @Nullable Chain chain, @Nullable QuestGiver giver) {
+    public AssignmentResult offer(@Nonnull Handout handout, @Nonnull OpenQuestAsset asset) {
         for (int attempt = 0; ; attempt++) {
-            AssignmentResult outcome = tryOffer(assignment, asset, holder, occasion, lasting, chain, giver, false);
+            AssignmentResult outcome = tryOffer(handout, asset, false);
             if (outcome != null) return outcome;
-            if (attempt > 0 || !holder.refresh()) return AssignmentResult.NOTHING_ELIGIBLE;
+            if (attempt > 0 || !handout.holder().refresh()) return AssignmentResult.NOTHING_ELIGIBLE;
         }
     }
 
@@ -91,21 +79,11 @@ public final class AssignmentOffer {
      * {@link AssignmentResult#HANDED_OUT}, which settles it, an instant one nothing eligible.
      */
     @Nonnull
-    public AssignmentResult offerDrawn(@Nonnull OpenQuestAssignment assignment, @Nonnull List<OpenQuestAsset> assets, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
-        return offerDrawn(assignment, assets, holder, occasion, lasting, null, null);
-    }
-
-    /**
-     * @param chain the chain the quest drawn carries on, {@code null} for a quest opening its own line
-     * @param giver who hands a quest opening its own line out, {@code null} for nobody in particular
-     * @see #offerDrawn(OpenQuestAssignment, List, AssignmentHolder, String, boolean)
-     */
-    @Nonnull
-    public AssignmentResult offerDrawn(@Nonnull OpenQuestAssignment assignment, @Nonnull List<OpenQuestAsset> assets, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting, @Nullable Chain chain, @Nullable QuestGiver giver) {
+    public AssignmentResult offerDrawn(@Nonnull Handout handout, @Nonnull List<OpenQuestAsset> assets) {
         for (int attempt = 0; ; attempt++) {
-            AssignmentResult outcome = tryDraw(assignment, assets, holder, occasion, lasting, chain, giver, false);
+            AssignmentResult outcome = tryDraw(handout, assets, false);
             if (outcome != null) return outcome;
-            if (attempt > 0 || !holder.refresh()) return AssignmentResult.NOTHING_ELIGIBLE;
+            if (attempt > 0 || !handout.holder().refresh()) return AssignmentResult.NOTHING_ELIGIBLE;
         }
     }
 
@@ -114,8 +92,8 @@ public final class AssignmentOffer {
      * the next use hands out. A quest the holder's constraints refuse previews nothing eligible.
      */
     @Nonnull
-    public AssignmentResult preview(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
-        return tryOffer(assignment, asset, holder, occasion, lasting, null, null, true);
+    public AssignmentResult preview(@Nonnull Handout handout, @Nonnull OpenQuestAsset asset) {
+        return tryOffer(handout, asset, true);
     }
 
     /**
@@ -123,8 +101,8 @@ public final class AssignmentOffer {
      * the quest it names is the one the next use hands out.
      */
     @Nonnull
-    public AssignmentResult previewDrawn(@Nonnull OpenQuestAssignment assignment, @Nonnull List<OpenQuestAsset> assets, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
-        return tryDraw(assignment, assets, holder, occasion, lasting, null, null, true);
+    public AssignmentResult previewDrawn(@Nonnull Handout handout, @Nonnull List<OpenQuestAsset> assets) {
+        return tryDraw(handout, assets, true);
     }
 
     /**
@@ -133,11 +111,14 @@ public final class AssignmentOffer {
      * once more; never {@code null} for a preview.
      */
     @Nullable
-    private AssignmentResult tryOffer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting, @Nullable Chain chain, @Nullable QuestGiver giver, boolean preview) {
-        String assignmentId = assignment.getId();
+    private AssignmentResult tryOffer(@Nonnull Handout handout, @Nonnull OpenQuestAsset asset, boolean preview) {
+        OpenQuestAssignment assignment = handout.assignment();
+        AssignmentHolder holder = handout.holder();
+        String occasion = handout.occasion();
+        boolean lasting = handout.lasting();
         String questAssetId = asset.getId();
 
-        AssignmentRecord record = holder.getRecord(assignmentId, questAssetId);
+        AssignmentRecord record = holder.getRecord(assignment.getId(), questAssetId);
         AssignmentHistory history = new AssignmentHistory(record, occasion, lasting, () -> readLine(holder, assignment, questAssetId, occasion));
 
         Decision decision = assignment.getPolicy().decide(history);
@@ -147,7 +128,7 @@ public final class AssignmentOffer {
         // Read before the new quest is out, which would otherwise count as part of the line
         List<UUID> replaced = decision == Decision.REPLACE ? history.getRunningLine() : List.of();
 
-        if (!handOut(assignment, asset, holder, record, occasion, chain, giver)) return null;
+        if (!handOut(handout, asset, record)) return null;
 
         if (!replaced.isEmpty()) failLine.accept(replaced);
         return AssignmentResult.HANDED_OUT;
@@ -169,7 +150,11 @@ public final class AssignmentOffer {
      * @return the outcome of the draw, {@code null} for a draw record another server wrote first.
      */
     @Nullable
-    private AssignmentResult tryDraw(@Nonnull OpenQuestAssignment assignment, @Nonnull List<OpenQuestAsset> assets, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting, @Nullable Chain chain, @Nullable QuestGiver giver, boolean preview) {
+    private AssignmentResult tryDraw(@Nonnull Handout handout, @Nonnull List<OpenQuestAsset> assets, boolean preview) {
+        OpenQuestAssignment assignment = handout.assignment();
+        AssignmentHolder holder = handout.holder();
+        String occasion = handout.occasion();
+        boolean lasting = handout.lasting();
         String assignmentId = assignment.getId();
         AssignmentPolicy policy = assignment.getPolicy();
         AssignmentPick pick = assignment.getPick();
@@ -214,7 +199,7 @@ public final class AssignmentOffer {
         // A drawn quest refused as it is handed out still spent the draw, as a miss does
         AssignmentResult result = AssignmentResult.MISSED;
         for (String questAssetId : handed) {
-            if (!handOut(assignment, byId.get(questAssetId), holder, holder.getRecord(assignmentId, questAssetId), occasion, chain, giver)) {
+            if (!handOut(handout, byId.get(questAssetId), holder.getRecord(assignmentId, questAssetId))) {
                 LOGGER.atWarning().log("Assignment %s drew %s for %s, which was refused as it was handed out", assignmentId, questAssetId, holder.getKey());
                 continue;
             }
@@ -225,14 +210,15 @@ public final class AssignmentOffer {
         return result;
     }
 
-    private boolean handOut(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nullable AssignmentRecord record, @Nonnull String occasion, @Nullable Chain chain, @Nullable QuestGiver giver) {
-        String assignmentId = assignment.getId();
+    private boolean handOut(@Nonnull Handout handout, @Nonnull OpenQuestAsset asset, @Nullable AssignmentRecord record) {
+        String assignmentId = handout.assignment().getId();
         String questAssetId = asset.getId();
+        String occasion = handout.occasion();
 
-        AbstractQuestProgression<?> quest = chain == null
-            ? asset.builder().origin(new QuestOrigin(assignmentId, questAssetId, occasion)).giver(giver).build()
-            : chain.followUp(asset);
-        return holder.handOut(quest, assignmentId, questAssetId, record, AssignmentRecord.next(record, occasion, clock.instant()));
+        AbstractQuestProgression<?> quest = handout.chain() == null
+            ? asset.builder().origin(new QuestOrigin(assignmentId, questAssetId, occasion)).giver(handout.giver()).build()
+            : handout.chain().followUp(asset);
+        return handout.holder().handOut(quest, assignmentId, questAssetId, record, AssignmentRecord.next(record, occasion, clock.instant()));
     }
 
     /**
@@ -272,6 +258,32 @@ public final class AssignmentOffer {
         if (asset == null) return false;
 
         return questAssetId == null ? List.of(assignment.getQuestAssetIds()).contains(asset.getId()) : questAssetId.equals(asset.getId());
+    }
+
+    /**
+     * One holder reached on one occasion of an assignment: what an offer hands out to.
+     *
+     * @param occasion the key of the occasion, as that holder tells hand-outs apart
+     * @param chain the chain the quest carries on, {@code null} for a quest opening its own line
+     * @param giver who hands a quest opening its own line out, {@code null} for nobody in particular
+     */
+    public record Handout(@Nonnull OpenQuestAssignment assignment, @Nonnull AssignmentHolder holder, @Nonnull String occasion,
+                          @Nullable Chain chain, @Nullable QuestGiver giver) {
+
+        /**
+         * A quest opening its own line, handed out by nobody in particular.
+         */
+        @Nonnull
+        public static Handout of(@Nonnull OpenQuestAssignment assignment, @Nonnull AssignmentHolder holder, @Nonnull String occasion) {
+            return new Handout(assignment, holder, occasion, null, null);
+        }
+
+        /**
+         * @return whether the occasion lasts, as a period or an event does, reaching the holder again.
+         */
+        public boolean lasting() {
+            return !assignment.getSource().instant();
+        }
     }
 
     /**

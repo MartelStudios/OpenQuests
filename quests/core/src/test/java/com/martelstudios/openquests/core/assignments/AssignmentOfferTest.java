@@ -1,9 +1,11 @@
 package com.martelstudios.openquests.core.assignments;
 
+import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -40,8 +42,8 @@ class AssignmentOfferTest {
         OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
-        assertEquals(AssignmentResult.HANDED_OUT, offer.offer(assignment, asset, holder, "connect", false));
-        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(assignment, asset, holder, "connect", false));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offer(Handout.of(assignment, holder, "connect"), asset));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(Handout.of(assignment, holder, "connect"), asset));
 
         assertEquals(1, holder.quests.size());
         assertEquals(1, holder.records.get("Daily/Chores").getCount());
@@ -53,9 +55,9 @@ class AssignmentOfferTest {
         OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, "enter@world:lair", false);
-        offer.offer(assignment, asset, holder, "enter@world:arena", false);
-        offer.offer(assignment, asset, holder, "enter@world:lair", false);
+        offer.offer(Handout.of(assignment, holder, "enter@world:lair"), asset);
+        offer.offer(Handout.of(assignment, holder, "enter@world:arena"), asset);
+        offer.offer(Handout.of(assignment, holder, "enter@world:lair"), asset);
 
         assertEquals(2, holder.quests.size());
     }
@@ -65,37 +67,37 @@ class AssignmentOfferTest {
         OpenQuestAssignment assignment = assignment(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, "connect", false);
-        offer.offer(assignment, asset, holder, "connect", false);
+        offer.offer(Handout.of(assignment, holder, "connect"), asset);
+        offer.offer(Handout.of(assignment, holder, "connect"), asset);
         assertEquals(1, holder.quests.size());
 
         holder.running.clear();
-        offer.offer(assignment, asset, holder, "connect", false);
+        offer.offer(Handout.of(assignment, holder, "connect"), asset);
         assertEquals(2, holder.quests.size());
     }
 
     @Test
     void aReplacementFailsWhatIsStillRunningOnceTheNewQuestIsOut() {
-        OpenQuestAssignment assignment = assignment(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
+        OpenQuestAssignment assignment = scheduled(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, WEEK_ONE, true);
+        offer.offer(Handout.of(assignment, holder, WEEK_ONE), asset);
         UUID first = holder.quests.getFirst().getId();
 
-        assertEquals(AssignmentResult.HANDED_OUT, offer.offer(assignment, asset, holder, WEEK_TWO, true));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offer(Handout.of(assignment, holder, WEEK_TWO), asset));
 
         assertEquals(List.of(List.of(first)), failed);
     }
 
     @Test
     void aRefusedReplacementLeavesTheLineBe() {
-        OpenQuestAssignment assignment = assignment(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
+        OpenQuestAssignment assignment = scheduled(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, WEEK_ONE, true);
+        offer.offer(Handout.of(assignment, holder, WEEK_ONE), asset);
         holder.refusing = true;
 
-        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(assignment, asset, holder, WEEK_TWO, true));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(Handout.of(assignment, holder, WEEK_TWO), asset));
         assertTrue(failed.isEmpty());
     }
 
@@ -106,7 +108,7 @@ class AssignmentOfferTest {
         holder.shared = true;
         holder.rival = AssignmentRecord.next(null, "connect", Instant.now());
 
-        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(assignment, asset, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(Handout.of(assignment, holder, "connect"), asset));
 
         assertEquals(1, holder.handOuts);
         assertTrue(holder.quests.isEmpty());
@@ -118,7 +120,7 @@ class AssignmentOfferTest {
         FakeHolder holder = new FakeHolder();
         holder.refusing = true;
 
-        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(assignment, asset, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(Handout.of(assignment, holder, "connect"), asset));
         assertEquals(1, holder.handOuts);
     }
 
@@ -127,6 +129,12 @@ class AssignmentOfferTest {
         assignment.id = "Daily";
         assignment.source = new ConnectSource();
         assignment.policy = policy;
+        return assignment;
+    }
+
+    private static OpenQuestAssignment scheduled(AssignmentPolicy policy) {
+        OpenQuestAssignment assignment = assignment(policy);
+        assignment.source = new ScheduleSource("2026-01-05T00:00Z", "P7D");
         return assignment;
     }
 

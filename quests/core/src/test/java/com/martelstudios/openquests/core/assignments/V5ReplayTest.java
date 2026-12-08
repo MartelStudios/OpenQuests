@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.core.assignments;
 
+import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.martelstudios.openquests.core.QuestHarness;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
@@ -144,7 +145,7 @@ class V5ReplayTest {
             harness.services().getScopeServices(), harness.players().types());
         var offer = new AssignmentOffer(ids -> {}, harness.clock());
         for (UUID worldId : worlds) {
-            offer.offer(entry, new ReadAsset(QUEST, true), holders.player(playerId, harness.players().of(playerId)), Occasion.key(Occasion.ENTER, worldId, true), false);
+            offer.offer(Handout.of(entry, holders.player(playerId, harness.players().of(playerId)), Occasion.key(Occasion.ENTER, worldId, true)), new ReadAsset(QUEST, true));
         }
     }
 
