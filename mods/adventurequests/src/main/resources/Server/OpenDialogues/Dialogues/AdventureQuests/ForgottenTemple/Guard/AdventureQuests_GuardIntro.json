@@ -38,19 +38,59 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "AdventureQuests_GuardTaleRevenant"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_GuardTaleRevenant"
+            ]
+          }
         },
         {
           "Type": "AssignQuest",
-          "Quest": "AdventureQuests_GuardTaleGlutton"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_GuardTaleGlutton"
+            ]
+          }
         },
         {
           "Type": "AssignQuest",
-          "Quest": "AdventureQuests_GuardTaleVoidtaken"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_GuardTaleVoidtaken"
+            ]
+          }
         },
         {
           "Type": "AssignQuest",
-          "Quest": "AdventureQuests_GuardTaleHeart"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_GuardTaleHeart"
+            ]
+          }
         },
         {
           "Type": "Close"

@@ -47,11 +47,19 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "Shared": true,
       "AutoClaim": true,
-      "QuestAssetIds": [
-        "AdventureQuests_DefeatForgottenTempleGuardian"
-      ]
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_DefeatForgottenTempleGuardian"
+        ]
+      }
     }
   ],
   "AutoTrack": true

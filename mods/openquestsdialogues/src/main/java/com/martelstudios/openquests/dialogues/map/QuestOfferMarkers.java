@@ -20,8 +20,10 @@ import com.martelstudios.opendialogues.routers.OpenDialogueRouterAsset;
 import com.martelstudios.opendialogues.services.DialoguePreview;
 import com.martelstudios.opendialogues.sessions.DialogueSource;
 import com.martelstudios.openquests.core.OpenQuestsServices;
-import com.martelstudios.openquests.core.models.OpenQuestAsset;
-import com.martelstudios.openquests.core.services.QuestProgressionService;
+import com.martelstudios.openquests.core.assignments.AssignmentResult;
+import com.martelstudios.openquests.core.assignments.Occasion;
+import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
+import com.martelstudios.openquests.core.assignments.QuestAssignmentService;
 import com.martelstudios.openquests.dialogues.actions.OpenDialoguesAssignQuestAction;
 
 import javax.annotation.Nonnull;
@@ -48,24 +50,24 @@ public final class QuestOfferMarkers implements CharacterStatusProvider {
     private static final CharacterMapStatus STATUS = new CharacterMapStatus(IMAGE, PRIORITY, false);
 
     private final DialoguePreview preview;
-    private final QuestProgressionService progression;
+    private final QuestAssignmentService assignments;
 
     /** Whether each character's dialogues hold a quest anywhere, forgotten when dialogues reload. */
     private final Map<String, Boolean> givers = new ConcurrentHashMap<>();
 
     /**
-     * @param progression judges whether the player may take each quest an answer would hand.
+     * @param assignments previews what each answer's assignment would hand the player.
      */
-    public QuestOfferMarkers(@Nonnull DialoguePreview preview, @Nonnull QuestProgressionService progression) {
+    public QuestOfferMarkers(@Nonnull DialoguePreview preview, @Nonnull QuestAssignmentService assignments) {
         this.preview = preview;
-        this.progression = progression;
+        this.assignments = assignments;
     }
 
     /**
      * Adds the status to OpenDialogues' markers, recomputed on the triggers they already listen to.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestOfferMarkers markers = new QuestOfferMarkers(OpenDialoguesPlugin.get().getDialoguePreview(), services.getQuestProgressionService());
+        QuestOfferMarkers markers = new QuestOfferMarkers(OpenDialoguesPlugin.get().getDialoguePreview(), services.getQuestAssignmentService());
         OpenDialoguesPlugin.get().getCharacterMarkers().addStatusProvider(markers);
         for (Class<?> assets : new Class<?>[]{OpenDialogueAsset.class, OpenDialogueRouterAsset.class, OpenDialogueCharacterAsset.class}) {
             plugin.getEventRegistry().register((Class) LoadedAssetsEvent.class, assets, event -> markers.givers.clear());
@@ -87,8 +89,12 @@ public final class QuestOfferMarkers implements CharacterStatusProvider {
 
         Store<EntityStore> store = ref.getStore();
         World world = store.getExternalData().getWorld();
+        // The occasion an answer brings; its giver changes neither its key nor the draw, so one serves every NPC
+        Occasion use = Occasion.usedBy(player);
+        if (use == null) return Map.of();
+
         ConditionContext context = ConditionContext.of(player, store.getComponent(ref, OpenDialoguesPlugin.get().getHistoryType()));
-        Predicate<DialogueAction> offered = action -> action instanceof OpenDialoguesAssignQuestAction assign && eligible(assign, playerId);
+        Predicate<DialogueAction> offered = action -> action instanceof OpenDialoguesAssignQuestAction assign && hands(assign, use);
         return npcStatuses(OpenDialoguesPlugin.get().getCharacterPositions().positions(store).view(), this::gives, npc -> {
             Ref<EntityStore> entity = world.getEntityRef(npc);
             return entity != null && entity.isValid();
@@ -117,8 +123,8 @@ public final class QuestOfferMarkers implements CharacterStatusProvider {
         return givers.computeIfAbsent(characterId, id -> preview.mayOffer(id, action -> action instanceof OpenDialoguesAssignQuestAction));
     }
 
-    private boolean eligible(@Nonnull OpenDialoguesAssignQuestAction assign, @Nonnull UUID playerId) {
-        OpenQuestAsset asset = OpenQuestAsset.getAsset(assign.getQuest());
-        return asset != null && progression.isEligible(asset, playerId);
+    private boolean hands(@Nonnull OpenDialoguesAssignQuestAction assign, @Nonnull Occasion occasion) {
+        OpenQuestAssignment assignment = OpenQuestAssignment.getAsset(assign.getAssignment());
+        return assignment != null && assignments.previewOnDemand(assignment, occasion) == AssignmentResult.HANDED_OUT;
     }
 }

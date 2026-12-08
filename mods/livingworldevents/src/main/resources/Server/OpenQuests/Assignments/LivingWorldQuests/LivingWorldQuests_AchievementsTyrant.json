@@ -1,13 +1,12 @@
 {
   "$Comment": "Reveals Regicide when a Tyrant rises under a player's Blood Moon.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "blood_moon",
     "Step": "BossMade",
     "Boss": "tyrant"
   },
-  "Repeat": {
-    "Type": "Once",
+  "Policy": {
     "Max": 1
   },
   "QuestAssetIds": [

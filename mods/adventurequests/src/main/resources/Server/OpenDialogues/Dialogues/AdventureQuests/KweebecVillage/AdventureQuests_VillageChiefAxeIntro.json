@@ -16,7 +16,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "AdventureQuests_VillageChiefAxe"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_VillageChiefAxe"
+            ]
+          }
         },
         {
           "Type": "Close"

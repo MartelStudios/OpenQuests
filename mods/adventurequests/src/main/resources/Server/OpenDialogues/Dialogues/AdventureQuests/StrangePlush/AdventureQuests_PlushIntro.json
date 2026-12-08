@@ -13,7 +13,17 @@
       "Id": "Want",
       "Text": "adventurequests.strangeplush.dialogue.plush-intro.want",
       "Actions": [
-        { "Type": "AssignQuest", "Quest": "AdventureQuests_PlushAppetite" },
+        { "Type": "AssignQuest", "Assignment": {
+   "Source": {
+     "Type": "OnDemand"
+   },
+   "Policy": {
+     "PerOccasion": "EachTime"
+   },
+   "QuestAssetIds": [
+     "AdventureQuests_PlushAppetite"
+   ]
+ } },
         { "Type": "Close" }
       ]
     },

@@ -16,7 +16,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "AdventureQuests_VillageSeeds"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_VillageSeeds"
+            ]
+          }
         },
         {
           "Type": "Open",

@@ -13,9 +13,15 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_TinkerersFlare"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "LivingWorldQuests_TinkerersFlare"
+        ]
+      },
       "AutoClaim": true
     },
     {

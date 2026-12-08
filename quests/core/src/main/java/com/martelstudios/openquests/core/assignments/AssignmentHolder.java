@@ -2,6 +2,7 @@ package com.martelstudios.openquests.core.assignments;
 
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
+import com.martelstudios.openquests.core.models.OpenQuestAsset;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -47,6 +48,24 @@ public interface AssignmentHolder {
      * @return {@code false} if the quest was refused or another server handed this occasion out first.
      */
     boolean handOut(@Nonnull AbstractQuestProgression<?> quest, @Nonnull String assignmentId, @Nonnull String questAssetId, @Nullable AssignmentRecord expected, @Nonnull AssignmentRecord next);
+
+    /**
+     * Writes a record with no quest handed out, as a draw does, conditionally like a hand-out.
+     *
+     * @param expected the record read before deciding, which must still be the one stored
+     * @return {@code false} if another server wrote it first.
+     */
+    boolean writeRecord(@Nonnull String assignmentId, @Nonnull String questAssetId, @Nullable AssignmentRecord expected, @Nonnull AssignmentRecord next);
+
+    /**
+     * Asked before a draw, so one that may not be carried out is not drawn: a shared holder lays no
+     * constraint on creating a quest, only on joining it.
+     *
+     * @return whether a new quest from that asset may be handed to this holder now.
+     */
+    default boolean isEligible(@Nonnull OpenQuestAsset asset) {
+        return true;
+    }
 
     /**
      * Reads again what a refused hand-out may have been refused over: another server writing first.

@@ -924,6 +924,88 @@ class JdbcQuestStorageTest {
         org.junit.jupiter.api.Assertions.assertThrows(QuestStorageException.class, () -> open(url));
     }
 
+    @Test
+    void freshTablesAreAtLayoutSeven() {
+        String url = "jdbc:h2:mem:openquests-" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1";
+        open(url).close();
+
+        assertEquals(7, schemaVersion(url));
+    }
+
+    @Test
+    void tablesAtLayoutFiveAreRefused() {
+        String url = "jdbc:h2:mem:openquests-" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1";
+        open(url).close();
+        sql(url, "UPDATE oqtest_schema_version SET version = 5");
+
+        org.junit.jupiter.api.Assertions.assertThrows(QuestStorageException.class, () -> open(url));
+    }
+
+    @Test
+    void aV5DumpReadsV6KeysAfterTheFirstStart() {
+        String url = "jdbc:h2:mem:openquests-" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1";
+        V5Saves saves = v5Dump(url);
+
+        try (QuestStorage migrated = open(url)) {
+            saves.assertKeys(migrated, 0);
+            migrated.migrateOccasionKeys(V5Saves.KEYS);
+            saves.assertKeys(migrated, 1);
+        }
+        assertEquals(7, schemaVersion(url));
+
+        try (QuestStorage again = open(url)) {
+            again.migrateOccasionKeys(V5Saves.KEYS);
+            saves.assertKeys(again, 1);
+        }
+    }
+
+    @Test
+    void aFailedMigrationLeavesTheTablesUntouched() {
+        String url = "jdbc:h2:mem:openquests-" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1";
+        V5Saves saves = v5Dump(url);
+        // Three record rows hold "once": the fourth lookup is a quest origin, after they were rewritten
+        AtomicInteger lookups = new AtomicInteger();
+        var failing = new com.martelstudios.openquests.core.persistence.migration.V6OccasionKeys(id -> {
+            if (lookups.incrementAndGet() == 4) throw new IllegalStateException("boom");
+            return java.util.Optional.of("Connect");
+        });
+
+        try (QuestStorage migrated = open(url)) {
+            org.junit.jupiter.api.Assertions.assertThrows(RuntimeException.class, () -> migrated.migrateOccasionKeys(failing));
+            saves.assertKeys(migrated, 0);
+        }
+        assertEquals(6, schemaVersion(url));
+    }
+
+    /** Tables at layout 6 holding v5 keys, the way v5 left them. */
+    private static V5Saves v5Dump(String url) {
+        V5Saves saves;
+        try (QuestStorage v5 = open(url)) {
+            saves = new V5Saves().write(v5);
+        }
+        sql(url, "UPDATE oqtest_schema_version SET version = 6");
+        return saves;
+    }
+
+    private static int schemaVersion(String url) {
+        try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url);
+             java.sql.ResultSet results = connection.createStatement().executeQuery("SELECT version FROM oqtest_schema_version")) {
+            results.next();
+            return results.getInt(1);
+        } catch (java.sql.SQLException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    private static void sql(String url, String update) {
+        try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url);
+             java.sql.Statement statement = connection.createStatement()) {
+            statement.execute(update);
+        } catch (java.sql.SQLException e) {
+            throw new AssertionError(e);
+        }
+    }
+
     /**
      * What a server does as a player connects: reads their record, takes in what was left for them,
      * and writes the record back, which lets go of the messages.

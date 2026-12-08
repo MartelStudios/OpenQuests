@@ -16,7 +16,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "AdventureQuests_VillageScarecrow"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_VillageScarecrow"
+            ]
+          }
         },
         {
           "Type": "Open",

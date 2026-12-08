@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.core.persistence;
 
+import com.martelstudios.openquests.core.persistence.migration.V6OccasionKeys;
+
 import javax.annotation.Nonnull;
 
 /**
@@ -16,6 +18,12 @@ import javax.annotation.Nonnull;
  * own, never a world's, but for a player connecting and a world loading.
  */
 public interface QuestStorage extends ProgressionStore, IndexStore, PlayerStore, AssignmentStore, TeamStore, AutoCloseable {
+
+    /**
+     * The store version both backends mark once the v6 occasion keys are rewritten. JDBC refuses
+     * tables at another version; the disk store only checks that its marker exists.
+     */
+    int STORAGE_VERSION = 7;
 
     /**
      * Opens the backend and brings it up to the shape this version expects.
@@ -42,4 +50,10 @@ public interface QuestStorage extends ProgressionStore, IndexStore, PlayerStore,
      * looking for their writes worth it.
      */
     boolean isShared();
+
+    /**
+     * Rewrites the v5 occasion keys of the records, player records included, and quest origins, once: later calls change nothing.
+     * Any failure throws, so the server never runs on half-migrated saves. Removed in v7.
+     */
+    void migrateOccasionKeys(@Nonnull V6OccasionKeys keys);
 }

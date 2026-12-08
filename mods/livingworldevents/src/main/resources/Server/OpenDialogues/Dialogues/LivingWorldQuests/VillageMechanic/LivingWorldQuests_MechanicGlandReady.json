@@ -16,7 +16,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "LivingWorldQuests_MechanicGland"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "LivingWorldQuests_MechanicGland"
+            ]
+          }
         },
         {
           "Type": "Close"

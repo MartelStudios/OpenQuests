@@ -60,7 +60,17 @@
         "Max": 0
       },
       "Actions": [
-        { "Type": "AssignQuest", "Quest": "AdventureQuests_PlushHomesick" },
+        { "Type": "AssignQuest", "Assignment": {
+   "Source": {
+     "Type": "OnDemand"
+   },
+   "Policy": {
+     "PerOccasion": "EachTime"
+   },
+   "QuestAssetIds": [
+     "AdventureQuests_PlushHomesick"
+   ]
+ } },
         { "Type": "Close" }
       ]
     },

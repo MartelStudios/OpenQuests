@@ -23,9 +23,15 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_GoblinBreachCofferKey"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GoblinBreachCofferKey"
+        ]
+      },
       "AutoClaim": true
     }
   ]

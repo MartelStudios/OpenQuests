@@ -19,9 +19,15 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_StockAquarium"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_StockAquarium"
+        ]
+      },
       "AutoClaim": true
     }
   ]

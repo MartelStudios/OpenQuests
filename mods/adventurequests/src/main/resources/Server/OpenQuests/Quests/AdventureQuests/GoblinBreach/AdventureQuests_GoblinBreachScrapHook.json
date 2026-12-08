@@ -14,9 +14,15 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_GoblinBreachHookshot"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GoblinBreachHookshot"
+        ]
+      },
       "AutoClaim": true
     }
   ]

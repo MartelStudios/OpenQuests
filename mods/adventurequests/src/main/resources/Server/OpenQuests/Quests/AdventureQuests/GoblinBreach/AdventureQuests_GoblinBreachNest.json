@@ -24,9 +24,15 @@
   "FailedRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_GoblinBreachNest"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GoblinBreachNest"
+        ]
+      },
       "AutoClaim": true
     }
   ],

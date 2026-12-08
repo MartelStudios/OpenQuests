@@ -19,9 +19,15 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_PlaceAquarium"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_PlaceAquarium"
+        ]
+      },
       "AutoClaim": true
     }
   ]

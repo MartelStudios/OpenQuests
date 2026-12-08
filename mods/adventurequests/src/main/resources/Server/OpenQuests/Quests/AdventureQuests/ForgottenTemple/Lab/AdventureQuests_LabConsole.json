@@ -10,10 +10,18 @@
     },
     {
       "Type": "GrantQuest",
-      "Shared": true,
-      "QuestAssetIds": [
-        "AdventureQuests_LabThrough"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_LabThrough"
+        ]
+      },
       "AutoClaim": true
     }
   ],

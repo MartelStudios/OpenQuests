@@ -20,11 +20,17 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_ThoriumRod",
-        "CozyFishingQuests_QualityBobber",
-        "CozyFishingQuests_BenchTier4"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_ThoriumRod",
+          "CozyFishingQuests_QualityBobber",
+          "CozyFishingQuests_BenchTier4"
+        ]
+      },
       "AutoClaim": true
     }
   ]

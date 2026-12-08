@@ -6,7 +6,7 @@ import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.extension.quests.composite.CompositeQuestAsset;
 import com.martelstudios.openquests.extension.rewards.grantquest.GrantQuestReward;
-import com.martelstudios.openquests.livingworldquests.assignments.LivingWorldQuestsRunStartedTrigger;
+import com.martelstudios.openquests.livingworldquests.assignments.LivingWorldQuestsRunStartedSource;
 import com.martelstudios.openquests.livingworldquests.constraints.RunQuestGate;
 import com.martelstudios.openquests.livingworldquests.quests.rewardspaid.LivingWorldQuestsRewardsPaidQuestAsset;
 
@@ -68,7 +68,7 @@ public final class RunQuestValidator {
     private Set<String> reachableAssets() {
         var pending = new ArrayDeque<String>();
         for (var assignment : OpenQuestAssignment.getAssetMap().getAssetMap().values()) {
-            if (assignment.getTrigger() instanceof LivingWorldQuestsRunStartedTrigger) {
+            if (assignment.getSource() instanceof LivingWorldQuestsRunStartedSource) {
                 Collections.addAll(pending, assignment.getQuestAssetIds());
             }
         }

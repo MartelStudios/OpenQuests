@@ -1,5 +1,5 @@
 {
-  "Trigger": {
+  "Source": {
     "Type": "Schedule",
     "At": "2026-10-01T00:00:00+02:00",
     "Every": "P1D"
@@ -8,8 +8,9 @@
     "Type": "Worlds",
     "WorldNamePattern": "instance-Portals-Portals_Goblins-.*"
   },
-  "Repeat": {
-    "Type": "Replace"
+  "Policy": {
+    "PerOccasion": "EachTime",
+    "WhileRunning": "Replace"
   },
   "QuestAssetIds": [
     "AdventureQuests_GoblinBreachDailyHunt"

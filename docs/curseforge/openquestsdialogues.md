@@ -40,7 +40,7 @@ while the quest is tracked. An NPC whose next conversation would hand you a ques
 
 ### 🎬 Answer actions
 
-📜 **Hand out a quest** (`AssignQuest`): named by id or written right there in the dialogue. The quest's own rules
+📜 **Hand out a quest** (`AssignQuest`): through an assignment, named by id or written right there in the dialogue, which can draw one quest at random or hand it out by chance. The quest's own rules
 still apply, so a daily quest stays daily.
 
 🏁 **End a quest** (`SetQuestState`): as completed, failed or abandoned, rewards included, as if the player had
@@ -57,7 +57,7 @@ their progress.
   "Text": "mypack.blacksmith.help",
   "When": { "Type": "RequiresQuest", "QuestAssetId": "MyPack_Blacksmith", "Not": true },
   "Actions": [
-    { "Type": "AssignQuest", "Quest": "MyPack_Blacksmith" },
+    { "Type": "AssignQuest", "Assignment": { "Source": { "Type": "OnDemand" }, "QuestAssetIds": ["MyPack_Blacksmith"] } },
     { "Type": "Close" }
   ]
 }

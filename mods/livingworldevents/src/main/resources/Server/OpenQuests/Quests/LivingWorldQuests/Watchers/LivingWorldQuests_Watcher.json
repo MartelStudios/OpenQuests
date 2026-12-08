@@ -10,12 +10,18 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_Sentinel",
-        "LivingWorldQuests_Warden",
-        "LivingWorldQuests_KeeperOfTheNights",
-        "LivingWorldQuests_Dawnbringer"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "LivingWorldQuests_Sentinel",
+          "LivingWorldQuests_Warden",
+          "LivingWorldQuests_KeeperOfTheNights",
+          "LivingWorldQuests_Dawnbringer"
+        ]
+      },
       "AutoClaim": true
     },
     {

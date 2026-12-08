@@ -11,9 +11,15 @@
     {
       "Type": "GrantQuest",
       "AutoClaim": true,
-      "QuestAssetIds": [
-        "AdventureQuests_JumpAdept"
-      ]
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_JumpAdept"
+        ]
+      }
     }
   ]
 }

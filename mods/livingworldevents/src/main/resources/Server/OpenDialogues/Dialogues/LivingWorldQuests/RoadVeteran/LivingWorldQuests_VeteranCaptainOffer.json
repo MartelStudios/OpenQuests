@@ -13,7 +13,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "LivingWorldQuests_VeteranCaptain"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "LivingWorldQuests_VeteranCaptain"
+            ]
+          }
         },
         {
           "Type": "Close"

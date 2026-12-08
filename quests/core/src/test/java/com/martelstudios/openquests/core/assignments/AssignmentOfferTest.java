@@ -1,10 +1,11 @@
 package com.martelstudios.openquests.core.assignments;
 
-import com.martelstudios.openquests.core.assignments.repeat.AfterEndRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.OnceRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.ReplaceRepeat;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerConnectTrigger;
+import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
+import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
+import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
+import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -38,76 +39,76 @@ class AssignmentOfferTest {
 
     @Test
     void anOccasionIsHandedOutOnceAndRecorded() {
-        OpenQuestAssignment assignment = assignment(new OnceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
-        assertTrue(offer.offer(assignment, asset, holder, "once", false));
-        assertTrue(offer.offer(assignment, asset, holder, "once", false));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offer(Handout.of(assignment, holder, "connect"), asset));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(Handout.of(assignment, holder, "connect"), asset));
 
         assertEquals(1, holder.quests.size());
         assertEquals(1, holder.records.get("Daily/Chores").getCount());
-        assertEquals("once", holder.quests.getFirst().getOrigin().getOccasion());
+        assertEquals("connect", holder.quests.getFirst().getOrigin().getOccasion());
     }
 
     @Test
     void aWorldEnteredBeforeIsKnownByItsQuestsWhenTheRecordMovedOn() {
-        OpenQuestAssignment assignment = assignment(new OnceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, "world:lair", false);
-        offer.offer(assignment, asset, holder, "world:arena", false);
-        offer.offer(assignment, asset, holder, "world:lair", false);
+        offer.offer(Handout.of(assignment, holder, "enter@world:lair"), asset);
+        offer.offer(Handout.of(assignment, holder, "enter@world:arena"), asset);
+        offer.offer(Handout.of(assignment, holder, "enter@world:lair"), asset);
 
         assertEquals(2, holder.quests.size());
     }
 
     @Test
     void afterEndWaitsForTheLineToEnd() {
-        OpenQuestAssignment assignment = assignment(new AfterEndRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, "once", false);
-        offer.offer(assignment, asset, holder, "once", false);
+        offer.offer(Handout.of(assignment, holder, "connect"), asset);
+        offer.offer(Handout.of(assignment, holder, "connect"), asset);
         assertEquals(1, holder.quests.size());
 
         holder.running.clear();
-        offer.offer(assignment, asset, holder, "once", false);
+        offer.offer(Handout.of(assignment, holder, "connect"), asset);
         assertEquals(2, holder.quests.size());
     }
 
     @Test
     void aReplacementFailsWhatIsStillRunningOnceTheNewQuestIsOut() {
-        OpenQuestAssignment assignment = assignment(new ReplaceRepeat());
+        OpenQuestAssignment assignment = scheduled(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, WEEK_ONE, true);
+        offer.offer(Handout.of(assignment, holder, WEEK_ONE), asset);
         UUID first = holder.quests.getFirst().getId();
 
-        assertTrue(offer.offer(assignment, asset, holder, WEEK_TWO, true));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offer(Handout.of(assignment, holder, WEEK_TWO), asset));
 
         assertEquals(List.of(List.of(first)), failed);
     }
 
     @Test
     void aRefusedReplacementLeavesTheLineBe() {
-        OpenQuestAssignment assignment = assignment(new ReplaceRepeat());
+        OpenQuestAssignment assignment = scheduled(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, WEEK_ONE, true);
+        offer.offer(Handout.of(assignment, holder, WEEK_ONE), asset);
         holder.refusing = true;
 
-        assertFalse(offer.offer(assignment, asset, holder, WEEK_TWO, true));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(Handout.of(assignment, holder, WEEK_TWO), asset));
         assertTrue(failed.isEmpty());
     }
 
     @Test
     void aClaimAnotherServerWonIsDecidedOnceMoreOnWhatItWrote() {
-        OpenQuestAssignment assignment = assignment(new OnceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
         holder.shared = true;
-        holder.rival = AssignmentRecord.next(null, "once", Instant.now());
+        holder.rival = AssignmentRecord.next(null, "connect", Instant.now());
 
-        assertTrue(offer.offer(assignment, asset, holder, "once", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(Handout.of(assignment, holder, "connect"), asset));
 
         assertEquals(1, holder.handOuts);
         assertTrue(holder.quests.isEmpty());
@@ -115,24 +116,30 @@ class AssignmentOfferTest {
 
     @Test
     void aPlayerRefusedIsNotAskedTwice() {
-        OpenQuestAssignment assignment = assignment(new OnceRepeat());
+        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
         holder.refusing = true;
 
-        assertFalse(offer.offer(assignment, asset, holder, "once", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(Handout.of(assignment, holder, "connect"), asset));
         assertEquals(1, holder.handOuts);
     }
 
-    private static OpenQuestAssignment assignment(AssignmentRepeat repeat) {
+    private static OpenQuestAssignment assignment(AssignmentPolicy policy) {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
         assignment.id = "Daily";
-        assignment.trigger = new PlayerConnectTrigger();
-        assignment.repeat = repeat;
+        assignment.source = new ConnectSource();
+        assignment.policy = policy;
         return assignment;
     }
 
-    private static final class StepAsset extends OpenQuestAsset {
-        private StepAsset(String id) {
+    private static OpenQuestAssignment scheduled(AssignmentPolicy policy) {
+        OpenQuestAssignment assignment = assignment(policy);
+        assignment.source = new ScheduleSource("2026-01-05T00:00Z", "P7D");
+        return assignment;
+    }
+
+    static final class StepAsset extends OpenQuestAsset {
+        StepAsset(String id) {
             this.id = id;
         }
 
@@ -146,14 +153,26 @@ class AssignmentOfferTest {
      * A holder that takes whatever it is handed unless told to refuse, every quest running until
      * the test says otherwise. A shared one may find a rival server wrote its record first.
      */
-    private static final class FakeHolder implements AssignmentHolder {
-        private final Map<String, AssignmentRecord> records = new HashMap<>();
-        private final List<AbstractQuestProgression<?>> quests = new ArrayList<>();
-        private final Set<UUID> running = new HashSet<>();
-        private boolean refusing;
-        private boolean shared;
-        private AssignmentRecord rival;
-        private int handOuts;
+    static final class FakeHolder implements AssignmentHolder {
+        final Map<String, AssignmentRecord> records = new HashMap<>();
+        final List<AbstractQuestProgression<?>> quests = new ArrayList<>();
+        final Set<UUID> running = new HashSet<>();
+        final Set<String> ineligible = new HashSet<>();
+        boolean refusing;
+        boolean shared;
+        AssignmentRecord rival;
+        int handOuts;
+
+        @Override
+        public boolean writeRecord(@Nonnull String assignmentId, @Nonnull String questAssetId, @Nullable AssignmentRecord expected, @Nonnull AssignmentRecord next) {
+            records.put(assignmentId + "/" + questAssetId, next);
+            return true;
+        }
+
+        @Override
+        public boolean isEligible(@Nonnull OpenQuestAsset asset) {
+            return !ineligible.contains(asset.getId());
+        }
 
         @Nonnull
         @Override

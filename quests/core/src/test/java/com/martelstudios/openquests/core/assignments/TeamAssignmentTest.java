@@ -52,7 +52,7 @@ class TeamAssignmentTest {
             UUID alice = host(harness, harness.players().connect());
             harness.services().getTeamService().onConnect(alice, "Alice", harness.players().of(alice));
 
-            Set<UUID> reached = harness.services().getQuestAssignmentService().teamsReached("party", Occasion.connection(alice, harness.players().of(alice)));
+            Set<UUID> reached = harness.services().getQuestAssignmentService().teamsReached("party", Occasion.of(Occasion.CONNECT).concerning(alice, harness.players().of(alice)));
 
             assertEquals(Set.of(questStore(harness, alice).getTeams().get("party")), reached);
         }
@@ -64,7 +64,7 @@ class TeamAssignmentTest {
             harness.teamTypes().add(TestTeamTypes.type("faction", false));
             UUID alice = host(harness, harness.players().connect());
 
-            assertTrue(harness.services().getQuestAssignmentService().teamsReached("faction", Occasion.connection(alice, harness.players().of(alice))).isEmpty());
+            assertTrue(harness.services().getQuestAssignmentService().teamsReached("faction", Occasion.of(Occasion.CONNECT).concerning(alice, harness.players().of(alice))).isEmpty());
         }
     }
 
@@ -81,7 +81,7 @@ class TeamAssignmentTest {
             questStore(harness, carol).setTeam("faction", UUID.randomUUID());
             harness.players().disconnect(carol);
 
-            Set<UUID> reached = harness.services().getQuestAssignmentService().teamsReached("faction", Occasion.period("period:2026-11-16T00:00:00Z"));
+            Set<UUID> reached = harness.services().getQuestAssignmentService().teamsReached("faction", Occasion.of("period:2026-11-16T00:00:00Z"));
 
             assertEquals(Set.of(lion), reached);
         }

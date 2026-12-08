@@ -16,7 +16,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "LivingWorldQuests_MerchantSack"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "LivingWorldQuests_MerchantSack"
+            ]
+          }
         },
         {
           "Type": "Close"

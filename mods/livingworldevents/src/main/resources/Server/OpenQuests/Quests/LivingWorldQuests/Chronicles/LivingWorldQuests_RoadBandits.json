@@ -11,9 +11,15 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_RoadCaptain"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "LivingWorldQuests_RoadCaptain"
+        ]
+      },
       "AutoClaim": true
     },
     {

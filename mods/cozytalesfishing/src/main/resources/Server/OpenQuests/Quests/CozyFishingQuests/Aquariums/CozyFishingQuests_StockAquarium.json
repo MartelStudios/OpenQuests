@@ -17,9 +17,15 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_Decorate"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_Decorate"
+        ]
+      },
       "AutoClaim": true
     }
   ]

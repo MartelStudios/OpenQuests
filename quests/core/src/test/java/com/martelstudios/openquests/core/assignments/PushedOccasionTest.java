@@ -1,8 +1,8 @@
 package com.martelstudios.openquests.core.assignments;
 
 import com.martelstudios.openquests.core.QuestHarness;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerConnectTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
+import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -15,27 +15,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class PushedOccasionTest {
 
     @Test
-    void pushedOccasionIsTrackedWithEventKey() {
-        var occasion = Occasion.pushed("lwe:42");
-        assertTrue(occasion.isTracked());
-        assertEquals("event:lwe:42", occasion.keyFor(false));
-        assertEquals(occasion.keyFor(false), occasion.keyFor(true));
-    }
-
-    @Test
     void pushedKeyReadsBackOnlyPushedOccasions() {
         assertEquals(Optional.of("lwe:42:world"), Occasion.pushedKey(Occasion.pushed("lwe:42:world").keyFor(false)));
-        assertEquals(Optional.empty(), Occasion.pushedKey("once"));
+        assertEquals(Optional.empty(), Occasion.pushedKey("connect"));
         assertEquals(Optional.empty(), Occasion.pushedKey("period:2026-11-27T00:00:00Z"));
         assertEquals(Optional.empty(), Occasion.pushedKey(null));
     }
 
     @Test
-    void occurEvaluatesOnlyMatchingTriggerType() {
-        var matching = assignment(new PushedTrigger(false));
+    void occurEvaluatesOnlyMatchingSourceType() {
+        var matching = assignment(new PushedSource(false));
         try (var harness = new QuestHarness()) {
-            var service = new RecordingAssignments(harness, List.of(matching, assignment(new PlayerConnectTrigger())));
-            service.occur(PushedTrigger.class, trigger -> Optional.of(Occasion.pushed("lwe:42")));
+            var service = new RecordingAssignments(harness, List.of(matching, assignment(new ConnectSource())));
+            service.occur(PushedSource.class, source -> Optional.of(Occasion.pushed("lwe:42")));
             assertEquals(List.of(matching), service.evaluated);
         }
     }
@@ -43,36 +35,41 @@ class PushedOccasionTest {
     @Test
     void occurSkipsEmptyOccasion() {
         try (var harness = new QuestHarness()) {
-            var service = new RecordingAssignments(harness, List.of(assignment(new PushedTrigger(false))));
-            service.occur(PushedTrigger.class, trigger -> Optional.empty());
+            var service = new RecordingAssignments(harness, List.of(assignment(new PushedSource(false))));
+            service.occur(PushedSource.class, source -> Optional.empty());
             assertTrue(service.evaluated.isEmpty());
         }
     }
 
     @Test
     void occurContinuesAfterOneAssignmentThrows() {
-        var matching = assignment(new PushedTrigger(false));
+        var matching = assignment(new PushedSource(false));
         try (var harness = new QuestHarness()) {
-            var service = new RecordingAssignments(harness, List.of(assignment(new PushedTrigger(true)), matching));
-            service.occur(PushedTrigger.class, trigger -> {
-                if (trigger.broken) throw new IllegalStateException("Test failure");
+            var service = new RecordingAssignments(harness, List.of(assignment(new PushedSource(true)), matching));
+            service.occur(PushedSource.class, source -> {
+                if (source.broken) throw new IllegalStateException("Test failure");
                 return Optional.of(Occasion.pushed("lwe:42"));
             });
             assertEquals(List.of(matching), service.evaluated);
         }
     }
 
-    private static OpenQuestAssignment assignment(AssignmentTrigger trigger) {
+    private static OpenQuestAssignment assignment(AssignmentSource source) {
         var assignment = new OpenQuestAssignment();
-        assignment.trigger = trigger;
+        assignment.source = source;
         return assignment;
     }
 
-    private static final class PushedTrigger extends AssignmentTrigger {
+    private static final class PushedSource extends AssignmentSource {
         private final boolean broken;
 
-        private PushedTrigger(boolean broken) {
+        private PushedSource(boolean broken) {
             this.broken = broken;
+        }
+
+        @Override
+        public boolean instant() {
+            return false;
         }
     }
 

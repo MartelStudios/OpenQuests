@@ -1,10 +1,7 @@
 {
   "$Comment": "Gives each player every fishing achievement once, at their first connection.",
-  "Trigger": {
-    "Type": "PlayerConnect"
-  },
-  "Repeat": {
-    "Type": "Once"
+  "Source": {
+    "Type": "Connect"
   },
   "QuestAssetIds": [
     "CozyFishingQuests_SunkenTreasure",

@@ -11,10 +11,16 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_SaveTheDrill",
-        "LivingWorldQuests_IronAndMoon"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "LivingWorldQuests_SaveTheDrill",
+          "LivingWorldQuests_IronAndMoon"
+        ]
+      },
       "AutoClaim": true
     },
     {

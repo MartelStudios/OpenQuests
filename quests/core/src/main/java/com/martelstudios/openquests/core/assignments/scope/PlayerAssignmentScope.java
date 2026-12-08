@@ -6,10 +6,12 @@ import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
 
 import javax.annotation.Nonnull;
+import java.util.List;
 
 /**
  * A quest of their own for the player the occasion concerns, theirs to keep wherever they go. An
- * occasion concerning nobody in particular, a schedule, concerns every player online.
+ * occasion concerning nobody in particular, a schedule, concerns every player online; one following
+ * a quest, the players of that quest only.
  */
 public class PlayerAssignmentScope extends AssignmentScope {
 
@@ -23,8 +25,15 @@ public class PlayerAssignmentScope extends AssignmentScope {
     public void reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, @Nonnull AssignmentTargets targets) {
         if (occasion.getPlayerId() != null && occasion.getPlayer() != null) {
             targets.player(occasion.getPlayerId(), occasion.getPlayer());
+        } else if (occasion.getParent() != null) {
+            targets.players(List.copyOf(occasion.getParent().getPlayers()));
         } else {
             targets.onlinePlayers();
         }
+    }
+
+    @Override
+    public boolean continuesChains() {
+        return true;
     }
 }

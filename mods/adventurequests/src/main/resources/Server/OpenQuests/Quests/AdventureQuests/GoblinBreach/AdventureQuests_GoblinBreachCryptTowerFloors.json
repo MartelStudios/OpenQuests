@@ -67,9 +67,15 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_GoblinBreachCryptTowerTop"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GoblinBreachCryptTowerTop"
+        ]
+      },
       "AutoClaim": true
     }
   ]

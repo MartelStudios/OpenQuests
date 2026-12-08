@@ -15,10 +15,18 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "Shared": true,
-      "QuestAssetIds": [
-        "AdventureQuests_LabGateway"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_LabGateway"
+        ]
+      },
       "AutoClaim": true
     }
   ],

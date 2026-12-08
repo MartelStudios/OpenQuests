@@ -9,7 +9,7 @@ the end.
 A quest says where it came from in three fields that coexist: `origin` (the assignment and occasion
 that opened its line), `grantedBy` (the quest whose completion handed it over) and `giver` (who
 handed it out in the world). `QuestGiver` is polymorphic: mods register their kinds on
-`QuestGiver.CODEC`, and a kind no installed mod registers loads as no giver. `GrantQuest` carries
+`QuestGiver.CODEC`, and a kind no installed mod registers loads as no giver. A `Line: Continue` assignment carries
 `origin` and `giver` down a chain, and the giver's name fills the `{giver}` text parameter.
 
 ```mermaid
@@ -173,15 +173,21 @@ classDiagram
         class OpenQuestAssignment {
             <<asset>>
             String id
-            AssignmentTrigger trigger
+            AssignmentSource source
+            AssignmentScope scope
+            AssignmentPolicy policy
+            AssignmentPick pick
+            double chance
+            Line line
             String[] questAssetIds
         }
-        class AssignmentTrigger {
+        class AssignmentSource {
             <<abstract>>
         }
-        class PlayerConnectTrigger
-        class PlayerEnterWorldTrigger
-        class ScheduleTrigger
+        class ConnectSource
+        class EnterWorldSource
+        class ScheduleSource
+        class OnDemandSource
         class AssignmentScope {
             <<abstract>>
             +reach(assignment, occasion, targets)
@@ -193,13 +199,34 @@ classDiagram
         }
         class WorldAssignmentScope
         class WorldsAssignmentScope
-        class AssignmentRepeat {
-            <<abstract>>
+        class TeamAssignmentScope
+        class ChainAssignmentScope
+        class AssignmentPolicy {
+            PerOccasion perOccasion
+            WhileRunning whileRunning
             int max
         }
-        class OnceRepeat
-        class ReplaceRepeat
-        class AfterEndRepeat
+        class PerOccasion {
+            <<enumeration>>
+            ONCE
+            EACH_TIME
+        }
+        class WhileRunning {
+            <<enumeration>>
+            STACK
+            WAIT
+            REPLACE
+        }
+        class AssignmentPick {
+            <<abstract>>
+        }
+        class AllPick
+        class OnePick
+        class Line {
+            <<enumeration>>
+            NEW
+            CONTINUE
+        }
     }
 
     AbstractQuestProgression <|-- AbstractCompositeQuestProgression
@@ -224,28 +251,40 @@ classDiagram
     WorldQuestScope <|-- WorldsQuestScope
     AssignmentRecords *-- AssignmentRecord
     AssignmentRecord --> QuestCompletions
-    OpenQuestAssignment *-- AssignmentTrigger
+    OpenQuestAssignment *-- AssignmentSource
     OpenQuestAssignment *-- AssignmentScope
-    OpenQuestAssignment *-- AssignmentRepeat
+    OpenQuestAssignment *-- AssignmentPolicy
+    OpenQuestAssignment *-- AssignmentPick
+    OpenQuestAssignment --> Line
     OpenQuestAssignment ..> OpenQuestAsset : questAssetIds
-    AssignmentTrigger <|-- PlayerConnectTrigger
-    AssignmentTrigger <|-- PlayerEnterWorldTrigger
-    AssignmentTrigger <|-- ScheduleTrigger
+    AssignmentSource <|-- ConnectSource
+    AssignmentSource <|-- EnterWorldSource
+    AssignmentSource <|-- ScheduleSource
+    AssignmentSource <|-- OnDemandSource
     AssignmentScope <|-- PlayerAssignmentScope
     AssignmentScope <|-- UniverseAssignmentScope
     AssignmentScope <|-- AbstractWorldAssignmentScope
     AbstractWorldAssignmentScope <|-- WorldAssignmentScope
     AbstractWorldAssignmentScope <|-- WorldsAssignmentScope
+    AssignmentScope <|-- ChainAssignmentScope
+    AssignmentScope <|-- TeamAssignmentScope
     AssignmentScope ..> QuestScope : writes
-    AssignmentRepeat <|-- OnceRepeat
-    AssignmentRepeat <|-- ReplaceRepeat
-    AssignmentRepeat <|-- AfterEndRepeat
+    AssignmentPolicy --> PerOccasion
+    AssignmentPolicy --> WhileRunning
+    AssignmentPick <|-- AllPick
+    AssignmentPick <|-- OnePick
 
     note for WorldsQuestScope "3. Worlds extends World here, siblings under AbstractWorld on the assignment side"
     note for QuestScope "3. Javadoc on the quest field says data only, yet it shares, releases and retires"
     note for HudSettings "4. UI setting in core models, next to QuestHudSettings in extension"
     note for AssignmentRecord "4. assignment bookkeeping in models, used only by assignments and persistence"
 ```
+
+`QuestAssignmentService` handles arrivals through `onArrival(type, handler)` and pushed
+occasions through `occur(type, occasionOf)`. `assignOnDemand` and `previewOnDemand` serve direct
+calls. Sources describe where and how long occasions apply. A policy decides from the holder's
+assignment history, and a pick selects among eligible quests. `ChainAssignmentScope` follows
+the parent chain's sharing when the assignment uses `Line: Continue`.
 
 ## Extension
 

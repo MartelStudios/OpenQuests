@@ -11,10 +11,16 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_TornFromHerald",
-        "LivingWorldQuests_Awakening"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "LivingWorldQuests_TornFromHerald",
+          "LivingWorldQuests_Awakening"
+        ]
+      },
       "AutoClaim": true
     },
     {

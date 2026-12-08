@@ -1,6 +1,6 @@
 {
-  "Trigger": {
-    "Type": "PlayerEnterWorld",
+  "Source": {
+    "Type": "EnterWorld",
     "WorldNamePattern": "instance-Portals-Portals_Goblins-.*"
   },
   "Scope": {

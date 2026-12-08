@@ -20,10 +20,18 @@
     },
     {
       "Type": "GrantQuest",
-      "Shared": true,
-      "QuestAssetIds": [
-        "AdventureQuests_GuardRuneGlutton"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GuardRuneGlutton"
+        ]
+      },
       "AutoClaim": true
     }
   ]

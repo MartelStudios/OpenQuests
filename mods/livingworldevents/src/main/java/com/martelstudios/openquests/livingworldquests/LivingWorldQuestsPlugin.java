@@ -6,9 +6,10 @@ import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.martelstudios.openquests.core.OpenQuestsServices;
+import com.martelstudios.openquests.core.scopes.world.WorldQuestService;
 import com.martelstudios.openquests.livingworldquests.assignments.ForecastEpisodes;
-import com.martelstudios.openquests.livingworldquests.assignments.ForecastTriggerFeature;
-import com.martelstudios.openquests.livingworldquests.assignments.RunTriggerFeature;
+import com.martelstudios.openquests.livingworldquests.assignments.ForecastSourceFeature;
+import com.martelstudios.openquests.livingworldquests.assignments.RunSourceFeature;
 import com.martelstudios.openquests.livingworldquests.conditions.ConditionsFeature;
 import com.martelstudios.openquests.livingworldquests.constraints.DuringRunFeature;
 import com.martelstudios.openquests.livingworldquests.constraints.RunQuestEnder;
@@ -48,8 +49,8 @@ public final class LivingWorldQuestsPlugin extends JavaPlugin {
     private LweReferenceValidator references;
     private LweEventBridge bridge;
     private Runnable scheduleBootReconcile;
-    private RunTriggerFeature runTrigger;
-    private ForecastTriggerFeature forecastTrigger;
+    private RunSourceFeature runSource;
+    private ForecastSourceFeature forecastSource;
     private DuringRunFeature duringRun;
 
     /** Gives Hytale ownership of the bridge's lifecycle and registrations. */
@@ -88,8 +89,8 @@ public final class LivingWorldQuestsPlugin extends JavaPlugin {
         var conditions = new ConditionsFeature(source);
         var editor = new EditorFeature(source);
 
-        runTrigger = new RunTriggerFeature(assignments, players, source, worlds);
-        forecastTrigger = new ForecastTriggerFeature(assignments, players, source, worlds,
+        runSource = new RunSourceFeature(assignments, players, source, worlds);
+        forecastSource = new ForecastSourceFeature(assignments, players, source, worlds, WorldQuestService::onThreadOf,
             new ForecastEpisodes(Clock.systemUTC()));
         var endedRuns = new EndedRuns(getDataDirectory().resolve("ended-runs.json"), Clock.systemUTC());
         endedRuns.load();
@@ -98,14 +99,14 @@ public final class LivingWorldQuestsPlugin extends JavaPlugin {
         duringRun = new DuringRunFeature(ender, questStore);
         scheduleBootReconcile = () -> scheduler.schedule(() -> {
             duringRun.reconcileAfterBoot();
-            runTrigger.catchUpOnline();
+            runSource.catchUpOnline();
         }, BOOT_RECONCILE_DELAY_SECONDS, TimeUnit.SECONDS);
 
         var registry = getEventRegistry();
-        runTrigger.registerCodec();
-        runTrigger.subscribe(events);
-        forecastTrigger.registerCodec();
-        forecastTrigger.subscribe(events);
+        runSource.registerCodec();
+        runSource.subscribe(events);
+        forecastSource.registerCodec();
+        forecastSource.subscribe(events);
         events.subscribe(settlement);
         duringRun.registerCodec();
         registry.register(BootEvent.class, event -> validator.validate());
@@ -134,8 +135,9 @@ public final class LivingWorldQuestsPlugin extends JavaPlugin {
         titles.refresh();
         references.validateWhenReady();
         var registry = getEventRegistry();
-        runTrigger.listenForConnections(registry);
-        forecastTrigger.listenForArrivals(registry);
+        var assignments = OpenQuestsServices.installed().getQuestAssignmentService();
+        runSource.registerArrivals(assignments);
+        forecastSource.registerArrivals(assignments);
         duringRun.listen(settlement, registry);
         bridge.register(registry);
         registry.register(BootEvent.class, event -> scheduleBootReconcile.run());

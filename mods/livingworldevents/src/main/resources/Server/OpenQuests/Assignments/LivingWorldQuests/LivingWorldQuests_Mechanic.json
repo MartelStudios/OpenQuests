@@ -1,11 +1,12 @@
 {
   "$Comment": "Offers Mechanic to every participant as a drill defense starts.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "drill_defense"
   },
-  "Repeat": {
-    "Type": "AfterEnd"
+  "Policy": {
+    "PerOccasion": "EachTime",
+    "WhileRunning": "Wait"
   },
   "QuestAssetIds": [
     "LivingWorldQuests_Mechanic"

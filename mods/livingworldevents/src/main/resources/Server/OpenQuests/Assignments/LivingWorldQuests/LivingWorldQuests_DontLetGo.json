@@ -1,12 +1,13 @@
 {
   "$Comment": "Offers Don’t Let Go to every participant once a Treasure Goblin is spotted.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "treasure_goblin",
     "Step": "QuarrySpotted"
   },
-  "Repeat": {
-    "Type": "AfterEnd"
+  "Policy": {
+    "PerOccasion": "EachTime",
+    "WhileRunning": "Wait"
   },
   "QuestAssetIds": [
     "LivingWorldQuests_DontLetGo"

@@ -1,6 +1,6 @@
 {
-  "Trigger": {
-    "Type": "PlayerConnect"
+  "Source": {
+    "Type": "Connect"
   },
   "Scope": {
     "Type": "Team",

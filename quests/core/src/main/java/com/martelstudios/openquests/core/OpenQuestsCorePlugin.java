@@ -11,20 +11,21 @@ import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
-import com.martelstudios.openquests.core.assignments.repeat.AfterEndRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.AssignmentRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.OnceRepeat;
-import com.martelstudios.openquests.core.assignments.repeat.ReplaceRepeat;
+import com.martelstudios.openquests.core.assignments.pick.AllPick;
+import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
+import com.martelstudios.openquests.core.assignments.pick.OnePick;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.TeamAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.UniverseAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.WorldAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.WorldsAssignmentScope;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerConnectTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerEnterWorldTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.ScheduleTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
+import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
+import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapterGroup;
 import com.martelstudios.openquests.core.commands.QuestCommand;
@@ -40,6 +41,7 @@ import com.martelstudios.openquests.core.persistence.disk.DiskQuestStorage;
 import com.martelstudios.openquests.core.persistence.disk.DiskQuestStorageProvider;
 import com.martelstudios.openquests.core.persistence.jdbc.JdbcQuestStorage;
 import com.martelstudios.openquests.core.persistence.jdbc.JdbcQuestStorageProvider;
+import com.martelstudios.openquests.core.persistence.migration.V6Migration;
 import com.martelstudios.openquests.core.rewards.stores.PendingRewardStoreComponent;
 import com.martelstudios.openquests.core.scopes.team.TeamQuestScope;
 import com.martelstudios.openquests.core.scopes.universe.UniverseQuestScope;
@@ -85,6 +87,8 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
 
     private QuestStorage questStorage;
     private OpenQuestsServices services;
+
+    private boolean savedKeysMigrated;
 
     public OpenQuestsCorePlugin(@Nonnull JavaPluginInit init) {
         super(init);
@@ -132,17 +136,18 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         QuestScope.CODEC.register(UniverseQuestScope.TYPE, UniverseQuestScope.class, UniverseQuestScope.CODEC);
         QuestScope.CODEC.register(TeamQuestScope.TYPE, TeamQuestScope.class, TeamQuestScope.CODEC);
 
-        AssignmentTrigger.CODEC.register(PlayerConnectTrigger.TYPE, PlayerConnectTrigger.class, PlayerConnectTrigger.CODEC);
-        AssignmentTrigger.CODEC.register(PlayerEnterWorldTrigger.TYPE, PlayerEnterWorldTrigger.class, PlayerEnterWorldTrigger.CODEC);
-        AssignmentTrigger.CODEC.register(ScheduleTrigger.TYPE, ScheduleTrigger.class, ScheduleTrigger.CODEC);
+        AssignmentSource.CODEC.register(ConnectSource.TYPE, ConnectSource.class, ConnectSource.CODEC);
+        AssignmentSource.CODEC.register(EnterWorldSource.TYPE, EnterWorldSource.class, EnterWorldSource.CODEC);
+        AssignmentSource.CODEC.register(ScheduleSource.TYPE, ScheduleSource.class, ScheduleSource.CODEC);
+        AssignmentSource.CODEC.register(OnDemandSource.TYPE, OnDemandSource.class, OnDemandSource.CODEC);
         AssignmentScope.CODEC.register(PlayerAssignmentScope.TYPE, PlayerAssignmentScope.class, PlayerAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(WorldAssignmentScope.TYPE, WorldAssignmentScope.class, WorldAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(WorldsAssignmentScope.TYPE, WorldsAssignmentScope.class, WorldsAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(UniverseAssignmentScope.TYPE, UniverseAssignmentScope.class, UniverseAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(TeamAssignmentScope.TYPE, TeamAssignmentScope.class, TeamAssignmentScope.CODEC);
-        AssignmentRepeat.CODEC.register(OnceRepeat.TYPE, OnceRepeat.class, OnceRepeat.CODEC);
-        AssignmentRepeat.CODEC.register(AfterEndRepeat.TYPE, AfterEndRepeat.class, AfterEndRepeat.CODEC);
-        AssignmentRepeat.CODEC.register(ReplaceRepeat.TYPE, ReplaceRepeat.class, ReplaceRepeat.CODEC);
+        AssignmentScope.CODEC.register(ChainAssignmentScope.TYPE, ChainAssignmentScope.class, ChainAssignmentScope.CODEC);
+        AssignmentPick.CODEC.register(AllPick.TYPE, AllPick.class, AllPick.CODEC);
+        AssignmentPick.CODEC.register(OnePick.TYPE, OnePick.class, OnePick.CODEC);
 
         services.listen(getEventRegistry());
 
@@ -191,10 +196,24 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
                                                     .build());
 
         getEventRegistry().registerGlobal(LoadAssetEvent.PRIORITY_LOAD_LATE, LoadAssetEvent.class, QuestConstraintValidator::handleLoadAsset);
+        // Worlds start before this plugin does, so the saved keys are rewritten as soon as the assignments load
+        getEventRegistry().registerGlobal(LoadAssetEvent.PRIORITY_LOAD_LATE, LoadAssetEvent.class, event -> {
+            try {
+                migrateSavedKeys();
+            } catch (RuntimeException e) {
+                // The dispatcher only logs a throw: failing the event is what stops the boot
+                getLogger().atSevere().withCause(e).log("The v6 save migration failed");
+                event.failed(true, "OpenQuests could not migrate its saves to v6: " + e.getMessage());
+            }
+        });
     }
 
     @Override
     protected void start() {
+        // Done already at asset load; run here only when that was skipped, a throw stopping the start
+        if (migrateSavedKeys()) {
+            getLogger().atWarning().log("The v6 save migration ran at start, not at asset load: worlds may have preloaded saved keys before it");
+        }
         services.getUniverseQuestService().loadQuests();
         services.getWorldGroupIndex().preload(groupsOfAssignments());
         services.getQuestAssignmentService().start();
@@ -204,6 +223,18 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         HytaleServer.SCHEDULED_EXECUTOR.scheduleWithFixedDelay(() -> saveEverything(false), interval, interval, TimeUnit.MINUTES);
 
         services.getQuestSyncService().start();
+    }
+
+    /**
+     * Once per process, after the assignments load and before anything reads a saved key.
+     *
+     * @return whether this call ran it, {@code false} when an earlier one had
+     */
+    private boolean migrateSavedKeys() {
+        if (savedKeysMigrated) return false;
+        V6Migration.run(questStorage, OpenQuestAssignment.getAssetMap().getAssetMap().values(), OpenQuestAssignment.refusedAsV5());
+        savedKeysMigrated = true;
+        return true;
     }
 
     /**

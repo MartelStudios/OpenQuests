@@ -19,10 +19,16 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_TreasureBobber",
-        "CozyFishingQuests_FishFinder"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_TreasureBobber",
+          "CozyFishingQuests_FishFinder"
+        ]
+      },
       "AutoClaim": true
     }
   ]

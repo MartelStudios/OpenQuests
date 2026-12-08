@@ -5,8 +5,8 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.asset.LoadAssetEvent;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
-import com.martelstudios.openquests.livingworldquests.assignments.LivingWorldQuestsForecastChangedTrigger;
-import com.martelstudios.openquests.livingworldquests.assignments.LivingWorldQuestsRunStartedTrigger;
+import com.martelstudios.openquests.livingworldquests.assignments.LivingWorldQuestsForecastChangedSource;
+import com.martelstudios.openquests.livingworldquests.assignments.LivingWorldQuestsRunStartedSource;
 import com.martelstudios.openquests.livingworldquests.lwe.LweSource;
 import com.martelstudios.openquests.livingworldquests.quests.LivingWorldQuestsQuestAsset;
 import com.martelstudios.openquests.livingworldquests.quests.runended.LivingWorldQuestsRunEndedQuestAsset;
@@ -55,10 +55,10 @@ public final class LweReferenceValidator {
 
         var assignments = OpenQuestAssignment.getAssetMap();
         for (var asset : assignments.getAssetMap().values()) {
-            if (asset.getTrigger() instanceof LivingWorldQuestsRunStartedTrigger trigger) {
-                collect(byFile, assignments.getPath(asset.getId()), asset.getId(), check.problems(trigger.getEvent(), List.of()));
-            } else if (asset.getTrigger() instanceof LivingWorldQuestsForecastChangedTrigger trigger) {
-                collect(byFile, assignments.getPath(asset.getId()), asset.getId(), check.problems(trigger.getEvent(), List.of()));
+            if (asset.getSource() instanceof LivingWorldQuestsRunStartedSource source) {
+                collect(byFile, assignments.getPath(asset.getId()), asset.getId(), check.problems(source.getEvent(), List.of()));
+            } else if (asset.getSource() instanceof LivingWorldQuestsForecastChangedSource source) {
+                collect(byFile, assignments.getPath(asset.getId()), asset.getId(), check.problems(source.getEvent(), List.of()));
             }
         }
 

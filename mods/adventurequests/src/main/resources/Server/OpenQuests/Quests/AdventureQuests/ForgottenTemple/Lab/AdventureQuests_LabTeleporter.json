@@ -28,12 +28,20 @@
     },
     {
       "Type": "GrantQuest",
-      "Shared": true,
-      "QuestAssetIds": [
-        "AdventureQuests_LabBoiler",
-        "AdventureQuests_LabEngine",
-        "AdventureQuests_LabCompressor"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_LabBoiler",
+          "AdventureQuests_LabEngine",
+          "AdventureQuests_LabCompressor"
+        ]
+      },
       "AutoClaim": true
     }
   ],
