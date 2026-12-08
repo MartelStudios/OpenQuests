@@ -1,4 +1,4 @@
-package com.martelstudios.cinematictheme.dialogues;
+package com.martelstudios.openseries.cinematictheme.dialogues;
 
 import com.martelstudios.opendialogues.OpenDialoguesPlugin;
 import com.martelstudios.opendialogues.api.DialogueRegistry;

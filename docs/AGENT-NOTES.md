@@ -48,7 +48,7 @@ Project rules for coding agents working in this repo. Generic Hytale platform le
 
 ## Cinematic dialogue display
 
-- Modelled on Endgame & QoL's dialogue look: full-width bottom group on a vertical black gradient, a white band texture with HorizontalBorder 180 tinted dark gold as hover background, `FontName: "Secondary"` uppercase names with LetterSpacing. Cinematic Theme pack (`mods/cinematic`) `Cinematic/Dialogues/CinematicPage.ui`; textures both Cinematic looks draw live once in `Cinematic/Shared/`.
+- Modelled on Endgame & QoL's dialogue look: full-width bottom group on a vertical black gradient, a white band texture with HorizontalBorder 180 tinted dark gold as hover background, `FontName: "Secondary"` uppercase names with LetterSpacing. OpenSeries Cinematic Theme pack (`mods/cinematic`) `Cinematic/Dialogues/CinematicPage.ui`; textures both Cinematic looks draw live once in `Cinematic/Shared/`.
 
 ## CurseForge page
 

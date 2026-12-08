@@ -1,11 +1,11 @@
-package com.martelstudios.cinematictheme;
+package com.martelstudios.openseries.cinematictheme;
 
 import com.hypixel.hytale.common.plugin.PluginIdentifier;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.plugin.PluginBase;
 import com.hypixel.hytale.server.core.plugin.PluginManager;
-import com.martelstudios.cinematictheme.dialogues.CinematicDialogues;
+import com.martelstudios.openseries.cinematictheme.dialogues.CinematicDialogues;
 
 import javax.annotation.Nonnull;
 

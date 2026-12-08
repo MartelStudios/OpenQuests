@@ -1,4 +1,4 @@
-package com.martelstudios.cinematictheme.dialogues;
+package com.martelstudios.openseries.cinematictheme.dialogues;
 
 import com.hypixel.hytale.protocol.Color;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
