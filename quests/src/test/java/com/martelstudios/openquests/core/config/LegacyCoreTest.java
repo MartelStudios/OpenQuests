@@ -8,9 +8,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class LegacyConfigTest {
+class LegacyCoreTest {
 
     @TempDir
     Path mods;
@@ -28,7 +31,7 @@ class LegacyConfigTest {
         Files.createDirectories(old());
         Files.writeString(old().resolve("config.json"), "{\"Storage\":{\"Type\":\"Jdbc\"}}");
 
-        LegacyConfig.carryOver(data());
+        LegacyCore.carryOver(data());
 
         assertEquals("{\"Storage\":{\"Type\":\"Jdbc\"}}", Files.readString(data().resolve("config.json")));
     }
@@ -40,14 +43,26 @@ class LegacyConfigTest {
         Files.writeString(old().resolve("config.json"), "old");
         Files.writeString(data().resolve("config.json"), "new");
 
-        LegacyConfig.carryOver(data());
+        LegacyCore.carryOver(data());
 
         assertEquals("new", Files.readString(data().resolve("config.json")));
     }
 
     @Test
+    void refusesToRunBesideTheOldPlugin() {
+        IllegalStateException refused = assertThrows(IllegalStateException.class, () -> LegacyCore.refuseBeside(new Object()));
+
+        assertTrue(refused.getMessage().contains("OpenQuestsCore"));
+    }
+
+    @Test
+    void runsWithoutTheOldPlugin() {
+        assertDoesNotThrow(() -> LegacyCore.refuseBeside(null));
+    }
+
+    @Test
     void doesNothingWithoutAnOldConfig() {
-        LegacyConfig.carryOver(data());
+        LegacyCore.carryOver(data());
 
         assertFalse(Files.exists(data().resolve("config.json")));
     }

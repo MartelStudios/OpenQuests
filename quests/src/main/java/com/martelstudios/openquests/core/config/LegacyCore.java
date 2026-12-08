@@ -3,19 +3,20 @@ package com.martelstudios.openquests.core.config;
 import com.martelstudios.openquests.core.persistence.QuestStorageException;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * The config written while the core was a plugin of its own, before OpenQuests 6 merged it in.
+ * What is left of the core as a plugin of its own, before OpenQuests 6 merged it in.
  */
-public final class LegacyConfig {
+public final class LegacyCore {
 
     private static final String OLD_DIRECTORY = "MartelStudios_OpenQuestsCore";
     private static final String FILE = "config.json";
 
-    private LegacyConfig() {
+    private LegacyCore() {
     }
 
     /**
@@ -31,6 +32,16 @@ public final class LegacyConfig {
             Files.copy(old, current);
         } catch (IOException e) {
             throw new QuestStorageException("Failed to copy the quest config from " + old + " to " + current, e);
+        }
+    }
+
+    /**
+     * Refuses to run beside the old core plugin, still loaded when its jar was left in the mods
+     * directory: two quest storages would write the same files.
+     */
+    public static void refuseBeside(@Nullable Object oldPlugin) {
+        if (oldPlugin != null) {
+            throw new IllegalStateException("OpenQuests 6 includes OpenQuestsCore: remove the OpenQuestsCore jar from the mods directory");
         }
     }
 }

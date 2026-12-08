@@ -9,6 +9,8 @@ import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
 import com.hypixel.hytale.server.core.asset.LoadAssetEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
+import com.hypixel.hytale.server.core.plugin.PluginManager;
+import com.hypixel.hytale.common.plugin.PluginIdentifier;
 import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
 import com.martelstudios.openquests.core.assignments.pick.AllPick;
@@ -29,7 +31,7 @@ import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapterGroup;
 import com.martelstudios.openquests.core.commands.QuestCommand;
-import com.martelstudios.openquests.core.config.LegacyConfig;
+import com.martelstudios.openquests.core.config.LegacyCore;
 import com.martelstudios.openquests.core.config.OpenQuestsConfig;
 import com.martelstudios.openquests.core.constraints.QuestConstraintValidator;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -98,13 +100,14 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         QuestStorageProvider.CODEC.register(JdbcQuestStorage.ID, JdbcQuestStorageProvider.class, JdbcQuestStorageProvider.CODEC);
 
         // Here, since the server reads every config before setup
-        LegacyConfig.carryOver(getDataDirectory());
+        LegacyCore.carryOver(getDataDirectory());
         config = withConfig(OpenQuestsConfig.CODEC);
     }
 
     @Override
     protected void setup() {
         super.setup();
+        LegacyCore.refuseBeside(PluginManager.get().getPlugin(new PluginIdentifier("MartelStudios", "OpenQuestsCore")));
 
         settings = readSettings();
 
