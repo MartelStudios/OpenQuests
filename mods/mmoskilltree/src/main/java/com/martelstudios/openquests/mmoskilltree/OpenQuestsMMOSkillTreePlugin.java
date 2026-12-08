@@ -40,7 +40,7 @@ public class OpenQuestsMMOSkillTreePlugin extends JavaPlugin {
     protected void setup() {
         super.setup();
 
-        // Set up by OpenQuestsCore, which this plugin depends on and which sets up first
+        // Set up by OpenQuests, which this plugin depends on and which sets up first
         OpenQuestsServices services = OpenQuestsServices.installed();
 
         // Shared machinery

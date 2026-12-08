@@ -22,7 +22,7 @@ class ThemeDocumentsTest {
     private static final Path UI = RESOURCES.resolve("Common/UI/Custom");
     private static final Path PACK_UI = UI.resolve("Cinematic");
     // A pack document may reuse a file of the mod it dresses, such as the graph view icons or the next arrow
-    private static final Path OPEN_QUESTS_UI = Path.of("../../quests/extension/src/main/resources/Common/UI/Custom");
+    private static final Path OPEN_QUESTS_UI = Path.of("../../quests/src/main/resources/Common/UI/Custom");
     private static final Path OPEN_DIALOGUES_UI = Path.of("../../dialogues/src/main/resources/Common/UI/Custom");
 
     private static final Pattern RELATIVE_FILE = Pattern.compile("\"([^\"]+\\.(?:ui|png))\"");

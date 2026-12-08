@@ -33,12 +33,10 @@ repositories {
 
 dependencies {
     // Separate plugins at runtime, never bundled in. Only their public API is used here.
-    compileOnly(project(":quests:core"))
-    compileOnly(project(":quests:extension"))
+    compileOnly(project(":quests"))
     compileOnly(project(":dialogues"))
 
-    testImplementation(project(":quests:core"))
-    testImplementation(project(":quests:extension"))
+    testImplementation(project(":quests"))
     testImplementation(project(":dialogues"))
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")

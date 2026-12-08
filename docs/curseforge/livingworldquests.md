@@ -101,7 +101,7 @@ The pack hears Living World Events as it happens and gives its tools to your own
 
 ## 🛠️ Installing
 
-Requires **Living World Events** 1.10.0 or newer, **OpenQuests** and **OpenQuests Core** 5.7.0 or newer, **OpenDialogues** 4.0.0 or newer and **OpenQuests Dialogues** 2.0.0 or newer. CurseForge installs them with it.
+Requires **Living World Events** 1.10.0 or newer, **OpenQuests** 6.0.0 or newer, **OpenDialogues** 4.0.0 or newer and **OpenQuests Dialogues** 2.0.0 or newer. CurseForge installs them with it.
 
 By hand, drop the jar in `mods/` next to the jars of the mods above.
 
