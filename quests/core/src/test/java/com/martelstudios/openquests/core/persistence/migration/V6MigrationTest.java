@@ -60,6 +60,7 @@ class V6MigrationTest {
         IllegalStateException refusal = assertThrows(IllegalStateException.class, () -> V6Migration.run(storage, List.of(v5), Set.of()));
 
         assertTrue(refusal.getMessage().contains("OldWelcome"), refusal.getMessage());
+        assertTrue(refusal.getMessage().contains("tools/migrate-v6/migrate-v6.mjs"), refusal.getMessage());
         assertFalse(Files.exists(root.resolve("storage-version")));
         assertFalse(Files.exists(root.resolveSibling("quests-v5-backup")));
         assertEquals("once", storage.loadAssignments("universe").get("OldWelcome", "Q").getOccasion());
@@ -76,6 +77,7 @@ class V6MigrationTest {
         IllegalStateException refusal = assertThrows(IllegalStateException.class, () -> V6Migration.run(storage, List.of(), Set.of("OldWelcome")));
 
         assertTrue(refusal.getMessage().contains("OldWelcome"), refusal.getMessage());
+        assertTrue(refusal.getMessage().contains("tools/migrate-v6/migrate-v6.mjs"), refusal.getMessage());
         assertFalse(Files.exists(root.resolve("storage-version")));
     }
 }

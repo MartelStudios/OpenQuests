@@ -36,7 +36,7 @@ public final class V6Migration {
             else sourceTypes.put(assignment.getId(), sourceTypeOf(assignment.getSource()));
         }
         if (!v5.isEmpty()) {
-            throw new IllegalStateException("Assignments " + v5 + " have no Source: migrate their packs to v6 (see docs/migration-v6.md) before the first v6 start");
+            throw new IllegalStateException("Assignments " + v5 + " have no Source: convert their packs with tools/migrate-v6/migrate-v6.mjs or by hand (see docs/migration-v6.md) before the first v6 start");
         }
         storage.migrateOccasionKeys(new V6OccasionKeys(id -> Optional.ofNullable(sourceTypes.get(id))));
     }
