@@ -73,6 +73,24 @@ public class QuestProgressionService {
     }
 
     /**
+     * A step of a composite is shared and opened the way its outermost group is: the step itself
+     * carries no scope and no origin of its own.
+     *
+     * @return the outermost group holding the quest, the quest itself when it stands alone.
+     */
+    @Nonnull
+    public AbstractQuestProgression<?> headOf(@Nonnull AbstractQuestProgression<?> quest) {
+        AbstractQuestProgression<?> head = quest;
+        while (head.getParentId() != null) {
+            AbstractQuestProgression<?> parent = loadQuest(head.getParentId());
+            if (parent == null) break;
+
+            head = parent;
+        }
+        return head;
+    }
+
+    /**
      * Brings those of the quests not in memory back in one read, for a world or a group coming up
      * with everything it runs.
      */

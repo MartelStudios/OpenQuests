@@ -1,6 +1,7 @@
 package com.martelstudios.openquests.core.assignments;
 
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.utils.EntityComponents;
 
 import javax.annotation.Nonnull;
@@ -21,6 +22,9 @@ public final class Occasion {
     /** A player entering a world, told apart by world for a holder that moves. */
     public static final String ENTER = "enter";
 
+    /** A quest carrying on the chain of another, followed by that quest's id. */
+    public static final String AFTER = "after:";
+
     private static final String PUSHED_PREFIX = "event:";
 
     @Nullable
@@ -32,21 +36,26 @@ public final class Occasion {
     @Nullable
     private final World world;
 
+    /** The quest whose chain a hand-out carries on, {@code null} for one opening its own. */
+    @Nullable
+    private final AbstractQuestProgression<?> parent;
+
     /** What happened, kept with each hand-out: {@code connect}, {@code period:<start>}, {@code event:<key>}. */
     @Nonnull
     private final String identity;
 
-    private Occasion(@Nullable UUID playerId, @Nullable EntityComponents player, @Nullable World world, @Nonnull String identity) {
+    private Occasion(@Nullable UUID playerId, @Nullable EntityComponents player, @Nullable World world, @Nullable AbstractQuestProgression<?> parent, @Nonnull String identity) {
         this.playerId = playerId;
         this.player = player;
         this.world = world;
+        this.parent = parent;
         this.identity = identity;
     }
 
     /** Names what happened, concerning nobody and nowhere until told otherwise. */
     @Nonnull
     public static Occasion of(@Nonnull String identity) {
-        return new Occasion(null, null, null, identity);
+        return new Occasion(null, null, null, null, identity);
     }
 
     /** Gives a plugin event a stable identity across repeated delivery. */
@@ -71,13 +80,24 @@ public final class Occasion {
     /** Carries the player's components so a scope can reach that holder directly. */
     @Nonnull
     public Occasion concerning(@Nonnull UUID playerId, @Nonnull EntityComponents player) {
-        return new Occasion(playerId, player, world, identity);
+        return new Occasion(playerId, player, world, parent, identity);
     }
 
     /** Supplies the world for scopes that resolve holders from the occasion's location. */
     @Nonnull
     public Occasion in(@Nonnull World world) {
-        return new Occasion(playerId, player, world, identity);
+        return new Occasion(playerId, player, world, parent, identity);
+    }
+
+    /**
+     * Follows that quest: an assignment continuing a chain carries it on, once per quest followed
+     * under {@code PerOccasion: Once}, whatever happened to bring the occasion.
+     *
+     * @return this occasion, its identity now {@code after:<parent quest id>}.
+     */
+    @Nonnull
+    public Occasion continuing(@Nonnull AbstractQuestProgression<?> parent) {
+        return new Occasion(playerId, player, world, parent, AFTER + parent.getId());
     }
 
     /**
@@ -111,6 +131,14 @@ public final class Occasion {
     @Nullable
     public World getWorld() {
         return world;
+    }
+
+    /**
+     * @return the quest this occasion follows, {@code null} for one following none.
+     */
+    @Nullable
+    public AbstractQuestProgression<?> getParent() {
+        return parent;
     }
 
     /**

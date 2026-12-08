@@ -12,7 +12,9 @@ import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
 import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
+import com.martelstudios.openquests.core.models.QuestScope;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.persistence.QuestStorage;
 import com.martelstudios.openquests.core.scopes.ScopeServices;
@@ -30,6 +32,7 @@ import javax.annotation.Nullable;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -67,6 +70,9 @@ public class QuestAssignmentService {
     @Nonnull
     private final AssignmentOffer offer;
 
+    @Nonnull
+    private final QuestProgressionService progression;
+
     private final SettledOccasions settled = new SettledOccasions();
 
     @Nonnull
@@ -97,6 +103,7 @@ public class QuestAssignmentService {
                                   @Nonnull Players players, @Nonnull PlayerComponentTypes components, @Nonnull QuestPlayerStateService playerState, @Nonnull Clock clock, @Nonnull ScheduledExecutorService scheduler) {
         this.records = new SharedAssignmentRecords(storage);
         this.holders = new AssignmentHolders(records, progression, scopes, components);
+        this.progression = progression;
         this.offer = new AssignmentOffer(ids -> progression.progress(new SetStateVisitor(QuestState.FAILED), ids), clock);
         this.scopes = scopes;
         this.players = players;
@@ -142,7 +149,16 @@ public class QuestAssignmentService {
      * Brings an occasion to the assignment's scope, which picks the holders it concerns.
      */
     public void evaluate(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion) {
-        assignment.getScope().reach(assignment, occasion, new Reach(assignment, occasion));
+        AssignmentOffer.Chain chain = null;
+        if (assignment.getLine() == Line.CONTINUE) {
+            AbstractQuestProgression<?> parent = occasion.getParent();
+            if (parent == null) {
+                LOGGER.atWarning().log("Assignment %s continues a chain, but occasion %s follows no quest: nothing handed out", assignment.getId(), occasion.getIdentity());
+                return;
+            }
+            chain = new AssignmentOffer.Chain(parent, progression.headOf(parent));
+        }
+        assignment.getScope().reach(assignment, occasion, new Reach(assignment, occasion, chain));
     }
 
     /** Lets a plugin offer occasions only to the sources its event satisfies. */
@@ -318,9 +334,13 @@ public class QuestAssignmentService {
         // Only a lasting occasion comes back while it runs, so only it is worth settling
         private final boolean lasting;
 
-        private Reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion) {
+        @Nullable
+        private final AssignmentOffer.Chain chain;
+
+        private Reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, @Nullable AssignmentOffer.Chain chain) {
             this.assignment = assignment;
             this.occasion = occasion;
+            this.chain = chain;
             this.lasting = !assignment.getSource().instant();
         }
 
@@ -334,13 +354,35 @@ public class QuestAssignmentService {
 
         @Override
         public void onlinePlayers() {
+            eachPlayer(players.online());
+        }
+
+        private void eachPlayer(@Nonnull Collection<UUID> playerIds) {
             String key = occasion.keyFor(true);
 
-            for (UUID playerId : players.online()) {
+            for (UUID playerId : playerIds) {
                 if (isSettled(AssignmentHolders.playerKey(playerId), key)) continue;
 
                 players.update(playerId, player -> offerAll(holders.player(playerId, player), key));
             }
+        }
+
+        /**
+         * Only a continuation reaches a chain: {@code Chain} is refused at load with any other line.
+         */
+        @Override
+        public void chain() {
+            if (chain == null) return;
+
+            QuestScope scope = chain.head().getScope();
+            AssignmentHolder shared = scope != null && scope.isReachable(scopes) ? holders.chain(scope) : null;
+            if (shared == null) {
+                eachPlayer(List.copyOf(chain.parent().getPlayers()));
+                return;
+            }
+
+            String key = occasion.keyFor(false);
+            if (!isSettled(shared.getKey(), key)) offerAll(shared, key);
         }
 
         @Override
@@ -396,7 +438,7 @@ public class QuestAssignmentService {
                     OpenQuestAsset asset = asset(questAssetId);
                     if (asset == null) continue;
 
-                    if (offer.offer(assignment, asset, holder, key, lasting) && lasting) {
+                    if (offer.offer(assignment, asset, holder, key, lasting, chain) && lasting) {
                         settled.settle(holder.getKey(), assignment.getId(), questAssetId, key);
                     }
                 }
@@ -415,7 +457,7 @@ public class QuestAssignmentService {
                 if (asset != null) assets.add(asset);
             }
 
-            if (offer.offerDrawn(assignment, assets, holder, key, lasting) && lasting) {
+            if (offer.offerDrawn(assignment, assets, holder, key, lasting, chain) && lasting) {
                 settled.settle(holder.getKey(), assignment.getId(), AssignmentOffer.DRAWN, key);
             }
         }

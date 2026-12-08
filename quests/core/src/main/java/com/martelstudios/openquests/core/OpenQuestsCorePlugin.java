@@ -15,6 +15,7 @@ import com.martelstudios.openquests.core.assignments.pick.AllPick;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
 import com.martelstudios.openquests.core.assignments.pick.OnePick;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.TeamAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.UniverseAssignmentScope;
@@ -142,6 +143,7 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         AssignmentScope.CODEC.register(WorldsAssignmentScope.TYPE, WorldsAssignmentScope.class, WorldsAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(UniverseAssignmentScope.TYPE, UniverseAssignmentScope.class, UniverseAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(TeamAssignmentScope.TYPE, TeamAssignmentScope.class, TeamAssignmentScope.CODEC);
+        AssignmentScope.CODEC.register(ChainAssignmentScope.TYPE, ChainAssignmentScope.class, ChainAssignmentScope.CODEC);
         AssignmentPick.CODEC.register(AllPick.TYPE, AllPick.class, AllPick.CODEC);
         AssignmentPick.CODEC.register(OnePick.TYPE, OnePick.class, OnePick.CODEC);
 

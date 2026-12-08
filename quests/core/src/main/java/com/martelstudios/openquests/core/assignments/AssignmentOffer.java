@@ -61,8 +61,16 @@ public final class AssignmentOffer {
      * @return whether the holder now has this occasion handed out, by this call or an earlier one.
      */
     public boolean offer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
+        return offer(assignment, asset, holder, occasion, lasting, null);
+    }
+
+    /**
+     * @param chain the chain the quest carries on, {@code null} for a quest opening its own line
+     * @see #offer(OpenQuestAssignment, OpenQuestAsset, AssignmentHolder, String, boolean)
+     */
+    public boolean offer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting, @Nullable Chain chain) {
         for (int attempt = 0; ; attempt++) {
-            Boolean outcome = tryOffer(assignment, asset, holder, occasion, lasting);
+            Boolean outcome = tryOffer(assignment, asset, holder, occasion, lasting, chain);
             if (outcome != null) return outcome;
             if (attempt > 0 || !holder.refresh()) return false;
         }
@@ -77,8 +85,16 @@ public final class AssignmentOffer {
      * @return whether the holder now has this occasion drawn, by this call or an earlier one.
      */
     public boolean offerDrawn(@Nonnull OpenQuestAssignment assignment, @Nonnull List<OpenQuestAsset> assets, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
+        return offerDrawn(assignment, assets, holder, occasion, lasting, null);
+    }
+
+    /**
+     * @param chain the chain the quest drawn carries on, {@code null} for a quest opening its own line
+     * @see #offerDrawn(OpenQuestAssignment, List, AssignmentHolder, String, boolean)
+     */
+    public boolean offerDrawn(@Nonnull OpenQuestAssignment assignment, @Nonnull List<OpenQuestAsset> assets, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting, @Nullable Chain chain) {
         for (int attempt = 0; ; attempt++) {
-            Boolean outcome = tryDraw(assignment, assets, holder, occasion, lasting);
+            Boolean outcome = tryDraw(assignment, assets, holder, occasion, lasting, chain);
             if (outcome != null) return outcome;
             if (attempt > 0 || !holder.refresh()) return false;
         }
@@ -89,12 +105,12 @@ public final class AssignmentOffer {
      * once more.
      */
     @Nullable
-    private Boolean tryOffer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
+    private Boolean tryOffer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting, @Nullable Chain chain) {
         String assignmentId = assignment.getId();
         String questAssetId = asset.getId();
 
         AssignmentRecord record = holder.getRecord(assignmentId, questAssetId);
-        AssignmentHistory history = new AssignmentHistory(record, occasion, lasting, () -> readLine(holder, assignmentId, questAssetId, occasion));
+        AssignmentHistory history = new AssignmentHistory(record, occasion, lasting, () -> readLine(holder, assignment, questAssetId, occasion));
 
         Decision decision = assignment.getPolicy().decide(history);
         if (decision == Decision.SKIP) return history.isHandedAlready();
@@ -102,7 +118,7 @@ public final class AssignmentOffer {
         // Read before the new quest is out, which would otherwise count as part of the line
         List<UUID> replaced = decision == Decision.REPLACE ? history.getRunningLine() : List.of();
 
-        if (!handOut(assignment, asset, holder, record, occasion)) return null;
+        if (!handOut(assignment, asset, holder, record, occasion, chain)) return null;
 
         if (!replaced.isEmpty()) failLine.accept(replaced);
         return true;
@@ -115,7 +131,7 @@ public final class AssignmentOffer {
      * @return the outcome of the draw, {@code null} for a draw record another server wrote first.
      */
     @Nullable
-    private Boolean tryDraw(@Nonnull OpenQuestAssignment assignment, @Nonnull List<OpenQuestAsset> assets, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
+    private Boolean tryDraw(@Nonnull OpenQuestAssignment assignment, @Nonnull List<OpenQuestAsset> assets, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting, @Nullable Chain chain) {
         String assignmentId = assignment.getId();
         AssignmentPolicy policy = assignment.getPolicy();
         AssignmentPick pick = assignment.getPick();
@@ -128,7 +144,7 @@ public final class AssignmentOffer {
         Map<String, List<UUID>> eligible = new LinkedHashMap<>();
         Map<String, OpenQuestAsset> byId = new HashMap<>();
         if (pick.drawsOne()) {
-            AssignmentHistory history = new AssignmentHistory(drawn, occasion, lasting, () -> readLine(holder, assignmentId, null, occasion));
+            AssignmentHistory history = new AssignmentHistory(drawn, occasion, lasting, () -> readLine(holder, assignment, null, occasion));
             Decision decision = policy.decideOccasion(history);
             if (decision == Decision.SKIP) return history.isHandedAlready();
 
@@ -141,7 +157,7 @@ public final class AssignmentOffer {
         } else {
             for (OpenQuestAsset asset : assets) {
                 String questAssetId = asset.getId();
-                AssignmentHistory history = new AssignmentHistory(holder.getRecord(assignmentId, questAssetId), occasion, lasting, () -> readLine(holder, assignmentId, questAssetId, occasion));
+                AssignmentHistory history = new AssignmentHistory(holder.getRecord(assignmentId, questAssetId), occasion, lasting, () -> readLine(holder, assignment, questAssetId, occasion));
                 Decision decision = policy.decide(history);
                 if (decision == Decision.SKIP || !holder.isEligible(asset)) continue;
 
@@ -160,7 +176,7 @@ public final class AssignmentOffer {
         if (!holder.writeRecord(assignmentId, DRAWN, drawn, AssignmentRecord.next(drawn, occasion, clock.instant()))) return null;
 
         for (String questAssetId : handed) {
-            if (!handOut(assignment, byId.get(questAssetId), holder, holder.getRecord(assignmentId, questAssetId), occasion)) {
+            if (!handOut(assignment, byId.get(questAssetId), holder, holder.getRecord(assignmentId, questAssetId), occasion, chain)) {
                 LOGGER.atWarning().log("Assignment %s drew %s for %s, which was refused as it was handed out", assignmentId, questAssetId, holder.getKey());
                 continue;
             }
@@ -170,26 +186,35 @@ public final class AssignmentOffer {
         return true;
     }
 
-    private boolean handOut(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nullable AssignmentRecord record, @Nonnull String occasion) {
+    private boolean handOut(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nullable AssignmentRecord record, @Nonnull String occasion, @Nullable Chain chain) {
         String assignmentId = assignment.getId();
         String questAssetId = asset.getId();
 
-        AbstractQuestProgression<?> quest = asset.builder().origin(new QuestOrigin(assignmentId, questAssetId, occasion)).build();
+        AbstractQuestProgression<?> quest = chain == null
+            ? asset.builder().origin(new QuestOrigin(assignmentId, questAssetId, occasion)).build()
+            : chain.followUp(asset);
         return holder.handOut(quest, assignmentId, questAssetId, record, AssignmentRecord.next(record, occasion, clock.instant()));
     }
 
     /**
      * Everything one occasion opened carries its origin down the chain, so the line is found on
-     * the holder's quests without following any chain.
+     * the holder's quests without following any chain. A follow-up carries the origin of the chain
+     * it continues, so it is told by the quest it follows instead.
      *
      * @param questAssetId the quest whose line it is, {@code null} for every quest of the assignment
      */
     @Nonnull
-    private static AssignmentHistory.Line readLine(@Nonnull AssignmentHolder holder, @Nonnull String assignmentId, @Nullable String questAssetId, @Nonnull String occasion) {
+    private static AssignmentHistory.Line readLine(@Nonnull AssignmentHolder holder, @Nonnull OpenQuestAssignment assignment, @Nullable String questAssetId, @Nonnull String occasion) {
+        String assignmentId = assignment.getId();
         boolean openedOnOccasion = false;
         List<UUID> running = new ArrayList<>();
 
         for (AbstractQuestProgression<?> held : holder.getQuests()) {
+            if (held.getGrantedBy() != null && occasion.equals(Occasion.AFTER + held.getGrantedBy()) && isHandedBy(held, assignment, questAssetId)) {
+                openedOnOccasion = true;
+                continue;
+            }
+
             QuestOrigin origin = held.getOrigin();
             if (origin == null) continue;
             if (questAssetId == null ? !assignmentId.equals(origin.getAssignmentId()) : !origin.isLineOf(assignmentId, questAssetId)) continue;
@@ -198,5 +223,33 @@ public final class AssignmentOffer {
             if (holder.isRunning(held)) running.add(held.getId());
         }
         return new AssignmentHistory.Line(openedOnOccasion, running);
+    }
+
+    /**
+     * @param questAssetId the quest asked about, {@code null} for any the assignment lists
+     */
+    private static boolean isHandedBy(@Nonnull AbstractQuestProgression<?> quest, @Nonnull OpenQuestAssignment assignment, @Nullable String questAssetId) {
+        OpenQuestAsset asset = quest.getAsset();
+        if (asset == null) return false;
+
+        return questAssetId == null ? List.of(assignment.getQuestAssetIds()).contains(asset.getId()) : questAssetId.equals(asset.getId());
+    }
+
+    /**
+     * The chain a follow-up carries on.
+     *
+     * @param parent the quest the occasion follows, which grants the follow-up
+     * @param head the outermost group of that quest, whose origin and giver the follow-up takes
+     */
+    public record Chain(@Nonnull AbstractQuestProgression<?> parent, @Nonnull AbstractQuestProgression<?> head) {
+
+        /**
+         * Told where it came from before it is registered: part of the line the head's occasion
+         * opened and its NPC handed out, so that line's {@code Wait} and {@code Replace} see it.
+         */
+        @Nonnull
+        public AbstractQuestProgression<?> followUp(@Nonnull OpenQuestAsset asset) {
+            return asset.builder().grantedBy(parent.getId()).origin(head.getOrigin()).giver(head.getGiver()).build();
+        }
     }
 }

@@ -62,7 +62,7 @@ public class GrantQuestReward extends QuestReward {
         // Read back if need be: a reward collected by hand can come long after its quest left memory
         QuestProgressionService progression = services.getQuestProgressionService();
         AbstractQuestProgression<?> source = progression.loadQuest(sourceQuestId);
-        AbstractQuestProgression<?> head = source == null ? null : headOf(progression, source);
+        AbstractQuestProgression<?> head = source == null ? null : progression.headOf(source);
 
         for (OpenQuestAsset asset : assets()) {
             // A quest its constraints refuse is dropped rather than retried: the grant is what
@@ -85,7 +85,7 @@ public class GrantQuestReward extends QuestReward {
     public void grantOnce(@Nonnull AbstractQuestProgression<?> quest) {
         OpenQuestsServices services = quest.environment().services();
         QuestProgressionService progression = services.getQuestProgressionService();
-        AbstractQuestProgression<?> head = headOf(progression, quest);
+        AbstractQuestProgression<?> head = progression.headOf(quest);
         QuestScope scope = head.getScope();
 
         for (OpenQuestAsset asset : assets()) {
@@ -119,22 +119,6 @@ public class GrantQuestReward extends QuestReward {
     @Nonnull
     private List<OpenQuestAsset> assets() {
         return Arrays.stream(questAssetIds).map(OpenQuestAsset::getAsset).filter(Objects::nonNull).toList();
-    }
-
-    /**
-     * A step of a composite is shared and opened the way its outermost group is: the step itself
-     * carries no scope and no origin of its own.
-     */
-    @Nonnull
-    private static AbstractQuestProgression<?> headOf(@Nonnull QuestProgressionService progression, @Nonnull AbstractQuestProgression<?> quest) {
-        AbstractQuestProgression<?> head = quest;
-        while (head.getParentId() != null) {
-            AbstractQuestProgression<?> parent = progression.loadQuest(head.getParentId());
-            if (parent == null) break;
-
-            head = parent;
-        }
-        return head;
     }
 
     /**

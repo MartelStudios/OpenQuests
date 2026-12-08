@@ -7,6 +7,7 @@ import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.UniverseAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.WorldAssignmentScope;
@@ -178,6 +179,49 @@ class OpenQuestAssignmentTest {
     @Test
     void aWeightNamingAQuestNotListedIsRefused() {
         assertNotNull(drawing(new OnePick(Map.of("Elsewhere", 1.0)), 1).findInconsistency());
+    }
+
+    @Test
+    void anAssignmentOpensANewLineUnlessTheAssetSaysOtherwise() throws IOException {
+        ExtraInfo info = new ExtraInfo();
+
+        assertEquals(Line.NEW, decode("{\"Source\": { \"Type\": \"Connect\" }}", info).getLine());
+        assertEquals(Line.CONTINUE, decode("{\"Source\": { \"Type\": \"Connect\" }, \"Line\": \"Continue\"}", info).getLine());
+        assertFalse(info.getValidationResults().hasFailed());
+    }
+
+    @Test
+    void aContinuationIsHandedToThePlayerPaid() {
+        assertNull(continuing(new PlayerAssignmentScope(), new AssignmentPolicy()).findInconsistency());
+    }
+
+    @Test
+    void aContinuationMayBeSharedTheWayItsChainIs() {
+        assertNull(continuing(new ChainAssignmentScope(), new AssignmentPolicy()).findInconsistency());
+    }
+
+    @Test
+    void aNewLineHasNoChainToShare() {
+        assertNotNull(assignment(new ConnectSource(), new ChainAssignmentScope()).findInconsistency());
+    }
+
+    @Test
+    void aContinuationSharedOtherwiseThanItsChainIsRefused() {
+        assertNotNull(continuing(new UniverseAssignmentScope(), new AssignmentPolicy()).findInconsistency());
+        assertNotNull(continuing(new WorldAssignmentScope("Arena_.*"), new AssignmentPolicy()).findInconsistency());
+    }
+
+    @Test
+    void aContinuationSayingWhatToDoWhileItsLineRunsIsRefused() throws IOException {
+        assertNotNull(continuing(new PlayerAssignmentScope(), new AssignmentPolicy(PerOccasion.ONCE, WhileRunning.STACK, 0)).findInconsistency());
+        assertNull(continuing(new PlayerAssignmentScope(), decode("{\"Source\": { \"Type\": \"Connect\" }, \"Policy\": { \"Max\": 1 }}", new ExtraInfo()).getPolicy()).findInconsistency());
+    }
+
+    private static OpenQuestAssignment continuing(AssignmentScope scope, AssignmentPolicy policy) {
+        OpenQuestAssignment assignment = assignment(new ConnectSource(), scope);
+        assignment.line = Line.CONTINUE;
+        assignment.policy = policy;
+        return assignment;
     }
 
     private static OpenQuestAssignment drawing(AssignmentPick pick, double chance) {

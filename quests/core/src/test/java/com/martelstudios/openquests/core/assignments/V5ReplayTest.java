@@ -249,8 +249,8 @@ class V5ReplayTest {
      * Builds quests that read it back without its id: no asset store resolves it in a test, and a
      * quest whose id resolves to nothing is set aside.
      */
-    private static final class ReadAsset extends OpenQuestAsset {
-        private ReadAsset(String id, boolean persistHistory) {
+    static final class ReadAsset extends OpenQuestAsset {
+        ReadAsset(String id, boolean persistHistory) {
             this.id = id;
             this.persistHistory = persistHistory;
         }

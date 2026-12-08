@@ -8,12 +8,14 @@ import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.assetstore.map.JsonAssetWithMap;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
+import com.hypixel.hytale.codec.codecs.EnumCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.martelstudios.openquests.core.assignments.pick.AllPick;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -47,6 +49,9 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
                                                                                                 .append(new KeyedCodec<>("Chance", Codec.DOUBLE), (assignment, chance) -> { if (chance != null) assignment.chance = chance; }, assignment -> assignment.chance == 1 ? null : Double.valueOf(assignment.chance))
                                                                                                 .documentation("Chance from 0 to 1 that one occasion hands anything out, rolled once per holder, 1 by default.")
                                                                                                 .add()
+                                                                                                .append(new KeyedCodec<>("Line", new EnumCodec<>(Line.class)), (assignment, line) -> { if (line != null) assignment.line = line; }, assignment -> assignment.line == Line.NEW ? null : assignment.line)
+                                                                                                .documentation("Whether each quest opens a line of its own (New, default) or continues the chain of the quest the occasion follows.")
+                                                                                                .add()
                                                                                                 .append(new KeyedCodec<>("QuestAssetIds", new ArrayCodec<>(Codec.STRING, String[]::new)), (assignment, ids) -> assignment.questAssetIds = ids, assignment -> assignment.questAssetIds)
                                                                                                 .addValidator(Validators.nonEmptyArray())
                                                                                                 .addValidator(OpenQuestAsset.VALIDATOR_CACHE.getArrayValidator())
@@ -73,6 +78,9 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
     protected AssignmentPick pick = new AllPick();
 
     protected double chance = 1;
+
+    @Nonnull
+    protected Line line = Line.NEW;
 
     @Nonnull
     protected String[] questAssetIds = NO_QUESTS;
@@ -123,6 +131,15 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
     }
 
     /**
+     * @return whether each quest opens its own line or continues the parent's chain, a new line
+     * when unwritten.
+     */
+    @Nonnull
+    public Line getLine() {
+        return line;
+    }
+
+    /**
      * Every listed quest with a sure chance draws nothing, so it keeps no draw record either.
      */
     public boolean draws() {
@@ -152,7 +169,20 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
         if (error == null) error = policy.findInconsistency();
         if (error == null && !(chance >= 0 && chance <= 1)) error = "Chance must be between 0 and 1";
         if (error == null) error = pick.findInconsistency(questAssetIds);
+        if (error == null && line == Line.CONTINUE) error = findContinuationInconsistency();
+        if (error == null && line != Line.CONTINUE && scope instanceof ChainAssignmentScope) error = "The Chain scope needs Line Continue: only a follow-up has a chain to share";
         return error;
+    }
+
+    /**
+     * The line belongs to the assignment that opened it, so only that one says what to do while
+     * it runs.
+     */
+    @Nullable
+    private String findContinuationInconsistency() {
+        if (!(scope instanceof PlayerAssignmentScope || scope instanceof ChainAssignmentScope)) return "Line Continue needs the Player or the Chain scope";
+        if (policy.isWhileRunningWritten()) return "Line Continue cannot set WhileRunning: the assignment that opened the chain does";
+        return null;
     }
 
     /**

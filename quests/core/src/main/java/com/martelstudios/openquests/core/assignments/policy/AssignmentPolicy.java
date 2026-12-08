@@ -31,8 +31,9 @@ public class AssignmentPolicy {
     @Nonnull
     private PerOccasion perOccasion = PerOccasion.ONCE;
 
-    @Nonnull
-    private WhileRunning whileRunning = WhileRunning.STACK;
+    // Null when unwritten, which a continuation needs to tell from a written Stack
+    @Nullable
+    private WhileRunning whileRunning;
 
     /**
      * How many times a holder may be handed the quest by this assignment, {@code 0} for no limit.
@@ -78,7 +79,7 @@ public class AssignmentPolicy {
     public Decision decideOccasion(@Nonnull AssignmentHistory history) {
         if ((history.isLasting() || perOccasion == PerOccasion.ONCE) && history.isSeen()) return Decision.SKIP;
 
-        return switch (whileRunning) {
+        return switch (getWhileRunning()) {
             case STACK -> Decision.HAND_OUT;
             case WAIT -> history.isLineRunning() ? Decision.SKIP : Decision.HAND_OUT;
             case REPLACE -> history.isLineRunning() ? Decision.REPLACE : Decision.HAND_OUT;
@@ -98,7 +99,14 @@ public class AssignmentPolicy {
      */
     @Nonnull
     public WhileRunning getWhileRunning() {
-        return whileRunning;
+        return whileRunning == null ? WhileRunning.STACK : whileRunning;
+    }
+
+    /**
+     * @return whether the asset or the code said what to do while a line runs, Stack included.
+     */
+    public boolean isWhileRunningWritten() {
+        return whileRunning != null;
     }
 
     /**

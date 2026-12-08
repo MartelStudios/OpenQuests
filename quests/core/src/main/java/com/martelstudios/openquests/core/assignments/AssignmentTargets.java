@@ -47,4 +47,10 @@ public interface AssignmentTargets {
      * that type with a member online here is reached, each once.
      */
     void team(@Nonnull String teamType, @Nonnull Occasion occasion);
+
+    /**
+     * The world, group, server or team sharing the chain the occasion follows; each of the
+     * parent's players when nothing shares it, or nothing reachable does any more.
+     */
+    void chain();
 }

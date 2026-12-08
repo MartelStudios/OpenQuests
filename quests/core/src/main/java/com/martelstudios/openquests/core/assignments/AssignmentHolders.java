@@ -1,6 +1,7 @@
 package com.martelstudios.openquests.core.assignments;
 
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.martelstudios.openquests.core.models.QuestScope;
 import com.martelstudios.openquests.core.scopes.ScopeServices;
 import com.martelstudios.openquests.core.scopes.team.TeamQuestScope;
 import com.martelstudios.openquests.core.scopes.team.TeamQuestService;
@@ -16,6 +17,7 @@ import com.martelstudios.openquests.core.utils.EntityComponents;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
@@ -115,6 +117,28 @@ public final class AssignmentHolders {
     @Nonnull
     public AssignmentHolder universe(@Nullable UUID joining) {
         return new SharedAssignmentHolder(progression, scopes, records, universeKey(), UniverseQuestScope.INSTANCE, joining);
+    }
+
+    /**
+     * Keyed as the holder of that kind is, so a chain's follow-ups count with what its world,
+     * group, server or team was handed.
+     *
+     * @param scope the reachable scope of the chain the follow-up continues
+     * @return the holder sharing through it, {@code null} for a kind of scope no holder stands for.
+     */
+    @Nullable
+    public AssignmentHolder chain(@Nonnull QuestScope scope) {
+        String key = switch (scope) {
+            case WorldsQuestScope group -> groupKey(group.getGroup());
+            // The first world open, the same one as long as it is
+            case WorldQuestScope world -> scopes.worlds().openWorlds(world.getWorlds()).stream()
+                                                .min(Comparator.comparing(open -> open.getWorldConfig().getUuid()))
+                                                .map(AssignmentHolders::worldKey).orElse(null);
+            case UniverseQuestScope universe -> universeKey();
+            case TeamQuestScope team -> teamKey(team.getTeamId());
+            default -> null;
+        };
+        return key == null ? null : new SharedAssignmentHolder(progression, scopes, records, key, scope, null);
     }
 
     /**
