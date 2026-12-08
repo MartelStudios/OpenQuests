@@ -2,8 +2,6 @@ package com.martelstudios.openquests.core.assignments.pick;
 
 import javax.annotation.Nonnull;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.Optional;
 import java.util.SplittableRandom;
 
 /**
@@ -50,22 +48,9 @@ public final class AssignmentDraw {
     }
 
     /**
-     * @param eligible the quests that may be handed out, in the order the assignment lists them
-     * @return the quest drawn by weight, nothing when there is none or the pick hands out every one.
+     * @return the next value in [0, 1) of this draw, for a pick that chooses by chance.
      */
-    @Nonnull
-    public Optional<String> pick(@Nonnull List<String> eligible, @Nonnull AssignmentPick pick) {
-        if (eligible.isEmpty() || !pick.drawsOne()) return Optional.empty();
-
-        double total = 0;
-        for (String questAssetId : eligible) total += pick.weightOf(questAssetId);
-
-        double roll = random.nextDouble() * total;
-        for (String questAssetId : eligible) {
-            roll -= pick.weightOf(questAssetId);
-            if (roll < 0) return Optional.of(questAssetId);
-        }
-        // Rounding may leave a sliver past the last weight
-        return Optional.of(eligible.get(eligible.size() - 1));
+    public double nextDouble() {
+        return random.nextDouble();
     }
 }

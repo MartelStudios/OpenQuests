@@ -181,7 +181,7 @@ public final class AssignmentOffer {
         // By quest id, in the assignment's order: the line each hand-out replaces
         Map<String, List<UUID>> eligible = new LinkedHashMap<>();
         Map<String, OpenQuestAsset> byId = new HashMap<>();
-        if (pick.drawsOne()) {
+        if (pick.decidesPerAssignment()) {
             AssignmentHistory history = new AssignmentHistory(drawn, occasion, lasting, () -> readLine(holder, assignment, null, occasion));
             Decision decision = policy.decideOccasion(history);
             if (decision == Decision.SKIP) return settled(lasting, history.isHandedAlready());
@@ -206,10 +206,7 @@ public final class AssignmentOffer {
         if (eligible.isEmpty()) return AssignmentResult.NOTHING_ELIGIBLE;
 
         AssignmentDraw draw = AssignmentDraw.seeded(assignmentId, holder.getKey(), occasion, drawn == null ? 0 : drawn.getCount());
-        List<String> handed;
-        if (!draw.hits(assignment.getChance())) handed = List.of();
-        else if (pick.drawsOne()) handed = draw.pick(List.copyOf(eligible.keySet()), pick).map(List::of).orElse(List.of());
-        else handed = List.copyOf(eligible.keySet());
+        List<String> handed = draw.hits(assignment.getChance()) ? pick.choose(List.copyOf(eligible.keySet()), draw) : List.of();
         if (preview) return handed.isEmpty() ? AssignmentResult.MISSED : AssignmentResult.HANDED_OUT;
 
         if (!holder.writeRecord(assignmentId, DRAWN, drawn, AssignmentRecord.next(drawn, occasion, clock.instant()))) return null;

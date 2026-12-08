@@ -2,6 +2,9 @@ package com.martelstudios.openquests.core.assignments.pick;
 
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 
+import javax.annotation.Nonnull;
+import java.util.List;
+
 /**
  * Every eligible quest the assignment lists, as assignments always did.
  */
@@ -13,8 +16,14 @@ public class AllPick extends AssignmentPick {
                                                                   .documentation("Hands out every eligible quest of the assignment.")
                                                                   .build();
 
+    @Nonnull
     @Override
-    public boolean drawsOne() {
+    public List<String> choose(@Nonnull List<String> eligible, @Nonnull AssignmentDraw draw) {
+        return eligible;
+    }
+
+    @Override
+    public boolean decidesPerAssignment() {
         return false;
     }
 }

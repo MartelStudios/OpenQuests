@@ -5,6 +5,7 @@ import com.hypixel.hytale.codec.lookup.CodecMapCodec;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.List;
 
 /**
  * Which of an assignment's quests a holder is handed on one occasion: all of them, or one drawn.
@@ -24,16 +25,17 @@ public abstract class AssignmentPick {
                                                                               .build();
 
     /**
-     * @return whether one quest is drawn rather than every eligible one handed out.
+     * @param eligible the quests that may be handed out, in the order the assignment lists them
+     * @return the quests handed out, drawing from {@code draw} only when the pick needs chance.
      */
-    public abstract boolean drawsOne();
+    @Nonnull
+    public abstract List<String> choose(@Nonnull List<String> eligible, @Nonnull AssignmentDraw draw);
 
     /**
-     * @return the weight of that quest in a draw, {@code 1} unless written otherwise.
+     * @return whether the policy is weighed once for the whole assignment rather than per quest,
+     * since its quests compete for one hand-out.
      */
-    public double weightOf(@Nonnull String questAssetId) {
-        return 1;
-    }
+    public abstract boolean decidesPerAssignment();
 
     /**
      * @param questAssetIds the quests the assignment lists

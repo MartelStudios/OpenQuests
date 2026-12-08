@@ -37,12 +37,31 @@ public class OnePick extends AssignmentPick {
         this.weights = weights;
     }
 
+    @Nonnull
     @Override
-    public boolean drawsOne() {
-        return true;
+    public List<String> choose(@Nonnull List<String> eligible, @Nonnull AssignmentDraw draw) {
+        if (eligible.isEmpty()) return List.of();
+
+        double total = 0;
+        for (String questAssetId : eligible) total += weightOf(questAssetId);
+
+        double roll = draw.nextDouble() * total;
+        for (String questAssetId : eligible) {
+            roll -= weightOf(questAssetId);
+            if (roll < 0) return List.of(questAssetId);
+        }
+        // Rounding may leave a sliver past the last weight
+        return List.of(eligible.get(eligible.size() - 1));
     }
 
     @Override
+    public boolean decidesPerAssignment() {
+        return true;
+    }
+
+    /**
+     * @return the weight of that quest in the draw, {@code 1} unless written otherwise.
+     */
     public double weightOf(@Nonnull String questAssetId) {
         Double weight = weights.get(questAssetId);
         return weight == null ? 1 : weight;

@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -24,7 +23,18 @@ class AssignmentDrawTest {
             AssignmentDraw second = AssignmentDraw.seeded("bounty", "player:a", "connect", draws);
 
             assertEquals(first.hits(0.5), second.hits(0.5));
-            assertEquals(first.pick(QUESTS, ONE), second.pick(QUESTS, ONE));
+            assertEquals(ONE.choose(QUESTS, first), ONE.choose(QUESTS, second));
+        }
+    }
+
+    @Test
+    void aSeededDrawPicksWhatItPickedBefore() {
+        List<String> expected = List.of("Common", "Rare", "Common", "Rare", "Common", "Rare", "Common", "Common", "Common", "Common",
+                                         "Common", "Common", "Common", "Common", "Common", "Rare", "Common", "Common", "Common", "Common");
+        for (int draws = 0; draws < 20; draws++) {
+            AssignmentDraw draw = AssignmentDraw.seeded("bounty", "player:a", "connect", draws);
+            draw.hits(1);
+            assertEquals(List.of(expected.get(draws)), ONE.choose(QUESTS, draw));
         }
     }
 
@@ -39,7 +49,7 @@ class AssignmentDrawTest {
         for (int draws = 0; draws < 10_000; draws++) {
             AssignmentDraw draw = AssignmentDraw.seeded("bounty", "player:a", "connect", draws);
             draw.hits(1);
-            if (draw.pick(QUESTS, ONE).orElseThrow().equals("Common")) common++;
+            if (ONE.choose(QUESTS, draw).equals(List.of("Common"))) common++;
         }
 
         assertEquals(0.75, common / 10_000.0, 0.02);
@@ -56,22 +66,28 @@ class AssignmentDrawTest {
     @Test
     void aSingleEligibleQuestIsAlwaysPicked() {
         for (int draws = 0; draws < 100; draws++) {
-            assertEquals(Optional.of("Rare"), AssignmentDraw.seeded("bounty", "player:a", "connect", draws).pick(List.of("Rare"), ONE));
+            assertEquals(List.of("Rare"), ONE.choose(List.of("Rare"), AssignmentDraw.seeded("bounty", "player:a", "connect", draws)));
         }
     }
 
     @Test
-    void nothingEligibleOrEveryQuestPicksNothing() {
-        AssignmentDraw draw = AssignmentDraw.seeded("bounty", "player:a", "connect", 0);
-
-        assertEquals(Optional.empty(), draw.pick(List.of(), ONE));
-        assertEquals(Optional.empty(), draw.pick(QUESTS, new AllPick()));
+    void nothingEligibleChoosesNothing() {
+        assertEquals(List.of(), ONE.choose(List.of(), AssignmentDraw.seeded("bounty", "player:a", "connect", 0)));
     }
 
-    private static List<Optional<String>> sample(int draws) {
-        List<Optional<String>> picks = new ArrayList<>();
+    @Test
+    void everyQuestIsChosenWithoutDrawing() {
+        AssignmentDraw used = AssignmentDraw.seeded("bounty", "player:a", "connect", 0);
+        AssignmentDraw fresh = AssignmentDraw.seeded("bounty", "player:a", "connect", 0);
+
+        assertEquals(QUESTS, new AllPick().choose(QUESTS, used));
+        assertEquals(fresh.nextDouble(), used.nextDouble());
+    }
+
+    private static List<List<String>> sample(int draws) {
+        List<List<String>> picks = new ArrayList<>();
         for (int holder = 0; holder < 20; holder++) {
-            picks.add(AssignmentDraw.seeded("bounty", "player:" + holder, "connect", draws).pick(QUESTS, ONE));
+            picks.add(ONE.choose(QUESTS, AssignmentDraw.seeded("bounty", "player:" + holder, "connect", draws)));
         }
         return picks;
     }

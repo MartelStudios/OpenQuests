@@ -188,7 +188,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
      * Every listed quest with a sure chance draws nothing, so it keeps no draw record either.
      */
     public boolean draws() {
-        return pick.drawsOne() || chance < 1;
+        return pick.decidesPerAssignment() || chance < 1;
     }
 
     /**
