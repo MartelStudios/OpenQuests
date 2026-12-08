@@ -21,6 +21,6 @@
     "Main": "com.martelstudios.openseries.cinematictheme.CinematicThemePlugin",
     "IncludesAssetPack": true,
     "UpdateChecker": {
-        "CurseForge": ""
+        "CurseForge": "1858780"
     }
 }
