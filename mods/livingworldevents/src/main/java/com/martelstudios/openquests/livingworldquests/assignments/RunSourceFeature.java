@@ -66,7 +66,7 @@ public final class RunSourceFeature implements RunLifecycleListener {
         });
     }
 
-    /** Reaches players who connected before LWE published its resumed runs. */
+    /** Reaches players who connected before LWE resumed its runs, which the core's arrival found empty. */
     public void catchUpOnline() {
         for (var run : source.runs()) onStarted(run);
     }
