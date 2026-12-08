@@ -1,23 +1,26 @@
 package com.martelstudios.openquests.dialogues.actions;
 
-import com.hypixel.hytale.assetstore.codec.ContainedAssetCodec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.opendialogues.actions.DialogueAction;
 import com.martelstudios.opendialogues.api.DialogueContext;
+import com.martelstudios.opendialogues.sessions.DialogueSource;
 import com.martelstudios.openquests.core.OpenQuestsServices;
-import com.martelstudios.openquests.core.models.OpenQuestAsset;
-import com.martelstudios.openquests.core.services.QuestProgressionService;
+import com.martelstudios.openquests.core.assignments.Occasion;
+import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
+import com.martelstudios.openquests.core.utils.EntityComponents;
 import com.martelstudios.openquests.dialogues.givers.CharacterGiver;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 /**
- * Hands the player a new quest from an asset, unless its constraints refuse them. It does not
- * check whether they already hold one: preventing a second grant is the constraints' business.
- * A quest handed out by an NPC carries that NPC as its {@link CharacterGiver}.
+ * Hands the player quests through an {@code OnDemand} assignment, which decides whether they get
+ * one: its policy, chance and the quests' constraints. A quest handed out by an NPC carries that
+ * NPC as its {@link CharacterGiver}.
  */
 public class OpenDialoguesAssignQuestAction extends DialogueAction {
 
@@ -26,33 +29,44 @@ public class OpenDialoguesAssignQuestAction extends DialogueAction {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     public static final BuilderCodec<OpenDialoguesAssignQuestAction> CODEC = BuilderCodec.builder(OpenDialoguesAssignQuestAction.class, OpenDialoguesAssignQuestAction::new, DialogueAction.BASE_CODEC)
-                                                                                  .append(new KeyedCodec<>("Quest", new ContainedAssetCodec<>(OpenQuestAsset.class, OpenQuestAsset.CODEC)), (action, quest) -> action.quest = quest, action -> action.quest)
+                                                                                  .append(new KeyedCodec<>("Assignment", OpenQuestAssignment.CONTAINED_CODEC), (action, assignment) -> action.assignment = assignment, action -> action.assignment)
                                                                                   .addValidator(Validators.nonNull())
-                                                                                  .documentation("Quest asset ID or inline asset to assign to the player.")
+                                                                                  .documentation("OnDemand assignment handing the quests out, by id or written inline.")
                                                                                   .add()
-                                                                                  .documentation("Assigns a quest to the player when they select this response.")
+                                                                                  .documentation("Assigns quests to the player when they select this response.")
                                                                                   .build();
 
-    private String quest;
+    private String assignment;
 
     @Override
     public void execute(@Nonnull DialogueContext context) {
-        OpenQuestAsset asset = OpenQuestAsset.getAsset(quest);
-        if (asset == null) {
-            LOGGER.atWarning().log("Quest '%s' is not loaded, not assigned to %s.", quest, context.player().getUsername());
+        OpenQuestAssignment asset = OpenQuestAssignment.getAsset(assignment);
+        Occasion occasion = occasion(context.player(), context.session().source());
+        if (asset == null || occasion == null) {
+            LOGGER.atWarning().log("Assignment '%s' is not loaded or %s is between worlds: nothing assigned.", assignment, context.player().getUsername());
             return;
         }
-        QuestProgressionService progression = OpenQuestsServices.installed().getQuestProgressionService();
-        CharacterGiver giver = CharacterGiver.of(context.session().source());
-        if (giver == null) progression.assignQuest(asset, context.player().getUuid());
-        else progression.assignQuest(asset.builder().giver(giver).build(), context.player().getUuid());
+        OpenQuestsServices.installed().getQuestAssignmentService().assignOnDemand(asset, occasion);
     }
 
     /**
-     * @return the id of the quest asset handed out, for a preview judging whether the player may take it.
+     * The occasion an answer brings, which a preview must ask about too to draw the same quest.
+     *
+     * @return {@code null} while the player is between a store and a holder.
+     */
+    @Nullable
+    public static Occasion occasion(@Nonnull PlayerRef player, @Nullable DialogueSource source) {
+        EntityComponents components = EntityComponents.of(player);
+        if (components == null) return null;
+
+        return Occasion.of(Occasion.USE).concerning(player.getUuid(), components).givenBy(CharacterGiver.of(source));
+    }
+
+    /**
+     * @return the id of the assignment, generated for one written inline.
      */
     @Nonnull
-    public String getQuest() {
-        return quest;
+    public String getAssignment() {
+        return assignment;
     }
 }

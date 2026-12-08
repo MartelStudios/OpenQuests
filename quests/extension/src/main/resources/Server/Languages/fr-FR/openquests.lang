@@ -8,6 +8,7 @@ hud.left = à gauche
 hud.right = à droite
 hud.players-only = Seul un joueur a son propre suivi des quêtes : /ohud default change celui de tout le monde
 hud.move-nothing = Rien à déplacer : précisez --side, --offset ou --top
+assign.nothing = Cet objet n'a aucune quête pour vous pour le moment
 page.or = OU
 
 quest.default.something = quelque chose

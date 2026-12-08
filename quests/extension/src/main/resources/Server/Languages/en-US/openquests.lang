@@ -8,6 +8,7 @@ hud.left = on the left
 hud.right = on the right
 hud.players-only = Only a player has a quest tracker of their own: /ohud default changes everyone's
 hud.move-nothing = Nothing to move: give --side, --offset or --top
+assign.nothing = This item has no quest for you right now
 page.or = OR
 
 quest.default.something = something

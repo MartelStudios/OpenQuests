@@ -4,6 +4,7 @@ import com.hypixel.hytale.assetstore.AssetExtraInfo;
 import com.hypixel.hytale.assetstore.AssetRegistry;
 import com.hypixel.hytale.assetstore.AssetStore;
 import com.hypixel.hytale.assetstore.codec.AssetBuilderCodec;
+import com.hypixel.hytale.assetstore.codec.ContainedAssetCodec;
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.assetstore.map.JsonAssetWithMap;
 import com.hypixel.hytale.codec.Codec;
@@ -54,7 +55,8 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
                                                                                                 .add()
                                                                                                 .append(new KeyedCodec<>("QuestAssetIds", new ArrayCodec<>(Codec.STRING, String[]::new)), (assignment, ids) -> assignment.questAssetIds = ids, assignment -> assignment.questAssetIds)
                                                                                                 .addValidator(Validators.nonEmptyArray())
-                                                                                                .addValidator(OpenQuestAsset.VALIDATOR_CACHE.getArrayValidator())
+                                                                                                // Late: an assignment written in a dialogue loads before the quests it names
+                                                                                                .addValidatorLate(() -> OpenQuestAsset.VALIDATOR_CACHE.getArrayValidator().late())
                                                                                                 .documentation("Quest asset IDs offered by this assignment, empty by default.")
                                                                                                 .add()
                                                                                                 .validator((assignment, results) -> {
@@ -63,6 +65,13 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
                                                                                                 })
                                                                                                 .documentation("Defines when, to whom, and how often quests are handed out.")
                                                                                                 .build();
+
+    /**
+     * An assignment named by id, or written where it is used. A written one takes the id of its
+     * place in the containing asset ({@code *Quest_Rewards_0_Assignment}), which a reload keeps
+     * and moving it in a list changes, its records starting over.
+     */
+    public static final Codec<String> CONTAINED_CODEC = new ContainedAssetCodec<>(OpenQuestAssignment.class, CODEC);
 
     protected String id;
     protected AssetExtraInfo.Data data;
@@ -197,5 +206,14 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
      */
     public static DefaultAssetMap<String, OpenQuestAssignment> getAssetMap() {
         return getAssetStore().getAssetMap();
+    }
+
+    /**
+     * @return the loaded assignment of that id, {@code null} when none is or no store is registered.
+     */
+    @Nullable
+    public static OpenQuestAssignment getAsset(@Nullable String id) {
+        var store = getAssetStore();
+        return store == null || id == null ? null : store.getAssetMap().getAsset(id);
     }
 }

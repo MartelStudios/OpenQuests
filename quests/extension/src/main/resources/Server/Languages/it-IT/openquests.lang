@@ -8,6 +8,7 @@ hud.left = a sinistra
 hud.right = a destra
 hud.players-only = Solo un giocatore ha un tracciatore missioni personale: /ohud default cambia quello di tutti
 hud.move-nothing = Niente da spostare: indica --side, --offset o --top
+assign.nothing = Questo oggetto non ha missioni per te al momento
 page.or = OPPURE
 
 quest.default.something = qualcosa

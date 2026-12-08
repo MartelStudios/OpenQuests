@@ -40,8 +40,8 @@ class AssignmentPickTest {
     void reachingAPeriodAgainDrawsNothingNew() {
         OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy());
 
-        assertTrue(offer.offerDrawn(assignment, assets, holder, WEEK_ONE, true));
-        assertTrue(offer.offerDrawn(assignment, assets, holder, WEEK_ONE, true));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(assignment, assets, holder, WEEK_ONE, true));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(assignment, assets, holder, WEEK_ONE, true));
 
         assertEquals(1, drawn().getCount());
         assertEquals(1, holder.quests.size());
@@ -61,8 +61,8 @@ class AssignmentPickTest {
     void aMissIsFinalForTheOccasion() {
         OpenQuestAssignment assignment = assignment(new AllPick(), 0, new AssignmentPolicy());
 
-        assertTrue(offer.offerDrawn(assignment, assets, holder, "connect", false));
-        assertTrue(offer.offerDrawn(assignment, assets, holder, "connect", false));
+        assertEquals(AssignmentResult.MISSED, offer.offerDrawn(assignment, assets, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(assignment, assets, holder, "connect", false));
 
         assertEquals(1, drawn().getCount());
         assertTrue(holder.quests.isEmpty());
@@ -74,8 +74,8 @@ class AssignmentPickTest {
         holder.records.put("Daily/Common", AssignmentRecord.next(null, "connect", Instant.EPOCH));
         holder.ineligible.add("Rare");
 
-        assertFalse(offer.offerDrawn(capped, assets, holder, "connect", false));
-        assertFalse(offer.offerDrawn(assignment(new AllPick(), 0.5, new AssignmentPolicy()), assets, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(capped, assets, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(assignment(new AllPick(), 0.5, new AssignmentPolicy()), assets, holder, "connect", false));
 
         assertNull(drawn());
         assertTrue(holder.quests.isEmpty());
@@ -102,7 +102,7 @@ class AssignmentPickTest {
         Set<UUID> running = new HashSet<>(holder.running);
 
         OpenQuestAssignment one = assignment(new OnePick(Map.of("Rare", 5.0)), 1, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
-        assertTrue(offer.offerDrawn(one, assets, holder, "connect", false));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(one, assets, holder, "connect", false));
 
         assertEquals(1, failed.size());
         assertEquals(running, new HashSet<>(failed.getFirst()));

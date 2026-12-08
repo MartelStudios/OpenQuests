@@ -24,6 +24,7 @@ import com.martelstudios.openquests.core.assignments.scope.WorldsAssignmentScope
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
 import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapterGroup;
@@ -138,6 +139,7 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         AssignmentSource.CODEC.register(ConnectSource.TYPE, ConnectSource.class, ConnectSource.CODEC);
         AssignmentSource.CODEC.register(EnterWorldSource.TYPE, EnterWorldSource.class, EnterWorldSource.CODEC);
         AssignmentSource.CODEC.register(ScheduleSource.TYPE, ScheduleSource.class, ScheduleSource.CODEC);
+        AssignmentSource.CODEC.register(OnDemandSource.TYPE, OnDemandSource.class, OnDemandSource.CODEC);
         AssignmentScope.CODEC.register(PlayerAssignmentScope.TYPE, PlayerAssignmentScope.class, PlayerAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(WorldAssignmentScope.TYPE, WorldAssignmentScope.class, WorldAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(WorldsAssignmentScope.TYPE, WorldsAssignmentScope.class, WorldsAssignmentScope.CODEC);

@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -49,6 +50,16 @@ class OpenQuestAssignmentTest {
         ExtraInfo info = new ExtraInfo();
 
         assertInstanceOf(ConnectSource.class, decode("{\"Source\": { \"Type\": \"Connect\" }}", info).getSource());
+        assertFalse(info.getValidationResults().hasFailed());
+    }
+
+    @Test
+    void anAssignmentMayNameAQuestNotLoadedYet() throws IOException {
+        ExtraInfo info = new ExtraInfo();
+
+        OpenQuestAssignment assignment = decode("{\"Source\": { \"Type\": \"Connect\" }, \"QuestAssetIds\": [\"LoadsLater\"]}", info);
+
+        assertArrayEquals(new String[]{"LoadsLater"}, assignment.getQuestAssetIds());
         assertFalse(info.getValidationResults().hasFailed());
     }
 

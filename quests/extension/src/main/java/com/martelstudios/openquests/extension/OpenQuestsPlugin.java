@@ -1,8 +1,10 @@
 package com.martelstudios.openquests.extension;
 
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.martelstudios.openquests.core.OpenQuestsServices;
+import com.martelstudios.openquests.extension.assign.OpenQuestsAssignInteraction;
 import com.martelstudios.openquests.extension.constraints.condition.ConditionConstraintsFeature;
 import com.martelstudios.openquests.extension.constraints.death.DeathConstraintsFeature;
 import com.martelstudios.openquests.extension.constraints.location.LocationConstraintsFeature;
@@ -161,6 +163,9 @@ public class OpenQuestsPlugin extends JavaPlugin {
         ChoiceRewardFeature.register(this, services);
         EffectRewardFeature.register(this, services);
         DroplistRewardFeature.register(this, services);
+
+        // Items handing quests out
+        getCodecRegistry(Interaction.CODEC).register(OpenQuestsAssignInteraction.TYPE, OpenQuestsAssignInteraction.class, OpenQuestsAssignInteraction.CODEC);
 
         // Constraints
         TimeConstraintsFeature.register(this, services);

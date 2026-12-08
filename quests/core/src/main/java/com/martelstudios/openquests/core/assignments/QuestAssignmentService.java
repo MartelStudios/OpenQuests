@@ -11,6 +11,7 @@ import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
 import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -43,6 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -149,16 +151,56 @@ public class QuestAssignmentService {
      * Brings an occasion to the assignment's scope, which picks the holders it concerns.
      */
     public void evaluate(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion) {
+        reach(assignment, occasion, false);
+    }
+
+    /**
+     * Hands an {@code OnDemand} assignment out for an item used, an answer or a reward, on the
+     * caller's thread, so the caller knows at once whether it was spent.
+     *
+     * @return the best result over the holders reached; one reached later, on another thread, as
+     * handed out. Any other source is refused, logged, as nothing eligible.
+     */
+    @Nonnull
+    public AssignmentResult assignOnDemand(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion) {
+        return onDemand(assignment, occasion, false);
+    }
+
+    /**
+     * Tells what {@link #assignOnDemand} would do now, running the same seeded draw and storing
+     * nothing, so an icon shows exactly when the next use hands a quest out.
+     *
+     * @return the result the next use would give; a holder only reachable on another thread, as
+     * handed out.
+     */
+    @Nonnull
+    public AssignmentResult previewOnDemand(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion) {
+        return onDemand(assignment, occasion, true);
+    }
+
+    @Nonnull
+    private AssignmentResult onDemand(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, boolean preview) {
+        if (!(assignment.getSource() instanceof OnDemandSource)) {
+            LOGGER.atWarning().log("Assignment %s was asked for on demand, but its source is not OnDemand: nothing handed out", assignment.getId());
+            return AssignmentResult.NOTHING_ELIGIBLE;
+        }
+        return reach(assignment, occasion, preview);
+    }
+
+    @Nonnull
+    private AssignmentResult reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, boolean preview) {
         AssignmentOffer.Chain chain = null;
         if (assignment.getLine() == Line.CONTINUE) {
             AbstractQuestProgression<?> parent = occasion.getParent();
             if (parent == null) {
                 LOGGER.atWarning().log("Assignment %s continues a chain, but occasion %s follows no quest: nothing handed out", assignment.getId(), occasion.getIdentity());
-                return;
+                return AssignmentResult.NOTHING_ELIGIBLE;
             }
             chain = new AssignmentOffer.Chain(parent, progression.headOf(parent));
         }
-        assignment.getScope().reach(assignment, occasion, new Reach(assignment, occasion, chain));
+        Reach reach = new Reach(assignment, occasion, chain, preview);
+        assignment.getScope().reach(assignment, occasion, reach);
+        return reach.result;
     }
 
     /** Lets a plugin offer occasions only to the sources its event satisfies. */
@@ -337,10 +379,18 @@ public class QuestAssignmentService {
         @Nullable
         private final AssignmentOffer.Chain chain;
 
-        private Reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, @Nullable AssignmentOffer.Chain chain) {
+        // Read by the caller once the scope returns; what a later thread writes is too late to matter
+        @Nonnull
+        private AssignmentResult result = AssignmentResult.NOTHING_ELIGIBLE;
+
+        // Decides, storing nothing, to tell what the next use would do
+        private final boolean preview;
+
+        private Reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, @Nullable AssignmentOffer.Chain chain, boolean preview) {
             this.assignment = assignment;
             this.occasion = occasion;
             this.chain = chain;
+            this.preview = preview;
             this.lasting = !assignment.getSource().instant();
         }
 
@@ -357,14 +407,32 @@ public class QuestAssignmentService {
             eachPlayer(players.online());
         }
 
+        @Override
+        public void players(@Nonnull Collection<UUID> playerIds) {
+            eachPlayer(playerIds);
+        }
+
         private void eachPlayer(@Nonnull Collection<UUID> playerIds) {
             String key = occasion.keyFor(true);
 
             for (UUID playerId : playerIds) {
                 if (isSettled(AssignmentHolders.playerKey(playerId), key)) continue;
 
-                players.update(playerId, player -> offerAll(holders.player(playerId, player), key));
+                AtomicBoolean ran = new AtomicBoolean();
+                players.update(playerId, player -> {
+                    ran.set(true);
+                    offerAll(holders.player(playerId, player), key);
+                });
+                if (!ran.get()) later();
             }
+        }
+
+        /**
+         * A holder reached later, on another thread, cannot tell its result in time: reported handed
+         * out, a caller on demand being on that holder's thread in practice.
+         */
+        private void later() {
+            result = AssignmentResult.HANDED_OUT;
         }
 
         /**
@@ -390,6 +458,10 @@ public class QuestAssignmentService {
             String key = occasion.keyFor(false);
             if (isSettled(AssignmentHolders.worldKey(world), key)) return;
 
+            if (!world.isInThread()) {
+                later();
+                if (preview) return;
+            }
             WorldQuestService.onThreadOf(world, () -> offerAll(holders.world(world, joining), key));
         }
 
@@ -438,7 +510,11 @@ public class QuestAssignmentService {
                     OpenQuestAsset asset = asset(questAssetId);
                     if (asset == null) continue;
 
-                    if (offer.offer(assignment, asset, holder, key, lasting, chain) && lasting) {
+                    AssignmentResult offered = preview
+                        ? offer.preview(assignment, asset, holder, key, lasting)
+                        : offer.offer(assignment, asset, holder, key, lasting, chain, occasion.getGiver());
+                    result = result.or(offered);
+                    if (offered != AssignmentResult.NOTHING_ELIGIBLE && lasting && !preview) {
                         settled.settle(holder.getKey(), assignment.getId(), questAssetId, key);
                     }
                 }
@@ -457,7 +533,11 @@ public class QuestAssignmentService {
                 if (asset != null) assets.add(asset);
             }
 
-            if (offer.offerDrawn(assignment, assets, holder, key, lasting, chain) && lasting) {
+            AssignmentResult drawn = preview
+                ? offer.previewDrawn(assignment, assets, holder, key, lasting)
+                : offer.offerDrawn(assignment, assets, holder, key, lasting, chain, occasion.getGiver());
+            result = result.or(drawn);
+            if (drawn != AssignmentResult.NOTHING_ELIGIBLE && lasting && !preview) {
                 settled.settle(holder.getKey(), assignment.getId(), AssignmentOffer.DRAWN, key);
             }
         }

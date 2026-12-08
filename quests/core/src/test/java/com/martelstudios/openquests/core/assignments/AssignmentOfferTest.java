@@ -40,8 +40,8 @@ class AssignmentOfferTest {
         OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
-        assertTrue(offer.offer(assignment, asset, holder, "connect", false));
-        assertTrue(offer.offer(assignment, asset, holder, "connect", false));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offer(assignment, asset, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(assignment, asset, holder, "connect", false));
 
         assertEquals(1, holder.quests.size());
         assertEquals(1, holder.records.get("Daily/Chores").getCount());
@@ -82,7 +82,7 @@ class AssignmentOfferTest {
         offer.offer(assignment, asset, holder, WEEK_ONE, true);
         UUID first = holder.quests.getFirst().getId();
 
-        assertTrue(offer.offer(assignment, asset, holder, WEEK_TWO, true));
+        assertEquals(AssignmentResult.HANDED_OUT, offer.offer(assignment, asset, holder, WEEK_TWO, true));
 
         assertEquals(List.of(List.of(first)), failed);
     }
@@ -95,7 +95,7 @@ class AssignmentOfferTest {
         offer.offer(assignment, asset, holder, WEEK_ONE, true);
         holder.refusing = true;
 
-        assertFalse(offer.offer(assignment, asset, holder, WEEK_TWO, true));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(assignment, asset, holder, WEEK_TWO, true));
         assertTrue(failed.isEmpty());
     }
 
@@ -106,7 +106,7 @@ class AssignmentOfferTest {
         holder.shared = true;
         holder.rival = AssignmentRecord.next(null, "connect", Instant.now());
 
-        assertTrue(offer.offer(assignment, asset, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(assignment, asset, holder, "connect", false));
 
         assertEquals(1, holder.handOuts);
         assertTrue(holder.quests.isEmpty());
@@ -118,7 +118,7 @@ class AssignmentOfferTest {
         FakeHolder holder = new FakeHolder();
         holder.refusing = true;
 
-        assertFalse(offer.offer(assignment, asset, holder, "connect", false));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offer(assignment, asset, holder, "connect", false));
         assertEquals(1, holder.handOuts);
     }
 

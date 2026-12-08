@@ -5,6 +5,7 @@ import com.martelstudios.openquests.core.utils.EntityComponents;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.Collection;
 import java.util.UUID;
 
 /**
@@ -23,6 +24,11 @@ public interface AssignmentTargets {
      * Every player online, each on the thread of the world they are in.
      */
     void onlinePlayers();
+
+    /**
+     * Those players only, each on the thread of the world they are in.
+     */
+    void players(@Nonnull Collection<UUID> playerIds);
 
     /**
      * @param joining the player entering that world, who is not among its players until the entry
