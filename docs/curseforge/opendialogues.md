@@ -160,7 +160,7 @@ A dialogue is a JSON asset under `Server/OpenDialogues/Dialogues/`, edited in th
 
 To open it in game, add the `OpenDialoguesOpen` action to an NPC role's interaction, or the `OpenDialoguesOpen` interaction to an item.
 
-Rather describe it in plain words? The **openquests-author** skill writes characters, dialogues, routers and their translations for Claude and other AI agents, then checks your pack loads. [Install it from GitHub](https://github.com/MartelStudios/OpenQuests#writing-quests-with-an-ai-agent).
+Rather describe it in plain words? The **openquests-author** skill writes characters, dialogues, routers and their translations for Claude and other AI agents, then checks your pack loads. [See how to get it](https://github.com/MartelStudios/OpenQuests#writing-quests-with-an-ai-agent).
 
 ### Commands
 
