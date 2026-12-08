@@ -130,8 +130,8 @@ class AssignmentOfferTest {
         return assignment;
     }
 
-    private static final class StepAsset extends OpenQuestAsset {
-        private StepAsset(String id) {
+    static final class StepAsset extends OpenQuestAsset {
+        StepAsset(String id) {
             this.id = id;
         }
 
@@ -145,14 +145,26 @@ class AssignmentOfferTest {
      * A holder that takes whatever it is handed unless told to refuse, every quest running until
      * the test says otherwise. A shared one may find a rival server wrote its record first.
      */
-    private static final class FakeHolder implements AssignmentHolder {
-        private final Map<String, AssignmentRecord> records = new HashMap<>();
-        private final List<AbstractQuestProgression<?>> quests = new ArrayList<>();
-        private final Set<UUID> running = new HashSet<>();
-        private boolean refusing;
-        private boolean shared;
-        private AssignmentRecord rival;
-        private int handOuts;
+    static final class FakeHolder implements AssignmentHolder {
+        final Map<String, AssignmentRecord> records = new HashMap<>();
+        final List<AbstractQuestProgression<?>> quests = new ArrayList<>();
+        final Set<UUID> running = new HashSet<>();
+        final Set<String> ineligible = new HashSet<>();
+        boolean refusing;
+        boolean shared;
+        AssignmentRecord rival;
+        int handOuts;
+
+        @Override
+        public boolean writeRecord(@Nonnull String assignmentId, @Nonnull String questAssetId, @Nullable AssignmentRecord expected, @Nonnull AssignmentRecord next) {
+            records.put(assignmentId + "/" + questAssetId, next);
+            return true;
+        }
+
+        @Override
+        public boolean isEligible(@Nonnull OpenQuestAsset asset) {
+            return !ineligible.contains(asset.getId());
+        }
 
         @Nonnull
         @Override

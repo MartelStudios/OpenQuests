@@ -59,9 +59,23 @@ public class AssignmentPolicy {
      */
     @Nonnull
     public Decision decide(@Nonnull AssignmentHistory history) {
-        AssignmentRecord record = history.getRecord();
-        if (max > 0 && record != null && record.getCount() >= max) return Decision.SKIP;
+        return isCapped(history.getRecord()) ? Decision.SKIP : decideOccasion(history);
+    }
 
+    /**
+     * @param record what the holder was handed of one quest, {@code null} for nothing yet
+     * @return whether {@code Max} keeps that quest from being handed out again.
+     */
+    public boolean isCapped(@Nullable AssignmentRecord record) {
+        return max > 0 && record != null && record.getCount() >= max;
+    }
+
+    /**
+     * The decision without the cap, for a history read at the assignment level, where the cap
+     * still counts per quest.
+     */
+    @Nonnull
+    public Decision decideOccasion(@Nonnull AssignmentHistory history) {
         if ((history.isLasting() || perOccasion == PerOccasion.ONCE) && history.isSeen()) return Decision.SKIP;
 
         return switch (whileRunning) {

@@ -6,6 +6,7 @@ import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
 import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.persistence.TestQuestProgression;
@@ -23,6 +24,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ArrivalTest {
@@ -123,7 +125,32 @@ class ArrivalTest {
             service.arrive(new Arrival(playerId, harness.players().of(playerId), null, Arrival.Kind.CONNECT));
 
             assertEquals(1, harness.questsOf(playerId).size());
+            assertNull(recordOf(harness, playerId, AssignmentOffer.DRAWN));
         }
+    }
+
+    @Test
+    void reconnectingDuringAPeriodDrawsOnce() {
+        var daily = assignment(new ScheduleSource("2026-10-10T18:00:00Z", "P1D"));
+        daily.id = "Daily";
+        daily.questAssetIds = new String[] {"Test"};
+        daily.chance = 0.5;
+        try (var harness = new QuestHarness()) {
+            var service = new AssetAssignments(harness, List.of(daily));
+            UUID playerId = harness.players().connect();
+
+            service.arrive(new Arrival(playerId, harness.players().of(playerId), null, Arrival.Kind.CONNECT));
+            int handed = harness.questsOf(playerId).size();
+            service.forgetHolder(AssignmentHolders.playerKey(playerId));
+            service.arrive(new Arrival(playerId, harness.players().of(playerId), null, Arrival.Kind.CONNECT));
+
+            assertEquals(1, recordOf(harness, playerId, AssignmentOffer.DRAWN).getCount());
+            assertEquals(handed, harness.questsOf(playerId).size());
+        }
+    }
+
+    private static AssignmentRecord recordOf(QuestHarness harness, UUID playerId, String questAssetId) {
+        return harness.players().of(playerId).getComponent(harness.players().types().questStore()).getAssignments().get("Daily", questAssetId);
     }
 
     /**

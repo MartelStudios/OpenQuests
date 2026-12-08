@@ -1,5 +1,8 @@
 package com.martelstudios.openquests.core.assignments;
 
+import com.martelstudios.openquests.core.assignments.pick.AllPick;
+import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
+import com.martelstudios.openquests.core.assignments.pick.OnePick;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
@@ -19,6 +22,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -35,6 +39,8 @@ class OpenQuestAssignmentTest {
     @BeforeAll
     static void registerSources() {
         AssignmentSource.CODEC.register(ConnectSource.TYPE, ConnectSource.class, ConnectSource.CODEC);
+        AssignmentPick.CODEC.register(AllPick.TYPE, AllPick.class, AllPick.CODEC);
+        AssignmentPick.CODEC.register(OnePick.TYPE, OnePick.class, OnePick.CODEC);
     }
 
     @Test
@@ -126,6 +132,60 @@ class OpenQuestAssignmentTest {
     void aMalformedPatternIsRefused() {
         assertNotNull(assignment(new EnterWorldSource("instance-("), new PlayerAssignmentScope()).findInconsistency());
         assertNotNull(assignment(new EnterWorldSource(null), new WorldAssignmentScope("instance-(")).findInconsistency());
+    }
+
+    @Test
+    void anAssignmentHandsOutEveryQuestForSureUnlessTheAssetSaysOtherwise() throws IOException {
+        OpenQuestAssignment assignment = decode("{\"Source\": { \"Type\": \"Connect\" }}", new ExtraInfo());
+
+        assertInstanceOf(AllPick.class, assignment.getPick());
+        assertEquals(1, assignment.getChance());
+        assertFalse(assignment.draws());
+    }
+
+    @Test
+    void anAssignmentReadsItsPickAndChance() throws IOException {
+        ExtraInfo info = new ExtraInfo();
+        OpenQuestAssignment assignment = decode("{\"Source\": { \"Type\": \"Connect\" }, \"Pick\": { \"Type\": \"One\" }, \"Chance\": 0.25}", info);
+
+        assertInstanceOf(OnePick.class, assignment.getPick());
+        OnePick pick;
+        try (var reader = RawJsonReader.fromBuffer("{\"Weights\": { \"Rare\": 0.5 }}".toCharArray())) {
+            pick = OnePick.CODEC.decodeJson(reader, info);
+        }
+        assertEquals(0.5, pick.weightOf("Rare"));
+        assertEquals(1, pick.weightOf("Common"));
+        assertEquals(0.25, assignment.getChance());
+        assertTrue(assignment.draws());
+        assertInstanceOf(AllPick.class, decode("{\"Source\": { \"Type\": \"Connect\" }, \"Pick\": { \"Type\": \"All\" }}", info).getPick());
+        assertFalse(info.getValidationResults().hasFailed());
+    }
+
+    @Test
+    void aChanceOutsideZeroToOneIsRefused() {
+        assertNotNull(drawing(new AllPick(), 1.5).findInconsistency());
+        assertNotNull(drawing(new AllPick(), -0.1).findInconsistency());
+        assertNull(drawing(new AllPick(), 0).findInconsistency());
+    }
+
+    @Test
+    void aWeightNotPositiveIsRefused() {
+        assertNotNull(drawing(new OnePick(Map.of("Common", 0.0)), 1).findInconsistency());
+        assertNotNull(drawing(new OnePick(Map.of("Common", -1.0)), 1).findInconsistency());
+        assertNull(drawing(new OnePick(Map.of("Common", 2.0)), 1).findInconsistency());
+    }
+
+    @Test
+    void aWeightNamingAQuestNotListedIsRefused() {
+        assertNotNull(drawing(new OnePick(Map.of("Elsewhere", 1.0)), 1).findInconsistency());
+    }
+
+    private static OpenQuestAssignment drawing(AssignmentPick pick, double chance) {
+        OpenQuestAssignment assignment = assignment(new ConnectSource(), new PlayerAssignmentScope());
+        assignment.questAssetIds = new String[]{"Common", "Rare"};
+        assignment.pick = pick;
+        assignment.chance = chance;
+        return assignment;
     }
 
     private static OpenQuestAssignment assignment(AssignmentSource source, AssignmentScope scope) {

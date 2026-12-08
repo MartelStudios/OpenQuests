@@ -10,6 +10,8 @@ import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.Validators;
+import com.martelstudios.openquests.core.assignments.pick.AllPick;
+import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
@@ -39,6 +41,12 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
                                                                                                 .append(new KeyedCodec<>("Policy", AssignmentPolicy.CODEC), (assignment, policy) -> assignment.policy = policy, assignment -> assignment.policy)
                                                                                                 .documentation("Rule for handing out a quest again, defaulting to once per occasion, stacking, uncapped.")
                                                                                                 .add()
+                                                                                                .append(new KeyedCodec<>("Pick", AssignmentPick.CODEC), (assignment, pick) -> { if (pick != null) assignment.pick = pick; }, assignment -> assignment.pick)
+                                                                                                .documentation("Which listed quests one occasion hands out: All (default) or One drawn by weight.")
+                                                                                                .add()
+                                                                                                .append(new KeyedCodec<>("Chance", Codec.DOUBLE), (assignment, chance) -> { if (chance != null) assignment.chance = chance; }, assignment -> assignment.chance == 1 ? null : Double.valueOf(assignment.chance))
+                                                                                                .documentation("Chance from 0 to 1 that one occasion hands anything out, rolled once per holder, 1 by default.")
+                                                                                                .add()
                                                                                                 .append(new KeyedCodec<>("QuestAssetIds", new ArrayCodec<>(Codec.STRING, String[]::new)), (assignment, ids) -> assignment.questAssetIds = ids, assignment -> assignment.questAssetIds)
                                                                                                 .addValidator(Validators.nonEmptyArray())
                                                                                                 .addValidator(OpenQuestAsset.VALIDATOR_CACHE.getArrayValidator())
@@ -60,6 +68,11 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
 
     @Nonnull
     protected AssignmentPolicy policy = new AssignmentPolicy();
+
+    @Nonnull
+    protected AssignmentPick pick = new AllPick();
+
+    protected double chance = 1;
 
     @Nonnull
     protected String[] questAssetIds = NO_QUESTS;
@@ -95,6 +108,28 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
     }
 
     /**
+     * @return which of the listed quests one occasion hands out, all of them when unwritten.
+     */
+    @Nonnull
+    public AssignmentPick getPick() {
+        return pick;
+    }
+
+    /**
+     * @return the chance, from 0 to 1, that one occasion hands anything out to a holder.
+     */
+    public double getChance() {
+        return chance;
+    }
+
+    /**
+     * Every listed quest with a sure chance draws nothing, so it keeps no draw record either.
+     */
+    public boolean draws() {
+        return pick.drawsOne() || chance < 1;
+    }
+
+    /**
      * @return the ids of the quest assets handed out, in the order written.
      */
     @Nonnull
@@ -115,6 +150,8 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
         String error = source.findInconsistency();
         if (error == null) error = scope.findInconsistency(source);
         if (error == null) error = policy.findInconsistency();
+        if (error == null && !(chance >= 0 && chance <= 1)) error = "Chance must be between 0 and 1";
+        if (error == null) error = pick.findInconsistency(questAssetIds);
         return error;
     }
 

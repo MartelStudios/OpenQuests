@@ -29,6 +29,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -387,6 +388,10 @@ public class QuestAssignmentService {
          */
         private void offerAll(@Nonnull AssignmentHolder holder, @Nonnull String key) {
             try {
+                if (assignment.draws()) {
+                    offerDrawn(holder, key);
+                    return;
+                }
                 for (String questAssetId : assignment.getQuestAssetIds()) {
                     OpenQuestAsset asset = asset(questAssetId);
                     if (asset == null) continue;
@@ -397,6 +402,21 @@ public class QuestAssignmentService {
                 }
             } catch (RuntimeException e) {
                 LOGGER.atWarning().withCause(e).log("Assignment %s failed to reach %s", assignment.getId(), holder.getKey());
+            }
+        }
+
+        /**
+         * A draw settles the whole assignment for that holder, hit or miss.
+         */
+        private void offerDrawn(@Nonnull AssignmentHolder holder, @Nonnull String key) {
+            List<OpenQuestAsset> assets = new ArrayList<>();
+            for (String questAssetId : assignment.getQuestAssetIds()) {
+                OpenQuestAsset asset = asset(questAssetId);
+                if (asset != null) assets.add(asset);
+            }
+
+            if (offer.offerDrawn(assignment, assets, holder, key, lasting) && lasting) {
+                settled.settle(holder.getKey(), assignment.getId(), AssignmentOffer.DRAWN, key);
             }
         }
     }

@@ -2,6 +2,7 @@ package com.martelstudios.openquests.core.assignments;
 
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
+import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.services.QuestProgressionService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
 
@@ -80,6 +81,18 @@ public final class PlayerAssignmentHolder implements AssignmentHolder {
         questStore.getAssignments().put(assignmentId, questAssetId, next);
         questStore.markDirty();
         return true;
+    }
+
+    @Override
+    public boolean writeRecord(@Nonnull String assignmentId, @Nonnull String questAssetId, @Nullable AssignmentRecord expected, @Nonnull AssignmentRecord next) {
+        questStore.getAssignments().put(assignmentId, questAssetId, next);
+        questStore.markDirty();
+        return true;
+    }
+
+    @Override
+    public boolean isEligible(@Nonnull OpenQuestAsset asset) {
+        return progression.isEligible(asset, playerId);
     }
 
     /**

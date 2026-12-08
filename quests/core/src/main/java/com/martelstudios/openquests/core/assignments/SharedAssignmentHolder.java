@@ -111,6 +111,11 @@ public final class SharedAssignmentHolder implements AssignmentHolder {
         return true;
     }
 
+    @Override
+    public boolean writeRecord(@Nonnull String assignmentId, @Nonnull String questAssetId, @Nullable AssignmentRecord expected, @Nonnull AssignmentRecord next) {
+        return records.claim(key, assignmentId, questAssetId, expected, next);
+    }
+
     /**
      * A claim is only ever lost to another server writing first, and losing one read the records
      * again already: the quests may have changed with them.

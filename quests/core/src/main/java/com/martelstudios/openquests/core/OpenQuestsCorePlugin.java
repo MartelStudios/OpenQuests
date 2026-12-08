@@ -11,6 +11,9 @@ import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
+import com.martelstudios.openquests.core.assignments.pick.AllPick;
+import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
+import com.martelstudios.openquests.core.assignments.pick.OnePick;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.TeamAssignmentScope;
@@ -139,6 +142,8 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         AssignmentScope.CODEC.register(WorldsAssignmentScope.TYPE, WorldsAssignmentScope.class, WorldsAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(UniverseAssignmentScope.TYPE, UniverseAssignmentScope.class, UniverseAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(TeamAssignmentScope.TYPE, TeamAssignmentScope.class, TeamAssignmentScope.CODEC);
+        AssignmentPick.CODEC.register(AllPick.TYPE, AllPick.class, AllPick.CODEC);
+        AssignmentPick.CODEC.register(OnePick.TYPE, OnePick.class, OnePick.CODEC);
 
         services.listen(getEventRegistry());
 

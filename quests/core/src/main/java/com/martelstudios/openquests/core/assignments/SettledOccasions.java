@@ -22,6 +22,9 @@ final class SettledOccasions {
         Map<String, String> byQuest = byHolder.get(holderKey);
         if (byQuest == null) return false;
 
+        // An assignment that draws is settled as a whole, under its draw record
+        if (assignment.draws()) return occasion.equals(byQuest.get(assignment.getId() + "/" + AssignmentOffer.DRAWN));
+
         for (String questAssetId : assignment.getQuestAssetIds()) {
             if (!occasion.equals(byQuest.get(assignment.getId() + "/" + questAssetId))) return false;
         }
