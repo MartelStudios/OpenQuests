@@ -1,0 +1,4 @@
+// One straight stretch of a link between two quests; the page sizes, places and colours it.
+Group #Line {
+  Background: #8e9aab(0.5);
+}

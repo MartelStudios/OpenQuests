@@ -1,0 +1,16 @@
+// A detail line: a gem for its state, a label and a figure on the right.
+$P = "QuestPageCommon.ui";
+
+Group #LineRow {
+  LayoutMode: Left;
+  Anchor: (Height: 30, Top: 2);
+
+  Group #IconSlot {
+    Anchor: (Width: 24, Height: 24, Top: 3, Right: 8);
+
+    Group #Icon { Anchor: (Width: 14, Height: 14, Top: 5, Left: 5); }
+  }
+
+  Label #Label { Text: ""; FlexWeight: 1; Style: $P.@LineLabelStyle; }
+  Label #Value { Text: ""; Anchor: (Width: $P.@ValueWidth); Style: $P.@ProgressStyle; }
+}

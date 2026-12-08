@@ -21,9 +21,9 @@ Button #Answer {
 
     Group #Bullet {
       Anchor: (Width: 16, Height: 16);
-      Background: "GemFrame.png";
+      Background: "../Shared/GemFrame.png";
 
-      Group #BulletCore { Background: (TexturePath: "GemCore.png", Color: #e8a93b); }
+      Group #BulletCore { Background: (TexturePath: "../Shared/GemCore.png", Color: #e8a93b); }
     }
 
     AssetImage #Icon {

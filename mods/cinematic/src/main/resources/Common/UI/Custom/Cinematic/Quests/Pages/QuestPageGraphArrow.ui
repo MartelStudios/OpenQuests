@@ -1,0 +1,4 @@
+// One chevron on a link of the graph; the page gives it its direction.
+Group #Arrow {
+  Anchor: (Width: 8, Height: 8);
+}

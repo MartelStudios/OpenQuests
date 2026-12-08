@@ -1,0 +1,12 @@
+// Drawn between the children of an OR composite, where only one of them has to succeed: the word
+// between two gold rules fading at both ends, as above the answers of a cinematic dialogue.
+$Rows = "CinematicTrackerCommon.ui";
+
+Group #Separator {
+  LayoutMode: Left;
+  Anchor: (Top: 8, Height: 12, Left: 22);
+
+  Group { FlexWeight: 1; Anchor: (Top: 5, Height: 2); Background: $Rows.@Rule; }
+  Label #Label { Text: %openquests.hud.or; Anchor: (Width: 40); Style: $Rows.@OrStyle; }
+  Group { FlexWeight: 1; Anchor: (Top: 5, Height: 2); Background: $Rows.@Rule; }
+}

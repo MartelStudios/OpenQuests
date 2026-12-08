@@ -1,0 +1,11 @@
+{
+  "Display": "Classic",
+  "Contract": 1,
+  "Documents": {
+    "Hud": "Cinematic/Quests/Hud/QuestTrackerHud.ui",
+    "Row": "Cinematic/Quests/Hud/QuestTrackerRow.ui",
+    "Group": "Cinematic/Quests/Hud/QuestTrackerGroup.ui",
+    "Separator": "Cinematic/Quests/Hud/QuestTrackerSeparator.ui",
+    "Common": "Cinematic/Quests/Hud/CinematicTrackerCommon.ui"
+  }
+}
