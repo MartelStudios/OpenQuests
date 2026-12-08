@@ -42,6 +42,48 @@ $C = "../../Common.ui";
 // rather than as a row of another kind. Set from QuestPageRows.
 @TrackedRowBackground = PatchStyle(TexturePath: "../../Common/InputBoxSelected.png", Border: 16);
 
+// A line waiting on other quests: plain words around their names, which are a link
+@RequirementLabelStyle = (FontSize: 12, TextColor: @ColorMuted, VerticalAlignment: Center);
+@RequirementLinkLabelStyle = (FontSize: 12, TextColor: $C.@ColorBlueAccent, VerticalAlignment: Center);
+
+@RequirementLinkStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @RequirementLinkLabelStyle),
+  Hovered: (Background: (Color: #000000(0)), LabelStyle: (...@RequirementLinkLabelStyle, TextColor: $C.@ColorBlueAccentHovered)),
+  Pressed: (Background: (Color: #000000(0)), LabelStyle: (...@RequirementLinkLabelStyle, TextColor: $C.@ColorBlueAccentPressed)),
+  Sounds: $C.@ButtonSounds
+);
+
+// The list filter: a button dressed as the client's dropdown, and the menu it opens, each entry
+// led by the gem of the state it lists. Read by the journal: FilterIcon<Filter>, FilterEntrySelectedStyle.
+@FilterButtonStyle = ButtonStyle(
+  Default: (Background: (TexturePath: "../../Common/Dropdown.png", Border: 16)),
+  Hovered: (Background: (TexturePath: "../../Common/DropdownHovered.png", Border: 16)),
+  Pressed: (Background: (TexturePath: "../../Common/DropdownPressed.png", Border: 16)),
+  Sounds: $C.@ButtonSounds
+);
+@FilterLabelStyle = (FontSize: 13, RenderUppercase: true, TextColor: #96a9be, VerticalAlignment: Center);
+@FilterEntryStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: #0a0f17),
+  Pressed: (Background: #0f1621),
+  Sounds: $C.@ButtonSounds
+);
+@FilterEntryLabelStyle = (FontSize: 13, RenderUppercase: true, TextColor: #b7cedd, VerticalAlignment: Center);
+@FilterEntrySelectedStyle = (...@FilterEntryLabelStyle, RenderBold: true);
+
+// Behind a tracked quest's title line, and behind each state's status word: Classic draws neither
+@TrackedTitleBackground = PatchStyle(Color: #000000(0));
+@RowStatusBackgroundInProgress = PatchStyle(Color: #000000(0));
+@RowStatusBackgroundSuccessful = @RowStatusBackgroundInProgress;
+@RowStatusBackgroundFailed = @RowStatusBackgroundInProgress;
+@RowStatusBackgroundAbandoned = @RowStatusBackgroundInProgress;
+@RowStatusBackgroundLocked = @RowStatusBackgroundInProgress;
+@RowStatusBackgroundLost = @RowStatusBackgroundInProgress;
+
+// Behind a row's fold mark, open and folded: Classic keeps the plain box of its row document
+@ToggleOpen = PatchStyle(Color: #1e2a38);
+@ToggleClosed = @ToggleOpen;
+
 // The tracker's own marks, so a quest reads the same on the HUD and in the journal. Paths resolve
 // against this file. Set from QuestPageRows, and left unset for a line that states nothing.
 @QuestIconDefault = PatchStyle(TexturePath: "../Hud/ObjectiveTaskIconDefault.png");
@@ -53,6 +95,13 @@ $C = "../../Common.ui";
 
 // The client's own dropdown caret, borrowed to say that finishing a quest opens onto another
 @QuestIconNext = PatchStyle(TexturePath: "../../Common/DropdownPressedCaret.png");
+@FilterIconAll = PatchStyle(Color: #000000(0));
+@FilterIconActive = @QuestIconDefault;
+@FilterIconDone = @QuestIconLost;
+@FilterIconSuccessful = @QuestIconComplete;
+@FilterIconFailed = @QuestIconFailed;
+@FilterIconAbandoned = @QuestIconAbandoned;
+@FilterIconLocked = @QuestIconLocked;
 
 // The fold mark at the head of a row, and the row's header, which is what a click folds on
 @ToggleLabelStyle = (FontSize: 14, RenderBold: true, TextColor: @ColorMuted, HorizontalAlignment: Center, VerticalAlignment: Center);
@@ -89,6 +138,15 @@ $C = "../../Common.ui";
   // The open tab is drawn disabled, which is what marks it. A tab the player is standing on has no
   // news left to give, so it drops the gold with everything else.
   Disabled: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Disabled.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonDisabledLabelStyle),
+  Sounds: $C.@ButtonSounds
+);
+
+// The same, for the owed tab, a button holding its word and count
+@OwedTabStyle = ButtonStyle(
+  Default: (Background: @OwedButtonBackground),
+  Hovered: (Background: @OwedButtonBackground),
+  Pressed: (Background: @OwedButtonBackground),
+  Disabled: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Disabled.png", Border: $C.@ButtonBorder)),
   Sounds: $C.@ButtonSounds
 );
 
@@ -163,3 +221,49 @@ $C = "../../Common.ui";
 // The icons of the chapters tab's view switch, each standing for the view it switches to
 @ViewListIcon = PatchStyle(TexturePath: "Graph/ViewList.png");
 @ViewGraphIcon = PatchStyle(TexturePath: "Graph/ViewGraph.png");
+
+// Read per state by the journal: a row's header and status word, as RowHeader<Mark> and
+// RowStatus<Mark>. Classic dresses every state alike.
+@RowHeaderInProgress = @HeaderStyle;
+@RowHeaderSuccessful = @HeaderStyle;
+@RowHeaderFailed = @HeaderStyle;
+@RowHeaderAbandoned = @HeaderStyle;
+@RowHeaderLocked = @HeaderStyle;
+@RowHeaderLost = @HeaderStyle;
+
+@RowStatusInProgress = @RowStatusStyle;
+@RowStatusSuccessful = @RowStatusStyle;
+@RowStatusFailed = @RowStatusStyle;
+@RowStatusAbandoned = @RowStatusStyle;
+@RowStatusLocked = @RowStatusStyle;
+@RowStatusLost = @RowStatusStyle;
+
+// The links of the graph: grey at rest, the colour of the outcome that led along them, then
+// yellow out of the hovered quest and blue into it
+@GraphLineIdle = PatchStyle(Color: #55657d);
+@GraphLineIdleHorizontal = @GraphLineIdle;
+@GraphLineIdleVertical = @GraphLineIdle;
+@GraphLineSuccessful = PatchStyle(Color: #4caf50);
+@GraphLineSuccessfulHorizontal = @GraphLineSuccessful;
+@GraphLineSuccessfulVertical = @GraphLineSuccessful;
+@GraphLineFailed = PatchStyle(Color: #d9534f);
+@GraphLineFailedHorizontal = @GraphLineFailed;
+@GraphLineFailedVertical = @GraphLineFailed;
+@GraphLineAbandoned = PatchStyle(Color: #e8912d);
+@GraphLineAbandonedHorizontal = @GraphLineAbandoned;
+@GraphLineAbandonedVertical = @GraphLineAbandoned;
+@GraphLineNext = PatchStyle(Color: #f2d14b);
+@GraphLineNextHorizontal = @GraphLineNext;
+@GraphLineNextVertical = @GraphLineNext;
+@GraphLinePrevious = PatchStyle(Color: #4b9cf2);
+@GraphLinePreviousHorizontal = @GraphLinePrevious;
+@GraphLinePreviousVertical = @GraphLinePrevious;
+
+// A row's title per state, and for a quest on the tracker, read by the journal
+@RowTitleInProgress = @RowTitleStyle;
+@RowTitleSuccessful = @RowTitleStyle;
+@RowTitleFailed = @RowTitleStyle;
+@RowTitleAbandoned = @RowTitleStyle;
+@RowTitleLocked = @RowTitleStyle;
+@RowTitleLost = @RowTitleStyle;
+@RowTitleTracked = @RowTitleStyle;

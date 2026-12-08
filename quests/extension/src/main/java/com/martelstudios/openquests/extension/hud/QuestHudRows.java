@@ -1,12 +1,14 @@
 package com.martelstudios.openquests.extension.hud;
 
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.ui.Value;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.QuestState;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.time.Instant;
+import java.util.Set;
 
 /**
  * The look of a plain line. A renderer is free to ignore all of this and append its own document,
@@ -17,14 +19,32 @@ public final class QuestHudRows {
     @Deprecated
     public static final String ROW_DOCUMENT = "OpenQuests/Hud/QuestTrackerRow.ui";
 
-    // The values of @ColorGoldHighlight, @ColorButtonText and @ColorDisabled, which the documents
-    // import from Common.ui. Repeated here because the completed switch happens at runtime, and a
-    // .ui named expression only exists at parse time.
+    /** @deprecated the Classic colours; a line now reads its colours from the theme's common document. */
+    @Deprecated
     public static final String COLOR_TITLE = "#E8A93B";
+    /** @deprecated see {@link #COLOR_TITLE}. */
+    @Deprecated
     public static final String COLOR_PROGRESS = "#bfcdd5";
+    /** @deprecated see {@link #COLOR_TITLE}. */
+    @Deprecated
     public static final String COLOR_COMPLETE = "#797b7c";
 
+    // Their names in the theme's common document, which the colours are read from at draw time
+    private static final String NAME_TITLE = "ColorQuestTitle";
+    private static final String NAME_PROGRESS = "ColorQuestProgress";
+    private static final String NAME_COMPLETE = "ColorQuestComplete";
+    private static final String NAME_CHILD_TITLE = "ColorQuestChildTitle";
+    private static final String NAME_CHILD_STYLE = "ChildTitleStyle";
+
+    /** The named values of the theme's common document a line reads. */
+    static final Set<String> COMMON_NAMES = Set.of(NAME_TITLE, NAME_PROGRESS, NAME_COMPLETE, NAME_CHILD_TITLE, NAME_CHILD_STYLE);
+
     private QuestHudRows() {}
+
+    @Nonnull
+    private static Value<String> color(@Nonnull QuestHudContext context, @Nonnull String name) {
+        return Value.ref(context.document(HudDocuments.COMMON), name);
+    }
 
     /**
      * Draws a quest through its renderer, or as a plain title line if its type registered none: an
@@ -51,13 +71,22 @@ public final class QuestHudRows {
         String rowSelector = context.appendRow(documentPath);
         boolean completed = state != QuestState.IN_PROGRESS;
 
+        // Only the theme's own lines are known to hold a style for steps
+        boolean themed = documentPath.equals(context.document(HudDocuments.ROW)) || documentPath.equals(context.document(HudDocuments.GROUP));
+        boolean nested = context.isNested();
+        if (themed && nested) context.getBuilder().set(rowSelector + "#Title.Style", color(context, NAME_CHILD_STYLE));
+
+        // A label has no strike-through flag, its text spans do; the copy keeps the quest's own title clean
+        Message shown = state == QuestState.SUCCESSFUL ? new Message(title.getFormattedMessage().clone()).strikethrough(true) : title;
+
         context.getBuilder()
-               .set(rowSelector + "#Title.TextSpans", title)
-               .set(rowSelector + "#Title.Style.TextColor", completed ? COLOR_COMPLETE : COLOR_TITLE)
-               .set(rowSelector + "#Progress.Style.TextColor", completed ? COLOR_COMPLETE : COLOR_PROGRESS)
+               .set(rowSelector + "#Title.TextSpans", shown)
+               .set(rowSelector + "#Title.Style.TextColor", color(context, completed ? NAME_COMPLETE : nested ? NAME_CHILD_TITLE : NAME_TITLE))
+               .set(rowSelector + "#Progress.Style.TextColor", color(context, completed ? NAME_COMPLETE : NAME_PROGRESS))
                .set(rowSelector + "#IconDefault.Visible", !completed)
                .set(rowSelector + "#IconComplete.Visible", state == QuestState.SUCCESSFUL)
-               .set(rowSelector + "#IconFailed.Visible", state == QuestState.FAILED || state == QuestState.ABANDONED);
+               .set(rowSelector + "#IconFailed.Visible", state == QuestState.FAILED)
+               .set(rowSelector + "#IconAbandoned.Visible", state == QuestState.ABANDONED);
 
         return rowSelector;
     }

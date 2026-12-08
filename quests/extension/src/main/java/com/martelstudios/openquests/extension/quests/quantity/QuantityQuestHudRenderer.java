@@ -1,9 +1,11 @@
 package com.martelstudios.openquests.extension.quests.quantity;
 
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
+import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.extension.hud.QuestHudContext;
 import com.martelstudios.openquests.extension.hud.QuestHudRenderer;
 import com.martelstudios.openquests.extension.hud.QuestHudRows;
+import com.hypixel.hytale.server.core.Message;
 
 import javax.annotation.Nonnull;
 import java.time.Duration;
@@ -26,8 +28,10 @@ public final class QuantityQuestHudRenderer implements QuestHudRenderer {
         var quantityQuest = (QuantityQuestProgression<?>) quest;
         String rowSelector = QuestHudRows.appendRow(context, quest);
 
-        context.getBuilder()
-               .set(rowSelector + "#Progress.Text", quantityQuest.getCurrentQuantity() + "/" + quantityQuest.getTargetQuantity());
+        // Struck through with the title once done, as a ticked line of a list
+        Message count = Message.raw(quantityQuest.getCurrentQuantity() + "/" + quantityQuest.getTargetQuantity())
+                               .strikethrough(quest.getStateFor(context.getViewer()) == QuestState.SUCCESSFUL);
+        context.getBuilder().set(rowSelector + "#Progress.TextSpans", count);
 
         // Drawn again as the combo window closes, so the count is seen dropping
         Instant comboEndsAt = quantityQuest.getComboEndsAt();

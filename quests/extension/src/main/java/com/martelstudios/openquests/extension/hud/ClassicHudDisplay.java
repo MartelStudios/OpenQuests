@@ -26,6 +26,9 @@ public final class ClassicHudDisplay implements HudDisplay {
     private final QuestTrackService tracks;
     private final QuestHudSettings settings;
 
+    /**
+     * @param settings where each player wants the tracker, read on every draw
+     */
     public ClassicHudDisplay(@Nonnull QuestTrackService tracks, @Nonnull QuestHudSettings settings) {
         this.tracks = tracks;
         this.settings = settings;

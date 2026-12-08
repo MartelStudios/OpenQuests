@@ -7,6 +7,12 @@ Button #Node {
   Style: $P.@GraphNodeStyle;
   TextTooltipStyle: $C.@DefaultTextTooltipStyle;
 
+  // Filled by the page, which this look leaves unshown: the tooltip names the quest
+  Label #Name { Text: ""; Visible: false; }
+
+  // Shown by the page on the quest in progress; nothing to see in this look
+  Group #Halo {}
+
   // Laid under the icon and recoloured by the page while a linked quest is hovered
   Group #Tint { Background: #000000(0); }
 

@@ -8,6 +8,8 @@ import com.martelstudios.openquests.extension.journal.JournalDocuments;
 import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
@@ -20,17 +22,28 @@ public final class QuestThemes {
 
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
+    private static final Object NONE = new Object();
+
     private final QuestThemeSettings settings;
 
     private final Map<String, JournalDisplay> journalDisplays = new ConcurrentHashMap<>();
 
     private final Map<String, HudDisplay> hudDisplays = new ConcurrentHashMap<>();
 
+    // Bumped on each registration, so a resolution made before a display arrived is made again
+    private final AtomicInteger hudRegistrations = new AtomicInteger();
+
+    private final ThemeResolution<HudDisplay> hud;
+
     /**
      * @param settings the server's choice, already loaded
      */
     public QuestThemes(@Nonnull QuestThemeSettings settings) {
         this.settings = settings;
+        this.hud = new ThemeResolution<>(this::hudKey, () -> {
+            Theme theme = hudCatalog().resolve(settings.getHud());
+            return new ThemeResolution.Resolved<>(theme, displayOf(theme, OpenQuestHudTheme.getAssetMap(), hudDisplays));
+        });
     }
 
     /**
@@ -61,6 +74,7 @@ public final class QuestThemes {
      */
     public void registerHudDisplay(@Nonnull HudDisplay display) {
         hudDisplays.put(display.getId(), display);
+        hudRegistrations.incrementAndGet();
     }
 
     /**
@@ -84,7 +98,7 @@ public final class QuestThemes {
      */
     @Nonnull
     public Theme hudTheme() {
-        return hudCatalog().resolve(settings.getHud());
+        return hud.get().theme();
     }
 
     /**
@@ -100,7 +114,7 @@ public final class QuestThemes {
      */
     @Nonnull
     public HudDisplay hudDisplay() {
-        return displayOf(hudTheme(), OpenQuestHudTheme.getAssetMap(), hudDisplays);
+        return hud.get().display();
     }
 
     /**
@@ -117,6 +131,15 @@ public final class QuestThemes {
     @Nonnull
     public List<String> availableHudThemes() {
         return hudCatalog().available();
+    }
+
+    // A reloaded or removed asset is another object, so the key changes with the pack
+    @Nonnull
+    private List<Object> hudKey() {
+        DefaultAssetMap<String, OpenQuestHudTheme> assets = OpenQuestHudTheme.getAssetMap();
+        String id = settings.getHud();
+        return List.of(id, Objects.requireNonNullElse(assets.getAsset(id), NONE),
+                       Objects.requireNonNullElse(assets.getAsset(ThemeCatalog.DEFAULT), NONE), hudRegistrations.get());
     }
 
     @Nonnull

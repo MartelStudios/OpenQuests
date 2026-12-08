@@ -27,6 +27,9 @@ public final class ClassicJournalDisplay implements JournalDisplay {
     private final OpenQuestsServices services;
     private final QuestTrackService tracks;
 
+    /**
+     * @param tracks which quests the player tracks, shown on their rows
+     */
     public ClassicJournalDisplay(@Nonnull OpenQuestsServices services, @Nonnull QuestTrackService tracks) {
         this.services = services;
         this.tracks = tracks;

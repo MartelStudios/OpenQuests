@@ -1,0 +1,150 @@
+# Quest UI themes
+
+A server picks the look of the quest journal and of the quest tracker (HUD) separately. A look is a
+**theme**: a small asset that dresses one **display**, the Java code that organizes the screen.
+Packs add themes with JSON and `.ui` documents only, no Java. OpenQuests ships `Classic`.
+
+## Choosing a theme
+
+```
+/otheme journal                    shows the journal theme and the available ones
+/otheme journal --theme=MyTheme    switches the journal theme
+/otheme hud --theme=MyTheme        switches the tracker theme
+```
+
+The choice is saved in `themes.json` in the OpenQuests data directory:
+
+```json
+{ "Journal": "Classic", "Hud": "Classic" }
+```
+
+The tracker redraws at once; the journal changes the next time it opens. A theme that cannot be
+drawn (its pack was removed, it names a display that is not registered, or it was written for
+another contract) is replaced by `Classic` with one warning in the log, and the saved choice is
+kept so reinstalling the pack brings it back.
+
+## Writing a theme
+
+Journal themes go in `Server/OpenQuests/JournalThemes/<Id>.json`, tracker themes in
+`Server/OpenQuests/HudThemes/<Id>.json`. A journal and a tracker theme may share an id.
+
+```json
+{
+  "Display": "Classic",
+  "Contract": 1,
+  "Documents": {
+    "Row": "MyPack/Hud/QuestTrackerRow.ui"
+  }
+}
+```
+
+- `Display` (required): the display the theme dresses. OpenQuests ships `Classic` for both screens.
+- `Contract` (required): the version of the display's element names the theme was written for.
+  `Classic` is at `1`.
+- `Documents`: the documents the theme replaces, by key. A key left out keeps the display's own
+  document, so a theme can replace a single line. An unknown key is ignored with a warning.
+
+Put the `.ui` files under `Common/UI/Custom/`, in a folder named after your pack, for example `Common/UI/Custom/MyPack/`.
+Imports and texture paths inside a `.ui` file are relative to that file: a copy of a Classic document must fix both,
+for example `$Rows = "../../OpenQuests/Hud/QuestTrackerCommon.ui";` and `"../../OpenQuests/Hud/TimerBarFill.png"` from `MyPack/Hud/` to keep using the Classic files.
+
+### The contract
+
+The display fills elements by name. A replacement document must keep the named elements of the
+Classic document it replaces (it may add others, and lay them out freely). The tables list them.
+
+A quest type that gives its own document through `QuestPageRenderer.documentFor` still draws that
+document under any theme. Such a document only owes the base elements of a row: `#Header`, `#Icon`,
+`#Title`, `#Status`, `#Toggle`, `#Summary`, `#Lore` and the sections it fills. The per-state styles,
+`#ToggleBox`, `#TitleLine` and `#TrackedBar` are the theme's own dressing, written only on the
+theme's `Row`. In the tracker the step style is the theme's own too. Every tracker line owes the four
+icons `#IconDefault`, `#IconComplete`, `#IconFailed` and `#IconAbandoned`; a look with no mark of
+its own for abandoned quests gives `#IconAbandoned` the same image as `#IconFailed`.
+
+#### Journal (`Classic`, contract 1)
+
+| Key | Classic document | Named elements |
+|---|---|---|
+| `Page` | `OpenQuests/Pages/QuestPage.ui` | #Body, #Breadcrumb, #ChapterList, #Content, #Counts, #EditToggle, #Empty, #FilterEntries, #FilterLabel, #FilterMenu, #Graph, #GraphRow, #GraphScroll, #HeaderRow, #ListTools, #Main, #PageTitle, #QuestFilter, #QuestList, #SearchBox, #Tabs, #ViewIcon, #ViewToggle |
+| `Tab` | `OpenQuests/Pages/QuestPageTab.ui` | #Tab, #Tabs |
+| `TabOwed` | `OpenQuests/Pages/QuestPageTabOwed.ui` | #Count, #Label, #Tab |
+| `Crumb` | `OpenQuests/Pages/QuestPageCrumb.ui` | #Crumb, #Here, #Link, #Separator |
+| `CrumbMore` | `OpenQuests/Pages/QuestPageCrumbMore.ui` | #CrumbMore, #Here, #Separator |
+| `Category` | `OpenQuests/Pages/QuestPageCategory.ui` | #Category, #Name |
+| `ChapterGroup` | `OpenQuests/Pages/QuestPageChapterGroup.ui` | #ChapterList, #Fold, #Group, #Icon, #Name |
+| `Chapter` | `OpenQuests/Pages/QuestPageChapter.ui` | #Chapter, #ChapterList, #Icon, #Name |
+| `Row` | `OpenQuests/Pages/QuestPageRow.ui` | #Abandon, #Actions, #Claim, #Conditions, #ConditionsHeader, #ConditionsSection, #Description, #Details, #Header, #Icon, #Lore, #Objectives, #ObjectivesHeader, #Progress, #QuestList, #QuestPageRow, #Rewards, #RewardsHeader, #Status, #Summary, #Title, #TitleLine, #Toggle, #ToggleBox, #Track, #TrackedBar |
+| `LineRow` | `OpenQuests/Pages/QuestPageLineRow.ui` | #Icon, #IconSlot, #Label, #LineRow, #Value |
+| `QuestLine` | `OpenQuests/Pages/QuestPageQuestLine.ui` | #Icon, #IconSlot, #Link, #QuestLine, #Value |
+| `ItemLine` | `OpenQuests/Pages/QuestPageItemLine.ui` | #Icon, #ItemLine, #Label, #Value |
+| `ImageLine` | `OpenQuests/Pages/QuestPageImageLine.ui` | #Icon, #ImageLine, #Label, #Value |
+| `ConditionLine` | `OpenQuests/Pages/QuestPageConditionLine.ui` | #Icon, #IconSlot, #Label, #LineRow, #Value |
+| `RequirementLine` | `OpenQuests/Pages/QuestPageRequirementLine.ui` | #After, #Before, #Icon, #IconSlot, #Link, #RequirementLine |
+| `FilterEntry` | `OpenQuests/Pages/QuestPageFilterEntry.ui` | #FilterEntry, #Gem, #Label |
+| `Common` | `OpenQuests/Pages/QuestPageCommon.ui` |  |
+| `Separator` | `OpenQuests/Pages/QuestPageSeparator.ui` | #Label, #Separator |
+| `GraphNode` | `OpenQuests/Pages/QuestPageGraphNode.ui` | #Graph, #Halo, #Icon, #Mark, #Name, #Node, #Tint |
+| `GraphLine` | `OpenQuests/Pages/QuestPageGraphLine.ui` | #Line |
+| `GraphArrow` | `OpenQuests/Pages/QuestPageGraphArrow.ui` | #Arrow |
+| `GraphCell` | `OpenQuests/Pages/QuestPageGraphCell.ui` | #Cell, #Coordinates |
+| `ChoicePage` | `OpenQuests/Pages/ChoiceRewardPage.ui` | #ChoicesLeft, #Content, #HeaderRow, #Options, #PageTitle |
+| `ChoiceOption` | `OpenQuests/Pages/ChoiceRewardOption.ui` | #ChoiceRewardOption, #Choose, #Count, #Options, #Preview |
+
+The list filter is a `Button #QuestFilter` holding `#FilterLabel`. It opens `#FilterMenu`, which the journal fills
+with one `FilterEntry` per filter in `#FilterEntries`. The client has no anchoring to another element, so the
+`Page` document places `#FilterMenu` itself, right under `#QuestFilter`: a theme that moves the header moves the menu too.
+
+A row shows its fold both ways: `#Toggle` gets `+` or `-`, `#ToggleBox` gets `ToggleOpen` or `ToggleClosed`. A theme
+hides the one it does not draw.
+
+The journal only shows and hides a row's `#ObjectivesHeader`, `#ConditionsSection` and `#RewardsHeader`:
+the words of the section headers are the document's own, so a header may be a group holding a label and a rule.
+
+The Classic `Page` and `ChoicePage` take their `#CloseButton` from the client's decorated window. A replacement
+that draws no such window declares a `Button #CloseButton` itself: the page closes on it.
+
+The `Common` document also holds named values the journal reads: `StripeBackground`,
+`TrackedRowBackground`, `QuestIconDefault`, `QuestIconComplete`, `QuestIconFailed`,
+`QuestIconAbandoned`, `QuestIconLocked`, `QuestIconLost`, `QuestIconNext`, `ViewListIcon`,
+`ViewGraphIcon`, `ToggleOpen`, `ToggleClosed` (drawn behind a row's `#ToggleBox`), `ChapterOpenStyle`, `ChapterOpenLabelStyle`, `GraphTintNone`, `GraphTintNext`,
+`GraphTintPrevious`, `GraphTintSelected`, `GraphArrowRight`, `GraphArrowLeft`, `GraphArrowDown`,
+`GraphArrowUp`, the links of the graph `GraphLineIdle`, `GraphLineSuccessful`, `GraphLineFailed`,
+`GraphLineAbandoned`, `GraphLineNext`, `GraphLinePrevious` (drawn at the joins), each with a `Horizontal` and a `Vertical` variant for the straight pieces, and per quest state (`InProgress`,
+`Successful`, `Failed`, `Abandoned`, `Locked`, `Lost`) the style of a row's header `RowHeader<State>`,
+its status word `RowStatus<State>`, the background of that word `RowStatusBackground<State>` and its title `RowTitle<State>`, plus `RowTitleTracked` for the
+tracked quest and `TrackedTitleBackground` behind its title line. For the filter menu it holds the gem of each entry, `FilterIconAll`, `FilterIconActive`,
+`FilterIconDone`, `FilterIconSuccessful`, `FilterIconFailed`, `FilterIconAbandoned`, `FilterIconLocked`, and the
+label style of the chosen entry, `FilterEntrySelectedStyle`.
+
+`Common` is all or nothing. A theme that leaves it out keeps Classic's, but a theme replacing it must define every
+name above: the client cannot fall back on Classic for a single name, and the journal fails to draw. The full list
+is `JournalDocuments.commonNames()` (and `HudDocuments.COMMON_NAMES` for the tracker); `ThemeCommonTest` checks
+the themes shipped here against it, and a pack can run the same check.
+
+#### Tracker (`Classic`, contract 1)
+
+| Key | Classic document | Named elements |
+|---|---|---|
+| `Hud` | `OpenQuests/Hud/QuestTrackerHud.ui` | #QuestList, #QuestTrackerPanel, #QuestTrackerParent, #QuestTrackerViewport |
+| `Row` | `OpenQuests/Hud/QuestTrackerRow.ui` | #Description, #Header, #IconAbandoned, #IconComplete, #IconDefault, #IconFailed, #Progress, #QuestRow, #Timer, #TimerBar, #TimerText, #TimerTrack, #Title |
+| `Group` | `OpenQuests/Hud/QuestTrackerGroup.ui` | #Description, #Header, #IconAbandoned, #IconComplete, #IconDefault, #IconFailed, #Progress, #QuestGroup, #SubList, #Timer, #TimerBar, #TimerText, #TimerTrack, #Title |
+| `Separator` | `OpenQuests/Hud/QuestTrackerSeparator.ui` | #Label, #Separator |
+| `Common` | `OpenQuests/Hud/QuestTrackerCommon.ui` |  |
+
+The tracker's `Common` holds the colours a line takes: `ColorQuestTitle`, `ColorQuestProgress` and
+`ColorQuestComplete`, and for the steps under a group `ColorQuestChildTitle` and the label style
+`ChildTitleStyle`. It also holds the panel's background for each side the tracker may hang from,
+`PanelBackgroundLeft` and `PanelBackgroundRight`, which the tracker sets on `#QuestTrackerPanel`.
+
+### Known limits
+
+- A journal page already open keeps its theme until it closes.
+- The look of a display is the theme's; what it does is the display's: a reward choice picks on one
+  click under every theme, a two-step choice would be a display of its own.
+
+## For mod authors
+
+Renderers ask the context for themed documents instead of fixed paths:
+`context.document(JournalDocuments.ITEM_LINE)` in the journal, `context.document(HudDocuments.ROW)`
+in the tracker. The `QuestPageRows` and `QuestHudRows` helpers already do. A new display implements
+`JournalDisplay` or `HudDisplay` and registers through `OpenQuestsPlugin.get().getThemes()`.

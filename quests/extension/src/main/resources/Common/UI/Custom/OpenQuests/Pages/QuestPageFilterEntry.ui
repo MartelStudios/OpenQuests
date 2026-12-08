@@ -1,0 +1,12 @@
+// One entry of the filter menu: the gem of the state it lists, then its name, bold once chosen.
+$P = "QuestPageCommon.ui";
+
+Button #FilterEntry {
+  LayoutMode: Left;
+  Anchor: (Height: 31);
+  Padding: (Horizontal: 7);
+  Style: $P.@FilterEntryStyle;
+
+  Group #Gem { Anchor: (Width: 12, Height: 12, Top: 9, Right: 8); }
+  Label #Label { Text: ""; FlexWeight: 1; Style: $P.@FilterEntryLabelStyle; }
+}

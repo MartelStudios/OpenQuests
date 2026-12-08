@@ -12,6 +12,8 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * The look of a plain line inside a quest's details. A renderer is free to ignore all of this and
@@ -50,6 +52,10 @@ public final class QuestPageRows {
     private static final String ICON_LOCKED = "QuestIconLocked";
     private static final String ICON_LOST = "QuestIconLost";
     private static final String ICON_NEXT = "QuestIconNext";
+
+    /** The named values of the theme's common document these lines read. */
+    static final Set<String> COMMON_NAMES = Set.of(STRIPE_BACKGROUND, TRACKED_BACKGROUND, ICON_IN_PROGRESS, ICON_COMPLETED, ICON_FAILED,
+                                                   ICON_ABANDONED, ICON_LOCKED, ICON_LOST, ICON_NEXT);
 
     /** Largest first, the order a duration is read in. */
     private static final String[] DURATION_UNITS = {
@@ -209,6 +215,17 @@ public final class QuestPageRows {
     }
 
     /**
+     * @return the name {@code <prefix><Value>} of a value per constant, such as {@code RowStatusInProgress}:
+     * a theme names one per state.
+     */
+    @Nonnull
+    static String valueName(@Nonnull String prefix, @Nonnull Enum<?> value) {
+        StringBuilder name = new StringBuilder(prefix);
+        for (String word : value.name().split("_")) name.append(word.charAt(0)).append(word.substring(1).toLowerCase(Locale.ROOT));
+        return name.toString();
+    }
+
+    /**
      * @return a named value of the theme's common document, read by the client when it draws.
      */
     @Nonnull
@@ -217,18 +234,15 @@ public final class QuestPageRows {
     }
 
     /**
-     * Shades every other line. A label and its figure sit at opposite ends of a wide row, and the
-     * banding is what keeps them on the same line for the reader.
-     */
-    /**
-     * Frames a quest row to say it is on the tracker. The row keeps its own background until then,
-     * so the frame is the whole of what tracking looks like.
+     * Frames a quest row to say it is on the tracker. Only the row itself is touched, so it holds for
+     * any document; the theme's own row adds its title line and bar on top.
      */
     public static void setTracked(@Nonnull QuestPageContext context, @Nonnull String rowSelector) {
         // The selector trails a space so a child appends to it. The row itself takes none.
         context.getBuilder().set(rowSelector.stripTrailing() + ".Background", common(context.getTheme(), TRACKED_BACKGROUND));
     }
 
+    // Every other line is shaded: a label and its figure sit at opposite ends of a wide row
     private static void stripe(@Nonnull QuestPageContext context, @Nonnull String lineSelector) {
         if (!context.nextStripe()) return;
 
@@ -329,6 +343,13 @@ public final class QuestPageRows {
 
         Message label = descriptionKey != null ? Message.translation(descriptionKey) : line.label();
 
+        if (line.requirement() && descriptionKey == null) {
+            Message state = line.value() == null ? Message.raw("") : line.value();
+            if (line.link() == null) appendRequirementLine(context, label, state);
+            else context.listing(line.link(), () -> appendRequirementLine(context, label, state));
+            return;
+        }
+
         QuestCountdown countdown = line.countdown();
         if (countdown == null) {
             appendConditionLine(context, label, line.value());
@@ -337,6 +358,29 @@ public final class QuestPageRows {
 
         String lineSelector = appendConditionLine(context, label, countdown.format(Instant.now()));
         context.countDown(lineSelector + "#Value.TextSpans", countdown);
+    }
+
+    /**
+     * A line waiting on other quests, read as a sentence: "Requires:", their names, what is asked of
+     * them. The names lead to the quest being listed, if any, and the line carries its mark.
+     *
+     * @return the selector of the line.
+     */
+    @Nonnull
+    public static String appendRequirementLine(@Nonnull QuestPageContext context, @Nonnull Message quests, @Nonnull Message state) {
+        String lineSelector = context.appendRow(context.document(JournalDocuments.REQUIREMENT_LINE));
+
+        context.getBuilder()
+               .set(lineSelector + "#Link.TextSpans", quests)
+               .set(lineSelector + "#After.TextSpans", state);
+
+        String target = context.getLinkTarget();
+        if (target != null) context.openOnActivating(lineSelector + "#Link", target);
+
+        stripe(context, lineSelector);
+        mark(context, lineSelector);
+
+        return lineSelector;
     }
 
     /**

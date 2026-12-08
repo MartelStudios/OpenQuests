@@ -57,6 +57,18 @@ class ThemeCatalogTest {
     }
 
     @Test
+    void themeOfARemovedPackResolvesClassicWithAWarning() {
+        declare("Classic", "Classic", 1, Map.of());
+
+        Theme theme = catalog().resolve("Cinematic");
+
+        assertEquals("Classic", theme.id());
+        assertEquals("Classic/Row.ui", theme.document("Row"));
+        assertEquals(1, warnings.size());
+        assertTrue(warnings.getFirst().contains("Cinematic"));
+    }
+
+    @Test
     void wrongContractIsUnavailable() {
         declare("Classic", "Classic", 1, Map.of());
         declare("Future", "Classic", 2, Map.of());

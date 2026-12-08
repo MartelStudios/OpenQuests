@@ -60,12 +60,7 @@ final class ChapterGraphView {
      */
     private static final int EDIT_MARGIN = 2;
 
-    private static final String COLOR_IDLE = "#55657d";
-    private static final String COLOR_SUCCESSFUL = "#4caf50";
-    private static final String COLOR_FAILED = "#d9534f";
-    private static final String COLOR_ABANDONED = "#e8912d";
     private static final String COLOR_NEXT = "#f2d14b";
-    private static final String COLOR_PREVIOUS = "#4b9cf2";
 
     private enum Direction {
         RIGHT("GraphArrowRight"), LEFT("GraphArrowLeft"), DOWN("GraphArrowDown"), UP("GraphArrowUp");
@@ -236,7 +231,9 @@ final class ChapterGraphView {
                           .set(selector + " #Mark.Background", QuestPageRows.iconOf(theme, node.mark()))
                           .set(selector + ".TooltipTextSpans", tooltip(node));
 
-            commandBuilder.set(selector + " #Icon.AssetPath", node.icon());
+            commandBuilder.set(selector + " #Icon.AssetPath", node.icon())
+                          .set(selector + " #Name.TextSpans", AbstractQuestProgression.titleOf(node.asset()))
+                          .set(selector + " #Halo.Visible", node.mark() == QuestMark.IN_PROGRESS);
             if (node.assetId().equals(selected)) commandBuilder.set(selector + " #Tint.Background", QuestPageRows.common(theme, TINT_SELECTED));
 
             String click = editing ? QuestPageEventData.ACTION_SELECT : QuestPageEventData.ACTION_OPEN;
@@ -398,17 +395,17 @@ final class ChapterGraphView {
     }
 
     private void repaint(@Nonnull UICommandBuilder commandBuilder) {
-        Map<String, String> tints = new HashMap<>();
-        for (String assetId : tiles.keySet()) tints.put(assetId, assetId.equals(selected) ? TINT_SELECTED : TINT_NONE);
+        Map<String, Value<String>> tints = new HashMap<>();
+        for (String assetId : tiles.keySet()) tints.put(assetId, QuestPageRows.common(theme, assetId.equals(selected) ? TINT_SELECTED : TINT_NONE));
 
         for (Run run : runs) {
             for (ChapterGraph.Edge edge : run.edges) {
-                if (edge.from().assetId().equals(hovered)) tints.put(edge.to().assetId(), TINT_NEXT);
-                if (edge.to().assetId().equals(hovered)) tints.put(edge.from().assetId(), TINT_PREVIOUS);
+                if (edge.from().assetId().equals(hovered)) tints.put(edge.to().assetId(), QuestPageRows.common(theme, TINT_NEXT));
+                if (edge.to().assetId().equals(hovered)) tints.put(edge.from().assetId(), QuestPageRows.common(theme, TINT_PREVIOUS));
             }
             paint(commandBuilder, CONTAINER + "[" + run.index + "]", color(run));
         }
-        if (selected != null && tiles.containsKey(selected)) tints.put(selected, TINT_SELECTED);
+        if (selected != null && tiles.containsKey(selected)) tints.put(selected, QuestPageRows.common(theme, TINT_SELECTED));
 
         for (Junction junction : junctions) {
             paint(commandBuilder, CONTAINER + "[" + junction.index() + "]", color(junction));
@@ -423,7 +420,9 @@ final class ChapterGraphView {
      */
     @Nonnull
     private String color(@Nonnull Run run) {
-        return COLORS_BY_RANK.get(rank(run));
+        // Per orientation, so a theme can draw a thin line that still runs to both ends of the piece
+        boolean horizontal = run.direction == Direction.RIGHT || run.direction == Direction.LEFT;
+        return COLORS_BY_RANK.get(rank(run)) + (horizontal ? HORIZONTAL : VERTICAL);
     }
 
     /**
@@ -437,7 +436,22 @@ final class ChapterGraphView {
         return COLORS_BY_RANK.get(best);
     }
 
-    private static final List<String> COLORS_BY_RANK = List.of(COLOR_IDLE, COLOR_ABANDONED, COLOR_FAILED, COLOR_SUCCESSFUL, COLOR_PREVIOUS, COLOR_NEXT);
+    private static final List<String> COLORS_BY_RANK = List.of("GraphLineIdle", "GraphLineAbandoned", "GraphLineFailed", "GraphLineSuccessful", "GraphLinePrevious", "GraphLineNext");
+
+    /**
+     * @return the named values of the theme's common document the graph reads: tints, arrows, and each
+     * line colour whole at the joins and per orientation along the straight pieces.
+     */
+    @Nonnull
+    static Set<String> commonNames() {
+        Set<String> names = new HashSet<>(Set.of(TINT_NONE, TINT_NEXT, TINT_PREVIOUS, TINT_SELECTED));
+        for (Direction direction : Direction.values()) names.add(direction.style);
+        for (String color : COLORS_BY_RANK) names.addAll(List.of(color, color + HORIZONTAL, color + VERTICAL));
+        return Set.copyOf(names);
+    }
+
+    private static final String HORIZONTAL = "Horizontal";
+    private static final String VERTICAL = "Vertical";
 
     private int rank(@Nonnull Run run) {
         int rank = 0;
@@ -457,8 +471,8 @@ final class ChapterGraphView {
         return rank;
     }
 
-    private static void paint(@Nonnull UICommandBuilder commandBuilder, @Nonnull String selector, @Nonnull String color) {
-        commandBuilder.setObject(selector + ".Background", new PatchStyle().setColor(Value.of(color)));
+    private void paint(@Nonnull UICommandBuilder commandBuilder, @Nonnull String selector, @Nonnull String color) {
+        commandBuilder.set(selector + ".Background", QuestPageRows.common(theme, color));
     }
 
     private static int centre(int cell) {
