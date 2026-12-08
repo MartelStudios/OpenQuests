@@ -1,6 +1,6 @@
 {
   "$Comment": "Reveals Small Wonders on whichever gentle event a player meets first.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "hidden_goblin"
   },

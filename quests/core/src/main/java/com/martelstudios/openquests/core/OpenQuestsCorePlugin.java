@@ -21,10 +21,10 @@ import com.martelstudios.openquests.core.assignments.scope.TeamAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.UniverseAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.WorldAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.WorldsAssignmentScope;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerConnectTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerEnterWorldTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.ScheduleTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
+import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapterGroup;
 import com.martelstudios.openquests.core.commands.QuestCommand;
@@ -132,9 +132,9 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
         QuestScope.CODEC.register(UniverseQuestScope.TYPE, UniverseQuestScope.class, UniverseQuestScope.CODEC);
         QuestScope.CODEC.register(TeamQuestScope.TYPE, TeamQuestScope.class, TeamQuestScope.CODEC);
 
-        AssignmentTrigger.CODEC.register(PlayerConnectTrigger.TYPE, PlayerConnectTrigger.class, PlayerConnectTrigger.CODEC);
-        AssignmentTrigger.CODEC.register(PlayerEnterWorldTrigger.TYPE, PlayerEnterWorldTrigger.class, PlayerEnterWorldTrigger.CODEC);
-        AssignmentTrigger.CODEC.register(ScheduleTrigger.TYPE, ScheduleTrigger.class, ScheduleTrigger.CODEC);
+        AssignmentSource.CODEC.register(ConnectSource.TYPE, ConnectSource.class, ConnectSource.CODEC);
+        AssignmentSource.CODEC.register(EnterWorldSource.TYPE, EnterWorldSource.class, EnterWorldSource.CODEC);
+        AssignmentSource.CODEC.register(ScheduleSource.TYPE, ScheduleSource.class, ScheduleSource.CODEC);
         AssignmentScope.CODEC.register(PlayerAssignmentScope.TYPE, PlayerAssignmentScope.class, PlayerAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(WorldAssignmentScope.TYPE, WorldAssignmentScope.class, WorldAssignmentScope.CODEC);
         AssignmentScope.CODEC.register(WorldsAssignmentScope.TYPE, WorldsAssignmentScope.class, WorldsAssignmentScope.CODEC);

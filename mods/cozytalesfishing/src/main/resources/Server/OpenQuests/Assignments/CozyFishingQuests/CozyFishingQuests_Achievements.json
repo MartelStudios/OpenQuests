@@ -1,7 +1,7 @@
 {
   "$Comment": "Gives each player every fishing achievement once, at their first connection.",
-  "Trigger": {
-    "Type": "PlayerConnect"
+  "Source": {
+    "Type": "Connect"
   },
   "Repeat": {
     "Type": "Once"

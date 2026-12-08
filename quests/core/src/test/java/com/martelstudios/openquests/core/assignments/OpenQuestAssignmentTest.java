@@ -6,33 +6,60 @@ import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope
 import com.martelstudios.openquests.core.assignments.scope.UniverseAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.WorldAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.WorldsAssignmentScope;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerConnectTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerEnterWorldTrigger;
-import com.martelstudios.openquests.core.assignments.trigger.ScheduleTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
+import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.hypixel.hytale.codec.ExtraInfo;
+import com.hypixel.hytale.codec.exception.CodecValidationException;
+import com.hypixel.hytale.codec.util.RawJsonReader;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OpenQuestAssignmentTest {
 
     private static final String LAIR = "instance-Dungeons-Dungeon_Goblin-804f35fb-2c77-45b2-8a19-fa0307108597";
 
+    @BeforeAll
+    static void registerSources() {
+        AssignmentSource.CODEC.register(ConnectSource.TYPE, ConnectSource.class, ConnectSource.CODEC);
+    }
+
+    @Test
+    void anAssignmentReadsItsSource() throws IOException {
+        ExtraInfo info = new ExtraInfo();
+
+        assertInstanceOf(ConnectSource.class, decode("{\"Source\": { \"Type\": \"Connect\" }}", info).getSource());
+        assertFalse(info.getValidationResults().hasFailed());
+    }
+
+    @Test
+    void anAssignmentWithoutASourceIsRefused() {
+        var error = assertThrows(CodecValidationException.class, () -> decode("{}", new ExtraInfo()));
+
+        assertTrue(error.getMessage().contains("Key: Source"));
+    }
+
     @Test
     void everyCopyOfTheDungeonIsEntered() {
-        PlayerEnterWorldTrigger trigger = new PlayerEnterWorldTrigger("instance-Dungeons-Dungeon_Goblin-.*");
+        EnterWorldSource source = new EnterWorldSource("instance-Dungeons-Dungeon_Goblin-.*");
 
-        assertTrue(trigger.matches(LAIR));
-        assertFalse(new PlayerEnterWorldTrigger("Dungeon_Goblin").matches(LAIR));
+        assertTrue(source.matches(LAIR));
+        assertFalse(new EnterWorldSource("Dungeon_Goblin").matches(LAIR));
     }
 
     @Test
     void enteringAnyWorldCountsWithoutAPattern() {
-        assertTrue(new PlayerEnterWorldTrigger(null).matches(LAIR));
+        assertTrue(new EnterWorldSource(null).matches(LAIR));
     }
 
     @Test
@@ -45,43 +72,49 @@ class OpenQuestAssignmentTest {
 
     @Test
     void aWorldScopeTakesTheWorldEntered() {
-        assertNull(assignment(new PlayerEnterWorldTrigger("instance-Dungeons-Dungeon_Goblin-.*"), new WorldAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new EnterWorldSource("instance-Dungeons-Dungeon_Goblin-.*"), new WorldAssignmentScope(null)).findInconsistency());
     }
 
     @Test
-    void aWorldScopeNamesItsWorldsWhenTheTriggerHasNone() {
-        assertNotNull(assignment(new PlayerConnectTrigger(), new WorldAssignmentScope(null)).findInconsistency());
-        assertNull(assignment(new PlayerConnectTrigger(), new WorldAssignmentScope("Arena_.*")).findInconsistency());
+    void aWorldScopeNamesItsWorldsWhenTheSourceHasNone() {
+        assertNotNull(assignment(new ConnectSource(), new WorldAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new ConnectSource(), new WorldAssignmentScope("Arena_.*")).findInconsistency());
     }
 
     @Test
     void enteringOneWorldCanStartAQuestInOthers() {
-        assertNull(assignment(new PlayerEnterWorldTrigger("Hub"), new WorldAssignmentScope("Arena_.*")).findInconsistency());
+        assertNull(assignment(new EnterWorldSource("Hub"), new WorldAssignmentScope("Arena_.*")).findInconsistency());
     }
 
     @Test
-    void aGroupOfWorldsIsNamedByItsPatternOrByTheWorldsItsTriggerHappensIn() {
-        assertNull(assignment(new PlayerEnterWorldTrigger("Arena_.*"), new WorldsAssignmentScope(null)).findInconsistency());
-        assertNull(assignment(new ScheduleTrigger("2026-10-04T00:00:00Z", "P1D"), new WorldsAssignmentScope("Arena_.*")).findInconsistency());
-        assertNotNull(assignment(new ScheduleTrigger("2026-10-04T00:00:00Z", "P1D"), new WorldsAssignmentScope(null)).findInconsistency());
+    void aGroupOfWorldsIsNamedByItsPatternOrByTheWorldsItsSourceHappensIn() {
+        assertNull(assignment(new EnterWorldSource("Arena_.*"), new WorldsAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new ScheduleSource("2026-10-04T00:00:00Z", "P1D"), new WorldsAssignmentScope("Arena_.*")).findInconsistency());
+        assertNotNull(assignment(new ScheduleSource("2026-10-04T00:00:00Z", "P1D"), new WorldsAssignmentScope(null)).findInconsistency());
     }
 
     @Test
     void theServerAndThePlayerNeedNoWorld() {
-        assertNull(assignment(new PlayerConnectTrigger(), new UniverseAssignmentScope()).findInconsistency());
-        assertNull(assignment(new PlayerConnectTrigger(), new PlayerAssignmentScope()).findInconsistency());
+        assertNull(assignment(new ConnectSource(), new UniverseAssignmentScope()).findInconsistency());
+        assertNull(assignment(new ConnectSource(), new PlayerAssignmentScope()).findInconsistency());
     }
 
     @Test
     void aMalformedPatternIsRefused() {
-        assertNotNull(assignment(new PlayerEnterWorldTrigger("instance-("), new PlayerAssignmentScope()).findInconsistency());
-        assertNotNull(assignment(new PlayerEnterWorldTrigger(null), new WorldAssignmentScope("instance-(")).findInconsistency());
+        assertNotNull(assignment(new EnterWorldSource("instance-("), new PlayerAssignmentScope()).findInconsistency());
+        assertNotNull(assignment(new EnterWorldSource(null), new WorldAssignmentScope("instance-(")).findInconsistency());
     }
 
-    private static OpenQuestAssignment assignment(AssignmentTrigger trigger, AssignmentScope scope) {
+    private static OpenQuestAssignment assignment(AssignmentSource source, AssignmentScope scope) {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
-        assignment.trigger = trigger;
+        assignment.source = source;
         assignment.scope = scope;
         return assignment;
+    }
+
+    private static OpenQuestAssignment decode(String json, ExtraInfo info) throws IOException {
+        try (var reader = RawJsonReader.fromBuffer(json.toCharArray())) {
+            return OpenQuestAssignment.CODEC.decodeJson(reader, info);
+        }
     }
 }

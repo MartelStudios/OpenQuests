@@ -5,7 +5,7 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.livingworldquests.editor.DataSets;
 import com.martelstudios.openquests.livingworldquests.run.RunSnapshot;
 import com.martelstudios.openquests.livingworldquests.run.RunStep;
@@ -17,23 +17,23 @@ import com.martelstudios.openquests.livingworldquests.spec.StepSpec;
 import javax.annotation.Nullable;
 
 /** Offers an assignment for a run at its start or when the selected milestone holds. */
-public final class LivingWorldQuestsRunStartedTrigger extends AssignmentTrigger {
+public final class LivingWorldQuestsRunStartedSource extends AssignmentSource {
 
-    public static final BuilderCodec<LivingWorldQuestsRunStartedTrigger> CODEC =
-        BuilderCodec.builder(LivingWorldQuestsRunStartedTrigger.class, LivingWorldQuestsRunStartedTrigger::new,
-                AssignmentTrigger.BASE_CODEC)
-            .append(new KeyedCodec<>("Event", Codec.STRING), (trigger, event) -> trigger.event = event, trigger -> trigger.event)
+    public static final BuilderCodec<LivingWorldQuestsRunStartedSource> CODEC =
+        BuilderCodec.builder(LivingWorldQuestsRunStartedSource.class, LivingWorldQuestsRunStartedSource::new,
+                AssignmentSource.BASE_CODEC)
+            .append(new KeyedCodec<>("Event", Codec.STRING), (source, event) -> source.event = event, source -> source.event)
             .metadata(DataSets.EVENT_DROPDOWN)
             .documentation("ID of the event that offers the assignment, defaulting to ALL.")
             .add()
-            .append(new KeyedCodec<>("Step", new EnumCodec<>(RunStep.class)), (trigger, step) -> trigger.step = step, trigger -> trigger.step)
+            .append(new KeyedCodec<>("Step", new EnumCodec<>(RunStep.class)), (source, step) -> source.step = step, source -> source.step)
             .documentation("Milestone that must hold before the assignment is offered, defaulting to the run start.")
             .add()
-            .append(new KeyedCodec<>("Boss", Codec.STRING), (trigger, boss) -> trigger.boss = boss, trigger -> trigger.boss)
+            .append(new KeyedCodec<>("Boss", Codec.STRING), (source, boss) -> source.boss = boss, source -> source.boss)
             .metadata(DataSets.BOSS_AUTOCOMPLETE)
             .documentation("Boss ID for BossMade or BossDead, with ALL accepting any named boss and omission meaning the first boss.")
             .add()
-            .append(new KeyedCodec<>("MinValue", Codec.INTEGER), (trigger, min) -> trigger.minValue = min, trigger -> trigger.minValue)
+            .append(new KeyedCodec<>("MinValue", Codec.INTEGER), (source, min) -> source.minValue = min, source -> source.minValue)
             .documentation("Inclusive minimum value for a numeric milestone, unset by default.")
             .add()
             .documentation("Offers quests to participants of a matching Living World Events run.")
@@ -64,9 +64,15 @@ public final class LivingWorldQuestsRunStartedTrigger extends AssignmentTrigger 
             && new StepSpec(step, boss, minValue, null).test(reached);
     }
 
+    /** A run lasts, so each holder is handed it once while it does. */
+    @Override
+    public boolean instant() {
+        return false;
+    }
+
     /** Lets a world scope use the event's world as its holder. */
     @Override
-    public boolean hasPlace() {
+    public boolean placed() {
         return true;
     }
 

@@ -6,7 +6,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.martelstudios.openquests.core.assignments.AssignmentTargets;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -37,7 +37,7 @@ public abstract class AssignmentScope {
     public abstract void reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, @Nonnull AssignmentTargets targets);
 
     /**
-     * Asked on every world entry, whatever the trigger: a world of a group takes up the group's
+     * Asked on every world entry, whatever the source: a world of a group takes up the group's
      * running quests as it is entered, and the player entering joins them.
      *
      * @return the group of worlds this scope puts that world in, {@code null} for none.
@@ -48,10 +48,10 @@ public abstract class AssignmentScope {
     }
 
     /**
-     * @return what is wrong with this scope under that trigger, {@code null} when nothing is.
+     * @return what is wrong with this scope under that source, {@code null} when nothing is.
      */
     @Nullable
-    public String findInconsistency(@Nonnull AssignmentTrigger trigger) {
+    public String findInconsistency(@Nonnull AssignmentSource source) {
         return null;
     }
 }

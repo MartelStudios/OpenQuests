@@ -7,7 +7,7 @@ import com.hypixel.hytale.codec.codecs.EnumCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.livingworldquests.editor.DataSets;
 import com.martelstudios.openquests.livingworldquests.run.ForecastKind;
 import com.martelstudios.openquests.livingworldquests.spec.ForecastSpec;
@@ -16,25 +16,25 @@ import javax.annotation.Nullable;
 import java.util.Set;
 
 /** Offers an assignment to a world's players when an event's outlook starts to match. */
-public final class LivingWorldQuestsForecastChangedTrigger extends AssignmentTrigger {
+public final class LivingWorldQuestsForecastChangedSource extends AssignmentSource {
 
-    public static final BuilderCodec<LivingWorldQuestsForecastChangedTrigger> CODEC =
-        BuilderCodec.builder(LivingWorldQuestsForecastChangedTrigger.class, LivingWorldQuestsForecastChangedTrigger::new,
-                AssignmentTrigger.BASE_CODEC)
-            .append(new KeyedCodec<>("Event", Codec.STRING, true), (trigger, event) -> trigger.event = event, trigger -> trigger.event)
+    public static final BuilderCodec<LivingWorldQuestsForecastChangedSource> CODEC =
+        BuilderCodec.builder(LivingWorldQuestsForecastChangedSource.class, LivingWorldQuestsForecastChangedSource::new,
+                AssignmentSource.BASE_CODEC)
+            .append(new KeyedCodec<>("Event", Codec.STRING, true), (source, event) -> source.event = event, source -> source.event)
             .addValidator(Validators.nonNull())
             .metadata(DataSets.EVENT_DROPDOWN)
             .documentation("ID of the event whose forecast offers the assignment.")
             .add()
             .append(new KeyedCodec<>("Kinds", new ArrayCodec<>(new EnumCodec<>(ForecastKind.class), ForecastKind[]::new)),
-                (trigger, kinds) -> trigger.kinds = kinds, trigger -> trigger.kinds)
+                (source, kinds) -> source.kinds = kinds, source -> source.kinds)
             .documentation("Forecast kinds that offer the assignment, with an empty list accepting any kind.")
             .add()
-            .append(new KeyedCodec<>("MinChance", Codec.DOUBLE), (trigger, min) -> trigger.minChance = min, trigger -> trigger.minChance)
+            .append(new KeyedCodec<>("MinChance", Codec.DOUBLE), (source, min) -> source.minChance = min, source -> source.minChance)
             .documentation("Inclusive minimum chance from 0 to 1, which only Chance, Called and Overdue forecasts carry, unset by default.")
             .add()
-            .validator((trigger, results) -> {
-                if (trigger.minChance != null && (trigger.minChance < 0 || trigger.minChance > 1)) {
+            .validator((source, results) -> {
+                if (source.minChance != null && (source.minChance < 0 || source.minChance > 1)) {
                     results.fail("MinChance must be between 0 and 1.");
                 }
             })
@@ -56,9 +56,15 @@ public final class LivingWorldQuestsForecastChangedTrigger extends AssignmentTri
         return new ForecastSpec(event, Set.of(kinds), minChance);
     }
 
+    /** A forecast episode lasts, so each holder is handed it once while it does. */
+    @Override
+    public boolean instant() {
+        return false;
+    }
+
     /** Lets a world scope use the forecast's world as its holder. */
     @Override
-    public boolean hasPlace() {
+    public boolean placed() {
         return true;
     }
 

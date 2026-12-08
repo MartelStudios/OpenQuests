@@ -5,52 +5,34 @@ import org.junit.jupiter.api.Test;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OccasionTest {
 
-    private static final String PERIOD = "2026-10-10T18:00:00Z";
-
-    // Keying an occasion never reads the player's components, so none are needed here
-    private static final Occasion CONNECTION = Occasion.connection(UUID.randomUUID(), null);
+    private static final UUID WORLD_ID = UUID.randomUUID();
 
     @Test
-    void anOccasionWithNeitherPlaceNorTimeHappensOnce() {
-        assertFalse(CONNECTION.isTracked());
-        assertEquals("once", CONNECTION.keyFor(false));
-        assertEquals("once", CONNECTION.keyFor(true));
+    void connectKeyIsTheSameForEveryHolder() {
+        // Keying an occasion never reads the player's components, so none are needed here
+        var occasion = Occasion.of(Occasion.CONNECT).concerning(UUID.randomUUID(), null);
+
+        assertEquals("connect", occasion.keyFor(true));
+        assertEquals("connect", occasion.keyFor(false));
     }
 
     @Test
-    void aPeriodTellsHandOutsApartForEveryHolder() {
-        Occasion tick = Occasion.period(PERIOD);
-
-        assertTrue(tick.isTracked());
-        assertEquals("period:" + PERIOD, tick.keyFor(false));
-        assertEquals("period:" + PERIOD, tick.keyFor(true));
-        assertNull(tick.getPlayerId());
-        assertNull(tick.getPlayer());
+    void enterKeyCarriesTheWorldOnlyForAMovingHolder() {
+        assertEquals("enter@world:" + WORLD_ID, Occasion.key(Occasion.ENTER, WORLD_ID, true));
+        assertEquals("enter", Occasion.key(Occasion.ENTER, WORLD_ID, false));
+        assertEquals("enter", Occasion.of(Occasion.ENTER).keyFor(true));
     }
 
     @Test
-    void aConnectionDuringAPeriodKeepsItsPlayer() {
-        Occasion during = CONNECTION.during(PERIOD);
-
-        assertEquals(CONNECTION.getPlayerId(), during.getPlayerId());
-        assertEquals("period:" + PERIOD, during.keyFor(true));
+    void anyOtherIdentityIgnoresThePlace() {
+        assertEquals("period:2026-10-10T18:00:00Z", Occasion.key("period:2026-10-10T18:00:00Z", WORLD_ID, true));
     }
 
     @Test
-    @SuppressWarnings("removal")
-    void deprecatedViewsReadTheIdentity() {
-        Occasion tick = Occasion.period(PERIOD);
-
-        assertEquals(PERIOD, tick.getPeriod());
-        assertNull(Occasion.pushed("lwe:42").getPeriod());
-        assertEquals(tick.keyFor(false), tick.timeKey());
-        assertEquals(tick.keyFor(true), tick.placeKey());
-        assertTrue(tick.isTimed());
+    void pushedOccasionIsSpelledAsAnEvent() {
+        assertEquals("event:lwe:42", Occasion.pushed("lwe:42").keyFor(true));
     }
 }

@@ -19,7 +19,7 @@ public class ReplaceRepeat extends AssignmentRepeat {
     @Nonnull
     @Override
     protected Decision decideWithin(@Nonnull AssignmentHistory history) {
-        if (history.isSamePeriod()) return Decision.SKIP;
+        if (history.isSameLastingOccasion()) return Decision.SKIP;
         return history.isLineRunning() ? Decision.REPLACE : Decision.HAND_OUT;
     }
 }

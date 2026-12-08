@@ -1,6 +1,6 @@
 {
   "$Comment": "Opens the ambush chronicle on a player's first ambush.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "ambush"
   },

@@ -1,6 +1,6 @@
 {
   "$Comment": "Reveals Reap the Reaper when the Crimson Herald is called down on a player's Blood Moon.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "blood_moon",
     "Step": "BossMade",

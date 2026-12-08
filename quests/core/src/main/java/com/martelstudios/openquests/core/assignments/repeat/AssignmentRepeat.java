@@ -10,8 +10,8 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Whether an occasion hands a holder the quest again. The trigger says when occasions come, the
- * scope who they are for; this only weighs what was handed before against what is still running.
+ * Whether an occasion hands a holder the quest again. The source says where occasions come from,
+ * the scope who they are for; this only weighs what was handed before against what is still running.
  */
 public abstract class AssignmentRepeat {
 

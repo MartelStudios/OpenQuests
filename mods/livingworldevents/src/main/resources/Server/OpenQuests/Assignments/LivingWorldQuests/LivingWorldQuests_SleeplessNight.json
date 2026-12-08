@@ -1,6 +1,6 @@
 {
   "$Comment": "Offers Sleepless Night to every participant as a Blood Moon starts, until it is won.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "blood_moon"
   },

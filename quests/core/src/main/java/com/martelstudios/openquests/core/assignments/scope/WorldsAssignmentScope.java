@@ -11,8 +11,8 @@ import javax.annotation.Nullable;
 
 /**
  * One quest shared by every world the assignment gathers, the group named after the assignment:
- * the worlds the pattern names, or those its trigger happens in. Each world takes the group's
- * running quests up as it is entered, whatever the trigger.
+ * the worlds the pattern names, or those its source happens in. Each world takes the group's
+ * running quests up as it is entered, whatever the source.
  */
 public class WorldsAssignmentScope extends AbstractWorldAssignmentScope {
 
@@ -32,7 +32,7 @@ public class WorldsAssignmentScope extends AbstractWorldAssignmentScope {
      * @return whether that world belongs to the group the assignment gathers.
      */
     public boolean gathers(@Nonnull OpenQuestAssignment assignment, @Nonnull World world) {
-        return worldNamePattern != null ? worldNamePattern.matches(world.getName()) : assignment.getTrigger().happensIn(world);
+        return worldNamePattern != null ? worldNamePattern.matches(world.getName()) : assignment.getSource().happensIn(world);
     }
 
     /**

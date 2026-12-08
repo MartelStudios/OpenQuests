@@ -4,7 +4,7 @@ import com.martelstudios.openquests.core.assignments.repeat.AfterEndRepeat;
 import com.martelstudios.openquests.core.assignments.repeat.AssignmentRepeat;
 import com.martelstudios.openquests.core.assignments.repeat.OnceRepeat;
 import com.martelstudios.openquests.core.assignments.repeat.ReplaceRepeat;
-import com.martelstudios.openquests.core.assignments.trigger.PlayerConnectTrigger;
+import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -41,12 +41,12 @@ class AssignmentOfferTest {
         OpenQuestAssignment assignment = assignment(new OnceRepeat());
         FakeHolder holder = new FakeHolder();
 
-        assertTrue(offer.offer(assignment, asset, holder, "once", false));
-        assertTrue(offer.offer(assignment, asset, holder, "once", false));
+        assertTrue(offer.offer(assignment, asset, holder, "connect", false));
+        assertTrue(offer.offer(assignment, asset, holder, "connect", false));
 
         assertEquals(1, holder.quests.size());
         assertEquals(1, holder.records.get("Daily/Chores").getCount());
-        assertEquals("once", holder.quests.getFirst().getOrigin().getOccasion());
+        assertEquals("connect", holder.quests.getFirst().getOrigin().getOccasion());
     }
 
     @Test
@@ -54,9 +54,9 @@ class AssignmentOfferTest {
         OpenQuestAssignment assignment = assignment(new OnceRepeat());
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, "world:lair", false);
-        offer.offer(assignment, asset, holder, "world:arena", false);
-        offer.offer(assignment, asset, holder, "world:lair", false);
+        offer.offer(assignment, asset, holder, "enter@world:lair", false);
+        offer.offer(assignment, asset, holder, "enter@world:arena", false);
+        offer.offer(assignment, asset, holder, "enter@world:lair", false);
 
         assertEquals(2, holder.quests.size());
     }
@@ -66,12 +66,12 @@ class AssignmentOfferTest {
         OpenQuestAssignment assignment = assignment(new AfterEndRepeat());
         FakeHolder holder = new FakeHolder();
 
-        offer.offer(assignment, asset, holder, "once", false);
-        offer.offer(assignment, asset, holder, "once", false);
+        offer.offer(assignment, asset, holder, "connect", false);
+        offer.offer(assignment, asset, holder, "connect", false);
         assertEquals(1, holder.quests.size());
 
         holder.running.clear();
-        offer.offer(assignment, asset, holder, "once", false);
+        offer.offer(assignment, asset, holder, "connect", false);
         assertEquals(2, holder.quests.size());
     }
 
@@ -105,9 +105,9 @@ class AssignmentOfferTest {
         OpenQuestAssignment assignment = assignment(new OnceRepeat());
         FakeHolder holder = new FakeHolder();
         holder.shared = true;
-        holder.rival = AssignmentRecord.next(null, "once", Instant.now());
+        holder.rival = AssignmentRecord.next(null, "connect", Instant.now());
 
-        assertTrue(offer.offer(assignment, asset, holder, "once", false));
+        assertTrue(offer.offer(assignment, asset, holder, "connect", false));
 
         assertEquals(1, holder.handOuts);
         assertTrue(holder.quests.isEmpty());
@@ -119,14 +119,14 @@ class AssignmentOfferTest {
         FakeHolder holder = new FakeHolder();
         holder.refusing = true;
 
-        assertFalse(offer.offer(assignment, asset, holder, "once", false));
+        assertFalse(offer.offer(assignment, asset, holder, "connect", false));
         assertEquals(1, holder.handOuts);
     }
 
     private static OpenQuestAssignment assignment(AssignmentRepeat repeat) {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
         assignment.id = "Daily";
-        assignment.trigger = new PlayerConnectTrigger();
+        assignment.source = new ConnectSource();
         assignment.repeat = repeat;
         return assignment;
     }

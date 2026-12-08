@@ -2,14 +2,14 @@ package com.martelstudios.openquests.core.assignments.scope;
 
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.utils.WorldNamePattern;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * A scope sharing quests in worlds, named by its own pattern or, without one, by where its trigger
+ * A scope sharing quests in worlds, named by its own pattern or, without one, by where its source
  * happens.
  */
 public abstract class AbstractWorldAssignmentScope extends AssignmentScope {
@@ -20,7 +20,7 @@ public abstract class AbstractWorldAssignmentScope extends AssignmentScope {
      */
     public static final BuilderCodec<AbstractWorldAssignmentScope> BASE_CODEC = BuilderCodec.abstractBuilder(AbstractWorldAssignmentScope.class, AssignmentScope.BASE_CODEC)
                                                                                             .append(new KeyedCodec<>("WorldNamePattern", WorldNamePattern.CODEC), (scope, pattern) -> scope.worldNamePattern = pattern, scope -> scope.worldNamePattern)
-                                                                                            .documentation("Regular expression selecting eligible world names, with worlds supplied by the trigger when omitted.")
+                                                                                            .documentation("Regular expression selecting eligible world names, with worlds supplied by the source when omitted.")
                                                                                             .add()
                                                                                             .documentation("Defines world selection for assignments that share quests in worlds.")
                                                                                             .build();
@@ -36,10 +36,10 @@ public abstract class AbstractWorldAssignmentScope extends AssignmentScope {
 
     @Nullable
     @Override
-    public String findInconsistency(@Nonnull AssignmentTrigger trigger) {
+    public String findInconsistency(@Nonnull AssignmentSource source) {
         String error = WorldNamePattern.findError(worldNamePattern);
         if (error != null) return error;
-        if (worldNamePattern == null && !trigger.hasPlace()) return "a scope sharing quests in worlds needs a WorldNamePattern under a trigger happening in no world";
+        if (worldNamePattern == null && !source.placed()) return "a scope sharing quests in worlds needs a WorldNamePattern under a source happening in no world";
         return null;
     }
 }

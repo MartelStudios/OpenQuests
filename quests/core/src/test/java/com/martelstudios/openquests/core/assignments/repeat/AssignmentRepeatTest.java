@@ -22,8 +22,8 @@ class AssignmentRepeatTest {
     void onceHandsAnOccasionOutASingleTime() {
         OnceRepeat once = new OnceRepeat();
 
-        assertEquals(HAND_OUT, once.decide(history(null, "once", false, false, false)));
-        assertEquals(SKIP, once.decide(history(handed(1, "once"), "once", false, true, false)));
+        assertEquals(HAND_OUT, once.decide(history(null, "connect", false, false, false)));
+        assertEquals(SKIP, once.decide(history(handed(1, "connect"), "connect", false, true, false)));
     }
 
     @Test
@@ -37,8 +37,8 @@ class AssignmentRepeatTest {
     void afterEndWaitsForTheLineToEnd() {
         AfterEndRepeat afterEnd = new AfterEndRepeat();
 
-        assertEquals(SKIP, afterEnd.decide(history(handed(1, "once"), "once", false, true, true)));
-        assertEquals(HAND_OUT, afterEnd.decide(history(handed(1, "once"), "once", false, true, false)));
+        assertEquals(SKIP, afterEnd.decide(history(handed(1, "connect"), "connect", false, true, true)));
+        assertEquals(HAND_OUT, afterEnd.decide(history(handed(1, "connect"), "connect", false, true, false)));
     }
 
     @Test
@@ -63,8 +63,8 @@ class AssignmentRepeatTest {
         AfterEndRepeat afterEnd = new AfterEndRepeat();
         afterEnd.max = 7;
 
-        assertEquals(HAND_OUT, afterEnd.decide(history(handed(6, "once"), "once", false, true, false)));
-        assertEquals(SKIP, afterEnd.decide(history(handed(7, "once"), "once", false, true, false)));
+        assertEquals(HAND_OUT, afterEnd.decide(history(handed(6, "connect"), "connect", false, true, false)));
+        assertEquals(SKIP, afterEnd.decide(history(handed(7, "connect"), "connect", false, true, false)));
     }
 
     @Test
@@ -78,7 +78,7 @@ class AssignmentRepeatTest {
     @Test
     void anOccasionHandedOutAlreadyIsSkippedWithoutReadingTheLine() {
         AtomicInteger reads = new AtomicInteger();
-        AssignmentHistory history = new AssignmentHistory(handed(1, "once"), "once", false, () -> {
+        AssignmentHistory history = new AssignmentHistory(handed(1, "connect"), "connect", false, () -> {
             reads.incrementAndGet();
             return new AssignmentHistory.Line(false, List.of());
         });
@@ -108,8 +108,8 @@ class AssignmentRepeatTest {
      * @param openedOnOccasion whether a quest of the line was opened on this occasion
      * @param lineRunning whether a quest of the line still runs
      */
-    private static AssignmentHistory history(AssignmentRecord record, String occasion, boolean timed, boolean openedOnOccasion, boolean lineRunning) {
+    private static AssignmentHistory history(AssignmentRecord record, String occasion, boolean lasting, boolean openedOnOccasion, boolean lineRunning) {
         List<UUID> running = lineRunning ? List.of(UUID.randomUUID()) : List.of();
-        return new AssignmentHistory(record, occasion, timed, () -> new AssignmentHistory.Line(openedOnOccasion, running));
+        return new AssignmentHistory(record, occasion, lasting, () -> new AssignmentHistory.Line(openedOnOccasion, running));
     }
 }

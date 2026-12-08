@@ -21,7 +21,7 @@ public final class AssignmentHistory {
     @Nonnull
     private final String occasion;
 
-    private final boolean timed;
+    private final boolean lasting;
 
     @Nonnull
     private final Supplier<Line> lineReader;
@@ -31,13 +31,13 @@ public final class AssignmentHistory {
 
     /**
      * @param occasion the key of the occasion now, as the holder tells hand-outs apart
-     * @param timed whether the occasion is a period, which comes back each time the holder is reached
+     * @param lasting whether the occasion lasts, as a period or an event does, reaching the holder again
      * @param lineReader reads the line off the holder, called at most once
      */
-    public AssignmentHistory(@Nullable AssignmentRecord record, @Nonnull String occasion, boolean timed, @Nonnull Supplier<Line> lineReader) {
+    public AssignmentHistory(@Nullable AssignmentRecord record, @Nonnull String occasion, boolean lasting, @Nonnull Supplier<Line> lineReader) {
         this.record = record;
         this.occasion = occasion;
-        this.timed = timed;
+        this.lasting = lasting;
         this.lineReader = lineReader;
     }
 
@@ -57,11 +57,11 @@ public final class AssignmentHistory {
     }
 
     /**
-     * A period is handed out once however often its holder is reached during it; an event, a
-     * connection or an entry, is a new occasion every time.
+     * A lasting occasion, a period or an event, is handed out once however often its holder is
+     * reached during it; an instant one, a connection or an entry, is a new occasion every time.
      */
-    public boolean isSamePeriod() {
-        return timed && isHandedAlready();
+    public boolean isSameLastingOccasion() {
+        return lasting && isHandedAlready();
     }
 
     /**

@@ -1,6 +1,6 @@
 {
   "$Comment": "Opens the drill chronicle on a player's first drill defense.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "drill_defense"
   },

@@ -1,6 +1,6 @@
 {
   "$Comment": "Offers Last Rampart to every participant as a drill defense starts.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "drill_defense"
   },

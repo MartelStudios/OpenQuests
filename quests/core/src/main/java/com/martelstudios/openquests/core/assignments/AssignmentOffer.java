@@ -41,12 +41,12 @@ public final class AssignmentOffer {
      * hand-out another server wrote first is decided once more, on what it wrote.
      *
      * @param occasion the key of the occasion, as that holder tells hand-outs apart
-     * @param timed whether the occasion is a period, which comes back each time the holder is reached
+     * @param lasting whether the occasion lasts, as a period or an event does, reaching the holder again
      * @return whether the holder now has this occasion handed out, by this call or an earlier one.
      */
-    public boolean offer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean timed) {
+    public boolean offer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
         for (int attempt = 0; ; attempt++) {
-            Boolean outcome = tryOffer(assignment, asset, holder, occasion, timed);
+            Boolean outcome = tryOffer(assignment, asset, holder, occasion, lasting);
             if (outcome != null) return outcome;
             if (attempt > 0 || !holder.refresh()) return false;
         }
@@ -57,12 +57,12 @@ public final class AssignmentOffer {
      * once more.
      */
     @Nullable
-    private Boolean tryOffer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean timed) {
+    private Boolean tryOffer(@Nonnull OpenQuestAssignment assignment, @Nonnull OpenQuestAsset asset, @Nonnull AssignmentHolder holder, @Nonnull String occasion, boolean lasting) {
         String assignmentId = assignment.getId();
         String questAssetId = asset.getId();
 
         AssignmentRecord record = holder.getRecord(assignmentId, questAssetId);
-        AssignmentHistory history = new AssignmentHistory(record, occasion, timed, () -> readLine(holder, assignmentId, questAssetId, occasion));
+        AssignmentHistory history = new AssignmentHistory(record, occasion, lasting, () -> readLine(holder, assignmentId, questAssetId, occasion));
 
         AssignmentRepeat.Decision decision = assignment.getRepeat().decide(history);
         if (decision == AssignmentRepeat.Decision.SKIP) return history.isHandedAlready();

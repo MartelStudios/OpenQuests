@@ -1,7 +1,7 @@
 {
   "$Comment": "Gives each player the first fishing quest once, at their first connection; the rest follows by GrantQuest.",
-  "Trigger": {
-    "Type": "PlayerConnect"
+  "Source": {
+    "Type": "Connect"
   },
   "Repeat": {
     "Type": "Once"

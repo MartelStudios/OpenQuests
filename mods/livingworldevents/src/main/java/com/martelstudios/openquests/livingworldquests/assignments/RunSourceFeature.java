@@ -1,12 +1,10 @@
 package com.martelstudios.openquests.livingworldquests.assignments;
 
-import com.hypixel.hytale.event.EventPriority;
-import com.hypixel.hytale.event.IEventRegistry;
-import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.martelstudios.openquests.core.assignments.Arrival;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.QuestAssignmentService;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.utils.EntityComponents;
 import com.martelstudios.openquests.core.utils.Players;
 import com.martelstudios.openquests.livingworldquests.lwe.LweSource;
@@ -27,7 +25,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 /** Offers each matching run to its participants through the existing assignment scopes. */
-public final class RunTriggerFeature implements RunLifecycleListener {
+public final class RunSourceFeature implements RunLifecycleListener {
 
     private final QuestAssignmentService assignments;
     private final Players players;
@@ -35,8 +33,8 @@ public final class RunTriggerFeature implements RunLifecycleListener {
     private final Function<String, World> worlds;
 
     /** Keeps participant selection independent of LWE and Hytale's universe singleton. */
-    public RunTriggerFeature(QuestAssignmentService assignments, Players players, LweSource source,
-                             Function<String, World> worlds) {
+    public RunSourceFeature(QuestAssignmentService assignments, Players players, LweSource source,
+                            Function<String, World> worlds) {
         this.assignments = assignments;
         this.players = players;
         this.source = source;
@@ -45,8 +43,8 @@ public final class RunTriggerFeature implements RunLifecycleListener {
 
     /** Makes authored assignments decodable before the live event bridge starts. */
     public void registerCodec() {
-        AssignmentTrigger.CODEC.register("LivingWorldQuestsRunStarted", LivingWorldQuestsRunStartedTrigger.class,
-            LivingWorldQuestsRunStartedTrigger.CODEC);
+        AssignmentSource.CODEC.register("LivingWorldQuestsRunStarted", LivingWorldQuestsRunStartedSource.class,
+            LivingWorldQuestsRunStartedSource.CODEC);
     }
 
     /** Uses the offer channel so a joining player can receive and advance the same quest. */
@@ -54,9 +52,18 @@ public final class RunTriggerFeature implements RunLifecycleListener {
         events.subscribeOffers(this);
     }
 
-    /** Reads the incoming holder after the core has restored its quest and assignment records. */
-    public void listenForConnections(IEventRegistry registry) {
-        registry.registerGlobal(EventPriority.LATE, PlayerConnectEvent.class, this::onConnect);
+    /** Hands a participant connecting during a run the quest they missed while away. */
+    public void registerArrivals(QuestAssignmentService assignments) {
+        assignments.onArrival(LivingWorldQuestsRunStartedSource.class, (source, arrival, offer) -> {
+            if (arrival.kind() != Arrival.Kind.CONNECT) return;
+
+            // A connection carries no world yet, so every run the player takes part in is checked.
+            for (var run : this.source.runs()) {
+                if (run.participants().contains(arrival.playerId()) && source.matches(run)) {
+                    offer.accept(occasion(run, worlds.apply(run.world()), arrival.playerId(), arrival.player()));
+                }
+            }
+        });
     }
 
     /** Reaches players who connected before LWE published its resumed runs. */
@@ -67,40 +74,25 @@ public final class RunTriggerFeature implements RunLifecycleListener {
     /** Reaches the participants already known when the run starts. */
     @Override
     public void onStarted(RunSnapshot run) {
-        offerOnline(run, new LinkedHashSet<>(run.participants()), trigger -> trigger.matches(run));
+        offerOnline(run, new LinkedHashSet<>(run.participants()), source -> source.matches(run));
     }
 
     /** Reaches a player entering after the run or selected step began. */
     @Override
     public void onJoined(RunJoin join) {
         if (join.player() != null) {
-            offerOnline(join.run(), List.of(join.player()), trigger -> trigger.matches(join.run()));
+            offerOnline(join.run(), List.of(join.player()), source -> source.matches(join.run()));
         }
     }
 
     /** Reaches current participants when an assignment's chosen step is met. */
     @Override
     public void onStep(RunStepReached step) {
-        offerOnline(step.run(), new LinkedHashSet<>(step.run().participants()), trigger -> trigger.matches(step));
-    }
-
-    private void onConnect(PlayerConnectEvent event) {
-        World world = event.getWorld();
-        if (world == null) return;
-
-        offerCurrent(world.getName(), world, event.getPlayerRef().getUuid(), EntityComponents.of(event.getHolder()));
-    }
-
-    void offerCurrent(String worldName, @Nullable World world, UUID playerId, EntityComponents player) {
-        for (var run : source.runs(worldName)) {
-            if (run.participants().contains(playerId)) {
-                offer(run, world, playerId, player, trigger -> trigger.matches(run));
-            }
-        }
+        offerOnline(step.run(), new LinkedHashSet<>(step.run().participants()), source -> source.matches(step));
     }
 
     private void offerOnline(RunSnapshot run, Collection<UUID> participants,
-                             Predicate<LivingWorldQuestsRunStartedTrigger> accepts) {
+                             Predicate<LivingWorldQuestsRunStartedSource> accepts) {
         if (participants.isEmpty()) return;
 
         var liveRuns = source.runs(run.world()).stream().map(RunSnapshot::identity).collect(Collectors.toSet());
@@ -108,16 +100,17 @@ public final class RunTriggerFeature implements RunLifecycleListener {
 
         for (UUID playerId : participants) {
             if (players.isOnline(playerId)) {
-                players.update(playerId, player -> offer(run, worlds.apply(run.world()), playerId, player, accepts));
+                players.update(playerId, player -> {
+                    var occasion = occasion(run, worlds.apply(run.world()), playerId, player);
+                    assignments.occur(LivingWorldQuestsRunStartedSource.class, source ->
+                        accepts.test(source) ? Optional.of(occasion) : Optional.empty());
+                });
             }
         }
     }
 
-    private void offer(RunSnapshot run, @Nullable World world, UUID playerId, EntityComponents player,
-                       Predicate<LivingWorldQuestsRunStartedTrigger> accepts) {
+    private static Occasion occasion(RunSnapshot run, @Nullable World world, UUID playerId, EntityComponents player) {
         var targeted = Occasion.pushed(RunOccasion.keyOf(run.identity())).concerning(playerId, player);
-        var occasion = world == null ? targeted : targeted.in(world);
-        assignments.occur(LivingWorldQuestsRunStartedTrigger.class, trigger ->
-            accepts.test(trigger) ? Optional.of(occasion) : Optional.empty());
+        return world == null ? targeted : targeted.in(world);
     }
 }

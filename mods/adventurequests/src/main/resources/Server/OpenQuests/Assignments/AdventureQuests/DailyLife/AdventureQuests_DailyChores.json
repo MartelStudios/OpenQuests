@@ -1,6 +1,6 @@
 {
-  "Trigger": {
-    "Type": "PlayerConnect"
+  "Source": {
+    "Type": "Connect"
   },
   "Repeat": {
     "Type": "AfterEnd"

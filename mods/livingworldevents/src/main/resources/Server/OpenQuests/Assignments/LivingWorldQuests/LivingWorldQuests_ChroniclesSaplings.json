@@ -1,6 +1,6 @@
 {
   "$Comment": "Opens the sapling chronicle on a player's first Kweebec Saplings event, which only runs while the server owner enables it.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "kweebec_saplings"
   },

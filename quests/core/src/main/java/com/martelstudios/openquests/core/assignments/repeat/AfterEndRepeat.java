@@ -19,7 +19,7 @@ public class AfterEndRepeat extends AssignmentRepeat {
     @Nonnull
     @Override
     protected Decision decideWithin(@Nonnull AssignmentHistory history) {
-        if (history.isSamePeriod() || history.isLineRunning()) return Decision.SKIP;
+        if (history.isSameLastingOccasion() || history.isLineRunning()) return Decision.SKIP;
         return Decision.HAND_OUT;
     }
 }

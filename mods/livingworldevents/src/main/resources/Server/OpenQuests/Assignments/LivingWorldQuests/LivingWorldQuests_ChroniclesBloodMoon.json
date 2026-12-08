@@ -1,6 +1,6 @@
 {
   "$Comment": "Opens the Blood Moon chronicle on a player's first Blood Moon.",
-  "Trigger": {
+  "Source": {
     "Type": "LivingWorldQuestsRunStarted",
     "Event": "blood_moon"
   },

@@ -1,6 +1,6 @@
 {
-  "Trigger": {
-    "Type": "PlayerConnect"
+  "Source": {
+    "Type": "Connect"
   },
   "QuestAssetIds": [
     "AdventureQuests_GatherMeat",

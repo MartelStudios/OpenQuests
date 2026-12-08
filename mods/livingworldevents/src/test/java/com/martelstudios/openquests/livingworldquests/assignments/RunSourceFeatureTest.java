@@ -4,6 +4,7 @@ import com.hypixel.hytale.codec.ExtraInfo;
 import com.hypixel.hytale.codec.util.RawJsonReader;
 import com.hypixel.hytale.component.ComponentRegistry;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.martelstudios.openquests.core.assignments.Arrival;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.utils.EntityComponents;
 import com.martelstudios.openquests.core.utils.Players;
@@ -32,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class RunTriggerFeatureTest {
+class RunSourceFeatureTest {
 
     private final UUID player = UUID.randomUUID();
     private final EntityComponents components = EntityComponents.of(new ComponentRegistry<EntityStore>().newHolder());
@@ -63,7 +64,7 @@ class RunTriggerFeatureTest {
     }
 
     @Test
-    void lateJoinerReceivesQuestOnConnect() throws IOException {
+    void connectingParticipantIsOfferedTheLiveRun() throws Exception {
         var earlier = run(41, "test", Map.of(new StepKey(RunStep.WAVE_SURVIVED, null), "3"));
         var active = run(42, "test", Map.of(new StepKey(RunStep.WAVE_SURVIVED, null), "4"));
         var wrongEvent = run(43, "other", Map.of(new StepKey(RunStep.WAVE_SURVIVED, null), "4"));
@@ -71,15 +72,46 @@ class RunTriggerFeatureTest {
             """
             {"Event":"test","Step":"WaveSurvived","MinValue":4}
             """));
-        var feature = feature(assignments, earlier, active, wrongEvent);
+        feature(assignments, earlier, active, wrongEvent).registerArrivals(assignments);
 
-        feature.offerCurrent("Arena", null, UUID.randomUUID(), components);
-        assertTrue(assignments.offers.isEmpty());
+        assignments.arrive(connect(player));
 
-        feature.offerCurrent("Arena", null, player, components);
         assertEquals(List.of(key(active)), assignments.offers.stream().map(occasion -> occasion.keyFor(false)).toList());
         assertEquals(player, assignments.offers.getFirst().getPlayerId());
         assertSame(components, assignments.offers.getFirst().getPlayer());
+    }
+
+    @Test
+    void connectingOutsiderIsOfferedNothing() throws Exception {
+        var assignments = new RecordingAssignments(trigger("{\"Event\":\"test\"}"));
+        feature(assignments, run(42, "test", Map.of())).registerArrivals(assignments);
+
+        assignments.arrive(connect(UUID.randomUUID()));
+
+        assertTrue(assignments.offers.isEmpty());
+    }
+
+    @Test
+    void reconnectingDuringTheRunOffersItOnce() throws Exception {
+        var active = run(42, "test", Map.of());
+        var assignments = new RecordingAssignments(trigger("{\"Event\":\"test\"}"));
+        feature(assignments, active).registerArrivals(assignments);
+
+        assignments.arrive(connect(player));
+        assignments.arrive(connect(player));
+
+        assertEquals(List.of(key(active), key(active)), assignments.attempts.stream().map(occasion -> occasion.keyFor(false)).toList());
+        assertEquals(List.of(key(active)), assignments.offers.stream().map(occasion -> occasion.keyFor(false)).toList());
+    }
+
+    @Test
+    void enteringAWorldOffersNoRun() throws Exception {
+        var assignments = new RecordingAssignments(trigger("{\"Event\":\"test\"}"));
+        feature(assignments, run(42, "test", Map.of())).registerArrivals(assignments);
+
+        assignments.arrive(new Arrival(player, components, null, Arrival.Kind.ENTER_WORLD));
+
+        assertTrue(assignments.offers.isEmpty());
     }
 
     @Test
@@ -96,7 +128,7 @@ class RunTriggerFeatureTest {
     }
 
     @Test
-    void bossTriggerOffersLateJoinerOnlyWhileThatBossLives() throws IOException {
+    void bossTriggerOffersLateJoinerOnlyWhileThatBossLives() throws Exception {
         var made = new StepKey(RunStep.BOSS_MADE, "champion");
         var alive = run(41, "blood_moon", Map.of(made, "true"));
         var slain = run(42, "blood_moon", Map.of(made, "true", new StepKey(RunStep.BOSS_DEAD, "champion"), "true"));
@@ -110,7 +142,8 @@ class RunTriggerFeatureTest {
         assertFalse(trigger.matches(new RunStepReached(alive, RunStep.BOSS_MADE, "herald", "true", null)));
 
         var assignments = new RecordingAssignments(trigger);
-        feature(assignments, slain).offerCurrent("Arena", null, player, components);
+        feature(assignments, slain).registerArrivals(assignments);
+        assignments.arrive(connect(player));
         assertTrue(assignments.offers.isEmpty());
     }
 
@@ -141,21 +174,25 @@ class RunTriggerFeatureTest {
         assertEquals(List.of(key(active)), offersSeenByCredit);
     }
 
-    private RunTriggerFeature feature(RecordingAssignments assignments, RunSnapshot... runs) {
-        return new RunTriggerFeature(assignments, new LocalPlayer(), new FakeLweSource(List.of(runs)), world -> null);
+    private RunSourceFeature feature(RecordingAssignments assignments, RunSnapshot... runs) {
+        return new RunSourceFeature(assignments, new LocalPlayer(), new FakeLweSource(List.of(runs)), world -> null);
     }
 
     private RunSnapshot run(long token, String event, Map<StepKey, String> steps) {
         return new RunSnapshot("Arena", event, "Test Event", token, "running", 0, null, List.of(player), steps, null);
     }
 
+    private Arrival connect(UUID playerId) {
+        return new Arrival(playerId, components, null, Arrival.Kind.CONNECT);
+    }
+
     private static String key(RunSnapshot run) {
         return Occasion.pushed(RunOccasion.keyOf(run.identity())).keyFor(false);
     }
 
-    private static LivingWorldQuestsRunStartedTrigger trigger(String json) throws IOException {
+    private static LivingWorldQuestsRunStartedSource trigger(String json) throws IOException {
         try (var reader = RawJsonReader.fromBuffer(json.toCharArray())) {
-            return LivingWorldQuestsRunStartedTrigger.CODEC.decodeJson(reader, new ExtraInfo());
+            return LivingWorldQuestsRunStartedSource.CODEC.decodeJson(reader, new ExtraInfo());
         }
     }
 

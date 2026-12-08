@@ -8,7 +8,10 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
-import com.martelstudios.openquests.core.assignments.trigger.AssignmentTrigger;
+import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
+import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.persistence.QuestStorage;
@@ -28,9 +31,12 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
@@ -38,7 +44,7 @@ import java.util.function.Function;
 
 /**
  * Hands out what the {@link OpenQuestAssignment} assets ask for. Each part of an assignment does
- * its share: the trigger recognises an occasion, the scope picks its holders, the repeat weighs
+ * its share: the source brings an occasion, the scope picks its holders, the repeat weighs
  * what was handed before. This brings occasions to them and reaches the holders picked.
  */
 public class QuestAssignmentService {
@@ -46,7 +52,7 @@ public class QuestAssignmentService {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     /**
-     * How often the triggers keeping time are asked where they stand, which bounds how late a
+     * How often the schedules are asked where they stand, which bounds how late a
      * period is handed out after it begins.
      */
     private static final long TICK_SECONDS = 30;
@@ -80,6 +86,9 @@ public class QuestAssignmentService {
     @Nonnull
     private final QuestPlayerStateService playerState;
 
+    // Registered by plugins as they set up, read on every arrival
+    private final Map<Class<?>, List<ArrivalHandler<?>>> arrivalHandlers = new ConcurrentHashMap<>();
+
     /**
      * @param scheduler where the schedule is checked, shared with the rest of the server
      */
@@ -94,6 +103,20 @@ public class QuestAssignmentService {
         this.playerState = playerState;
         this.clock = clock;
         this.scheduler = scheduler;
+
+        onArrival(ConnectSource.class, (source, arrival, offer) -> {
+            if (arrival.kind() == Arrival.Kind.CONNECT) offer.accept(Occasion.of(Occasion.CONNECT).concerning(arrival.playerId(), arrival.player()));
+        });
+        onArrival(EnterWorldSource.class, (source, arrival, offer) -> {
+            World world = arrival.world();
+            if (arrival.kind() == Arrival.Kind.ENTER_WORLD && world != null && source.matches(world.getName())) {
+                offer.accept(Occasion.of(Occasion.ENTER).concerning(arrival.playerId(), arrival.player()).in(world));
+            }
+        });
+        // A player connecting while a period runs is handed it, not only those online as it began
+        onArrival(ScheduleSource.class, (source, arrival, offer) -> {
+            if (arrival.kind() == Arrival.Kind.CONNECT) source.occasionAt(clock.instant()).ifPresent(period -> offer.accept(period.concerning(arrival.playerId(), arrival.player())));
+        });
     }
 
     /**
@@ -107,7 +130,7 @@ public class QuestAssignmentService {
     }
 
     /**
-     * Starts asking the triggers that keep time where they stand, soon and then every so often: a
+     * Starts asking the schedules where they stand, soon and then every so often: a
      * period that began while the server was down is handed out as it comes back.
      */
     public void start() {
@@ -121,24 +144,51 @@ public class QuestAssignmentService {
         assignment.getScope().reach(assignment, occasion, new Reach(assignment, occasion));
     }
 
-    /** Lets a plugin offer occasions only to the triggers its event satisfies. */
-    public <T extends AssignmentTrigger> void occur(@Nonnull Class<T> triggerType, @Nonnull Function<T, Optional<Occasion>> occasionOf) {
+    /** Lets a plugin offer occasions only to the sources its event satisfies. */
+    public <T extends AssignmentSource> void occur(@Nonnull Class<T> sourceType, @Nonnull Function<T, Optional<Occasion>> occasionOf) {
         forEachAssignment("a pushed occasion", assignment -> {
-            AssignmentTrigger trigger = assignment.getTrigger();
-            if (!triggerType.isInstance(trigger)) return;
+            AssignmentSource source = assignment.getSource();
+            if (!sourceType.isInstance(source)) return;
 
-            occasionOf.apply(triggerType.cast(trigger)).ifPresent(occasion -> evaluate(assignment, occasion));
+            occasionOf.apply(sourceType.cast(source)).ifPresent(occasion -> evaluate(assignment, occasion));
         });
+    }
+
+    /** Lets a plugin source catch arriving players up on what it owes them. */
+    public final <T extends AssignmentSource> void onArrival(@Nonnull Class<T> sourceType, @Nonnull ArrivalHandler<T> handler) {
+        arrivalHandlers.computeIfAbsent(sourceType, type -> new CopyOnWriteArrayList<>()).add(handler);
+    }
+
+    /**
+     * Each assignment hears the arrival through the handlers of its source type, one that throws
+     * leaving the others to run.
+     */
+    @SuppressWarnings("unchecked")
+    void arrive(@Nonnull Arrival arrival) {
+        forEachAssignment("an arrival", assignment -> {
+            AssignmentSource source = assignment.getSource();
+            arrivalHandlers.forEach((sourceType, handlers) -> {
+                if (!sourceType.isInstance(source)) return;
+
+                // Registered under that type by onArrival, so it takes this source
+                for (ArrivalHandler<?> handler : handlers) ((ArrivalHandler<AssignmentSource>) handler).arrive(source, arrival, occasion -> offerLater(assignment, occasion));
+            });
+        });
+    }
+
+    /** A handler may offer after the arrival returned, outside the per-assignment guard. */
+    private void offerLater(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion) {
+        try {
+            evaluate(assignment, occasion);
+        } catch (RuntimeException e) {
+            LOGGER.atWarning().withCause(e).log("Assignment %s failed on a deferred arrival offer", assignment.getId());
+        }
     }
 
     private void tick() {
         try {
             Instant now = clock.instant();
-
-            forEachAssignment("the schedule", assignment -> {
-                Occasion occasion = assignment.getTrigger().onTick(now);
-                if (occasion != null) evaluate(assignment, occasion);
-            });
+            occur(ScheduleSource.class, source -> source.occasionAt(now));
         } catch (Throwable e) {
             // Anything thrown out of a scheduled task cancels every tick after it, silently
             LOGGER.atWarning().withCause(e).log("Handing out scheduled quests failed");
@@ -150,13 +200,7 @@ public class QuestAssignmentService {
      * stored data would be overwritten.
      */
     private void handlePlayerConnectEvent(@Nonnull PlayerConnectEvent playerConnectEvent) {
-        UUID playerId = playerConnectEvent.getPlayerRef().getUuid();
-        EntityComponents player = EntityComponents.of(playerConnectEvent.getHolder());
-
-        forEachAssignment("a connection", assignment -> {
-            Occasion occasion = assignment.getTrigger().onConnect(playerId, player);
-            if (occasion != null) evaluate(assignment, occasion);
-        });
+        arrive(new Arrival(playerConnectEvent.getPlayerRef().getUuid(), EntityComponents.of(playerConnectEvent.getHolder()), null, Arrival.Kind.CONNECT));
     }
 
     /**
@@ -173,10 +217,8 @@ public class QuestAssignmentService {
         forEachAssignment("a world entry", assignment -> {
             String group = assignment.getScope().groupOf(assignment, world);
             if (group != null) scopes.worldGroups().enter(group, world, playerRef.getUuid());
-
-            Occasion occasion = assignment.getTrigger().onEnterWorld(playerRef.getUuid(), player, world);
-            if (occasion != null) evaluate(assignment, occasion);
         });
+        arrive(new Arrival(playerRef.getUuid(), player, world, Arrival.Kind.ENTER_WORLD));
     }
 
     /**
@@ -254,9 +296,14 @@ public class QuestAssignmentService {
         return List.copyOf(OpenQuestAssignment.getAssetMap().getAssetMap().values());
     }
 
+    @Nullable
+    OpenQuestAsset asset(@Nonnull String questAssetId) {
+        return OpenQuestAsset.getAsset(questAssetId);
+    }
+
     /**
      * One occasion of one assignment, reaching the holders its scope picks: each on the thread
-     * allowed to touch it, and none settled already for the period. A holder that moves, a player,
+     * allowed to touch it, and none settled already for a lasting one. A holder that moves, a player,
      * tells hand-outs apart by place and time; the others by time alone.
      */
     private final class Reach implements AssignmentTargets {
@@ -267,9 +314,13 @@ public class QuestAssignmentService {
         @Nonnull
         private final Occasion occasion;
 
+        // Only a lasting occasion comes back while it runs, so only it is worth settling
+        private final boolean lasting;
+
         private Reach(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion) {
             this.assignment = assignment;
             this.occasion = occasion;
+            this.lasting = !assignment.getSource().instant();
         }
 
         @Override
@@ -328,7 +379,7 @@ public class QuestAssignmentService {
         }
 
         private boolean isSettled(@Nonnull String holderKey, @Nonnull String key) {
-            return occasion.isTracked() && settled.isSettled(holderKey, assignment, key);
+            return lasting && settled.isSettled(holderKey, assignment, key);
         }
 
         /**
@@ -336,12 +387,11 @@ public class QuestAssignmentService {
          */
         private void offerAll(@Nonnull AssignmentHolder holder, @Nonnull String key) {
             try {
-                boolean tracked = occasion.isTracked();
                 for (String questAssetId : assignment.getQuestAssetIds()) {
-                    OpenQuestAsset asset = OpenQuestAsset.getAsset(questAssetId);
+                    OpenQuestAsset asset = asset(questAssetId);
                     if (asset == null) continue;
 
-                    if (offer.offer(assignment, asset, holder, key, tracked) && tracked) {
+                    if (offer.offer(assignment, asset, holder, key, lasting) && lasting) {
                         settled.settle(holder.getKey(), assignment.getId(), questAssetId, key);
                     }
                 }
