@@ -9,7 +9,7 @@
   `instance-(forgotten-temple-goblins|Forgotten_Temple-.*)` and `Unobstructed` (no tall grass
   hiding his hitbox), weight 1, no empty weight.
 - **Name:** drawn from `AdventureQuests_KweebecNames`; epithet "Curious seedling" / "Petit curieux".
-- **Dialogues:** name `AdventureQuests_KweebecVillager` with `UseSourceCharacter`, cinematic display.
+- **Dialogues:** name `AdventureQuests_KweebecVillager` with `UseSourceCharacter`.
 
 ## Personality and voice
 
