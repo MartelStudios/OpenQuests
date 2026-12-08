@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.hud;
 
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 
 import javax.annotation.Nonnull;
@@ -30,9 +32,31 @@ public final class QuestHudContext {
      */
     private final UUID viewer;
 
+    private final Theme theme;
+
+    /**
+     * Draws with the Classic documents.
+     */
     public QuestHudContext(@Nonnull UICommandBuilder builder, @Nonnull UUID viewer) {
+        this(builder, viewer, QuestThemes.classicHudTheme());
+    }
+
+    /**
+     * Draws with the documents of that theme.
+     */
+    public QuestHudContext(@Nonnull UICommandBuilder builder, @Nonnull UUID viewer, @Nonnull Theme theme) {
         this.builder = builder;
         this.viewer = viewer;
+        this.theme = theme;
+    }
+
+    /**
+     * @return the path of the themed document under that key of {@link HudDocuments}, for a
+     * renderer appending a line of the tracker's own look.
+     */
+    @Nonnull
+    public String document(@Nonnull String key) {
+        return theme.document(key);
     }
 
     @Nonnull
@@ -73,6 +97,13 @@ public final class QuestHudContext {
             container = previousContainer;
             rowCount = previousRowCount;
         }
+    }
+
+    /**
+     * @return whether rows now go under another quest, as the steps of a group do.
+     */
+    public boolean isNested() {
+        return !ROOT_CONTAINER.equals(container);
     }
 
     public int getRowCount() {

@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.hud;
 
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.hud.CustomUIHud;
 import com.hypixel.hytale.server.core.ui.Anchor;
@@ -12,6 +14,7 @@ import com.martelstudios.openquests.extension.track.QuestTrackService;
 
 import javax.annotation.Nonnull;
 import java.util.Collection;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -35,6 +38,13 @@ public class QuestTrackerHud extends CustomUIHud {
      */
     private static final int PANEL_BOTTOM = 280;
 
+    /** Named values of the tracker's {@code Common}: a theme may shade the panel towards the screen edge it hangs from. */
+    private static final String PANEL_LEFT = "PanelBackgroundLeft";
+    private static final String PANEL_RIGHT = "PanelBackgroundRight";
+
+    /** The named values of the theme's common document the panel reads. */
+    static final Set<String> COMMON_NAMES = Set.of(PANEL_LEFT, PANEL_RIGHT);
+
     /**
      * A floor between two pushes, not a heartbeat: the panel is redrawn when something changed,
      * and this only keeps a burst from becoming a packet per tick.
@@ -50,6 +60,9 @@ public class QuestTrackerHud extends CustomUIHud {
 
     private final QuestTrackService tracks;
     private final QuestHudSettings settings;
+
+    /** The theme of the last push, which the root document is sent again with. */
+    private volatile Theme theme = QuestThemes.classicHudTheme();
 
     public QuestTrackerHud(@Nonnull PlayerRef playerRef, @Nonnull QuestTrackService tracks, @Nonnull QuestHudSettings settings) {
         super(playerRef, KEY);
@@ -86,7 +99,7 @@ public class QuestTrackerHud extends CustomUIHud {
 
     @Override
     protected void build(@Nonnull UICommandBuilder commandBuilder) {
-        commandBuilder.append("OpenQuests/Hud/QuestTrackerHud.ui");
+        commandBuilder.append(theme.document(HudDocuments.HUD));
     }
 
     /**
@@ -103,17 +116,25 @@ public class QuestTrackerHud extends CustomUIHud {
      * every quest says for itself whether it belongs here.
      */
     public void pushUpdate(@Nonnull Collection<AbstractQuestProgression<?>> quests) {
+        pushUpdate(quests, theme);
+    }
+
+    /**
+     * Same, drawn with the documents of that theme from now on.
+     */
+    public void pushUpdate(@Nonnull Collection<AbstractQuestProgression<?>> quests, @Nonnull Theme theme) {
         long now = System.currentTimeMillis();
         long last = lastPushedMs.get();
         if (now - last < UPDATE_INTERVAL_MS) return;
         if (!lastPushedMs.compareAndSet(last, now)) return;
+        this.theme = theme;
 
         UUID viewer = getPlayerRef().getUuid();
 
         var builder = new UICommandBuilder();
         build(builder);
 
-        var context = new QuestHudContext(builder, getPlayerRef().getUuid());
+        var context = new QuestHudContext(builder, getPlayerRef().getUuid(), theme);
         int shown = 0;
 
         for (AbstractQuestProgression<?> quest : quests) {
@@ -127,6 +148,7 @@ public class QuestTrackerHud extends CustomUIHud {
         HudSettings placement = settings.resolve(viewer);
         builder.set("#QuestTrackerPanel.Visible", placement.getVisible() && context.getRowCount() > 0);
         builder.setObject("#QuestTrackerViewport.Anchor", anchorOf(placement));
+        builder.set("#QuestTrackerPanel.Background", Value.ref(theme.document(HudDocuments.COMMON), placement.getSide() == HudSettings.Side.LEFT ? PANEL_LEFT : PANEL_RIGHT));
         update(true, builder);
 
         long refreshMillis = context.getRefreshMillis();

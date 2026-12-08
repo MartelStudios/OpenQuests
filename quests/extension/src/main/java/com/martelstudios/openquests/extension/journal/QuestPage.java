@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.journal;
 
+import com.martelstudios.openquests.extension.themes.QuestThemes;
+import com.martelstudios.openquests.extension.themes.Theme;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -15,8 +17,6 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
-import com.hypixel.hytale.server.core.ui.DropdownEntryInfo;
-import com.hypixel.hytale.server.core.ui.LocalizableString;
 import com.hypixel.hytale.server.core.ui.PatchStyle;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
@@ -66,25 +66,29 @@ import java.util.logging.Level;
 public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventData> {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
-    private static final String PAGE_DOCUMENT = "OpenQuests/Pages/QuestPage.ui";
-    private static final String TAB_DOCUMENT = "OpenQuests/Pages/QuestPageTab.ui";
-    private static final String TAB_OWED_DOCUMENT = "OpenQuests/Pages/QuestPageTabOwed.ui";
-    private static final String CRUMB_DOCUMENT = "OpenQuests/Pages/QuestPageCrumb.ui";
-    private static final String CRUMB_MORE_DOCUMENT = "OpenQuests/Pages/QuestPageCrumbMore.ui";
-    private static final String CATEGORY_DOCUMENT = "OpenQuests/Pages/QuestPageCategory.ui";
-    private static final String CHAPTER_GROUP_DOCUMENT = "OpenQuests/Pages/QuestPageChapterGroup.ui";
-    private static final String CHAPTER_DOCUMENT = "OpenQuests/Pages/QuestPageChapter.ui";
 
     private static final String TABS_CONTAINER = "#Tabs";
     private static final String BREADCRUMB_CONTAINER = "#Breadcrumb";
     private static final String CHAPTERS_CONTAINER = "#ChapterList";
-    private static final String FILTER_DROPDOWN = "#QuestFilter";
+    private static final String FILTER_BUTTON = "#QuestFilter";
+    private static final String FILTER_LABEL = "#FilterLabel";
+    private static final String FILTER_MENU = "#FilterMenu";
+    private static final String FILTER_ENTRIES = "#FilterEntries";
+    /** The named label style of the filter menu's entry standing chosen. */
+    private static final String FILTER_SELECTED_STYLE = "FilterEntrySelectedStyle";
     private static final String SEARCH_FIELD = "#SearchInput";
 
-    private static final Value<String> VIEW_LIST_ICON = Value.ref("OpenQuests/Pages/QuestPageCommon.ui", "ViewListIcon");
-    private static final Value<String> VIEW_GRAPH_ICON = Value.ref("OpenQuests/Pages/QuestPageCommon.ui", "ViewGraphIcon");
-    private static final Value<String> CHAPTER_OPEN_STYLE = Value.ref("OpenQuests/Pages/QuestPageCommon.ui", "ChapterOpenStyle");
-    private static final Value<String> CHAPTER_OPEN_LABEL_STYLE = Value.ref("OpenQuests/Pages/QuestPageCommon.ui", "ChapterOpenLabelStyle");
+    /** The actions that leave the filter menu as it stands: they open it, or only recolour the graph in place. */
+    private static final Set<String> KEEPS_FILTER_MENU = Set.of(QuestPageEventData.ACTION_FILTER_MENU, QuestPageEventData.ACTION_HOVER,
+                                                                QuestPageEventData.ACTION_UNHOVER);
+
+    private static final String VIEW_LIST_ICON = "ViewListIcon";
+    private static final String VIEW_GRAPH_ICON = "ViewGraphIcon";
+    private static final String CHAPTER_OPEN_STYLE = "ChapterOpenStyle";
+    private static final String CHAPTER_OPEN_LABEL_STYLE = "ChapterOpenLabelStyle";
+
+    /** The named values of the theme's common document the page itself reads, beside its rows and graph. */
+    static final Set<String> COMMON_NAMES = commonNames();
 
     /**
      * How many steps of the trail are named past the root. The root always shows, since going back
@@ -108,7 +112,12 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     private boolean editMode;
 
+    /** Whether the filter menu stands open. Any event but a hover, and any navigation, closes it. */
+    private boolean filterMenuOpen;
+
     private final ChapterGraphView graph = new ChapterGraphView();
+
+    private final QuestRowDressing dressing;
 
     /**
      * The tab the search field last showed, so its text is written back only on switching tab.
@@ -142,7 +151,22 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     private final QuestRewardService rewards;
     private final QuestTrackService tracks;
 
+    /**
+     * Kept for the page's whole life: every redraw lands in the root document it opened with.
+     */
+    private final Theme theme;
+
+    /**
+     * Draws with the Classic documents.
+     */
     public QuestPage(@Nonnull QuestProgressionService progression, @Nonnull QuestRewardService rewards, @Nonnull QuestTrackService tracks, @Nonnull PlayerRef playerRef, @Nonnull RouterId router, @Nonnull Route route) {
+        this(progression, rewards, tracks, playerRef, router, route, QuestThemes.classicJournalTheme());
+    }
+
+    /**
+     * Draws with the documents of that theme.
+     */
+    public QuestPage(@Nonnull QuestProgressionService progression, @Nonnull QuestRewardService rewards, @Nonnull QuestTrackService tracks, @Nonnull PlayerRef playerRef, @Nonnull RouterId router, @Nonnull Route route, @Nonnull Theme theme) {
         super(playerRef, CustomPageLifetime.CanDismiss, QuestPageEventData.CODEC);
 
         this.progression = progression;
@@ -150,6 +174,9 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         this.tracks = tracks;
         this.router = router;
         this.route = route;
+        filterMenuOpen = false;
+        this.theme = theme;
+        this.dressing = new QuestRowDressing(theme);
     }
 
     /**
@@ -169,7 +196,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull Store<EntityStore> store) {
-        commandBuilder.append(PAGE_DOCUMENT);
+        commandBuilder.append(theme.document(JournalDocuments.PAGE));
 
         commandBuilder.set("#PageTitle.TextSpans", Message.translation("openquests.page.title"));
 
@@ -226,14 +253,14 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#CloseButton", EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_CLOSE), false);
 
         renderBreadcrumb(commandBuilder, eventBuilder);
-        renderTabs(commandBuilder, eventBuilder, tab, isOwedAnything(playerComponents));
+        renderTabs(commandBuilder, eventBuilder, tab, owedCount(playerComponents));
         renderSearch(commandBuilder, eventBuilder, alone ? null : tab);
         renderFilter(commandBuilder, eventBuilder, alone || graphShown || tab == Tab.PENDING ? null : filterOf(tab));
         renderViewTools(commandBuilder, eventBuilder, chapters, graphShown);
         renderChapters(commandBuilder, eventBuilder, playerComponents, chapters);
         commandBuilder.clear(QuestPageContext.ROOT_CONTAINER);
 
-        var context = new QuestPageContext(commandBuilder, eventBuilder, lookup(playerComponents), playerRef.getUuid());
+        var context = new QuestPageContext(commandBuilder, eventBuilder, lookup(playerComponents), playerRef.getUuid(), theme);
         for (Entry entry : entries) {
             renderEntry(context, entry, shape);
         }
@@ -264,7 +291,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
 
         if (!chapters) return;
 
-        commandBuilder.set("#ViewIcon.Background", graphShown ? VIEW_LIST_ICON : VIEW_GRAPH_ICON)
+        commandBuilder.set("#ViewIcon.Background", QuestPageRows.common(theme, graphShown ? VIEW_LIST_ICON : VIEW_GRAPH_ICON))
                       .set("#ViewToggle.TooltipTextSpans", Message.translation(graphShown ? "openquests.page.view.list" : "openquests.page.view.graph"));
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#ViewToggle", EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_VIEW), false);
 
@@ -293,7 +320,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         }
 
         ChapterGraph chapterGraph = ChapterGraph.of(chapter, assetId -> held(playerComponents, assetId), playerRef.getUuid(), editMode);
-        graph.render(commandBuilder, eventBuilder, chapterGraph, editMode);
+        graph.render(commandBuilder, eventBuilder, chapterGraph, editMode, theme);
         return chapterGraph.nodes().size();
     }
 
@@ -585,8 +612,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * tab in gold. Read off the debts rather than off the quests: one that kept no trace of itself
      * still owes, and that is the case the tab exists for.
      */
-    private boolean isOwedAnything(@Nonnull EntityComponents playerComponents) {
-        return !rewards.getPending(playerComponents).getAll().isEmpty();
+    private int owedCount(@Nonnull EntityComponents playerComponents) {
+        return rewards.getPending(playerComponents).getAll().size();
     }
 
     /**
@@ -625,7 +652,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
 
         // Its own document, and narrow: the mark stands for names rather than carrying one
         if (from > 1) {
-            commandBuilder.append(BREADCRUMB_CONTAINER, CRUMB_MORE_DOCUMENT);
+            commandBuilder.append(BREADCRUMB_CONTAINER, theme.document(JournalDocuments.CRUMB_MORE));
             index++;
         }
 
@@ -653,7 +680,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     private void appendCrumb(@Nonnull UICommandBuilder commandBuilder, int index, @Nonnull Message label, @Nullable Route target) {
         String crumbSelector = BREADCRUMB_CONTAINER + "[" + index + "] ";
 
-        commandBuilder.append(BREADCRUMB_CONTAINER, CRUMB_DOCUMENT)
+        commandBuilder.append(BREADCRUMB_CONTAINER, theme.document(JournalDocuments.CRUMB))
                       .set(crumbSelector + "#Separator.Visible", index > 0)
                       .set(crumbSelector + "#Link.Visible", target != null)
                       .set(crumbSelector + "#Here.Visible", target == null);
@@ -695,20 +722,23 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * thing.
      *
      * <p>The rewards tab goes gold while something is waiting on it, so a debt is visible from
-     * whichever tab the player is standing on.
+     * whichever tab the player is standing on, with how many rewards wait.
      */
-    private void renderTabs(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull Tab open, boolean owed) {
+    private void renderTabs(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull Tab open, int owed) {
         commandBuilder.clear(TABS_CONTAINER);
 
         int index = 0;
         for (Tab tab : Tab.values()) {
             String tabSelector = TABS_CONTAINER + "[" + index++ + "]";
 
-            boolean gold = tab == Tab.PENDING && owed;
+            boolean gold = tab == Tab.PENDING && owed > 0;
 
-            commandBuilder.append(TABS_CONTAINER, gold ? TAB_OWED_DOCUMENT : TAB_DOCUMENT)
-                          .set(tabSelector + ".Text", tab.label())
+            commandBuilder.append(TABS_CONTAINER, theme.document(gold ? JournalDocuments.TAB_OWED : JournalDocuments.TAB))
                           .set(tabSelector + ".Disabled", open == tab);
+
+            // The owed tab is a button holding its word and the count, which a text button cannot
+            if (gold) commandBuilder.set(tabSelector + " #Label.TextSpans", tab.label()).set(tabSelector + " #Count.Text", String.valueOf(owed));
+            else commandBuilder.set(tabSelector + ".Text", tab.label());
 
             eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, tabSelector, EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_TAB)
                                                                                                     .append(QuestPageEventData.KEY_TARGET, tab.tabName()), false);
@@ -716,24 +746,35 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     }
 
     /**
-     * The open list's choice of quest states. A dropdown rather than a second row of tabs, which
-     * the page has no room left for.
+     * The open list's choice of quest states. A menu of its own rather than the client's dropdown,
+     * whose entries cannot carry the gem of their state; the theme places it.
      *
      * @param filter the open list's filter, or {@code null} where the page shows no such list.
      */
     private void renderFilter(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nullable Filter filter) {
-        commandBuilder.set(FILTER_DROPDOWN + ".Visible", filter != null);
+        boolean menuOpen = filter != null && filterMenuOpen;
+
+        commandBuilder.set(FILTER_BUTTON + ".Visible", filter != null)
+                      .set(FILTER_MENU + ".Visible", menuOpen)
+                      .clear(FILTER_ENTRIES);
         if (filter == null) return;
 
-        List<DropdownEntryInfo> entries = Arrays.stream(Filter.values())
-                                                .map(choice -> new DropdownEntryInfo(LocalizableString.fromMessageId(choice.labelKey), choice.name()))
-                                                .toList();
+        commandBuilder.set(FILTER_LABEL + ".TextSpans", Message.translation(filter.labelKey));
+        eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, FILTER_BUTTON, EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_FILTER_MENU), false);
+        if (!menuOpen) return;
 
-        commandBuilder.set(FILTER_DROPDOWN + ".Entries", entries)
-                      .set(FILTER_DROPDOWN + ".Value", filter.name());
+        int index = 0;
+        for (Filter choice : Filter.values()) {
+            String entrySelector = FILTER_ENTRIES + "[" + index++ + "]";
 
-        eventBuilder.addEventBinding(CustomUIEventBindingType.ValueChanged, FILTER_DROPDOWN, EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_FILTER)
-                                                                                                      .append(QuestPageEventData.KEY_VALUE, FILTER_DROPDOWN + ".Value"), false);
+            commandBuilder.append(FILTER_ENTRIES, theme.document(JournalDocuments.FILTER_ENTRY))
+                          .set(entrySelector + " #Label.TextSpans", Message.translation(choice.labelKey))
+                          .set(entrySelector + " #Gem.Background", QuestPageRows.common(theme, choice.iconName()));
+            if (choice == filter) commandBuilder.set(entrySelector + " #Label.Style", QuestPageRows.common(theme, FILTER_SELECTED_STYLE));
+
+            eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, entrySelector, EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_FILTER)
+                                                                                                         .append(QuestPageEventData.KEY_TARGET, choice.name()), false);
+        }
     }
 
     /**
@@ -825,7 +866,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
             boolean unfoldedGroup = state().unfoldedGroups.contains(group.getId());
             String groupSelector = CHAPTERS_CONTAINER + "[" + index++ + "]";
 
-            commandBuilder.append(CHAPTERS_CONTAINER, CHAPTER_GROUP_DOCUMENT)
+            commandBuilder.append(CHAPTERS_CONTAINER, theme.document(JournalDocuments.CHAPTER_GROUP))
                           .set(groupSelector + " #Fold.Text", unfoldedGroup ? "-" : "+")
                           .set(groupSelector + " #Name.TextSpans", Message.translation(group.getNameKey()));
             setIcon(commandBuilder, groupSelector, group.getIcon());
@@ -838,13 +879,13 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
             for (OpenQuestChapter chapter : chapters) {
                 String chapterSelector = CHAPTERS_CONTAINER + "[" + index++ + "]";
 
-                commandBuilder.append(CHAPTERS_CONTAINER, CHAPTER_DOCUMENT)
+                commandBuilder.append(CHAPTERS_CONTAINER, theme.document(JournalDocuments.CHAPTER))
                               .set(chapterSelector + " #Name.TextSpans", Message.translation(chapter.getNameKey()));
                 setIcon(commandBuilder, chapterSelector, chapter.getIcon());
 
                 if (chapter == open) {
-                    commandBuilder.set(chapterSelector + ".Style", CHAPTER_OPEN_STYLE)
-                                  .set(chapterSelector + " #Name.Style", CHAPTER_OPEN_LABEL_STYLE);
+                    commandBuilder.set(chapterSelector + ".Style", QuestPageRows.common(theme, CHAPTER_OPEN_STYLE))
+                                  .set(chapterSelector + " #Name.Style", QuestPageRows.common(theme, CHAPTER_OPEN_LABEL_STYLE));
                 }
 
                 eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, chapterSelector, EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_CHAPTER)
@@ -926,8 +967,15 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         return quest.getParent() != null;
     }
 
+    @Nonnull
+    private static Set<String> commonNames() {
+        Set<String> names = new HashSet<>(Set.of(VIEW_LIST_ICON, VIEW_GRAPH_ICON, CHAPTER_OPEN_STYLE, CHAPTER_OPEN_LABEL_STYLE, FILTER_SELECTED_STYLE));
+        for (Filter filter : Filter.values()) names.add(filter.iconName());
+        return Set.copyOf(names);
+    }
+
     private void renderEntry(@Nonnull QuestPageContext context, @Nonnull Entry entry, @Nonnull QuestShape shape) {
-        String document = QuestPageRows.documentFor(shape, entry.quest(), entry.asset(), QuestPageRows.ROW_DOCUMENT);
+        String document = QuestPageRows.documentFor(shape, entry.quest(), entry.asset(), theme.document(JournalDocuments.ROW));
 
         String rowSelector = context.appendRow(document);
         boolean open = state().unfolded.contains(entry.id());
@@ -944,11 +992,14 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
 
         if (summarised) context.getBuilder().set(rowSelector + "#Summary.TextSpans", entry.summary());
 
+        // A tracked quest is picked out by the row's frame and bar, folded or not
+        boolean tracked = entry.quest() != null && tracks.isTracked(entry.quest(), playerRef.getUuid());
+
         QuestPageRows.setIcon(context, rowSelector + "#Icon", entry.mark());
         renderCategories(context, rowSelector, entry.asset());
 
-        // A frame round the whole row, so a tracked quest is picked out while folded and in a list
-        if (entry.quest() != null && tracks.isTracked(entry.quest(), playerRef.getUuid())) QuestPageRows.setTracked(context, rowSelector);
+        if (tracked) QuestPageRows.setTracked(context, rowSelector);
+        dressing.dress(context.getBuilder(), rowSelector, document, entry.mark(), open, tracked);
 
         // Drawn whether the row is open or not: a counter beside the title is most of what a folded
         // row is worth. What it appends lands inside #Details, which is what the fold hides.
@@ -988,7 +1039,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
             String chip = container + "[" + index++ + "]";
 
             context.getBuilder()
-                   .append(container, CATEGORY_DOCUMENT)
+                   .append(container, context.document(JournalDocuments.CATEGORY))
                    .set(chip + " #Name.TextSpans", Message.translation(category.getNameKey()))
                    .set(chip + " #Name.Style.TextColor", category.getTextColor())
                    .setObject(chip + ".Background", new PatchStyle().setColor(Value.of(category.getBackgroundColor())));
@@ -1016,8 +1067,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         if (lines == 0) return 0;
 
         context.getBuilder()
-               .set(rowSelector + "#ObjectivesHeader.Visible", true)
-               .set(rowSelector + "#ObjectivesHeader.TextSpans", Message.translation("openquests.page.objectives"));
+               .set(rowSelector + "#ObjectivesHeader.Visible", true);
 
         return lines;
     }
@@ -1039,8 +1089,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         if (lines == 0) return 0;
 
         context.getBuilder()
-               .set(rowSelector + "#ConditionsSection.Visible", true)
-               .set(rowSelector + "#ConditionsHeader.TextSpans", Message.translation("openquests.page.conditions"));
+               .set(rowSelector + "#ConditionsSection.Visible", true);
 
         return lines;
     }
@@ -1065,8 +1114,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         if (lines == 0) return 0;
 
         context.getBuilder()
-               .set(rowSelector + "#RewardsHeader.Visible", true)
-               .set(rowSelector + "#RewardsHeader.TextSpans", Message.translation("openquests.page.rewards"));
+               .set(rowSelector + "#RewardsHeader.Visible", true);
 
         return lines;
     }
@@ -1119,12 +1167,16 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         String action = data.getAction();
         if (action == null) return;
 
+        // Anything redrawing the page closes the filter menu; a hover only recolours in place
+        if (!KEEPS_FILTER_MENU.contains(action)) filterMenuOpen = false;
+
         switch (action) {
             case QuestPageEventData.ACTION_TOGGLE -> toggle(data.getTarget());
             case QuestPageEventData.ACTION_CLAIM -> claim(ref, data.getTarget());
             case QuestPageEventData.ACTION_ABANDON -> abandon(ref, data.getTarget());
             case QuestPageEventData.ACTION_TRACK -> track(ref, data.getTarget());
-            case QuestPageEventData.ACTION_FILTER -> setFilter(data.getValue());
+            case QuestPageEventData.ACTION_FILTER -> setFilter(data.getTarget());
+            case QuestPageEventData.ACTION_FILTER_MENU -> filterMenuOpen = !filterMenuOpen;
             case QuestPageEventData.ACTION_SEARCH -> setSearch(data.getValue());
             case QuestPageEventData.ACTION_GROUP -> toggleGroup(data.getTarget());
             case QuestPageEventData.ACTION_CHAPTER -> {
@@ -1540,6 +1592,13 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         }
 
         /**
+         * @return the named value of the theme's common document drawn as this entry's gem, such as {@code FilterIconAll}.
+         */
+        String iconName() {
+            return QuestPageRows.valueName("FilterIcon", this);
+        }
+
+        /**
          * @return the filter the dropdown sent, or {@code fallback} for a value it never offered.
          */
         @Nonnull
@@ -1566,6 +1625,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         static final String ACTION_TRACK = "track";
         static final String ACTION_TAB = "tab";
         static final String ACTION_FILTER = "filter";
+        static final String ACTION_FILTER_MENU = "filter-menu";
         static final String ACTION_SEARCH = "search";
         static final String ACTION_GROUP = "group";
         static final String ACTION_CHAPTER = "chapter";

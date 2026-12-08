@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.extension.quests.composite;
 
+import com.martelstudios.openquests.extension.journal.JournalDocuments;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.extension.journal.QuestMark;
@@ -29,9 +30,6 @@ public final class CompositeQuestPageRenderer implements QuestPageRenderer {
     public CompositeQuestPageRenderer(@Nonnull CompositeSteps steps) {
         this.steps = steps;
     }
-
-    /** Between the children of an OR composite: only one of them has to succeed. */
-    private static final String SEPARATOR_DOCUMENT = "OpenQuests/Pages/QuestPageSeparator.ui";
 
     @Nonnull
     @Override
@@ -174,7 +172,7 @@ public final class CompositeQuestPageRenderer implements QuestPageRenderer {
      * other, which reads as a difference between them rather than as a break.
      */
     private void openBranch(@Nonnull QuestPageContext context, boolean first) {
-        if (!first) context.appendRow(SEPARATOR_DOCUMENT);
+        if (!first) context.appendRow(context.document(JournalDocuments.SEPARATOR));
 
         context.restartStripes();
     }
