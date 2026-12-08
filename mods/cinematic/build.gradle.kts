@@ -35,8 +35,7 @@ dependencies {
     // Optional at runtime: the plugin touches a mod's classes only once that mod is loaded
     compileOnly(project(":dialogues"))
 
-    testImplementation(project(":quests:core"))
-    testImplementation(project(":quests:extension"))
+    testImplementation(project(":quests"))
     testImplementation(project(":dialogues"))
     testImplementation(files(configurations.named("vineServerJar")))
     testImplementation(platform("org.junit:junit-bom:5.11.4"))

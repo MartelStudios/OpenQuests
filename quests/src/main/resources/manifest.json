@@ -1,0 +1,31 @@
+{
+    "Group": "MartelStudios",
+    "Name": "OpenQuests",
+    "Version": "5.8.0",
+    "Description": "An extensible quest system for Hytale: quest types, rewards, constraints, HUD and journal",
+    "Authors": [
+        {
+            "Name": "Hazard4U"
+        }
+    ],
+    "Website": "https://github.com/MartelStudios/OpenQuests",
+    "ServerVersion": "^0.7.0",
+    "Dependencies": {
+        "Hytale:AssetModule": "*",
+        "Hytale:GameFlags": "*",
+        "Hytale:Memories": "*",
+        "Hytale:NPC": "*",
+        "Hytale:TagSet": "*",
+        "Hytale:TriggerVolumes": "*",
+        "MartelStudios:OpenNavigation": "^2.0.0"
+    },
+    "OptionalDependencies": {
+        
+    },
+    "DisabledByDefault": false,
+    "Main": "com.martelstudios.openquests.extension.OpenQuestsPlugin",
+    "IncludesAssetPack": true,
+    "UpdateChecker": {
+        "CurseForge": "1678106"
+    }
+}

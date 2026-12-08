@@ -34,14 +34,12 @@ repositories {
 val cozyTalesFishing = "curse.maven:cozy-tales-fishing-1605657:${property("cozy_dev_file")}"
 
 dependencies {
-    compileOnly(project(":quests:core"))
-    compileOnly(project(":quests:extension"))
+    compileOnly(project(":quests"))
     compileOnly(cozyTalesFishing)
     // On the dev server classpath, where the workspace plugin is loaded, rather than in run/mods
     vineImplementation(cozyTalesFishing)
 
-    testImplementation(project(":quests:core"))
-    testImplementation(project(":quests:extension"))
+    testImplementation(project(":quests"))
     testImplementation(cozyTalesFishing)
     testImplementation(files(configurations.named("vineServerJar")))
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
