@@ -28,13 +28,19 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_GoblinBreachScrap",
-        "AdventureQuests_GoblinBreachSkeletons",
-        "AdventureQuests_GoblinBreachMiners",
-        "AdventureQuests_GoblinBreachSpiders",
-        "AdventureQuests_GoblinBreachVoidSpawn"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GoblinBreachScrap",
+          "AdventureQuests_GoblinBreachSkeletons",
+          "AdventureQuests_GoblinBreachMiners",
+          "AdventureQuests_GoblinBreachSpiders",
+          "AdventureQuests_GoblinBreachVoidSpawn"
+        ]
+      },
       "AutoClaim": true
     }
   ]

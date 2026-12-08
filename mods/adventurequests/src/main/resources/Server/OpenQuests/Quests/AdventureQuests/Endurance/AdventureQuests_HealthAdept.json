@@ -12,9 +12,15 @@
     {
       "Type": "GrantQuest",
       "AutoClaim": true,
-      "QuestAssetIds": [
-        "AdventureQuests_HealthMaster"
-      ]
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_HealthMaster"
+        ]
+      }
     }
   ]
 }

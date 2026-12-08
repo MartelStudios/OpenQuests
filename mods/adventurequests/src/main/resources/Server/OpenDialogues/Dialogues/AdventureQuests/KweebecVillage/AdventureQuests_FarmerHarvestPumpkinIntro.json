@@ -16,7 +16,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "AdventureQuests_FarmerHarvestPumpkin"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_FarmerHarvestPumpkin"
+            ]
+          }
         },
         {
           "Type": "Open",

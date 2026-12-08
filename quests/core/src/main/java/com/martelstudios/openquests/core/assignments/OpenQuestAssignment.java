@@ -8,6 +8,7 @@ import com.hypixel.hytale.assetstore.codec.ContainedAssetCodec;
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.assetstore.map.JsonAssetWithMap;
 import com.hypixel.hytale.codec.Codec;
+import com.hypixel.hytale.codec.ExtraInfo;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
@@ -20,6 +21,11 @@ import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
+import com.martelstudios.openquests.core.utils.V5Fields;
+import org.bson.BsonDocument;
+
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -34,6 +40,14 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
     private static final String[] NO_QUESTS = new String[0];
 
     public static final AssetBuilderCodec<String, OpenQuestAssignment> CODEC = AssetBuilderCodec.builder(OpenQuestAssignment.class, OpenQuestAssignment::new, Codec.STRING, (assignment, id) -> assignment.id = id, assignment -> assignment.id, (assignment, data) -> assignment.data = data, assignment -> assignment.data)
+                                                                                                .append(new KeyedCodec<>("Trigger", Codec.BSON_DOCUMENT), (assignment, trigger, info) -> assignment.v5Trigger = refuseAsV5(trigger, info), (assignment, info) -> assignment.v5Trigger)
+                                                                                                .addValidator(V5Fields.movedInV6("Trigger is now Source"))
+                                                                                                .documentation("Removed in v6: write Source.")
+                                                                                                .add()
+                                                                                                .append(new KeyedCodec<>("Repeat", Codec.BSON_DOCUMENT), (assignment, repeat, info) -> assignment.v5Repeat = refuseAsV5(repeat, info), (assignment, info) -> assignment.v5Repeat)
+                                                                                                .addValidator(V5Fields.movedInV6("Repeat is now Policy"))
+                                                                                                .documentation("Removed in v6: write Policy.")
+                                                                                                .add()
                                                                                                 .append(new KeyedCodec<>("Source", AssignmentSource.CODEC), (assignment, source) -> assignment.source = source, assignment -> assignment.source)
                                                                                                 .addValidator(Validators.nonNull())
                                                                                                 .documentation("Event or schedule the occasions to offer the quests come from.")
@@ -93,6 +107,11 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
 
     @Nonnull
     protected String[] questAssetIds = NO_QUESTS;
+
+    private static final Set<String> REFUSED_AS_V5 = ConcurrentHashMap.newKeySet();
+
+    private BsonDocument v5Trigger;
+    private BsonDocument v5Repeat;
 
     protected OpenQuestAssignment() {}
 
@@ -192,6 +211,21 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
         if (!(scope instanceof PlayerAssignmentScope || scope instanceof ChainAssignmentScope)) return "Line Continue needs the Player or the Chain scope";
         if (policy.isWhileRunningWritten()) return "Line Continue cannot set WhileRunning: the assignment that opened the chain does";
         return null;
+    }
+
+    /**
+     * @return the ids of the assignments refused for a v5 field, which never reach the store: the
+     * save migration needs them to know their saved keys cannot be mapped yet.
+     */
+    @Nonnull
+    public static Set<String> refusedAsV5() {
+        return Set.copyOf(REFUSED_AS_V5);
+    }
+
+    @Nullable
+    private static BsonDocument refuseAsV5(@Nullable BsonDocument field, @Nonnull ExtraInfo info) {
+        if (field != null && info instanceof AssetExtraInfo<?> asset && asset.getKey() != null) REFUSED_AS_V5.add(asset.getKey().toString());
+        return field;
     }
 
     /**

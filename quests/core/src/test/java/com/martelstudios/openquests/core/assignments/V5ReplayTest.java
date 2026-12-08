@@ -111,7 +111,7 @@ class V5ReplayTest {
         if (backend.equals("jdbc")) sql(url, "UPDATE oqtest_schema_version SET version = 6");
 
         try (QuestHarness v6 = new QuestHarness(storage.get())) {
-            V6Migration.run(v6.storage(), assignments);
+            V6Migration.run(v6.storage(), assignments, java.util.Set.of());
             host(v6, playerId);
             var service = new Replay(v6, assignments);
             assertEquals(v5Lines, lines(v6, playerId), "the save reads back whole");

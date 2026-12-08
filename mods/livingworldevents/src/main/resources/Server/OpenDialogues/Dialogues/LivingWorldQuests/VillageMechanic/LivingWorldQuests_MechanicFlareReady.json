@@ -19,7 +19,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "LivingWorldQuests_MechanicFlare"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "LivingWorldQuests_MechanicFlare"
+            ]
+          }
         },
         {
           "Type": "Close"

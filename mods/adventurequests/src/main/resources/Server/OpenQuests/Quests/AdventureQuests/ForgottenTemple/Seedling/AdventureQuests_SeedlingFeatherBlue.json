@@ -74,10 +74,18 @@
     },
     {
       "Type": "GrantQuest",
-      "Shared": true,
-      "QuestAssetIds": [
-        "AdventureQuests_SeedlingShardsBlue"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_SeedlingShardsBlue"
+        ]
+      },
       "AutoClaim": true
     }
   ],

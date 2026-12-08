@@ -25,9 +25,15 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_VillageTempleTradeReturn"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_VillageTempleTradeReturn"
+        ]
+      },
       "AutoClaim": true
     }
   ],

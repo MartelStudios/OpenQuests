@@ -56,9 +56,15 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_RazorleafBow"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "LivingWorldQuests_RazorleafBow"
+        ]
+      },
       "AutoClaim": true
     },
     {

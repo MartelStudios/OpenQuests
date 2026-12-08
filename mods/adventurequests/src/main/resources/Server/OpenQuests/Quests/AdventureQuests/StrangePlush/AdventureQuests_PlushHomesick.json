@@ -7,7 +7,15 @@
   "ShortDescriptionKey": "adventurequests.strangeplush.quest.plush-homesick.short",
   "WorldNamePattern": "instance-Portals-Portals_Goblins-.*",
   "SuccessfulRewards": [
-    { "Type": "GrantQuest", "QuestAssetIds": ["AdventureQuests_PlushHome"], "AutoClaim": true }
+    { "Type": "GrantQuest", "Assignment": {
+   "Source": {
+     "Type": "OnDemand"
+   },
+   "Line": "Continue",
+   "QuestAssetIds": [
+     "AdventureQuests_PlushHome"
+   ]
+ }, "AutoClaim": true }
   ],
   "AutoTrack": true
 }

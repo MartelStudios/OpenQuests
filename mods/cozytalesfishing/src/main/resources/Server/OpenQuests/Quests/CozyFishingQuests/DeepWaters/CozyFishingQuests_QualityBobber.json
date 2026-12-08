@@ -19,9 +19,15 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_DecoratedSpinner"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_DecoratedSpinner"
+        ]
+      },
       "AutoClaim": true
     }
   ]

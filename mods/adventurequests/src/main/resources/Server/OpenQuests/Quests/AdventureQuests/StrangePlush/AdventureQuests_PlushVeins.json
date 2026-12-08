@@ -45,9 +45,15 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_PlushVoice"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_PlushVoice"
+        ]
+      },
       "AutoClaim": true
     }
   ]

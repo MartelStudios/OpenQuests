@@ -26,10 +26,11 @@ public final class V6Migration {
     /**
      * Runs after the assets load: mapping {@code once} needs each assignment's source type. Refuses
      * while a pack is still v5, whose keys would stay {@code once} and hand everything out again.
+     * A v5 asset refused at load is not in {@code assignments}, so its id comes in {@code refusedAsV5}.
      */
-    public static void run(@Nonnull QuestStorage storage, @Nonnull Collection<OpenQuestAssignment> assignments) {
+    public static void run(@Nonnull QuestStorage storage, @Nonnull Collection<OpenQuestAssignment> assignments, @Nonnull Set<String> refusedAsV5) {
         Map<String, String> sourceTypes = new HashMap<>();
-        Set<String> v5 = new TreeSet<>();
+        Set<String> v5 = new TreeSet<>(refusedAsV5);
         for (OpenQuestAssignment assignment : assignments) {
             AssignmentSource source = assignment.getSource();
             if (source == null) v5.add(assignment.getId());

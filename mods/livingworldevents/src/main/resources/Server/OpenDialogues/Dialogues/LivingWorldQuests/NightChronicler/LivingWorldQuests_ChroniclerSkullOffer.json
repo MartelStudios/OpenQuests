@@ -13,7 +13,17 @@
       "Actions": [
         {
           "Type": "AssignQuest",
-          "Quest": "LivingWorldQuests_ChroniclerSkull"
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "LivingWorldQuests_ChroniclerSkull"
+            ]
+          }
         },
         {
           "Type": "Close"

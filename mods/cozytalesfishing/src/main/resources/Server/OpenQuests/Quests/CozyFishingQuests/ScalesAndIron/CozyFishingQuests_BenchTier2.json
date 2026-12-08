@@ -20,12 +20,18 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_FishProcessor",
-        "CozyFishingQuests_IronRod",
-        "CozyFishingQuests_ScaleHarvest",
-        "CozyFishingQuests_BenchTier3"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_FishProcessor",
+          "CozyFishingQuests_IronRod",
+          "CozyFishingQuests_ScaleHarvest",
+          "CozyFishingQuests_BenchTier3"
+        ]
+      },
       "AutoClaim": true
     }
   ]

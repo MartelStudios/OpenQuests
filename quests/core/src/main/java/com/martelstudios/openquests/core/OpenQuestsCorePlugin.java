@@ -232,7 +232,7 @@ public class OpenQuestsCorePlugin extends JavaPlugin {
      */
     private boolean migrateSavedKeys() {
         if (savedKeysMigrated) return false;
-        V6Migration.run(questStorage, OpenQuestAssignment.getAssetMap().getAssetMap().values());
+        V6Migration.run(questStorage, OpenQuestAssignment.getAssetMap().getAssetMap().values(), OpenQuestAssignment.refusedAsV5());
         savedKeysMigrated = true;
         return true;
     }

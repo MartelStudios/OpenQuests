@@ -16,6 +16,7 @@ import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.assignments.source.ConnectSource;
 import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
 import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.hypixel.hytale.assetstore.AssetExtraInfo;
 import com.hypixel.hytale.codec.ExtraInfo;
 import com.hypixel.hytale.codec.exception.CodecValidationException;
 import com.hypixel.hytale.codec.util.RawJsonReader;
@@ -68,6 +69,25 @@ class OpenQuestAssignmentTest {
         var error = assertThrows(CodecValidationException.class, () -> decode("{}", new ExtraInfo()));
 
         assertTrue(error.getMessage().contains("Key: Source"));
+    }
+
+    @Test
+    void aV5AssignmentNamesTheV6Fields() {
+        String trigger = V5FieldsTest.refusal(() -> decode("{\"Trigger\": { \"Type\": \"PlayerConnect\" }, \"QuestAssetIds\": [\"Q\"]}", new ExtraInfo()));
+        String repeat = V5FieldsTest.refusal(() -> decode("{\"Source\": { \"Type\": \"Connect\" }, \"Repeat\": { \"Type\": \"Once\" }}", new ExtraInfo()));
+
+        assertTrue(trigger.contains("Trigger is now Source: see docs/migration-v6.md"), trigger);
+        assertTrue(repeat.contains("Repeat is now Policy: see docs/migration-v6.md"), repeat);
+    }
+
+    @Test
+    void aV5AssignmentIsRememberedForTheSaveMigration() throws IOException {
+        // As the asset store loads: failures are gathered, then the asset is dropped
+        var info = new AssetExtraInfo<>(new AssetExtraInfo.Data(OpenQuestAssignment.class, "OldWelcome", null));
+
+        decode("{\"Trigger\": { \"Type\": \"PlayerConnect\" }}", info);
+
+        assertTrue(OpenQuestAssignment.refusedAsV5().contains("OldWelcome"));
     }
 
     @Test

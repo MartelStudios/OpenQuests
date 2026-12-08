@@ -13,9 +13,15 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_Awakening"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "LivingWorldQuests_Awakening"
+        ]
+      },
       "AutoClaim": true
     },
     {

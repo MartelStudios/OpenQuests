@@ -19,9 +19,15 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_PlaceDecorations"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_PlaceDecorations"
+        ]
+      },
       "AutoClaim": true
     }
   ]

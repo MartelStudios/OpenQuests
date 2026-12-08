@@ -62,10 +62,18 @@
     },
     {
       "Type": "GrantQuest",
-      "Shared": true,
-      "QuestAssetIds": [
-        "AdventureQuests_StagTomatoChilli"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_StagTomatoChilli"
+        ]
+      },
       "AutoClaim": true
     }
   ],

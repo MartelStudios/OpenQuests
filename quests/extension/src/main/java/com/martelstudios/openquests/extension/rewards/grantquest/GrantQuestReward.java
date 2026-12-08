@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.extension.rewards.grantquest;
 
+import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.validation.Validators;
@@ -12,6 +13,7 @@ import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.rewards.QuestReward;
 import com.martelstudios.openquests.core.utils.EntityComponents;
+import com.martelstudios.openquests.core.utils.V5Fields;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -30,6 +32,14 @@ public class GrantQuestReward extends QuestReward {
 
     public static final BuilderCodec<GrantQuestReward> CODEC =
         BuilderCodec.builder(GrantQuestReward.class, GrantQuestReward::new, QuestReward.BASE_CODEC)
+                    .append(new KeyedCodec<>("QuestAssetIds", Codec.STRING_ARRAY), (reward, ids) -> reward.v5Quests = ids, reward -> reward.v5Quests)
+                    .addValidator(V5Fields.movedInV6("GrantQuest.QuestAssetIds is now Assignment (an OnDemand assignment with Line Continue)"))
+                    .documentation("Removed in v6: write Assignment.")
+                    .add()
+                    .append(new KeyedCodec<>("Shared", Codec.BOOLEAN), (reward, shared) -> reward.v5Shared = shared, reward -> reward.v5Shared)
+                    .addValidator(V5Fields.movedInV6("GrantQuest.Shared is now the Chain scope of its Assignment"))
+                    .documentation("Removed in v6: give the Assignment the Chain scope.")
+                    .add()
                     .append(new KeyedCodec<>("Assignment", OpenQuestAssignment.CONTAINED_CODEC), (reward, id) -> reward.assignmentId = id, reward -> reward.assignmentId)
                     .addValidator(Validators.nonNull())
                     .documentation("OnDemand assignment handing the quests out, by id or written inline.")
@@ -38,6 +48,9 @@ public class GrantQuestReward extends QuestReward {
                     .build();
 
     protected String assignmentId;
+
+    private String[] v5Quests;
+    private Boolean v5Shared;
 
     private GrantQuestReward() {}
 

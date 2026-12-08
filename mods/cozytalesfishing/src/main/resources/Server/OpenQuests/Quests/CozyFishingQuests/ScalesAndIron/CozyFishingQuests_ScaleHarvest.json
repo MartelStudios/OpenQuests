@@ -19,11 +19,17 @@
     },
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_SpinnerBobber",
-        "CozyFishingQuests_TrapBobber",
-        "CozyFishingQuests_TrashBobber"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_SpinnerBobber",
+          "CozyFishingQuests_TrapBobber",
+          "CozyFishingQuests_TrashBobber"
+        ]
+      },
       "AutoClaim": true
     }
   ]

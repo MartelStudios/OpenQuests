@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -56,11 +57,25 @@ class V6MigrationTest {
             }
         };
 
-        IllegalStateException refusal = assertThrows(IllegalStateException.class, () -> V6Migration.run(storage, List.of(v5)));
+        IllegalStateException refusal = assertThrows(IllegalStateException.class, () -> V6Migration.run(storage, List.of(v5), Set.of()));
 
         assertTrue(refusal.getMessage().contains("OldWelcome"), refusal.getMessage());
         assertFalse(Files.exists(root.resolve("storage-version")));
         assertFalse(Files.exists(root.resolveSibling("quests-v5-backup")));
         assertEquals("once", storage.loadAssignments("universe").get("OldWelcome", "Q").getOccasion());
+    }
+
+    @Test
+    void aV5AssignmentRefusedAtLoadStopsTheMigrationToo(@TempDir Path folder) throws IOException {
+        Path root = folder.resolve("quests");
+        DiskQuestStorage storage = new DiskQuestStorage(root);
+        storage.start();
+        storage.claimAssignment("universe", "OldWelcome", "Q", null, new AssignmentRecord(1, 1L, "once"));
+
+        // Refused at load, the assignment is not in the store: its source type is unknown
+        IllegalStateException refusal = assertThrows(IllegalStateException.class, () -> V6Migration.run(storage, List.of(), Set.of("OldWelcome")));
+
+        assertTrue(refusal.getMessage().contains("OldWelcome"), refusal.getMessage());
+        assertFalse(Files.exists(root.resolve("storage-version")));
     }
 }

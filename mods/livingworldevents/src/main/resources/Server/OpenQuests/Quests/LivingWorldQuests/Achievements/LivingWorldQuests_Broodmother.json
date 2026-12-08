@@ -11,10 +11,16 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "LivingWorldQuests_SprocketsSpare",
-        "LivingWorldQuests_Awakening"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "LivingWorldQuests_SprocketsSpare",
+          "LivingWorldQuests_Awakening"
+        ]
+      },
       "AutoClaim": true
     },
     {

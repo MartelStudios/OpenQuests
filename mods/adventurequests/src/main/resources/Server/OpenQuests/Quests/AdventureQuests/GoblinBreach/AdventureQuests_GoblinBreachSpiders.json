@@ -23,10 +23,16 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_GoblinBreachBurners",
-        "AdventureQuests_GoblinBreachSilk"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GoblinBreachBurners",
+          "AdventureQuests_GoblinBreachSilk"
+        ]
+      },
       "AutoClaim": true
     }
   ]

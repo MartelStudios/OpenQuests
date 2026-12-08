@@ -36,10 +36,18 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "Shared": true,
-      "QuestAssetIds": [
-        "AdventureQuests_ReturnToMerchant"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_ReturnToMerchant"
+        ]
+      },
       "AutoClaim": true
     }
   ]

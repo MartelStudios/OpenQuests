@@ -19,10 +19,16 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_GoblinBreachKnights",
-        "AdventureQuests_GoblinBreachCryptTowerFloors"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GoblinBreachKnights",
+          "AdventureQuests_GoblinBreachCryptTowerFloors"
+        ]
+      },
       "AutoClaim": true
     }
   ]

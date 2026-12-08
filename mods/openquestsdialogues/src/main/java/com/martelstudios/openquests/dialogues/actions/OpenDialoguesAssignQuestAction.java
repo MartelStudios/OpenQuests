@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.dialogues.actions;
 
+import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.validation.Validators;
@@ -12,6 +13,7 @@ import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
 import com.martelstudios.openquests.core.utils.EntityComponents;
+import com.martelstudios.openquests.core.utils.V5Fields;
 import com.martelstudios.openquests.dialogues.givers.CharacterGiver;
 
 import javax.annotation.Nonnull;
@@ -29,6 +31,10 @@ public class OpenDialoguesAssignQuestAction extends DialogueAction {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     public static final BuilderCodec<OpenDialoguesAssignQuestAction> CODEC = BuilderCodec.builder(OpenDialoguesAssignQuestAction.class, OpenDialoguesAssignQuestAction::new, DialogueAction.BASE_CODEC)
+                                                                                  .append(new KeyedCodec<>("Quest", Codec.STRING), (action, quest) -> action.v5Quest = quest, action -> action.v5Quest)
+                                                                                  .addValidator(V5Fields.movedInV6("AssignQuest.Quest is now Assignment (an OnDemand assignment)"))
+                                                                                  .documentation("Removed in v6: write Assignment.")
+                                                                                  .add()
                                                                                   .append(new KeyedCodec<>("Assignment", OpenQuestAssignment.CONTAINED_CODEC), (action, assignment) -> action.assignment = assignment, action -> action.assignment)
                                                                                   .addValidator(Validators.nonNull())
                                                                                   .documentation("OnDemand assignment handing the quests out, by id or written inline.")
@@ -37,6 +43,8 @@ public class OpenDialoguesAssignQuestAction extends DialogueAction {
                                                                                   .build();
 
     private String assignment;
+
+    private String v5Quest;
 
     @Override
     public void execute(@Nonnull DialogueContext context) {

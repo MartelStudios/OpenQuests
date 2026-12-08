@@ -23,11 +23,17 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "AdventureQuests_GoblinBreachGuardians",
-        "AdventureQuests_GoblinBreachLobbers",
-        "AdventureQuests_GoblinBreachMineTowerFloors"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_GoblinBreachGuardians",
+          "AdventureQuests_GoblinBreachLobbers",
+          "AdventureQuests_GoblinBreachMineTowerFloors"
+        ]
+      },
       "AutoClaim": true
     }
   ]

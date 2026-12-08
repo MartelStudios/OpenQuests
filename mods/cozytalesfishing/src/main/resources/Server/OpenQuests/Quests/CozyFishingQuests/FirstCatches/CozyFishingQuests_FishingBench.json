@@ -13,10 +13,16 @@
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
-      "QuestAssetIds": [
-        "CozyFishingQuests_WoodenRod",
-        "CozyFishingQuests_BenchTier2"
-      ],
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "CozyFishingQuests_WoodenRod",
+          "CozyFishingQuests_BenchTier2"
+        ]
+      },
       "AutoClaim": true
     }
   ]
