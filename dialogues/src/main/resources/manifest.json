@@ -13,7 +13,8 @@
     "Dependencies": {
         "Hytale:AssetModule": "*",
         "Hytale:NPC": "*",
-        "Hytale:Shop": "*"
+        "Hytale:Shop": "*",
+        "MartelStudios:OpenSettings": "^1.0.0"
     },
     "OptionalDependencies": {
         

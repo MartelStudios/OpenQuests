@@ -56,7 +56,7 @@ public final class DialogueQuestDeathNotices {
 
         for (UUID playerId : recipients(holdings(), event.getCharacter(), event.getUuid(), inNpcWorld)) {
             PlayerRef player = Universe.get().getPlayer(playerId);
-            if (player != null) player.sendMessage(message);
+            if (player != null && CharacterDeathAnnouncer.wantsDeathMessages(playerId)) player.sendMessage(message);
         }
     }
 

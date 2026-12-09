@@ -5,7 +5,8 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.martelstudios.opendialogues.dialogues.OpenDialogueAsset;
-import com.martelstudios.opendialogues.displays.impl.page.PageDisplay;
+import com.martelstudios.opendialogues.settings.DialogueSettings;
+import com.martelstudios.opensettings.api.OpenSettings;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -21,8 +22,8 @@ import java.util.Set;
 public class DisplayRules {
 
     public static final BuilderCodec<DisplayRules> CODEC = BuilderCodec.builder(DisplayRules.class, DisplayRules::new)
-                                                                       .append(new KeyedCodec<>("Default", Codec.STRING), (rules, display) -> rules.defaultDisplay = display, rules -> rules.defaultDisplay)
-                                                                       .documentation("Registered display used when no earlier choice applies, initially Default.")
+                                                                       .append(new KeyedCodec<>("Default", Codec.STRING), (rules, display) -> rules.legacyDefault = display, rules -> rules.legacyDefault)
+                                                                       .documentation("Read from OpenDialogues 3 configs only: the default display now lives in OpenSettings.")
                                                                        .add()
                                                                        .append(new KeyedCodec<>("Rules", new ArrayCodec<>(DisplayRule.CODEC, DisplayRule[]::new)), (rules, list) -> rules.rules = list, rules -> rules.rules)
                                                                        .documentation("Ordered display overrides, empty by default.")
@@ -35,7 +36,9 @@ public class DisplayRules {
      */
     public record Choice(@Nonnull String source, @Nonnull String display) {}
 
-    private volatile String defaultDisplay = PageDisplay.ID;
+    // Only until DialogueSettingsMigration moves it into OpenSettings, then never written back
+    @Nullable
+    private volatile String legacyDefault;
 
     // Replaced whole on each change, so a dialogue opening on a world thread reads a consistent list.
     private volatile DisplayRule[] rules = new DisplayRule[0];
@@ -70,7 +73,7 @@ public class DisplayRules {
         if (dialogue.getDisplay() != null) {
             choices.add(new Choice("Display field", dialogue.getDisplay()));
         }
-        choices.add(new Choice("default", defaultDisplay));
+        choices.add(new Choice("default", getDefault()));
         return choices;
     }
 
@@ -79,11 +82,24 @@ public class DisplayRules {
      */
     @Nonnull
     public String getDefault() {
-        return defaultDisplay;
+        return OpenSettings.get().readServer(DialogueSettings.DEFAULT_DISPLAY);
     }
 
+    /**
+     * Saves the default display in OpenSettings, where the settings screen edits it too.
+     */
     public void setDefault(@Nonnull String display) {
-        defaultDisplay = display;
+        OpenSettings.get().write(null, DialogueSettings.DEFAULT_DISPLAY, display);
+    }
+
+    /**
+     * @return the {@code Default} an OpenDialogues 3 config held, {@code null} once taken.
+     */
+    @Nullable
+    public String takeLegacyDefault() {
+        String taken = legacyDefault;
+        legacyDefault = null;
+        return taken;
     }
 
     /**
