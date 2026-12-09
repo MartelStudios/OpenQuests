@@ -1,0 +1,10 @@
+// A setting chosen among a list.
+$C = "../../Common.ui";
+
+Group #Dropdown {
+  LayoutMode: Left;
+  Anchor: (Height: 40, Bottom: 4);
+
+  Label #Label { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, VerticalAlignment: Center); }
+  $C.@DropdownBox #Input {}
+}

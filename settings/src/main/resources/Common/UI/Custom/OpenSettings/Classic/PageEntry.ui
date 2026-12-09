@@ -1,0 +1,8 @@
+// A link to one page, under its group's heading. The open page's link is disabled.
+$C = "../../Common.ui";
+
+Group #PageEntry {
+  Anchor: (Height: 34, Bottom: 2);
+
+  $C.@SmallSecondaryTextButton #Link { Anchor: (Left: 8, Right: 0); }
+}

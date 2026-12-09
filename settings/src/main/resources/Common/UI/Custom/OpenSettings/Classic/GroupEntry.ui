@@ -1,0 +1,4 @@
+// A mod's heading in the side list, its page links following it.
+$C = "../../Common.ui";
+
+Label #Name { Text: ""; Anchor: (Height: 28, Top: 8); Style: $C.@SubtitleStyle; }

@@ -1,0 +1,4 @@
+// A section heading inside a page.
+$C = "../../Common.ui";
+
+Label #Text { Text: ""; Anchor: (Height: 30, Top: 10); Style: $C.@SubtitleStyle; }

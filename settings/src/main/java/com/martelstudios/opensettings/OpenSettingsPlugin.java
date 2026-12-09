@@ -1,8 +1,11 @@
 package com.martelstudios.opensettings;
 
+import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.server.core.HytaleServer;
+import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
 import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
+import com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.util.Config;
@@ -12,6 +15,8 @@ import com.martelstudios.opensettings.storage.SettingsStorage;
 import com.martelstudios.opensettings.storage.SettingsStorageProvider;
 import com.martelstudios.opensettings.storage.disk.DiskSettingsStorageProvider;
 import com.martelstudios.opensettings.storage.jdbc.JdbcSettingsStorageProvider;
+import com.martelstudios.opensettings.themes.SettingsTheme;
+import com.martelstudios.opensettings.themes.SettingsThemes;
 
 import javax.annotation.Nonnull;
 import java.nio.file.Files;
@@ -57,6 +62,16 @@ public class OpenSettingsPlugin extends JavaPlugin {
 
         getEventRegistry().registerGlobal(PlayerConnectEvent.class, event -> values.load(event.getPlayerRef().getUuid()));
         getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> values.unload(event.getPlayerRef().getUuid()));
+
+        getAssetRegistry().register(HytaleAssetStore.builder(SettingsTheme.class, new DefaultAssetMap<>())
+                                                    .setPath("OpenSettings/Themes/")
+                                                    .setCodec(SettingsTheme.CODEC)
+                                                    .setKeyFunction(SettingsTheme::getId)
+                                                    .build());
+
+        OpenSettings.get().group(SettingsThemes.NAMESPACE, "opensettings.settings.group", 100, null)
+                    .page("appearance", "opensettings.settings.appearance", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
+                    .dropdown(SettingsThemes.THEME, SettingsThemes.THEMES);
     }
 
     @Override

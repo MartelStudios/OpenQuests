@@ -1,0 +1,44 @@
+package com.martelstudios.opensettings.themes;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+/**
+ * The documents the settings screen draws, by the key a theme replaces them under, and the
+ * element ids each one must keep: the screen sets and listens to those.
+ */
+public final class SettingsDocuments {
+
+    /** Version of these keys and ids; a theme written for another one is not used. */
+    public static final int CONTRACT = 1;
+
+    /** The page: {@code #Groups} side list, {@code #PageTitle}, {@code #Components}, {@code #Save}, {@code #Cancel}, {@code #Reset}. */
+    public static final String FRAME = "Frame";
+    /** A group heading in {@code #Groups}: {@code #Name}. */
+    public static final String GROUP_ENTRY = "GroupEntry";
+    /** A page link in {@code #Groups}: {@code #Link}, a text button. */
+    public static final String PAGE_ENTRY = "PageEntry";
+    /** {@code #Text}. */
+    public static final String TITLE = "Title";
+    /** {@code #Text}. */
+    public static final String HELP = "Help";
+    /** {@code #Label}, {@code #CheckBox}. */
+    public static final String TOGGLE = "Toggle";
+    /** {@code #Label}, {@code #Input}, a dropdown box. */
+    public static final String DROPDOWN = "Dropdown";
+    /** {@code #Label}, {@code #Input}, a slider number field. */
+    public static final String SLIDER = "Slider";
+    /** {@code #Label}, {@code #Input}, a text field. */
+    public static final String TEXT = "Text";
+    /** {@code #Button}, a text button. */
+    public static final String BUTTON = "Button";
+
+    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON);
+
+    /** The documents drawn when no theme replaces them. */
+    public static final Map<String, String> CLASSIC = KEYS.stream().collect(Collectors.toUnmodifiableMap(Function.identity(), key -> "OpenSettings/Classic/" + key + ".ui"));
+
+    private SettingsDocuments() {}
+}

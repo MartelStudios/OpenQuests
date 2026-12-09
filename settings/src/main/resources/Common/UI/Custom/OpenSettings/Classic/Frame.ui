@@ -1,0 +1,46 @@
+// The settings screen. Groups and their page links are appended into #Groups, the open page's
+// components into #Components, by the screen. Save, Cancel and Reset act on the open page.
+$C = "../../Common.ui";
+
+$C.@PageOverlay {}
+
+$C.@DecoratedContainer {
+  @CloseButton = true;
+  Anchor: (Width: 900, Height: 600);
+
+  #Content {
+    LayoutMode: Left;
+
+    Group #Groups {
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Anchor: (Width: 220);
+      Padding: (Right: 12);
+    }
+
+    Group #Page {
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      Label #PageTitle { Text: ""; Anchor: (Height: 34); Style: (...$C.@TitleStyle, FontSize: 20); }
+
+      $C.@ContentSeparator { Anchor: (Top: 4, Bottom: 8); }
+
+      Group #Components {
+        FlexWeight: 1;
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Padding: (Right: 8);
+      }
+
+      Group #Actions {
+        LayoutMode: Right;
+        Anchor: (Height: 40, Top: 8);
+
+        $C.@SmallSecondaryTextButton #Save { Anchor: (MinWidth: 110, Left: 8); }
+        $C.@SmallSecondaryTextButton #Cancel { Anchor: (MinWidth: 110, Left: 8); }
+        $C.@SmallSecondaryTextButton #Reset { Anchor: (MinWidth: 110, Left: 8); }
+      }
+    }
+  }
+}
