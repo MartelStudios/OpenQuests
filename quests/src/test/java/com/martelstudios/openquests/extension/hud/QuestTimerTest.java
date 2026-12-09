@@ -58,16 +58,8 @@ class QuestTimerTest {
     }
 
     @Test
-    void aShortQuestIsUrgentInItsLastQuarter() {
-        assertFalse(THREE_MINUTES.isUrgent(START.plusSeconds(134)));
-        assertTrue(THREE_MINUTES.isUrgent(START.plusSeconds(135)));
-    }
-
-    @Test
-    void aLongQuestIsUrgentInItsLastMinute() {
-        QuestTimer timer = new QuestTimer(START, START.plus(Duration.ofHours(20)));
-
-        assertFalse(timer.isUrgent(START.plus(Duration.ofHours(20)).minusSeconds(60)));
-        assertTrue(timer.isUrgent(START.plus(Duration.ofHours(20)).minusSeconds(59)));
+    void aQuestIsUrgentInItsLastTenth() {
+        assertFalse(THREE_MINUTES.isUrgent(START.plusSeconds(161)));
+        assertTrue(THREE_MINUTES.isUrgent(START.plusSeconds(162)));
     }
 }

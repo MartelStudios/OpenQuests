@@ -19,7 +19,7 @@ import java.time.Instant;
  */
 public record QuestTimer(@Nullable Instant start, @Nonnull Instant end) {
 
-    private static final float URGENT_FRACTION = 0.25f;
+    private static final float URGENT_FRACTION = 0.1f;
     private static final long MINUTE_SECONDS = 60;
     private static final long HOUR_SECONDS = 3_600;
     private static final long DAY_SECONDS = 86_400;
@@ -58,12 +58,10 @@ public record QuestTimer(@Nullable Instant start, @Nonnull Instant end) {
     }
 
     /**
-     * @return whether time is nearly out: the last minute, or the last quarter of a quest under four minutes,
-     * so a short one does not start urgent.
+     * @return whether time is nearly out: the last tenth of it. Never so for a quest with no recorded start.
      */
     public boolean isUrgent(@Nonnull Instant now) {
-        if (secondsLeft(now) >= MINUTE_SECONDS) return false;
-        return start == null || fractionLeft(now) <= URGENT_FRACTION;
+        return fractionLeft(now) <= URGENT_FRACTION;
     }
 
     /**
