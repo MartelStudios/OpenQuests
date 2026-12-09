@@ -1,0 +1,22 @@
+// An item line: the item in its slot, its name, and how many.
+$P = "QuestPageCommon.ui";
+
+Group #ItemLine {
+  LayoutMode: Left;
+  Anchor: (Height: 30, Top: 2);
+
+  // The item on a halo, as a reward offered in a dialogue
+  Group {
+    Anchor: (Width: 26, Height: 26, Top: 2, Right: 10);
+
+    Group { Anchor: (Left: -12, Top: -11, Width: 50, Height: 48); Background: (TexturePath: "../../Shared/Halo.png", Color: #5cd6ff(0.5)); }
+
+    ItemSlot #Icon {
+      ShowQualityBackground: false;
+      ShowQuantity: false;
+    }
+  }
+
+  Label #Label { Text: ""; FlexWeight: 1; Style: $P.@LineLabelStyle; }
+  Label #Value { Text: ""; Anchor: (Width: $P.@ValueWidth); Style: $P.@ProgressStyle; }
+}

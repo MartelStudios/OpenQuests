@@ -1,0 +1,23 @@
+// One quest in a chapter's graph: a dark tile in a thin amber frame that lights like an answer,
+// the state window in its corner and its name under it. The page places and sizes it.
+$C = "../../../Common.ui";
+$P = "QuestPageCommon.ui";
+
+Button #Node {
+  Style: $P.@GraphNodeStyle;
+  TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+
+  // A neon glow round the quest in progress, as round the portrait of a speaker
+  Group #Halo { Anchor: (Left: -34, Top: -30, Width: 120, Height: 112); Background: "../../Shared/Halo.png"; Visible: false; }
+
+  Group #Tint { Background: #000000(0); }
+
+  Group { Background: (TexturePath: "../Textures/NodeFrame.png", Border: 6, Color: #93b4be(0.6)); }
+
+  AssetImage #Icon { Anchor: (Left: 8, Top: 8, Width: 36, Height: 36); }
+
+  Group #Mark { Anchor: (Right: 3, Top: 3, Width: 12, Height: 12); }
+
+  // Hidden: the tooltip names the quest, so the graph keeps to its tiles
+  Label #Name { Text: ""; Anchor: (Left: -20, Top: 56, Width: 92, Height: 30); Style: $P.@GraphNameStyle; Visible: false; }
+}

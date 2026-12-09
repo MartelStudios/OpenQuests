@@ -1,0 +1,120 @@
+// One quest as a band row of a dialogue: no panel, a window, the title, and a neon bar down a tracked
+// quest. Opened, it reads like a small dialogue: the lore as speech under a neon rule, then the
+// sections under caps headers and the actions as caps words at the bottom right.
+$P = "QuestPageCommon.ui";
+
+Group #QuestPageRow {
+  LayoutMode: Left;
+  Padding: (Left: 14, Right: 12, Vertical: 8);
+  Anchor: (Bottom: 4);
+
+  // A neon bar down a tracked quest, lit by the journal. Only its last 28 px fade, whatever the row's
+  // height, so an open row never stretches the fade; its slot keeps its width so
+  // nothing moves when it shows
+  Group { Anchor: (Width: 3); Group #TrackedBar { Background: (TexturePath: "../Textures/BarFade.png", HorizontalBorder: 1, VerticalBorder: 28, Color: #5cd6ff); Visible: false; } }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    // The whole header is the fold button, so the marks inside it are labels and groups, the
+    // summary included.
+    Button #Header {
+      LayoutMode: Top;
+      Padding: (Vertical: 4);
+      Style: $P.@HeaderStyle;
+
+      Group {
+        LayoutMode: Left;
+
+        // The journal draws the fold mark behind the box: a chevron here, so the sign stays hidden
+        Group #ToggleBox {
+          Anchor: (Width: 24, Height: 28);
+
+          Label #Toggle { Text: "+"; Style: $P.@ToggleLabelStyle; Visible: false; }
+        }
+
+        Group #Icon { Anchor: (Width: 16, Height: 16, Top: 6, Left: 6, Right: 12); }
+
+        Group #TitleLine {
+          LayoutMode: LeftWrap;
+          FlexWeight: 1;
+
+          Label #Title { Text: ""; Anchor: (Height: 28, Right: 10); Style: $P.@RowTitleStyle; }
+        }
+
+        Label #Progress { Text: ""; Anchor: (Width: 90, Height: 28, Left: 8, Right: 16); Style: $P.@ProgressStyle; }
+
+        Label #Status { Text: ""; Anchor: (Width: 160, Height: 28, Right: 8); Style: $P.@RowStatusStyle; }
+      }
+
+      Label #Summary { Text: ""; Anchor: (Top: 2, Bottom: 4, Left: 55, Right: 8); Style: $P.@RowSummaryStyle; Visible: false; }
+    }
+
+    // The story, set apart as a quote: a neon rule down its left edge, fading at its foot
+    Group #Lore {
+      LayoutMode: Left;
+      Anchor: (Top: 12, Left: 55, Right: 8);
+      Visible: false;
+
+      Group { Anchor: (Width: 2); Background: (TexturePath: "../Textures/BarFade.png", HorizontalBorder: 1, VerticalBorder: 28, Color: #5cd6ff(0.85)); }
+
+      Label #Description { Text: ""; FlexWeight: 1; Padding: (Left: 14, Vertical: 4); Style: $P.@LoreStyle; }
+    }
+
+    // Each gap is the top margin of what follows, so a hidden section takes its gap along
+    Group #Details {
+      LayoutMode: Top;
+      Anchor: (Left: 55, Right: 8);
+      Visible: false;
+
+      Group #ObjectivesHeader { LayoutMode: Left; Anchor: (Height: 18, Top: 14); Visible: false; Label { Text: %openquests.page.objectives; Style: $P.@SectionStyle; } Group { Anchor: (Width: 120, Height: 2, Left: 12, Top: 8); Background: $P.@SectionRule; } }
+      Group #Objectives { LayoutMode: Top; }
+
+      Group #ConditionsSection {
+        LayoutMode: Top;
+        Anchor: (Top: 14);
+        Visible: false;
+
+        Group #ConditionsHeader { LayoutMode: Left; Anchor: (Height: 18); Label { Text: %openquests.page.conditions; Style: $P.@SectionStyle; } Group { Anchor: (Width: 120, Height: 2, Left: 12, Top: 8); Background: $P.@SectionRule; } }
+        Group #Conditions { LayoutMode: Top; }
+      }
+
+      Group #RewardsHeader { LayoutMode: Left; Anchor: (Height: 18, Top: 14); Visible: false; Label { Text: %openquests.page.rewards; Style: $P.@SectionStyle; } Group { Anchor: (Width: 120, Height: 2, Left: 12, Top: 8); Background: $P.@SectionRule; } }
+      Group #Rewards { LayoutMode: Top; }
+
+      Group #Actions {
+        LayoutMode: Left;
+
+        Group { FlexWeight: 1; }
+
+        TextButton #Claim {
+          Text: "";
+          Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
+          Padding: (Horizontal: 18);
+          Style: $P.@OwedButtonStyle;
+          Visible: false;
+        }
+
+        TextButton #Abandon {
+          Text: "";
+          Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
+          Padding: (Horizontal: 18);
+          Style: $P.@DestructiveButtonStyle;
+          Visible: false;
+        }
+
+        TextButton #Track {
+          Text: "";
+          Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
+          Padding: (Horizontal: 18);
+          Style: $P.@ActionStyle;
+          Visible: false;
+        }
+      }
+    }
+
+    // A faint rule under the row, fading at both ends, as between the answers of a dialogue
+    Group { Anchor: (Height: 1, Top: 10, Horizontal: 40); Background: (TexturePath: "../../Shared/RuleCentered.png", Color: #ffffff(0.28)); }
+  }
+}

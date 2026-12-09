@@ -1,0 +1,16 @@
+// A line naming another quest, which opens it: neon under the mouse, as a name.
+$P = "QuestPageCommon.ui";
+
+Group #QuestLine {
+  LayoutMode: Left;
+  Anchor: (Height: 30, Top: 2);
+
+  Group #IconSlot {
+    Anchor: (Width: 24, Height: 24, Top: 3, Right: 8);
+
+    Group #Icon { Anchor: (Width: 14, Height: 14, Top: 5, Left: 5); }
+  }
+
+  TextButton #Link { Text: ""; FlexWeight: 1; Style: $P.@LinkStyle; }
+  Label #Value { Text: ""; Anchor: (Width: $P.@ValueWidth); Style: $P.@ProgressStyle; }
+}
