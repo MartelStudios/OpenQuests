@@ -1,10 +1,34 @@
-// A setting chosen among a list.
+// A setting chosen among a list: the picker shows the chosen option, and the screen lists the
+// options in #Options under it while the player picks.
 $C = "../../Common.ui";
+$S = "Styles.ui";
 
 Group #Dropdown {
-  LayoutMode: Left;
-  Anchor: (Height: 40, Bottom: 4);
+  LayoutMode: Top;
+  Anchor: (Bottom: 4);
 
-  Label #Label { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, VerticalAlignment: Center); }
-  $C.@DropdownBox #Input {}
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 40);
+
+    Label #Label { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, VerticalAlignment: Center); }
+
+    Button #Input {
+      LayoutMode: Left;
+      Anchor: (Width: 330, Height: 32);
+      Padding: (Left: 8, Right: 10);
+      Style: $S.@PickerStyle;
+
+      Label #Value { Text: ""; FlexWeight: 1; Style: $S.@PickerValueStyle; }
+      Group { Anchor: (Width: 13, Height: 18); Background: "../../Common/DropdownCaret.png"; }
+    }
+  }
+
+  // Under the picker, as wide as it
+  Group {
+    LayoutMode: Left;
+
+    Group { FlexWeight: 1; }
+    Group #Options { LayoutMode: Top; Anchor: (Width: 330); Padding: (Full: 6); Background: $S.@OptionsBackground; Visible: false; }
+  }
 }

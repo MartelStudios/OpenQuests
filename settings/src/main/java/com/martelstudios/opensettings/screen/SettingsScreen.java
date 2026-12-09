@@ -13,8 +13,6 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
 import com.hypixel.hytale.server.core.ui.Anchor;
-import com.hypixel.hytale.server.core.ui.DropdownEntryInfo;
-import com.hypixel.hytale.server.core.ui.LocalizableString;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
@@ -37,9 +35,10 @@ import com.martelstudios.opensettings.themes.SettingsThemes;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -53,6 +52,10 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
 
     private static final String GROUPS = "#Groups";
     private static final String COMPONENTS = "#Components";
+    // The pickers a component may hold: a dropdown's, and an Entries list's add row and fallback
+    private static final String INPUT = "input";
+    private static final String CHOICE = "choice";
+    private static final String FALLBACK = "fallback";
 
     private final SettingsRegistry registry;
     // Namespaces of the groups the player unfolded; the open page's group always starts unfolded
@@ -61,6 +64,11 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
     @Nullable
     private SettingsPage page;
     private SettingsDraft draft;
+    // The picker standing open, as "<component>:<slot>", null when none
+    @Nullable
+    private String picker;
+    // The option each Entries add row will add, by component position; the first until the player picks
+    private final Map<Integer, Integer> addChoices = new HashMap<>();
 
     public SettingsScreen(@Nonnull PlayerRef playerRef, @Nonnull SettingsRegistry registry, @Nonnull Route route) {
         super(playerRef, CustomPageLifetime.CanDismiss, ScreenEvent.CODEC);
@@ -132,7 +140,9 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
             }
             case ScreenEvent.RESET -> reset();
             case ScreenEvent.PRESS -> press(event.index);
-            case ScreenEvent.ADD, ScreenEvent.REMOVE, ScreenEvent.RAISE, ScreenEvent.LOWER, ScreenEvent.FALLBACK -> editEntries(event);
+            case ScreenEvent.ADD, ScreenEvent.REMOVE, ScreenEvent.RAISE, ScreenEvent.LOWER -> editEntries(event);
+            case ScreenEvent.TOGGLE -> toggle(event.target);
+            case ScreenEvent.PICK -> pick(event.target, event.option);
             default -> {}
         }
     }
@@ -145,6 +155,8 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         // A page undeclared since, or one the player lost access to, opens the first one instead
         page = named != null && granted().test(named.permission()) ? named : firstPage(registry, player);
         draft = OpenSettings.get().draft(page == null ? player : SettingsScreenEvents.layer(page, player));
+        picker = null;
+        addChoices.clear();
         if (page != null) unfolded.add(page.namespace());
     }
 
@@ -196,11 +208,11 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         boolean took;
         try {
             took = switch (event.action) {
-                case ScreenEvent.ADD -> SettingsScreenEvents.add(page, granted(), index, event.text, event.choice);
+                case ScreenEvent.ADD -> SettingsScreenEvents.add(page, granted(), index, event.text, String.valueOf(addChoices.getOrDefault(index, 0)));
                 case ScreenEvent.REMOVE -> SettingsScreenEvents.remove(page, granted(), index, event.target);
                 case ScreenEvent.RAISE -> SettingsScreenEvents.move(page, granted(), index, event.target, -1);
                 case ScreenEvent.LOWER -> SettingsScreenEvents.move(page, granted(), index, event.target, 1);
-                default -> SettingsScreenEvents.fallback(page, granted(), index, event.choice, OpenSettings.get(), SettingsScreenEvents.layer(page, playerRef.getUuid()));
+                default -> false;
             };
         } catch (IllegalArgumentException | SettingsStorageException e) {
             took = false;
@@ -292,8 +304,8 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                 case Component.Dropdown<?> dropdown -> {
                     commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.DROPDOWN))
                                   .set(selector + " #Label.TextSpans", label(dropdown.setting()));
-                    renderChoices(dropdown, selector + " #Input", commandBuilder);
-                    bindChange(eventBuilder, selector + " #Input", position, ScreenEvent.KEY_TEXT);
+                    bindToggle(eventBuilder, selector + " #Input", pickerId(index, INPUT));
+                    renderPicker(index, INPUT, commandBuilder, eventBuilder);
                 }
                 case Component.Button button -> {
                     commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.BUTTON))
@@ -301,22 +313,22 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                     eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, selector + " #Button", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.PRESS)
                                                                                                                        .append(ScreenEvent.KEY_INDEX, position), false);
                 }
-                case Component.Entries entries -> renderEntries(entries, selector, position, commandBuilder, eventBuilder);
+                case Component.Entries entries -> renderEntries(entries, index, commandBuilder, eventBuilder);
             }
         }
     }
 
-    private void renderEntries(@Nonnull Component.Entries entries, @Nonnull String selector, @Nonnull String position,
+    private void renderEntries(@Nonnull Component.Entries entries, int component,
                                @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+        String selector = COMPONENTS + "[" + component + "]";
+        String position = String.valueOf(component);
         Options<String> choices = entries.choices();
-        List<DropdownEntryInfo> options = options(choices);
-        commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.ENTRIES))
-                      .set(selector + " #Choice.Entries", options)
-                      .set(selector + " #Choice.Value", options.isEmpty() ? "" : "0");
+        commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.ENTRIES));
+        bindToggle(eventBuilder, selector + " #Choice", pickerId(component, CHOICE));
+        renderPicker(component, CHOICE, commandBuilder, eventBuilder);
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, selector + " #Add", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.ADD)
                                                                                                     .append(ScreenEvent.KEY_INDEX, position)
-                                                                                                    .append(ScreenEvent.KEY_TEXT, selector + " #Key.Value")
-                                                                                                    .append(ScreenEvent.KEY_CHOICE, selector + " #Choice.Value"), false);
+                                                                                                    .append(ScreenEvent.KEY_TEXT, selector + " #Key.Value"), false);
 
         List<Component.Entries.Row> rows = entries.rows().get();
         for (int index = 0; index < rows.size(); index++) {
@@ -338,29 +350,154 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         }
 
         Setting<String> fallback = entries.fallback();
-        commandBuilder.setObject(selector + ".Anchor", entriesAnchor(rows.size(), fallback != null))
-                      .set(selector + " #FallbackRow.Visible", fallback != null);
-        if (fallback == null) return;
-
-        int chosen = choices.values().indexOf(shown(fallback));
-        commandBuilder.set(selector + " #FallbackLabel.TextSpans", label(fallback))
-                      .set(selector + " #Fallback.Entries", options)
-                      .set(selector + " #Fallback.Value", chosen < 0 ? "" : String.valueOf(chosen));
-        eventBuilder.addEventBinding(CustomUIEventBindingType.ValueChanged, selector + " #Fallback", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.FALLBACK)
-                                                                                                         .append(ScreenEvent.KEY_INDEX, position)
-                                                                                                         .append(ScreenEvent.KEY_CHOICE, selector + " #Fallback.Value"), false);
+        commandBuilder.set(selector + " #FallbackRow.Visible", fallback != null);
+        if (fallback != null) {
+            commandBuilder.set(selector + " #FallbackLabel.TextSpans", label(fallback));
+            bindToggle(eventBuilder, selector + " #Fallback", pickerId(component, FALLBACK));
+            renderPicker(component, FALLBACK, commandBuilder, eventBuilder);
+        }
     }
 
     /**
-     * The list grows with its rows so the page scrolls, not a box inside it; the sizes are those of
-     * the Classic documents, which {@link SettingsDocuments#ENTRIES} asks themes to keep.
+     * The list grows with its rows and its open picker so the page scrolls, not a box inside it; the
+     * sizes are those of the Classic documents, which {@link SettingsDocuments#ENTRIES} asks themes to keep.
      */
     @Nonnull
-    private static Anchor entriesAnchor(int rows, boolean fallback) {
+    private static Anchor entriesAnchor(int rows, boolean fallback, int options) {
         Anchor anchor = new Anchor();
-        anchor.setHeight(Value.of(16 + 44 + 42 * rows + (fallback ? 44 : 0)));
+        anchor.setHeight(Value.of(16 + 44 + 42 * rows + (fallback ? 44 : 0) + SettingsDocuments.CHOICE_HEIGHT * options));
         anchor.setBottom(Value.of(4));
         return anchor;
+    }
+
+    /**
+     * Draws one picker of component {@code component}: its chosen option on the button, and the
+     * options under it while it stands open. An Entries list also takes the height they need.
+     */
+    private void renderPicker(int component, @Nonnull String slot, @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+        if (page == null || component < 0 || component >= page.components().size()) return;
+
+        String selector = COMPONENTS + "[" + component + "]";
+        String id = pickerId(component, slot);
+        boolean open = id.equals(picker);
+        switch (page.components().get(component)) {
+            case Component.Dropdown<?> dropdown when slot.equals(INPUT) ->
+                    renderOptions(dropdown.options(), dropdown.options().values().indexOf(shown(dropdown.setting())), selector + " #Input", selector + " #Options", id, open, commandBuilder, eventBuilder);
+            case Component.Entries entries -> {
+                Options<String> choices = entries.choices();
+                int count = choices.values().size();
+                if (slot.equals(CHOICE)) {
+                    int chosen = Math.min(addChoices.getOrDefault(component, 0), count - 1);
+                    renderOptions(choices, chosen, selector + " #Choice", selector + " #ChoiceOptions", id, open, commandBuilder, eventBuilder);
+                } else if (slot.equals(FALLBACK) && entries.fallback() != null) {
+                    renderOptions(choices, choices.values().indexOf(shown(entries.fallback())), selector + " #Fallback", selector + " #FallbackOptions", id, open, commandBuilder, eventBuilder);
+                }
+                boolean anyOpen = picker != null && picker.startsWith(component + ":");
+                commandBuilder.setObject(selector + ".Anchor", entriesAnchor(entries.rows().get().size(), entries.fallback() != null, anyOpen ? count : 0));
+            }
+            default -> {}
+        }
+    }
+
+    private static <T> void renderOptions(@Nonnull Options<T> options, int chosen, @Nonnull String button, @Nonnull String list, @Nonnull String id, boolean open,
+                                          @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+        List<T> values = options.values();
+        commandBuilder.set(button + " #Value.TextSpans", chosen < 0 ? Message.raw("") : optionLabel(options, values.get(chosen)))
+                      .clear(list)
+                      .set(list + ".Visible", open);
+        if (!open) return;
+
+        for (int index = 0; index < values.size(); index++) {
+            String entry = list + "[" + index + "]";
+            Message label = optionLabel(options, values.get(index));
+            // Two labels, as a label's colour cannot follow its button's state
+            commandBuilder.append(list, SettingsThemes.document(SettingsDocuments.CHOICE))
+                          .set(entry + ".Disabled", index == chosen)
+                          .set(entry + " #Label.TextSpans", label)
+                          .set(entry + " #Label.Visible", index != chosen)
+                          .set(entry + " #Chosen.TextSpans", label)
+                          .set(entry + " #Chosen.Visible", index == chosen);
+            // The option's position is its value on the wire, so any type round-trips as text
+            eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, entry, EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.PICK)
+                                                                                     .append(ScreenEvent.KEY_TARGET, id)
+                                                                                     .append(ScreenEvent.KEY_OPTION, String.valueOf(index)), false);
+        }
+    }
+
+    @Nonnull
+    private static <T> Message optionLabel(@Nonnull Options<T> options, @Nonnull T value) {
+        String key = options.labelKey(value);
+        return key == null ? Message.raw(String.valueOf(value)) : Message.translation(key);
+    }
+
+    private static void bindToggle(@Nonnull UIEventBuilder eventBuilder, @Nonnull String button, @Nonnull String id) {
+        eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, button, EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.TOGGLE)
+                                                                                         .append(ScreenEvent.KEY_TARGET, id), false);
+    }
+
+    @Nonnull
+    private static String pickerId(int component, @Nonnull String slot) {
+        return component + ":" + slot;
+    }
+
+    /**
+     * Opens picker {@code id}, closing the one standing open, or closes it when it was the open one.
+     * Only the two pickers are redrawn, so the page keeps its scroll and what the player typed.
+     */
+    private void toggle(@Nullable String id) {
+        if (page == null || id == null) return;
+
+        String previous = picker;
+        picker = id.equals(previous) ? null : id;
+        UICommandBuilder commandBuilder = new UICommandBuilder();
+        UIEventBuilder eventBuilder = new UIEventBuilder();
+        if (previous != null) redraw(previous, commandBuilder, eventBuilder);
+        if (picker != null) redraw(picker, commandBuilder, eventBuilder);
+        sendUpdate(commandBuilder, eventBuilder, false);
+    }
+
+    /**
+     * The player chose option {@code option} of picker {@code id}: a dropdown's goes to the draft,
+     * an add row's waits for Add, a fallback's is saved at once like the rest of its list.
+     */
+    private void pick(@Nullable String id, @Nullable String option) {
+        if (page == null || id == null || option == null || !id.equals(picker)) return;
+
+        picker = null;
+        int colon = id.indexOf(':');
+        int component = parse(id.substring(0, colon));
+        String slot = id.substring(colon + 1);
+        switch (slot) {
+            case INPUT -> SettingsScreenEvents.change(page, granted(), component, null, null, option, draft);
+            case CHOICE -> {
+                int chosen = parse(option);
+                if (chosen >= 0) addChoices.put(component, chosen);
+            }
+            case FALLBACK -> {
+                boolean took;
+                try {
+                    took = SettingsScreenEvents.fallback(page, granted(), component, option, OpenSettings.get(), SettingsScreenEvents.layer(page, playerRef.getUuid()));
+                } catch (IllegalArgumentException | SettingsStorageException e) {
+                    took = false;
+                }
+                if (!took) playerRef.sendMessage(Message.translation("opensettings.screen.refused"));
+                // Saved at once, and the notes of the rows may follow it
+                rebuild();
+                return;
+            }
+            default -> {}
+        }
+
+        UICommandBuilder commandBuilder = new UICommandBuilder();
+        UIEventBuilder eventBuilder = new UIEventBuilder();
+        redraw(id, commandBuilder, eventBuilder);
+        renderActions(commandBuilder);
+        sendUpdate(commandBuilder, eventBuilder, false);
+    }
+
+    private void redraw(@Nonnull String id, @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+        int colon = id.indexOf(':');
+        if (colon > 0) renderPicker(parse(id.substring(0, colon)), id.substring(colon + 1), commandBuilder, eventBuilder);
     }
 
     private static void bindRow(@Nonnull UIEventBuilder eventBuilder, @Nonnull String button, @Nonnull String action, @Nonnull String position, @Nonnull String key) {
@@ -377,25 +514,6 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         commandBuilder.set("#Save.Disabled", draft.isEmpty())
                       .set("#Cancel.Disabled", draft.isEmpty())
                       .set("#Reset.Disabled", !resettable);
-    }
-
-    private <T> void renderChoices(@Nonnull Component.Dropdown<T> dropdown, @Nonnull String input, @Nonnull UICommandBuilder commandBuilder) {
-        int chosen = dropdown.options().values().indexOf(shown(dropdown.setting()));
-        commandBuilder.set(input + ".Entries", options(dropdown.options()))
-                      .set(input + ".Value", chosen < 0 ? "" : String.valueOf(chosen));
-    }
-
-    @Nonnull
-    private static <T> List<DropdownEntryInfo> options(@Nonnull Options<T> options) {
-        List<T> values = options.values();
-        List<DropdownEntryInfo> entries = new ArrayList<>();
-        for (int index = 0; index < values.size(); index++) {
-            String key = options.labelKey(values.get(index));
-            LocalizableString label = key == null ? LocalizableString.fromString(String.valueOf(values.get(index))) : LocalizableString.fromMessageId(key);
-            // The option's position is its value on the client, so any type round-trips as text
-            entries.add(new DropdownEntryInfo(label, String.valueOf(index)));
-        }
-        return entries;
     }
 
     private static void bindChange(@Nonnull UIEventBuilder eventBuilder, @Nonnull String input, @Nonnull String position, @Nonnull String valueKey) {
@@ -449,7 +567,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         static final String KEY_FLAG = "@Flag";
         static final String KEY_NUMBER = "@Number";
         static final String KEY_TEXT = "@Text";
-        static final String KEY_CHOICE = "@Choice";
+        static final String KEY_OPTION = "Option";
 
         static final String CLOSE = "close";
         static final String OPEN = "open";
@@ -463,7 +581,8 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         static final String REMOVE = "remove";
         static final String RAISE = "raise";
         static final String LOWER = "lower";
-        static final String FALLBACK = "fallback";
+        static final String TOGGLE = "toggle";
+        static final String PICK = "pick";
 
         public static final BuilderCodec<ScreenEvent> CODEC = BuilderCodec.builder(ScreenEvent.class, ScreenEvent::new)
                                                                           .append(new KeyedCodec<>(KEY_ACTION, Codec.STRING), (event, value) -> event.action = value, event -> event.action)
@@ -478,7 +597,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                                                                           .add()
                                                                           .append(new KeyedCodec<>(KEY_TEXT, Codec.STRING), (event, value) -> event.text = value, event -> event.text)
                                                                           .add()
-                                                                          .append(new KeyedCodec<>(KEY_CHOICE, Codec.STRING), (event, value) -> event.choice = value, event -> event.choice)
+                                                                          .append(new KeyedCodec<>(KEY_OPTION, Codec.STRING), (event, value) -> event.option = value, event -> event.option)
                                                                           .add()
                                                                           .build();
 
@@ -488,6 +607,6 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         private Boolean flag;
         private Double number;
         private String text;
-        private String choice;
+        private String option;
     }
 }

@@ -28,7 +28,10 @@ public final class SettingsDocuments {
     public static final String EXAMPLE = "Example";
     /** {@code #Label}, {@code #CheckBox}. */
     public static final String TOGGLE = "Toggle";
-    /** {@code #Label}, {@code #Input}, a dropdown box. */
+    /**
+     * {@code #Label}, {@code #Input} a button holding the {@code #Value} label, and {@code #Options}, hidden, where
+     * the screen lists {@link #CHOICE} documents while the player picks. The component grows with them.
+     */
     public static final String DROPDOWN = "Dropdown";
     /** {@code #Label}, {@code #Input}, a slider number field. */
     public static final String SLIDER = "Slider";
@@ -37,15 +40,25 @@ public final class SettingsDocuments {
     /** {@code #Button}, a text button. */
     public static final String BUTTON = "Button";
     /**
-     * {@code #Key} a text field, {@code #Choice} a dropdown box, {@code #Add} a button, {@code #Rows},
-     * and {@code #FallbackRow} holding the {@code #FallbackLabel} label and the {@code #Fallback} dropdown box.
-     * The screen sets its height for padding 16, an add row of 44, rows of 42 and a fallback row of 44.
+     * {@code #Key} a text field, {@code #Choice} a picker button holding {@code #Value}, {@code #Add} a button,
+     * {@code #ChoiceOptions} under the add row, {@code #Rows}, and {@code #FallbackRow} holding the
+     * {@code #FallbackLabel} label and the {@code #Fallback} picker button, with {@code #FallbackOptions} under it.
+     * The option lists are hidden until their picker opens. The screen sets its height for padding 16, an add
+     * row of 44, rows of 42, a fallback row of 44 and {@link #CHOICE_HEIGHT} per option of an open picker.
      */
     public static final String ENTRIES = "Entries";
     /** A pair appended into {@code #Rows}: {@code #Key}, {@code #Note} (hidden unless set) and {@code #Choice} labels, {@code #Raise}, {@code #Lower} and {@code #Remove} buttons. */
     public static final String ENTRY_ROW = "EntryRow";
+    /**
+     * One option of an open picker, a button holding the {@code #Label} and {@code #Chosen} labels: the screen
+     * shows {@code #Chosen} on the chosen option, which it also disables, and {@code #Label} on the others.
+     */
+    public static final String CHOICE = "Choice";
 
-    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, EXAMPLE, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, ENTRIES, ENTRY_ROW);
+    /** Height of a {@link #CHOICE} document, margins included, which an Entries list grows by. */
+    public static final int CHOICE_HEIGHT = 32;
+
+    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, EXAMPLE, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, ENTRIES, ENTRY_ROW, CHOICE);
 
     /** The documents drawn when no theme replaces them. */
     public static final Map<String, String> CLASSIC = KEYS.stream().collect(Collectors.toUnmodifiableMap(Function.identity(), key -> "OpenSettings/Classic/" + key + ".ui"));

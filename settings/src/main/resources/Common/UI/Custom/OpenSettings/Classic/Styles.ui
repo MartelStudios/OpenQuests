@@ -65,3 +65,26 @@ $C = "../../Common.ui";
   Pressed: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive_Pressed.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
   Sounds: $C.@ButtonsCancel
 );
+
+// A picker drawn like Hytale's dropdown box: its frame and caret, its value in caps, and the
+// options opening under it on the dropdown panel, the chosen one bold
+@PickerValueStyle = (FontSize: 13, RenderUppercase: true, TextColor: #96a9be, VerticalAlignment: Center);
+
+@PickerStyle = ButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../../Common/Dropdown.png", Border: 16)),
+  Hovered: (Background: PatchStyle(TexturePath: "../../Common/DropdownHovered.png", Border: 16)),
+  Pressed: (Background: PatchStyle(TexturePath: "../../Common/DropdownPressed.png", Border: 16)),
+  Sounds: $C.@ButtonSounds
+);
+
+@OptionsBackground = PatchStyle(TexturePath: "../../Common/DropdownBox.png", Border: 16);
+
+@ChoiceLabelStyle = (FontSize: 13, RenderUppercase: true, TextColor: #b7cedd, VerticalAlignment: Center, HorizontalAlignment: Start);
+
+@ChoiceStyle = ButtonStyle(
+  Default: (Background: (Color: #000000(0))),
+  Hovered: (Background: (Color: #0a0f17)),
+  Pressed: (Background: (Color: #0f1621)),
+  Disabled: (Background: (Color: #000000(0))),
+  Sounds: $C.@ButtonSounds
+);
