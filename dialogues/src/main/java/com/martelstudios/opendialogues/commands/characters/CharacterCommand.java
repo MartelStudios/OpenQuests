@@ -21,7 +21,7 @@ public class CharacterCommand extends AbstractCommandCollection {
 
     public CharacterCommand(@Nonnull CharacterService characters, @Nonnull Config<CharacterSettings> settings) {
         super("ocharacters", key("desc"));
-        addAliases("oc");
+        addAliases("oc", "characters");
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADMIN);
         addSubCommand(new InfoCommand(characters));
         addSubCommand(new AssignCommand(characters));

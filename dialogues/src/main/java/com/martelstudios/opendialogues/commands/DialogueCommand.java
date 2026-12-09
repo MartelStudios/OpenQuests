@@ -39,7 +39,7 @@ public class DialogueCommand extends AbstractCommandCollection {
 
     public DialogueCommand(@Nonnull DialogueService dialogues, @Nonnull DialogueRegistry registry, @Nonnull Config<DisplayRules> displayRules, @Nonnull DialogueHistoryRecorder recorder) {
         super("odialogues", "opendialogues.commands.dialogues.desc");
-        addAliases("od");
+        addAliases("od", "dialogues");
 
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADVENTURER);
         addSubCommand(new OpenCommand(dialogues));

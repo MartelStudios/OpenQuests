@@ -25,6 +25,7 @@ public class ThemeCommand extends AbstractCommandCollection {
      */
     public ThemeCommand(@Nonnull QuestThemes themes, @Nonnull Runnable onHudChanged) {
         super("otheme", "openquests.commands.theme.desc");
+        addAliases("theme");
         setPermissionGroups(HytalePermissionsProvider.GROUP_WORLD_EDITOR);
 
         QuestThemeSettings settings = themes.getSettings();
