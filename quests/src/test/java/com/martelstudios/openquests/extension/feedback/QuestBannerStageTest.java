@@ -7,8 +7,10 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class QuestBannerStageTest {
@@ -54,6 +56,50 @@ class QuestBannerStageTest {
         assertEquals(0, screen.removals);
     }
 
+    @Test
+    void zeroDelayStepsStillDrawInOrder() {
+        RecordingScreen immediate = new RecordingScreen();
+        QuestBannerStage now = new QuestBannerStage(immediate, (task, delay) -> {
+            if (delay == 0) task.run();
+            return () -> {};
+        });
+
+        now.play(PLAYER, banner("first"), new QuestBannerLook("in.ui", "out.ui", 4, 0, 3000, 600));
+
+        assertEquals(List.of(1, 2, 3, 4), immediate.draws.stream().map(draw -> draw.step().textLevel()).toList());
+    }
+
+    @Test
+    void aReplacedBannerNoLongerPassesItsGuard() {
+        stage.play(PLAYER, banner("first"), LOOK);
+        BooleanSupplier firstGuard = screen.guards.getLast();
+        stage.play(PLAYER, banner("second"), LOOK);
+
+        assertFalse(firstGuard.getAsBoolean());
+        assertTrue(screen.guards.getLast().getAsBoolean());
+    }
+
+    @Test
+    void anOldRemovalDoesNotHideANewerBanner() {
+        stage.play(PLAYER, banner("first"), LOOK);
+        scheduler.runUntil(3900);
+        BooleanSupplier removalGuard = screen.removalGuards.getLast();
+        stage.play(PLAYER, banner("second"), LOOK);
+
+        assertFalse(removalGuard.getAsBoolean());
+    }
+
+    @Test
+    void onlyTheFirstStepOfABannerOpensIt() {
+        stage.play(PLAYER, banner("first"), LOOK);
+        scheduler.runUntil(100);
+        stage.play(PLAYER, banner("second"), LOOK);
+        scheduler.runUntil(10_000);
+
+        assertEquals(List.of(true, false, true), screen.openings.subList(0, 3));
+        assertEquals(2, screen.openings.stream().filter(opening -> opening).count());
+    }
+
     private static QuestBanner banner(String title) {
         return new QuestBanner(QuestBannerKind.SUCCESSFUL, Message.raw("Quest completed"), Message.raw(title), null);
     }
@@ -62,16 +108,22 @@ class QuestBannerStageTest {
 
     private static final class RecordingScreen implements QuestBannerScreen {
         final List<Draw> draws = new ArrayList<>();
+        final List<BooleanSupplier> guards = new ArrayList<>();
+        final List<Boolean> openings = new ArrayList<>();
+        final List<BooleanSupplier> removalGuards = new ArrayList<>();
         int removals;
 
         @Override
-        public void draw(UUID player, QuestBanner banner, Step step, int textLevels) {
+        public void draw(UUID player, QuestBanner banner, Step step, int textLevels, boolean opening, BooleanSupplier current) {
             draws.add(new Draw(banner, step));
+            openings.add(opening);
+            guards.add(current);
         }
 
         @Override
-        public void remove(UUID player) {
+        public void remove(UUID player, BooleanSupplier current) {
             removals++;
+            removalGuards.add(current);
         }
     }
 

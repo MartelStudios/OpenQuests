@@ -3,7 +3,6 @@ package com.martelstudios.openquests.extension.feedback;
 import com.martelstudios.openquests.extension.feedback.QuestBannerTimeline.Step;
 
 import javax.annotation.Nonnull;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -29,13 +28,16 @@ public final class QuestBannerStage {
 
     /** One banner being played; a step only acts while its run is still the player's current one. */
     private static final class Run {
-        final List<Runnable> cancels = new ArrayList<>();
+        volatile Runnable cancel = () -> {};
     }
 
     private final QuestBannerScreen screen;
     private final Scheduler scheduler;
     private final Map<UUID, Run> current = new ConcurrentHashMap<>();
 
+    /**
+     * @param scheduler runs the later steps; one step is pending at a time, so they keep their order
+     */
     public QuestBannerStage(@Nonnull QuestBannerScreen screen, @Nonnull Scheduler scheduler) {
         this.screen = screen;
         this.scheduler = scheduler;
@@ -48,13 +50,7 @@ public final class QuestBannerStage {
         Run run = new Run();
         cancel(current.put(player, run));
 
-        List<Step> steps = QuestBannerTimeline.of(look);
-        synchronized (run) {
-            for (Step step : steps.subList(1, steps.size())) {
-                run.cancels.add(scheduler.schedule(() -> perform(player, run, banner, step, look.textLevels()), step.atMillis()));
-            }
-        }
-        perform(player, run, banner, steps.getFirst(), look.textLevels());
+        perform(player, run, banner, QuestBannerTimeline.of(look), 0, look.textLevels());
     }
 
     /**
@@ -64,18 +60,22 @@ public final class QuestBannerStage {
         cancel(current.remove(player));
     }
 
-    private void perform(@Nonnull UUID player, @Nonnull Run run, @Nonnull QuestBanner banner, @Nonnull Step step, int textLevels) {
+    // Each step schedules the next one, so steps due at the same time still run in order
+    private void perform(@Nonnull UUID player, @Nonnull Run run, @Nonnull QuestBanner banner, @Nonnull List<Step> steps, int index, int textLevels) {
+        Step step = steps.get(index);
         if (step.isRemoval()) {
-            if (current.remove(player, run)) screen.remove(player);
+            if (current.remove(player, run)) screen.remove(player, () -> !current.containsKey(player));
             return;
         }
-        if (current.get(player) == run) screen.draw(player, banner, step, textLevels);
+        if (current.get(player) != run) return;
+
+        screen.draw(player, banner, step, textLevels, index == 0, () -> current.get(player) == run);
+
+        Step next = steps.get(index + 1);
+        run.cancel = scheduler.schedule(() -> perform(player, run, banner, steps, index + 1, textLevels), next.atMillis() - step.atMillis());
     }
 
     private static void cancel(Run run) {
-        if (run == null) return;
-        synchronized (run) {
-            run.cancels.forEach(Runnable::run);
-        }
+        if (run != null) run.cancel.run();
     }
 }
