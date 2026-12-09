@@ -104,29 +104,28 @@ $C = "../../Common.ui";
 @ListBackground = (Color: #090d13(0.75));
 @RowBackground = (Color: #ece2c8(0.04));
 
-// A dropdown as the journal's filter: a caps word over a faint amber rule and a chevron, lit like an
-// action by a brighter rule rather than a band, since its one label style must read in every state.
-// It opens on a dark panel: entries in grey on a faint band under the mouse, the chosen one gold
-@DropdownLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: @Cream, VerticalAlignment: Center);
+// A picker as the journal's filter: a caps word centred over a faint amber rule, then a chevron, lit
+// like an action. Its options open under it on a dark panel, cream caps lit gold under the mouse on a
+// faint band, the chosen one gold
+@PickerLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: @Cream, HorizontalAlignment: Center, VerticalAlignment: Center);
 
-@DropdownStyle = DropdownBoxStyle(
-  ...$C.@DefaultDropdownBoxStyle,
-  DefaultBackground: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #e8a93b(0.35)),
-  HoveredBackground: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #e8a93b(0.8)),
-  PressedBackground: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #f4d58a),
-  DefaultArrowTexturePath: "../Quests/Textures/Chevron.png",
-  HoveredArrowTexturePath: "../Quests/Textures/Chevron.png",
-  PressedArrowTexturePath: "../Quests/Textures/Chevron.png",
-  ArrowWidth: 12,
-  ArrowHeight: 8,
-  LabelStyle: @DropdownLabelStyle,
-  EntryLabelStyle: (...@DropdownLabelStyle, TextColor: #b4bcc8),
-  NoItemsLabelStyle: (...@DropdownLabelStyle, TextColor: @Dim),
-  SelectedEntryLabelStyle: (...@DropdownLabelStyle, TextColor: @Gold),
-  PanelBackground: (Color: #090d13(0.96)),
-  HoveredEntryBackground: @BandFaint,
-  PressedEntryBackground: (TexturePath: "../Quests/Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #8a5a14(0.6)),
-  FocusOutlineColor: #f4d58a(0.4)
+@PickerStyle = ButtonStyle(
+  Default: (Background: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #e8a93b(0.35))),
+  Hovered: (Background: @BandHovered),
+  Pressed: (Background: @BandPressed),
+  Sounds: $C.@ButtonSounds
+);
+
+@OptionsBackground = (Color: #090d13(0.96));
+
+@ChoiceLabelStyle = (...@PickerLabelStyle, HorizontalAlignment: Start);
+
+@ChoiceStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @ChoiceLabelStyle),
+  Hovered: (Background: @BandFaint, LabelStyle: (...@ChoiceLabelStyle, TextColor: @Gold)),
+  Pressed: (Background: @BandFaint, LabelStyle: (...@ChoiceLabelStyle, TextColor: @Amber)),
+  Disabled: (Background: (Color: #000000(0)), LabelStyle: (...@ChoiceLabelStyle, TextColor: @Gold)),
+  Sounds: $C.@ButtonSounds
 );
 
 // A text field written on a faint amber rule, in cream

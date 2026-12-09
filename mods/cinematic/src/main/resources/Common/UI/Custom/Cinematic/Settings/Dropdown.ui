@@ -1,11 +1,33 @@
-// A setting chosen among a list.
-$C = "../../Common.ui";
+// A setting chosen among a list: the picker, as the journal's filter, shows the chosen option, and
+// the screen lists the options in #Options under it while the player picks.
 $S = "Styles.ui";
 
 Group #Dropdown {
-  LayoutMode: Left;
-  Anchor: (Height: 40, Bottom: 4);
+  LayoutMode: Top;
+  Anchor: (Bottom: 4);
 
-  Label #Label { Text: ""; FlexWeight: 1; Style: $S.@LabelStyle; }
-  $C.@DropdownBox #Input { Style: $S.@DropdownStyle; }
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 40);
+
+    Label #Label { Text: ""; FlexWeight: 1; Style: $S.@LabelStyle; }
+
+    Button #Input {
+      LayoutMode: Left;
+      Anchor: (Width: 330, Height: 32);
+      Padding: (Left: 26, Right: 12);
+      Style: $S.@PickerStyle;
+
+      Label #Value { Text: ""; FlexWeight: 1; Style: $S.@PickerLabelStyle; }
+      Group { Anchor: (Width: 12, Height: 8, Left: 2); Background: "../Quests/Textures/Chevron.png"; }
+    }
+  }
+
+  // Under the picker, as wide as it
+  Group {
+    LayoutMode: Left;
+
+    Group { FlexWeight: 1; }
+    Group #Options { LayoutMode: Top; Anchor: (Width: 330, Top: 4); Padding: (Vertical: 8); Background: $S.@OptionsBackground; Visible: false; }
+  }
 }

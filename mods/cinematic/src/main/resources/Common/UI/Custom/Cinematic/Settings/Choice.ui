@@ -1,0 +1,9 @@
+// One option of an open picker, as an entry of the journal's filter menu: cream caps, gold under
+// the mouse and once chosen. The chosen one is disabled, which marks it; 32 high.
+$S = "Styles.ui";
+
+TextButton #Choice {
+  Anchor: (Height: 32);
+  Padding: (Horizontal: 18);
+  Style: $S.@ChoiceStyle;
+}

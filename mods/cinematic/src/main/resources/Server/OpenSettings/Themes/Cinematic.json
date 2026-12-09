@@ -13,6 +13,7 @@
     "Text": "Cinematic/Settings/Text.ui",
     "Button": "Cinematic/Settings/Button.ui",
     "Entries": "Cinematic/Settings/Entries.ui",
-    "EntryRow": "Cinematic/Settings/EntryRow.ui"
+    "EntryRow": "Cinematic/Settings/EntryRow.ui",
+    "Choice": "Cinematic/Settings/Choice.ui"
   }
 }
