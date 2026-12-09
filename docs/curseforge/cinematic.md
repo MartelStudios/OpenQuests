@@ -16,19 +16,22 @@ OpenSeries Cinematic Theme dresses the [OpenQuests](https://www.curseforge.com/h
 
 🧭 **The Cinematic tracker.** Gold titles and state gems on a soft veil that still reads under a day sky.
 
+⚙️ **The Cinematic settings.** The [OpenSettings](https://www.curseforge.com/hytale/mods/opensettings) screen as a column over the same fade, mods and their pages as band rows, every mod's page dressed at once.
+
 🪶 **Light on your server.** Only servers that want the look load its textures, and the images both looks share are stored once.
 
 ***
 
 ## 🛠️ Installing
 
-Drop **OpenSeries Cinematic Theme** in `mods/` next to **OpenQuests** 6.0.0 or newer, **OpenDialogues** 4.0.0 or newer, or both. Then pick the look:
+Drop **OpenSeries Cinematic Theme** in `mods/` next to **OpenQuests** 6.0.0 or newer, **OpenDialogues** 4.0.0 or newer, **OpenSettings** 1.0.0 or newer, or any of them. Then pick the look:
 
 | Command | Effect |
 | --- | --- |
 | <code>/otheme journal --theme=Cinematic</code> | Dresses the quest journal |
 | <code>/otheme hud --theme=Cinematic</code> | Dresses the quest tracker |
 | <code>/odialogues display default Cinematic</code> | Opens dialogues naming no display in the cinematic look |
+| <code>/settings</code>, then Appearance | Dresses the settings screen |
 
 Dialogues that name `Cinematic`, such as those of Adventure Quests, use it as soon as the pack is installed. Remove the pack and everything goes back to the Classic journal and tracker and to the default dialogue panel.
 
