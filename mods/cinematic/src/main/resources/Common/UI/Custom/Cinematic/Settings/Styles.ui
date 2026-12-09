@@ -73,20 +73,22 @@ $C = "../../Common.ui";
   Sounds: $C.@ButtonSounds
 );
 
-@RemoveLabelStyle = (...@ActionLabelStyle, FontSize: 16, TextColor: @Warning);
-
-@RemoveStyle = TextButtonStyle(
-  Default: (Background: (TexturePath: "../Quests/Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #c8464f(0.3)), LabelStyle: @RemoveLabelStyle),
-  Hovered: (Background: (TexturePath: "../Quests/Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #c8464f(0.7)), LabelStyle: (...@RemoveLabelStyle, TextColor: @Cream)),
-  Pressed: (Background: (TexturePath: "../Quests/Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #c8464f), LabelStyle: (...@RemoveLabelStyle, TextColor: @Cream)),
-  Sounds: $C.@ButtonsCancel
-);
+// Adding and removing are square glyphs, too narrow for a band: gold or red, under a soft glow of
+// their colour once the mouse finds them
+@SquareLabelStyle = (FontSize: 20, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
 
 @AddStyle = TextButtonStyle(
-  Default: (Background: @BandFaint, LabelStyle: (...@ActionLabelStyle, FontSize: 16, TextColor: @Gold)),
-  Hovered: (Background: @BandHovered, LabelStyle: (...@ActionLabelStyle, FontSize: 16, TextColor: @Gold)),
-  Pressed: (Background: @BandPressed, LabelStyle: (...@ActionLabelStyle, FontSize: 16, TextColor: @Gold)),
+  Default: (Background: (Color: #000000(0)), LabelStyle: (...@SquareLabelStyle, TextColor: @Gold)),
+  Hovered: (Background: (TexturePath: "../Shared/Halo.png", Color: #ffffff(0.75)), LabelStyle: (...@SquareLabelStyle, TextColor: @Gold)),
+  Pressed: (Background: "../Shared/Halo.png", LabelStyle: (...@SquareLabelStyle, TextColor: @Amber)),
   Sounds: $C.@ButtonSounds
+);
+
+@RemoveStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: (...@SquareLabelStyle, TextColor: @Warning)),
+  Hovered: (Background: (TexturePath: "../Shared/Halo.png", Color: #e5606a(0.75)), LabelStyle: (...@SquareLabelStyle, TextColor: #ff8a92)),
+  Pressed: (Background: (TexturePath: "../Shared/Halo.png", Color: #e5606a), LabelStyle: (...@SquareLabelStyle, TextColor: @Cream)),
+  Sounds: $C.@ButtonsCancel
 );
 
 // A square icon button: a soft gold glow under the mouse, too narrow for a band
@@ -103,26 +105,27 @@ $C = "../../Common.ui";
 @RowBackground = (Color: #ece2c8(0.04));
 
 // A dropdown as the journal's filter: a caps word over a faint amber rule and a chevron, lit like an
-// action, opening on a dark panel where the chosen entry is gold
+// action by a brighter rule rather than a band, since its one label style must read in every state.
+// It opens on a dark panel: entries in grey on a faint band under the mouse, the chosen one gold
 @DropdownLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: @Cream, VerticalAlignment: Center);
 
 @DropdownStyle = DropdownBoxStyle(
   ...$C.@DefaultDropdownBoxStyle,
   DefaultBackground: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #e8a93b(0.35)),
-  HoveredBackground: @BandHovered,
-  PressedBackground: @BandPressed,
+  HoveredBackground: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #e8a93b(0.8)),
+  PressedBackground: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #f4d58a),
   DefaultArrowTexturePath: "../Quests/Textures/Chevron.png",
   HoveredArrowTexturePath: "../Quests/Textures/Chevron.png",
   PressedArrowTexturePath: "../Quests/Textures/Chevron.png",
   ArrowWidth: 12,
   ArrowHeight: 8,
   LabelStyle: @DropdownLabelStyle,
-  EntryLabelStyle: @DropdownLabelStyle,
+  EntryLabelStyle: (...@DropdownLabelStyle, TextColor: #b4bcc8),
   NoItemsLabelStyle: (...@DropdownLabelStyle, TextColor: @Dim),
   SelectedEntryLabelStyle: (...@DropdownLabelStyle, TextColor: @Gold),
   PanelBackground: (Color: #090d13(0.96)),
-  HoveredEntryBackground: @BandHovered,
-  PressedEntryBackground: @BandPressed,
+  HoveredEntryBackground: @BandFaint,
+  PressedEntryBackground: (TexturePath: "../Quests/Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #8a5a14(0.6)),
   FocusOutlineColor: #f4d58a(0.4)
 );
 
