@@ -33,18 +33,21 @@ public final class QuestBannerHud extends CustomUIHud {
     }
 
     /**
-     * Fills every text level of the banner, shows the level given and the banner's kind, and hides the rest.
+     * Shows the group of the banner's kind and hides the others, then fills every text level of that group and
+     * shows the one given: each kind holds its own text, so a theme tints it as it likes.
      */
     public static void write(@Nonnull UICommandBuilder builder, @Nonnull QuestBanner banner, int level, int textLevels) {
-        for (int n = 1; n <= textLevels; n++) {
-            builder.set("#Text" + n + ".Visible", n == level)
-                   .set("#Status" + n + ".TextSpans", banner.status())
-                   .set("#Title" + n + ".TextSpans", banner.title())
-                   .set("#Subtitle" + n + ".Visible", banner.subtitle() != null);
-            if (banner.subtitle() != null) builder.set("#Subtitle" + n + ".TextSpans", banner.subtitle());
-        }
         for (QuestBannerKind kind : QuestBannerKind.values()) {
             builder.set(kind.element() + ".Visible", kind == banner.kind());
+        }
+
+        String group = banner.kind().element() + " ";
+        for (int n = 1; n <= textLevels; n++) {
+            builder.set(group + "#Text" + n + ".Visible", n == level)
+                   .set(group + "#Status" + n + ".TextSpans", banner.status())
+                   .set(group + "#Title" + n + ".TextSpans", banner.title())
+                   .set(group + "#Subtitle" + n + ".Visible", banner.subtitle() != null);
+            if (banner.subtitle() != null) builder.set(group + "#Subtitle" + n + ".TextSpans", banner.subtitle());
         }
     }
 }

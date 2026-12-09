@@ -18,9 +18,9 @@ class QuestBannerHudTest {
         UICommandBuilder builder = new UICommandBuilder();
         QuestBannerHud.write(builder, FAILED, 2, 4);
 
-        assertEquals("true", visibility(builder, "#Text2"));
-        assertEquals("false", visibility(builder, "#Text1"));
-        assertEquals("false", visibility(builder, "#Text4"));
+        assertEquals("true", visibility(builder, "#Failed #Text2"));
+        assertEquals("false", visibility(builder, "#Failed #Text1"));
+        assertEquals("false", visibility(builder, "#Failed #Text4"));
     }
 
     @Test
@@ -38,7 +38,7 @@ class QuestBannerHudTest {
         UICommandBuilder builder = new UICommandBuilder();
         QuestBannerHud.write(builder, FAILED, 1, 4);
 
-        for (int level = 1; level <= 4; level++) assertEquals("false", visibility(builder, "#Subtitle" + level));
+        for (int level = 1; level <= 4; level++) assertEquals("false", visibility(builder, "#Failed #Subtitle" + level));
     }
 
     @Test
@@ -47,9 +47,17 @@ class QuestBannerHudTest {
         QuestBannerHud.write(builder, FAILED, 1, 4);
 
         for (int level = 1; level <= 4; level++) {
-            String selector = "#Title" + level + ".TextSpans";
+            String selector = "#Failed #Title" + level + ".TextSpans";
             assertEquals(1, Arrays.stream(builder.getCommands()).filter(command -> selector.equals(command.selector)).count());
         }
+    }
+
+    @Test
+    void leavesTheOtherKindsUntouched() {
+        UICommandBuilder builder = new UICommandBuilder();
+        QuestBannerHud.write(builder, FAILED, 1, 4);
+
+        assertEquals(0, Arrays.stream(builder.getCommands()).filter(command -> command.selector != null && command.selector.startsWith("#Successful ")).count());
     }
 
     private static String visibility(UICommandBuilder builder, String element) {
