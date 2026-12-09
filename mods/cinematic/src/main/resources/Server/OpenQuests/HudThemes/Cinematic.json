@@ -7,5 +7,13 @@
     "Group": "Cinematic/Quests/Hud/QuestTrackerGroup.ui",
     "Separator": "Cinematic/Quests/Hud/QuestTrackerSeparator.ui",
     "Common": "Cinematic/Quests/Hud/CinematicTrackerCommon.ui"
+  },
+  "Banner": {
+    "In": "Cinematic/Quests/Hud/QuestBanner.ui",
+    "Out": "Cinematic/Quests/Hud/QuestBannerOut.ui",
+    "TextLevels": 4,
+    "FadeInMillis": 300,
+    "HoldMillis": 3000,
+    "FadeOutMillis": 600
   }
 }
