@@ -45,6 +45,6 @@ Group #QuestRow {
       ProgressBar #TimerBar { BarTexturePath: "../Textures/TimerFill.png"; Value: 1; }
     }
 
-    Label #TimerText { Text: ""; Anchor: (Left: 8, Width: 100, Height: 14, Top: 1); Style: $Rows.@TimerStyle; }
+    Label #TimerText { Text: ""; Anchor: (Left: 8, MinWidth: 40, Height: 14, Top: 1); Style: $Rows.@TimerStyle; }
   }
 }

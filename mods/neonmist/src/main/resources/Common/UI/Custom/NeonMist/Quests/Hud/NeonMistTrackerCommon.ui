@@ -4,7 +4,7 @@
 @TitleStyle = (FontSize: 15, FontName: "Secondary", RenderBold: true, RenderUppercase: true, LetterSpacing: 0.6, TextColor: #5cd6ff, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
 @DescriptionStyle = (FontSize: 13, TextColor: #a3bcc6, VerticalAlignment: Center, Wrap: true);
 @ProgressStyle = (FontSize: 14, RenderBold: true, TextColor: #eef6f8, HorizontalAlignment: End, VerticalAlignment: Center);
-@TimerStyle = (FontSize: 12, RenderBold: true, TextColor: #eef6f8, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9);
+@TimerStyle = (FontSize: 12, RenderBold: true, TextColor: #eef6f8, HorizontalAlignment: End, VerticalAlignment: Center);
 @OrStyle = (FontSize: 11, RenderBold: true, LetterSpacing: 2.5, TextColor: #a3bcc6, HorizontalAlignment: Center, VerticalAlignment: Center);
 // The neon window of the heading: the frame and its tinted core
 @WindowFrame = PatchStyle(TexturePath: "../../Shared/WindowFrame.png");
