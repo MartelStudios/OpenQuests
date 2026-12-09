@@ -83,6 +83,7 @@ page.reward.random.chance = {chance, number}% di probabilità:
 page.reward.choice = {count, plural, one {One of these, your choice} other {{count, number} of these, your choice}}
 page.reward.effect = Effetto: {effect}
 page.reward.droplist = Bottino: {droplist}
+page.reward.unavailable = Ricompensa al momento non disponibile
 choice.title = Scegli la tua ricompensa
 choice.left = {count, plural, one {1 pick left} other {{count, number} picks left}}
 choice.pick = Scegli

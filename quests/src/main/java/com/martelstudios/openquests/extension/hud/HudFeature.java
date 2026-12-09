@@ -5,6 +5,8 @@ import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.martelstudios.openquests.extension.themes.QuestThemes;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.events.QuestStateChangedEvent;
+import com.martelstudios.openquests.core.events.QuestLoadedEvent;
+import com.martelstudios.openquests.core.events.QuestUnloadedEvent;
 import com.martelstudios.openquests.core.events.QuestUpdatedEvent;
 import com.martelstudios.openquests.core.scopes.player.events.QuestAddedToPlayerStoreEvent;
 import com.martelstudios.openquests.core.scopes.player.events.QuestRemovedFromPlayerStoreEvent;
@@ -37,6 +39,8 @@ public final class HudFeature {
 
         plugin.getEventRegistry().register(SettingsChangedEvent.class, QuestSettings.NAMESPACE, event -> redraw(event, services));
         plugin.getEventRegistry().registerGlobal(PlayerConnectEvent.class, QuestHudRefresh::handlePlayerConnect);
+        plugin.getEventRegistry().registerGlobal(QuestLoadedEvent.class, QuestHudRefresh::handleQuestLoaded);
+        plugin.getEventRegistry().registerGlobal(QuestUnloadedEvent.class, QuestHudRefresh::handleQuestUnloaded);
         plugin.getEventRegistry().registerGlobal(QuestUpdatedEvent.class, QuestHudRefresh::handleQuestUpdated);
         plugin.getEventRegistry().registerGlobal(QuestStateChangedEvent.class, QuestHudRefresh::handleQuestStateChanged);
         plugin.getEventRegistry().registerGlobal(QuestTrackedEvent.class, QuestHudRefresh::handleQuestTracked);

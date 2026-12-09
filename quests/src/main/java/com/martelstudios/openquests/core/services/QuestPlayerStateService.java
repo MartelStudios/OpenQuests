@@ -173,6 +173,17 @@ public class QuestPlayerStateService {
     }
 
     /**
+     * Reads back those of the quests that players online hold. The others wait for whoever holds
+     * them to come.
+     */
+    public void loadHeld(@Nonnull Set<UUID> questIds) {
+        Set<UUID> held = new HashSet<>();
+        for (Session session : sessions.values()) held.addAll(session.questStore().getQuestIds());
+        held.retainAll(questIds);
+        progressionStore.loadMissing(held);
+    }
+
+    /**
      * Writes out every player currently on the server, for the save pass and for shutdown.
      *
      * @param stopping whether the server is stopping, which ends every stay here

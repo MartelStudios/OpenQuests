@@ -1,11 +1,15 @@
 package com.martelstudios.openquests.core;
 
+import com.hypixel.hytale.assetstore.event.LoadedAssetsEvent;
+import com.hypixel.hytale.assetstore.event.RemovedAssetsEvent;
+import com.hypixel.hytale.event.IBaseEvent;
 import com.hypixel.hytale.event.IEventBus;
 import com.hypixel.hytale.event.IEventRegistry;
 import com.martelstudios.openquests.core.assignments.QuestAssignmentService;
 import com.martelstudios.openquests.core.events.QuestCompletedEvent;
 import com.martelstudios.openquests.core.events.QuestUnregisteredEvent;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
+import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestEnvironment;
 import com.martelstudios.openquests.core.models.QuestScope;
 import com.martelstudios.openquests.core.persistence.QuestStorage;
@@ -32,6 +36,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.time.Clock;
 import java.time.Duration;
+import java.util.function.Consumer;
 
 /**
  * The core services, built once over a storage and wired to each other. The plugin builds one
@@ -132,6 +137,22 @@ public final class OpenQuestsServices implements QuestEnvironment {
         playerQuests.listen(events);
         assignments.listen(events);
         deadlines.listen(events);
+    }
+
+    /**
+     * Sets quests aside as their asset is removed or changes type, and takes them back as it returns.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void listenToAssets(@Nonnull IEventRegistry events) {
+        // On the storage thread: these are dispatched under the lock of every asset store
+        Consumer<IBaseEvent> follow = event -> sync.execute("the quests whose asset changed", this::followAssets);
+        events.register((Class) RemovedAssetsEvent.class, OpenQuestAsset.class, follow);
+        events.register((Class) LoadedAssetsEvent.class, OpenQuestAsset.class, follow);
+    }
+
+    private void followAssets() {
+        progressionStore.setAsideLost();
+        playerState.loadHeld(progressionStore.releaseSetAside());
     }
 
     /**

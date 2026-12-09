@@ -1,6 +1,7 @@
 package com.martelstudios.openquests.core.models;
 
 import com.hypixel.hytale.codec.Codec;
+import com.hypixel.hytale.codec.ExtraInfo;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
@@ -17,7 +18,10 @@ import com.martelstudios.openquests.core.events.QuestPlayerRemovedEvent;
 import com.martelstudios.openquests.core.events.QuestStateChangedEvent;
 import com.martelstudios.openquests.core.events.QuestUpdatedEvent;
 import com.martelstudios.openquests.core.services.QuestProgressionService;
+import com.martelstudios.openquests.core.services.QuestTypeRegistry;
 import com.martelstudios.openquests.core.visitors.QuestVisitor;
+
+import org.bson.BsonValue;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -40,7 +44,20 @@ import java.util.function.Function;
  * Avoid using it to declare static serialized data. Look at {@link OpenQuestAsset} for static serialized data declaration.
  */
 public abstract class AbstractQuestProgression<Q extends AbstractQuestProgression<Q>> {
-    public static final CodecMapCodec<AbstractQuestProgression<?>> CODEC = new CodecMapCodec<>("Type");
+    public static final CodecMapCodec<AbstractQuestProgression<?>> CODEC = new CodecMapCodec<>("Type") {
+        /** Reads a quest of an unknown type as one to set aside, rather than failing all that is read with it. */
+        @Override
+        public Codec<? extends AbstractQuestProgression<?>> getDefaultCodec() {
+            return UnknownQuestProgression.CODEC;
+        }
+
+        /** Refuses a type nothing registered, which the default would write over with less than it holds. */
+        @Override
+        public BsonValue encode(@Nonnull AbstractQuestProgression<?> quest, ExtraInfo extraInfo) {
+            if (!classToId.containsKey(quest.getClass())) throw new UnknownIdException("No quest type is registered for " + quest.getClass().getName());
+            return super.encode(quest, extraInfo);
+        }
+    };
 
     private static final KeyedCodec<UUID[]> PLAYERS_CODEC = new KeyedCodec<>("Players", new ArrayCodec<>(Codec.UUID_STRING, UUID[]::new));
     private static final KeyedCodec<UUID[]> ABANDONED_PLAYERS_CODEC = new KeyedCodec<>("AbandonedPlayers", new ArrayCodec<>(Codec.UUID_STRING, UUID[]::new));
@@ -162,6 +179,12 @@ public abstract class AbstractQuestProgression<Q extends AbstractQuestProgressio
      * The {@link OpenQuestAsset#getId()}
      */
     private String assetId;
+
+    /**
+     * The asset as it last fitted the quest, see {@link #getAsset}.
+     */
+    @Nullable
+    private transient volatile OpenQuestAsset lastAsset;
 
     /**
      * The composite this quest is a step of, {@code null} for a quest standing on its own. Only a
@@ -425,6 +448,8 @@ public abstract class AbstractQuestProgression<Q extends AbstractQuestProgressio
      */
     public void attach(@Nonnull QuestEnvironment environment) {
         this.environment = environment;
+        // Seen now, in case it is removed before anything asks for it
+        getAsset();
     }
 
     /**
@@ -666,8 +691,14 @@ public abstract class AbstractQuestProgression<Q extends AbstractQuestProgressio
         return completedAt;
     }
 
+    /**
+     * @return the asset of this quest as it stands now. One removed or replaced by another type
+     * while the server runs answers as it last was, until the store sets the quest aside.
+     */
     public OpenQuestAsset getAsset() {
-        return OpenQuestAsset.getAsset(assetId);
+        OpenQuestAsset current = OpenQuestAsset.getAsset(assetId);
+        if (current != null && QuestTypeRegistry.findAssetMismatch(getClass(), assetId, current) == null) lastAsset = current;
+        return lastAsset;
     }
 
     public UUID getId() {

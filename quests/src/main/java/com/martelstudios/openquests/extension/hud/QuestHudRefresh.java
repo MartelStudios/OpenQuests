@@ -4,6 +4,8 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.martelstudios.openquests.core.events.QuestStateChangedEvent;
+import com.martelstudios.openquests.core.events.QuestLoadedEvent;
+import com.martelstudios.openquests.core.events.QuestUnloadedEvent;
 import com.martelstudios.openquests.core.events.QuestUpdatedEvent;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.scopes.player.events.QuestAddedToPlayerStoreEvent;
@@ -56,6 +58,17 @@ public final class QuestHudRefresh {
      * a few times a second rather than every tick.
      */
     public static void handleQuestUpdated(@Nonnull QuestUpdatedEvent event) {
+        markHolders(event.getQuest());
+    }
+
+    public static void handleQuestLoaded(@Nonnull QuestLoadedEvent event) {
+        markHolders(event.getQuest());
+    }
+
+    /**
+     * A quest can leave memory under a player still online, its asset removed.
+     */
+    public static void handleQuestUnloaded(@Nonnull QuestUnloadedEvent event) {
         markHolders(event.getQuest());
     }
 
