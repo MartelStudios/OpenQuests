@@ -14,13 +14,16 @@ import java.util.function.Supplier;
  * One element of a settings page. The set is closed: a theme styles each kind with one document,
  * so adding a kind is a new theme key and removing one breaks themes.
  */
-public sealed interface Component permits Component.Title, Component.Help, Component.Toggle, Component.Dropdown, Component.Slider, Component.Text, Component.Button, Component.Entries {
+public sealed interface Component permits Component.Title, Component.Help, Component.Example, Component.Toggle, Component.Dropdown, Component.Slider, Component.Text, Component.Button, Component.Entries {
 
     /** A section heading. */
     record Title(@Nonnull String key) implements Component {}
 
     /** A line of explanation under a heading or a setting. */
     record Help(@Nonnull String key) implements Component {}
+
+    /** A short label {@code key}, then {@code sample} shown as is and set apart, such as a format or an example. */
+    record Example(@Nonnull String key, @Nonnull String sample) implements Component {}
 
     /** On or off. */
     record Toggle(@Nonnull Setting<Boolean> setting) implements Component {}

@@ -24,6 +24,8 @@ public final class SettingsDocuments {
     public static final String TITLE = "Title";
     /** A label, the element itself. */
     public static final String HELP = "Help";
+    /** {@code #Text}, a short label, and {@code #Sample}, the value it introduces. */
+    public static final String EXAMPLE = "Example";
     /** {@code #Label}, {@code #CheckBox}. */
     public static final String TOGGLE = "Toggle";
     /** {@code #Label}, {@code #Input}, a dropdown box. */
@@ -43,7 +45,7 @@ public final class SettingsDocuments {
     /** A pair appended into {@code #Rows}: {@code #Key}, {@code #Note} (hidden unless set) and {@code #Choice} labels, {@code #Raise}, {@code #Lower} and {@code #Remove} buttons. */
     public static final String ENTRY_ROW = "EntryRow";
 
-    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, ENTRIES, ENTRY_ROW);
+    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, EXAMPLE, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, ENTRIES, ENTRY_ROW);
 
     /** The documents drawn when no theme replaces them. */
     public static final Map<String, String> CLASSIC = KEYS.stream().collect(Collectors.toUnmodifiableMap(Function.identity(), key -> "OpenSettings/Classic/" + key + ".ui"));

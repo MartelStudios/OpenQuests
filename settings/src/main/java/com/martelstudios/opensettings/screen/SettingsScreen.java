@@ -265,6 +265,9 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                                                             .set(selector + ".TextSpans", Message.translation(title.key()));
                 case Component.Help help -> commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.HELP))
                                                           .set(selector + ".TextSpans", Message.translation(help.key()));
+                case Component.Example example -> commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.EXAMPLE))
+                                                                .set(selector + " #Sample.TextSpans", Message.raw(example.sample()))
+                                                                .set(selector + " #Text.TextSpans", Message.translation(example.key()));
                 case Component.Toggle toggle -> {
                     commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.TOGGLE))
                                   .set(selector + " #Label.TextSpans", label(toggle.setting()))

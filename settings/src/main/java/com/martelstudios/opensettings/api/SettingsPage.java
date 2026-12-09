@@ -56,6 +56,14 @@ public final class SettingsPage {
     }
 
     /**
+     * Adds a short label, then a sample value shown as is and set apart, such as a format or an example.
+     */
+    @Nonnull
+    public SettingsPage example(@Nonnull String key, @Nonnull String sample) {
+        return add(new Component.Example(key, sample));
+    }
+
+    /**
      * Adds an on or off switch.
      */
     @Nonnull

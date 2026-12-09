@@ -1,0 +1,11 @@
+// A short label, then a sample value set apart in the accent color.
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+Group #Example {
+  LayoutMode: Left;
+  Anchor: (Height: 24, Bottom: 2);
+
+  Label #Text { Text: ""; Anchor: (Width: 110); Style: (...$C.@DefaultLabelStyle, FontSize: 14, VerticalAlignment: Center, TextColor: $S.@ColorMuted); }
+  Label #Sample { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, VerticalAlignment: Center, TextColor: $S.@ColorAccent); }
+}
