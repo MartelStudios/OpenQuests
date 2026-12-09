@@ -273,7 +273,7 @@ jobs:
             file: mods/cozytalesfishing/build/libs/CozyFishingQuests-*.jar
             version_input: cozyfishingquests_version
           - name: OpenSeries Cinematic Theme
-            relations: openquests:optionalDependency,opendialogues:optionalDependency
+            relations: openquests:optionalDependency,opendialogues:optionalDependency,opensettings:optionalDependency
             project_id: '1858780'
             changelog: cinematictheme
             file: mods/cinematic/build/libs/OpenSeriesCinematicTheme-*.jar

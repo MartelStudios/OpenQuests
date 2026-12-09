@@ -33,7 +33,7 @@ Drop **OpenSeries Cinematic Theme** in `mods/` next to **OpenQuests** 6.0.0 or n
 | <code>/odialogues display default Cinematic</code> | Opens dialogues naming no display in the cinematic look |
 | <code>/settings</code>, then Appearance | Dresses the settings screen |
 
-Dialogues that name `Cinematic`, such as those of Adventure Quests, use it as soon as the pack is installed. Remove the pack and everything goes back to the Classic journal and tracker and to the default dialogue panel.
+Dialogues that name `Cinematic` use it as soon as the pack is installed. Remove the pack and everything goes back to the Classic journal and tracker and to the default dialogue panel.
 
 ***
 

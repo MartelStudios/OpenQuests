@@ -143,6 +143,7 @@ For plugins built on OpenQuests:
 | deprecated `Occasion` methods (`getPeriod`, `isTimed`, `timeKey`, `placeKey`) | `Occasion.of(identity)`, `pushed(key)`, `concerning`, `in`, `givenBy`, `continuing` |
 | `GrantQuestReward.isShared`, `createFrom` | the assignment's scope (`isCollective()` is true for `Chain`) |
 | `OpenDialoguesAssignQuestAction.getQuest` | `getAssignment()` |
+| `OpenQuestsCorePlugin`, and the `MartelStudios:OpenQuestsCore` dependency in `manifest.json` | `OpenQuestsPlugin`, and `MartelStudios:OpenQuests` |
 | `QuantityQuestProgression.Count` | `HeldQuantityQuestProgression.Count` on a held quantity quest |
 | `QuestHudRows.ROW_DOCUMENT` | `QuestHudContext.document(HudDocuments.ROW)` |
 | `QuestHudRows.COLOR_TITLE`, `COLOR_PROGRESS`, `COLOR_COMPLETE` | `ColorQuestTitle`, `ColorQuestProgress`, `ColorQuestComplete` of the theme's common document, `QuestHudContext.document(HudDocuments.COMMON)` |
