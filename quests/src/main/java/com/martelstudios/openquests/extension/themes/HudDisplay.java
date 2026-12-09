@@ -3,8 +3,14 @@ package com.martelstudios.openquests.extension.themes;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
+import com.martelstudios.openquests.extension.feedback.BannerAnnouncer;
+import com.martelstudios.openquests.extension.feedback.QuestBannerLook;
+import com.martelstudios.openquests.extension.feedback.QuestBannerStage;
+import com.martelstudios.openquests.extension.feedback.QuestOutcomeAnnouncer;
+import com.martelstudios.openquests.extension.feedback.TitleAnnouncer;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -44,4 +50,13 @@ public interface HudDisplay {
      * @return {@code false} when the draw was held back and should be asked for again
      */
     boolean draw(@Nonnull Player player, @Nonnull PlayerRef playerRef, @Nonnull Supplier<List<AbstractQuestProgression<?>>> quests, @Nonnull Theme theme);
+
+    /**
+     * @param look the banner of the theme drawn now, or {@code null} when it has none
+     * @return what shows a player how a quest ended: the theme's banner, else the native title.
+     */
+    @Nonnull
+    default QuestOutcomeAnnouncer announcer(@Nullable QuestBannerLook look, @Nonnull QuestBannerStage stage) {
+        return look == null ? new TitleAnnouncer() : new BannerAnnouncer(stage, look);
+    }
 }

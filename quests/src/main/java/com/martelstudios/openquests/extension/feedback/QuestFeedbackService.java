@@ -2,28 +2,27 @@ package com.martelstudios.openquests.extension.feedback;
 
 import com.hypixel.hytale.assetstore.map.AssetMapWithIndexes;
 import com.hypixel.hytale.protocol.SoundCategory;
-import com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
-import com.hypixel.hytale.server.core.util.EventTitleUtil;
 import com.martelstudios.openquests.core.events.QuestCompletedEvent;
 import com.martelstudios.openquests.core.events.QuestPlayerAbandonedEvent;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestState;
+import com.martelstudios.openquests.extension.themes.QuestThemes;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.Locale;
 import java.util.UUID;
 
 
 /**
- * What a player hears and sees when a quest of theirs ends. A success takes over the middle of the
- * screen the way a zone discovery does (same packet, held a little shorter), and every outcome gets
- * a cue of its own.
+ * What a player hears and sees when a quest of theirs ends: a banner over the middle of the screen,
+ * drawn by the HUD theme or the native title, and a cue of its own for every outcome.
  *
  * <p>A presentation choice rather than part of the quest system: the outcome is already decided
  * and paid by the time this runs, and a server wanting its own feedback leaves the feature out.
@@ -43,20 +42,17 @@ public class QuestFeedbackService {
      */
     private static final String DEFAULT_ABANDONED_SOUND = "SFX_OpenQuests_Quest_Abandoned";
 
-    /**
-     * Held for less than a zone discovery's 4 seconds and 1.5 second fades: quests end far more
-     * often than zones are found.
-     */
-    private static final float TITLE_DURATION = 3.0f;
-    private static final float TITLE_FADE_DURATION = 1.0f;
+    private final QuestThemes themes;
+    private final QuestBannerStage stage;
 
     /**
-     * Majors get the larger treatment client-side, which is what a finished quest is worth.
+     * @param themes gives the HUD display and theme the outcome is shown with
+     * @param stage  plays the banners of themes that have one
      */
-    private static final EventTitleStyle TITLE_STYLE = EventTitleStyle.Major;
-
-    @Nullable
-    private static final String TITLE_ICON = null;
+    public QuestFeedbackService(@Nonnull QuestThemes themes, @Nonnull QuestBannerStage stage) {
+        this.themes = themes;
+        this.stage = stage;
+    }
 
     /**
      * Announces the completed or failed outcomes to everyone still holding the quest.
@@ -97,18 +93,21 @@ public class QuestFeedbackService {
     }
 
     /**
-     * The quest's own title, over the line saying what became of it: the arrangement a zone
-     * discovery uses for its region and zone.
+     * The quest's own name and the line saying what became of it, drawn the way the HUD theme chose.
      */
     private void showTitle(@Nonnull PlayerRef playerRef, @Nonnull AbstractQuestProgression<?> quest, @Nonnull QuestState state) {
-        Message outcome = switch (state) {
-            case SUCCESSFUL -> Message.translation("openquests.feedback.successful");
-            case FAILED -> Message.translation("openquests.feedback.failed");
-            case ABANDONED -> Message.translation("openquests.feedback.abandoned");
-            default -> Message.empty();
+        QuestBannerKind kind = switch (state) {
+            case SUCCESSFUL -> QuestBannerKind.SUCCESSFUL;
+            case FAILED -> QuestBannerKind.FAILED;
+            case ABANDONED -> QuestBannerKind.ABANDONED;
+            default -> null;
         };
+        if (kind == null) return;
 
-        EventTitleUtil.showEventTitleToPlayer(playerRef, quest.getTitle(), outcome, TITLE_STYLE, TITLE_ICON, TITLE_DURATION, TITLE_FADE_DURATION, TITLE_FADE_DURATION);
+        Message status = Message.translation("openquests.feedback." + kind.name().toLowerCase(Locale.ROOT));
+        QuestBanner banner = new QuestBanner(kind, status, quest.getTitle(), null);
+
+        themes.hudDisplay().announcer(themes.hudBanner().orElse(null), stage).announce(playerRef, banner);
     }
 
     /**

@@ -1,23 +1,34 @@
 package com.martelstudios.openquests.extension.feedback;
 
 import com.hypixel.hytale.event.EventPriority;
+import com.hypixel.hytale.server.core.HytaleServer;
+import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.events.QuestCompletedEvent;
 import com.martelstudios.openquests.core.events.QuestPlayerAbandonedEvent;
+import com.martelstudios.openquests.extension.themes.QuestThemes;
 
 import javax.annotation.Nonnull;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
 /**
- * The sound and the fullscreen title a quest ends on. A presentation choice rather than part of
+ * The sound and the banner a quest ends on. A presentation choice rather than part of
  * the quest system, so a server wanting its own feedback simply leaves this one out.
  */
 public final class FeedbackFeature {
 
     private FeedbackFeature() {}
 
-    public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        var service = new QuestFeedbackService();
+    public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestThemes themes) {
+        var stage = new QuestBannerStage(new HudBannerScreen(), (task, delayMillis) -> {
+            ScheduledFuture<?> future = HytaleServer.SCHEDULED_EXECUTOR.schedule(task, delayMillis, TimeUnit.MILLISECONDS);
+            return () -> future.cancel(false);
+        });
+        var service = new QuestFeedbackService(themes, stage);
+
+        plugin.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> stage.forget(event.getPlayerRef().getUuid()));
 
         // EventPriority.FIRST, so the quest is announced before anything it ends takes the stage:
         // a chain grants its next step on completion, and that step's own arrival can wait.

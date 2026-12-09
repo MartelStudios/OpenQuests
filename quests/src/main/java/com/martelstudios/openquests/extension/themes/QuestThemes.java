@@ -2,6 +2,7 @@ package com.martelstudios.openquests.extension.themes;
 
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.logger.HytaleLogger;
+import com.martelstudios.openquests.extension.feedback.QuestBannerLook;
 import com.martelstudios.openquests.extension.hud.HudDocuments;
 import com.martelstudios.openquests.extension.journal.JournalDocuments;
 
@@ -9,6 +10,7 @@ import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
@@ -107,6 +109,15 @@ public final class QuestThemes {
     @Nonnull
     public JournalDisplay journalDisplay() {
         return displayOf(journalTheme(), OpenQuestJournalTheme.getAssetMap(), journalDisplays);
+    }
+
+    /**
+     * @return the banner of the HUD theme drawn now, empty when it has none or fell back to Classic.
+     */
+    @Nonnull
+    public Optional<QuestBannerLook> hudBanner() {
+        OpenQuestHudTheme theme = OpenQuestHudTheme.getAssetMap().getAsset(hudTheme().id());
+        return Optional.ofNullable(theme == null ? null : theme.getBanner());
     }
 
     /**
