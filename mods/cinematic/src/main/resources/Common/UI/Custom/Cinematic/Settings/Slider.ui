@@ -1,0 +1,11 @@
+// A whole number setting; the screen sets #Input's Min, Max and Step.
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+Group #Slider {
+  LayoutMode: Left;
+  Anchor: (Height: 40, Bottom: 4);
+
+  Label #Label { Text: ""; FlexWeight: 1; Style: $S.@LabelStyle; }
+  $C.@SliderNumberField #Input { @Anchor = (Width: 330); }
+}

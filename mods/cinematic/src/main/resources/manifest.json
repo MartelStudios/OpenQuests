@@ -2,7 +2,7 @@
     "Group": "MartelStudios",
     "Name": "OpenSeriesCinematicTheme",
     "Version": "1.0.0",
-    "Description": "The Cinematic look of the OpenQuests journal and tracker and of OpenDialogues.",
+    "Description": "The Cinematic look of the OpenQuests journal and tracker, of OpenDialogues and of the OpenSettings screen.",
     "Authors": [
         {
             "Name": "Hazard4U"
@@ -15,7 +15,8 @@
     },
     "OptionalDependencies": {
         "MartelStudios:OpenQuests": "^6.0.0",
-        "MartelStudios:OpenDialogues": "^4.0.0"
+        "MartelStudios:OpenDialogues": "^4.0.0",
+        "MartelStudios:OpenSettings": "^1.0.0"
     },
     "DisabledByDefault": false,
     "Main": "com.martelstudios.openseries.cinematictheme.CinematicThemePlugin",

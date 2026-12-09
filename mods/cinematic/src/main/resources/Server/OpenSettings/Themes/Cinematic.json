@@ -1,0 +1,18 @@
+{
+  "Contract": 1,
+  "Documents": {
+    "Frame": "Cinematic/Settings/Frame.ui",
+    "GroupEntry": "Cinematic/Settings/GroupEntry.ui",
+    "PageEntry": "Cinematic/Settings/PageEntry.ui",
+    "Title": "Cinematic/Settings/Title.ui",
+    "Help": "Cinematic/Settings/Help.ui",
+    "Example": "Cinematic/Settings/Example.ui",
+    "Toggle": "Cinematic/Settings/Toggle.ui",
+    "Dropdown": "Cinematic/Settings/Dropdown.ui",
+    "Slider": "Cinematic/Settings/Slider.ui",
+    "Text": "Cinematic/Settings/Text.ui",
+    "Button": "Cinematic/Settings/Button.ui",
+    "Entries": "Cinematic/Settings/Entries.ui",
+    "EntryRow": "Cinematic/Settings/EntryRow.ui"
+  }
+}

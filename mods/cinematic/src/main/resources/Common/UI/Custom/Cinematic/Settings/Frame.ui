@@ -1,0 +1,73 @@
+// The cinematic settings screen: no window, the game stays behind a strong fade and the screen reads
+// as a column in the middle of it, as the cinematic journal. The open page's name heads it like a
+// speaker's, the groups list stands where the journal keeps its chapters.
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+Group {
+  Background: #05080c(0.8);
+
+  // The bottom of the screen darker still, as under a dialogue
+  Group { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 360); Background: "../Shared/Backdrop.png"; }
+
+  Group #Content {
+    Anchor: (Width: 1160, Top: 56, Bottom: 48);
+    LayoutMode: Top;
+
+    Group #HeaderRow {
+      LayoutMode: Left;
+      Anchor: (Height: 50);
+
+      Group {
+        FlexWeight: 1;
+        LayoutMode: Top;
+
+        Label #PageTitle { Text: ""; Anchor: (Height: 38); Style: $S.@PageTitleStyle; }
+        Group { Anchor: (Height: 2, Top: 6, Width: 440, Left: 0); Background: $S.@Rule; }
+      }
+
+      Button #CloseButton {
+        Anchor: (Width: 32, Height: 32, Top: 4);
+        Style: (
+          Default: (Background: "../../Common/ContainerCloseButton.png"),
+          Hovered: (Background: "../../Common/ContainerCloseButtonHovered.png"),
+          Pressed: (Background: "../../Common/ContainerCloseButtonPressed.png"),
+        );
+      }
+    }
+
+    Group #Body {
+      FlexWeight: 1;
+      LayoutMode: Left;
+      Anchor: (Top: 28);
+
+      Group #Groups {
+        Anchor: (Width: 260, Right: 24);
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Padding: (Right: 8);
+      }
+
+      Group #Page {
+        FlexWeight: 1;
+        LayoutMode: Top;
+
+        Group #Components {
+          FlexWeight: 1;
+          LayoutMode: TopScrolling;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          Padding: (Right: 8);
+        }
+
+        Group #Actions {
+          LayoutMode: Right;
+          Anchor: (Height: 40, Top: 12);
+
+          TextButton #Save { Anchor: (MinWidth: 120, Height: 32, Left: 8); Padding: (Horizontal: 14); Style: $S.@SaveStyle; Disabled: true; }
+          TextButton #Cancel { Anchor: (MinWidth: 110, Height: 32, Left: 8); Padding: (Horizontal: 14); Style: $S.@ActionStyle; Disabled: true; }
+          TextButton #Reset { Anchor: (MinWidth: 110, Height: 32, Left: 8); Padding: (Horizontal: 14); Style: $S.@ActionStyle; Disabled: true; }
+        }
+      }
+    }
+  }
+}

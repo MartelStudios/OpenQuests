@@ -1,0 +1,4 @@
+// A line of explanation inside a page, in the soft grey of a quest summary.
+$S = "Styles.ui";
+
+Label #Help { Text: ""; Anchor: (Bottom: 8); Style: $S.@HelpStyle; }
