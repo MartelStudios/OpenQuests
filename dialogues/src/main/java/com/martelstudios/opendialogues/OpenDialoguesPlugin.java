@@ -262,7 +262,7 @@ public class OpenDialoguesPlugin extends JavaPlugin {
         dialogueService = new DialogueService(registry, displayRules::get, ChatDisplay.ID, resolver, player -> ConditionContext.of(player, historyRecorder.history(player)), HytaleServer.get().getEventBus(), OpenDialogueCharacterAsset::getCharacter);
         registry.registerDisplay(ChatDisplay.ID, new ChatDisplay());
         registry.registerDisplay(PageDisplay.ID, new PageDisplay(dialogueService, DialogueCustomPage::new));
-        if (DialogueSettingsMigration.migrate(displayRules.get(), OpenSettings.get())) displayRules.save();
+        if (DialogueSettingsMigration.migrate(displayRules.get(), OpenSettings.get()) | displayRules.get().orderByIndex()) displayRules.save();
         DialogueSettings.declare(OpenSettings.get(), Options.of(() -> List.copyOf(registry.getDisplayIds()), id -> null));
 
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueAsset.class, new DefaultAssetMap<>())
