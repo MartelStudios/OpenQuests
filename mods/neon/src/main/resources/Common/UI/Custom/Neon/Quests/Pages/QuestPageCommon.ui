@@ -1,0 +1,305 @@
+// Shared by the neon journal documents, and read by the journal for its named values. Same
+// art direction as the neon dialogue: neon names, cream text, amber bands that light on hover.
+$C = "../../../Common.ui";
+
+@Neon = #5cd6ff;
+@Amber = #ffb83d;
+@Band = #7a5a1e;
+@Cream = #eef6f8;
+@Muted = #93b4be;
+@Dim = #557683;
+@Danger = #d8324a;
+// The text of a detail line, softer than the cream of a name
+@Line = #cfdde2;
+
+@ValueWidth = 120;
+@ConditionValueWidth = 240;
+
+@PageTitleStyle = (FontSize: 26, FontName: "Secondary", RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: @Neon, VerticalAlignment: Center);
+@EpithetStyle = (FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 2.5, TextColor: @Muted, VerticalAlignment: Center);
+
+// Row titles are cream: neon is kept for the header, the open tab and the tracked quest
+@RowTitleStyle = (FontSize: 17, RenderBold: true, TextColor: @Cream, VerticalAlignment: Center);
+@CategoryStyle = (FontSize: 10, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #d9e1ee, VerticalAlignment: Center);
+@RowStatusStyle = (FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: @Amber, VerticalAlignment: Center, HorizontalAlignment: End);
+@RowSummaryStyle = (FontSize: 14, TextColor: #a9c0c8, Wrap: true);
+
+// The story, read like the speech of a dialogue
+@LoreStyle = (FontSize: 16, RenderItalics: true, TextColor: @Cream, Wrap: true);
+
+@LineLabelStyle = (FontSize: 15, TextColor: @Line, VerticalAlignment: Center, Wrap: true, WrapMaxLines: 1);
+@SectionStyle = (FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 2.5, TextColor: @Muted, VerticalAlignment: Center);
+@ProgressStyle = (FontSize: 13, RenderBold: true, TextColor: @Cream, HorizontalAlignment: End, VerticalAlignment: Center);
+@SeparatorLabelStyle = (FontSize: 11, RenderBold: true, LetterSpacing: 2.5, TextColor: @Muted, HorizontalAlignment: Center, VerticalAlignment: Center);
+@ToggleLabelStyle = (FontSize: 16, RenderBold: true, TextColor: @Muted, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+@Rule = PatchStyle(TexturePath: "../../Shared/Rule.png");
+@RuleCentered = PatchStyle(TexturePath: "../../Shared/RuleCentered.png");
+// After a section header of an opened quest, as after the epithet of a dialogue
+@SectionRule = PatchStyle(TexturePath: "../../Shared/Rule.png", Color: #ffffff(0.6));
+
+// The amber band of a dialogue answer, lit under the mouse
+@BandHovered = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #7a5a1e(0.82));
+@BandPressed = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #7a5a1e);
+@BandFaint = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #7a5a1e(0.4));
+
+@HeaderStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: @BandHovered),
+  Pressed: (Background: @BandPressed),
+  Sounds: $C.@ButtonSounds
+);
+
+// A square icon button: a soft neon glow under the mouse rather than a band, too wide for 32 px
+@IconButtonStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: (TexturePath: "../../Shared/Halo.png", Color: #ffffff(0.75))),
+  Pressed: (Background: "../../Shared/Halo.png"),
+  Sounds: $C.@ButtonSounds
+);
+
+// Faint enough to read as banding rather than as a state, over the ink of the page
+@StripeBackground = PatchStyle(Color: #000000(0));
+
+// Tracking shows in the row's neon #TrackedBar, so neither the row nor its
+// title line wears more
+@TrackedRowBackground = PatchStyle(Color: #000000(0));
+@TrackedTitleBackground = PatchStyle(Color: #000000(0));
+
+// A row's fold mark: a muted chevron pointing at the title, turned down once open
+@ToggleOpen = PatchStyle(TexturePath: "../Textures/FoldOpen.png");
+@ToggleClosed = PatchStyle(TexturePath: "../Textures/FoldClosed.png");
+
+// One window per state: a quest held has a full window, its core saying how it stands (neon while running,
+// green, red, dark once abandoned, white once ended unrecorded); a locked quest is an empty frame
+@QuestIconDefault = PatchStyle(TexturePath: "../Textures/WindowDefault.png");
+@QuestIconComplete = PatchStyle(TexturePath: "../Textures/WindowComplete.png");
+@QuestIconFailed = PatchStyle(TexturePath: "../Textures/WindowFailed.png");
+@QuestIconAbandoned = PatchStyle(TexturePath: "../Textures/WindowAbandoned.png");
+@QuestIconLocked = PatchStyle(TexturePath: "../../Shared/WindowFrame.png");
+@QuestIconLost = PatchStyle(TexturePath: "../Textures/WindowLost.png");
+@QuestIconNext = PatchStyle(TexturePath: "../../../Common/DropdownPressedCaret.png");
+// The windows of the filter menu: none for all quests, white for those that ended
+@FilterIconAll = PatchStyle(Color: #000000(0));
+@FilterIconActive = @QuestIconDefault;
+@FilterIconDone = @QuestIconLost;
+@FilterIconSuccessful = @QuestIconComplete;
+@FilterIconFailed = @QuestIconFailed;
+@FilterIconAbandoned = @QuestIconAbandoned;
+@FilterIconLocked = @QuestIconLocked;
+
+// A title that navigates: neon under the mouse, as a name in a dialogue
+@LinkLabelStyle = (FontSize: 15, TextColor: @Line, HorizontalAlignment: Start, VerticalAlignment: Center, Wrap: true, WrapMaxLines: 1);
+
+@LinkStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @LinkLabelStyle),
+  Hovered: (Background: (Color: #000000(0)), LabelStyle: (...@LinkLabelStyle, TextColor: @Neon, RenderUnderlined: true)),
+  Pressed: (Background: (Color: #000000(0)), LabelStyle: (...@LinkLabelStyle, TextColor: @Amber, RenderUnderlined: true)),
+  Sounds: $C.@ButtonSounds
+);
+
+// A line waiting on other quests: "Requires:", their names in cream bold over an amber underline
+// that turn neon under the mouse, then what is asked of them
+@RequirementLabelStyle = (FontSize: 15, TextColor: @Line, VerticalAlignment: Center);
+@RequirementLinkLabelStyle = (FontSize: 15, RenderBold: true, TextColor: @Cream, VerticalAlignment: Center);
+@RequirementUnderline = (TexturePath: "../Textures/LinkUnderline.png", HorizontalBorder: 1, VerticalBorder: 2, Color: #ffb83d(0.5));
+
+@RequirementLinkStyle = TextButtonStyle(
+  Default: (Background: @RequirementUnderline, LabelStyle: @RequirementLinkLabelStyle),
+  Hovered: (Background: @RequirementUnderline, LabelStyle: (...@RequirementLinkLabelStyle, TextColor: @Neon)),
+  Pressed: (Background: @RequirementUnderline, LabelStyle: (...@RequirementLinkLabelStyle, TextColor: @Amber)),
+  Sounds: $C.@ButtonSounds
+);
+
+// The trail back to the list: muted links that turn cream, the page it stands on in neon
+@CrumbLabelStyle = (FontSize: 14, TextColor: @Muted, VerticalAlignment: Center);
+
+@CrumbLinkStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @CrumbLabelStyle),
+  Hovered: (Background: (Color: #000000(0)), LabelStyle: (...@CrumbLabelStyle, TextColor: @Cream)),
+  Pressed: (Background: (Color: #000000(0)), LabelStyle: (...@CrumbLabelStyle, TextColor: @Neon)),
+  Sounds: $C.@ButtonSounds
+);
+
+// Neon buttons: a caps label over a short rule, lit by a band under the mouse
+@ActionLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: @Cream, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+@ActionStyle = TextButtonStyle(
+  Default: (Background: (TexturePath: "../Textures/UnderRule.png", HorizontalBorder: 40, Color: #eef6f8(0.35)), LabelStyle: @ActionLabelStyle),
+  Hovered: (Background: @BandHovered, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
+  Pressed: (Background: @BandPressed, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
+  Disabled: (Background: (Color: #000000(0)), LabelStyle: (...@ActionLabelStyle, TextColor: @Dim)),
+  Sounds: $C.@ButtonSounds
+);
+
+// The list filter: a caps word centred over a faint rule and a chevron, lit like an action. Its
+// menu opens on a dark panel edged in neon: cream caps led by the window of the state each lists, the
+// chosen one neon. Read by the journal: FilterIcon<Filter>, FilterEntrySelectedStyle.
+@FilterLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: @Cream, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+@FilterButtonStyle = ButtonStyle(
+  Default: (Background: (TexturePath: "../Textures/UnderRule.png", HorizontalBorder: 40, Color: #5cd6ff(0.45))),
+  Hovered: (Background: @BandHovered),
+  Pressed: (Background: @BandPressed),
+  Sounds: $C.@ButtonSounds
+);
+
+@FilterEntryLabelStyle = (...@FilterLabelStyle, HorizontalAlignment: Start);
+@FilterEntrySelectedStyle = (...@FilterEntryLabelStyle, TextColor: @Neon);
+
+// Something owed: the neon label and a faint band at rest, so a debt shows from any tab
+@OwedLabelStyle = (...@ActionLabelStyle, TextColor: @Amber);
+
+@OwedButtonStyle = TextButtonStyle(
+  Default: (Background: (TexturePath: "../Textures/UnderRule.png", HorizontalBorder: 40, Color: #ffb83d(0.6)), LabelStyle: @OwedLabelStyle),
+  Hovered: (Background: @BandHovered, LabelStyle: @OwedLabelStyle),
+  Pressed: (Background: @BandPressed, LabelStyle: @OwedLabelStyle),
+  // The open tab is drawn disabled: it has no news left to give
+  Disabled: (Background: (TexturePath: "../Textures/TabRule.png"), LabelStyle: @OwedLabelStyle),
+  Sounds: $C.@ButtonSounds
+);
+
+@OwedTabStyle = ButtonStyle(
+  Default: (Background: (TexturePath: "../Textures/UnderRule.png", HorizontalBorder: 40, Color: #ffb83d(0.6))),
+  Hovered: (Background: @BandHovered),
+  Pressed: (Background: @BandPressed),
+  Disabled: (Background: (TexturePath: "../Textures/TabRule.png")),
+  Sounds: $C.@ButtonSounds
+);
+
+@DestructiveLabelStyle = (...@ActionLabelStyle, TextColor: #ff5a68);
+
+@DestructiveButtonStyle = TextButtonStyle(
+  Default: (Background: (TexturePath: "../Textures/UnderRule.png", HorizontalBorder: 40, Color: #ff5a68(0.6)), LabelStyle: @DestructiveLabelStyle),
+  Hovered: (Background: (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #d8324a(0.7)), LabelStyle: (...@DestructiveLabelStyle, TextColor: @Cream)),
+  Pressed: (Background: (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #d8324a), LabelStyle: (...@DestructiveLabelStyle, TextColor: @Cream)),
+  Sounds: $C.@ButtonsCancel
+);
+
+// A journal tab: the open one is disabled, which is what marks it, so it wears the neon
+@TabStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: (...@ActionLabelStyle, TextColor: @Muted)),
+  Hovered: (Background: @BandHovered, LabelStyle: (...@ActionLabelStyle, TextColor: @Cream)),
+  Pressed: (Background: @BandPressed, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
+  Disabled: (Background: (TexturePath: "../Textures/TabRule.png"), LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
+  Sounds: $C.@ButtonSounds
+);
+
+// The chapters tab's table of contents: band rows, the open chapter on a lit band
+@ChapterGroupLabelStyle = (FontSize: 14, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.6, TextColor: @Cream, HorizontalAlignment: Start, VerticalAlignment: Center);
+
+@ChapterGroupStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: @BandHovered),
+  Pressed: (Background: @BandPressed),
+  Sounds: $C.@ButtonSounds
+);
+
+@ChapterLabelStyle = (FontSize: 15, TextColor: #b4cad2, HorizontalAlignment: Start, VerticalAlignment: Center, Wrap: true, WrapMaxLines: 1);
+@ChapterOpenLabelStyle = (...@ChapterLabelStyle, RenderBold: true, TextColor: @Neon);
+
+@ChapterStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: @BandHovered),
+  Pressed: (Background: @BandPressed),
+  Sounds: $C.@ButtonSounds
+);
+
+@ChapterOpenStyle = ButtonStyle(
+  Default: (Background: @BandFaint),
+  Hovered: (Background: @BandFaint),
+  Pressed: (Background: @BandFaint),
+  Sounds: $C.@ButtonSounds
+);
+
+// A quest in a chapter's graph: an opaque dark tile, so no link shows through, that lights like an answer
+@GraphNodeStyle = ButtonStyle(
+  Default: (Background: #0a1722),
+  Hovered: (Background: #2a1d08),
+  Pressed: (Background: #3a2708),
+  Sounds: $C.@ButtonSounds
+);
+
+@GraphArrowRight = PatchStyle(TexturePath: "../Textures/ArrowRight.png");
+@GraphArrowLeft = PatchStyle(TexturePath: "../Textures/ArrowLeft.png");
+@GraphArrowUp = PatchStyle(TexturePath: "../Textures/ArrowUp.png");
+@GraphArrowDown = PatchStyle(TexturePath: "../Textures/ArrowDown.png");
+
+// The hovered path: neon where it leads, blue where it comes from, as in Classic
+@GraphTintNone = PatchStyle(Color: #000000(0));
+@GraphTintNext = PatchStyle(Color: #5cd6ff(0.22));
+@GraphTintPrevious = PatchStyle(Color: #eef6f8(0.2));
+@GraphTintSelected = PatchStyle(Color: #5cd6ff(0.35));
+
+@GraphCellStyle = ButtonStyle(
+  Default: (Background: #eef6f8(0.03)),
+  Hovered: (Background: #5cd6ff(0.10)),
+  Pressed: (Background: #5cd6ff(0.16)),
+  Sounds: $C.@ButtonSounds
+);
+
+@GraphCellLabelStyle = (FontSize: 10, TextColor: @Dim);
+@GraphNameStyle = (FontSize: 12, TextColor: @Cream, HorizontalAlignment: Center, VerticalAlignment: Start, Wrap: true, WrapMaxLines: 2);
+
+@ViewListIcon = PatchStyle(TexturePath: "../../../OpenQuests/Pages/Graph/ViewList.png");
+@ViewGraphIcon = PatchStyle(TexturePath: "../../../OpenQuests/Pages/Graph/ViewGraph.png");
+
+// The status word of each state, read per state by the journal, over a short fade of its colour
+// from the right edge, the mirror of the tracked title's
+@RowStatusInProgress = (...@RowStatusStyle, FontSize: 11, TextColor: #ffb83d(0.75));
+@RowStatusSuccessful = (...@RowStatusStyle, TextColor: #5fe0a0);
+@RowStatusFailed = (...@RowStatusStyle, TextColor: #ff5a68);
+@RowStatusAbandoned = (...@RowStatusStyle, TextColor: #b98cff);
+@RowStatusLocked = (...@RowStatusStyle, TextColor: #93b4be);
+@RowStatusLost = (...@RowStatusStyle, TextColor: #e8edf3);
+@RowStatusBackgroundInProgress = PatchStyle(TexturePath: "../Textures/StatusFade.png", Color: #ffb83d(0.28));
+@RowStatusBackgroundSuccessful = PatchStyle(TexturePath: "../Textures/StatusFade.png", Color: #5fe0a0(0.24));
+@RowStatusBackgroundFailed = PatchStyle(TexturePath: "../Textures/StatusFade.png", Color: #ff5a68(0.26));
+@RowStatusBackgroundAbandoned = PatchStyle(TexturePath: "../Textures/StatusFade.png", Color: #b98cff(0.22));
+@RowStatusBackgroundLocked = PatchStyle(TexturePath: "../Textures/StatusFade.png", Color: #93b4be(0.2));
+@RowStatusBackgroundLost = PatchStyle(TexturePath: "../Textures/StatusFade.png", Color: #e8edf3(0.18));
+
+// The links of the graph: faint at rest, the outcome's colour once taken, neon out of the hovered
+// quest and blue into it. Opaque, so no brighter dot shows where two pieces overlap
+@GraphLineIdle = PatchStyle(TexturePath: "../Textures/Link.png", Color: #3d5a66);
+@GraphLineIdleHorizontal = PatchStyle(TexturePath: "../Textures/LinkHorizontal.png", Color: #3d5a66);
+@GraphLineIdleVertical = PatchStyle(TexturePath: "../Textures/LinkVertical.png", Color: #3d5a66);
+@GraphLineSuccessful = PatchStyle(TexturePath: "../Textures/Link.png", Color: #5fe0a0);
+@GraphLineSuccessfulHorizontal = PatchStyle(TexturePath: "../Textures/LinkHorizontal.png", Color: #5fe0a0);
+@GraphLineSuccessfulVertical = PatchStyle(TexturePath: "../Textures/LinkVertical.png", Color: #5fe0a0);
+@GraphLineFailed = PatchStyle(TexturePath: "../Textures/Link.png", Color: #ff5a68);
+@GraphLineFailedHorizontal = PatchStyle(TexturePath: "../Textures/LinkHorizontal.png", Color: #ff5a68);
+@GraphLineFailedVertical = PatchStyle(TexturePath: "../Textures/LinkVertical.png", Color: #ff5a68);
+@GraphLineAbandoned = PatchStyle(TexturePath: "../Textures/Link.png", Color: #b98cff);
+@GraphLineAbandonedHorizontal = PatchStyle(TexturePath: "../Textures/LinkHorizontal.png", Color: #b98cff);
+@GraphLineAbandonedVertical = PatchStyle(TexturePath: "../Textures/LinkVertical.png", Color: #b98cff);
+@GraphLineNext = PatchStyle(TexturePath: "../Textures/Link.png", Color: #5cd6ff);
+@GraphLineNextHorizontal = PatchStyle(TexturePath: "../Textures/LinkHorizontal.png", Color: #5cd6ff);
+@GraphLineNextVertical = PatchStyle(TexturePath: "../Textures/LinkVertical.png", Color: #5cd6ff);
+@GraphLinePrevious = PatchStyle(TexturePath: "../Textures/Link.png", Color: #eef6f8);
+@GraphLinePreviousHorizontal = PatchStyle(TexturePath: "../Textures/LinkHorizontal.png", Color: #eef6f8);
+@GraphLinePreviousVertical = PatchStyle(TexturePath: "../Textures/LinkVertical.png", Color: #eef6f8);
+
+// A row's title per state: ended quests recede, locked and lost ones further; a tracked one keeps its plain title, its bar marks it
+@RowTitleInProgress = @RowTitleStyle;
+@RowTitleSuccessful = (...@RowTitleStyle, TextColor: @Muted);
+@RowTitleFailed = (...@RowTitleStyle, TextColor: @Muted);
+@RowTitleAbandoned = (...@RowTitleStyle, TextColor: @Muted);
+@RowTitleLocked = (...@RowTitleStyle, TextColor: @Dim);
+@RowTitleLost = (...@RowTitleStyle, TextColor: @Dim);
+@RowTitleTracked = @RowTitleStyle;
+
+// A row's header, whatever its state: a faint band under the mouse says it folds, short of the
+// full band of an action so it never outshines the title or the status
+@RowHeaderStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: @BandFaint),
+  Pressed: (Background: @BandHovered),
+  Sounds: $C.@ButtonSounds
+);
+@RowHeaderInProgress = @RowHeaderStyle;
+@RowHeaderSuccessful = @RowHeaderStyle;
+@RowHeaderFailed = @RowHeaderStyle;
+@RowHeaderAbandoned = @RowHeaderStyle;
+@RowHeaderLocked = @RowHeaderStyle;
+@RowHeaderLost = @RowHeaderStyle;
