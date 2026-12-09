@@ -60,7 +60,7 @@ public final class CompositeQuestPageRenderer implements QuestPageRenderer {
         // With no progression left the asset is the only thing that knows what the chain was made
         // of. No tally: nothing here is being counted, whether the group is behind the player or
         // was never handed to them at all.
-        if (asset instanceof CompositeQuestAsset compositeAsset) renderPreview(context, compositeAsset);
+        if (asset instanceof OpenQuestsCompositeAsset compositeAsset) renderPreview(context, compositeAsset);
     }
 
     private void renderRow(@Nonnull QuestPageContext context, @Nullable CompositeQuestProgression composite, @Nullable OpenQuestAsset asset) {
@@ -76,9 +76,9 @@ public final class CompositeQuestPageRenderer implements QuestPageRenderer {
      * The children, one line each. A row appends its own line, so the selector it is handed is one
      * it never writes onto.
      */
-    private void renderSteps(@Nonnull QuestPageContext context, @Nonnull CompositeQuestProgression composite, @Nonnull CompositeQuestAsset asset) {
+    private void renderSteps(@Nonnull QuestPageContext context, @Nonnull CompositeQuestProgression composite, @Nonnull OpenQuestsCompositeAsset asset) {
         List<CompositeStep> ordered = orderedSteps(context.getViewer(), composite);
-        boolean separated = asset.getOperator() == CompositeQuestAsset.Operator.OR;
+        boolean separated = asset.getOperator() == OpenQuestsCompositeAsset.Operator.OR;
 
         for (int i = 0; i < ordered.size(); i++) {
             if (separated) openBranch(context, i == 0);
@@ -130,9 +130,9 @@ public final class CompositeQuestPageRenderer implements QuestPageRenderer {
         context.listing(childAsset.getId(), () -> QuestPageRows.appendLine(context, composite == null ? AbstractQuestProgression.titleOf(childAsset) : AbstractQuestProgression.titleOf(childAsset, composite)));
     }
 
-    private void renderPreview(@Nonnull QuestPageContext context, @Nonnull CompositeQuestAsset composite) {
+    private void renderPreview(@Nonnull QuestPageContext context, @Nonnull OpenQuestsCompositeAsset composite) {
         List<OpenQuestAsset> previewed = steps.previewedIn(composite, context.getMark());
-        boolean separated = composite.getOperator() == CompositeQuestAsset.Operator.OR;
+        boolean separated = composite.getOperator() == OpenQuestsCompositeAsset.Operator.OR;
 
         // A group that succeeded through an OR did so on one branch, and the asset never says
         // which: its children are left to the journal rather than each shown as the winner. Every

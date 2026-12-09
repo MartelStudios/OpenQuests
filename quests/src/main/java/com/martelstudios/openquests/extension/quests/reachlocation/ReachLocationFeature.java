@@ -33,8 +33,8 @@ public final class ReachLocationFeature {
      * Registers both types, the listener they share, and their markers.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, ReachLocationQuestAsset.class, ReachLocationQuestAsset.CODEC, ReachLocationQuestProgression.class, ReachLocationQuestProgression.CODEC);
-        services.getQuestProgressionService().registerQuestType(PATH_TYPE_ID, ReachPathQuestAsset.class, ReachPathQuestAsset.CODEC, ReachPathQuestProgression.class, ReachPathQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsReachLocationAsset.class, OpenQuestsReachLocationAsset.CODEC, ReachLocationQuestProgression.class, ReachLocationQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(PATH_TYPE_ID, OpenQuestsReachPathAsset.class, OpenQuestsReachPathAsset.CODEC, ReachPathQuestProgression.class, ReachPathQuestProgression.CODEC);
 
         // Registered without a codec, which is what keeps it out of the player's file: it says
         // nothing the quest store does not already say, and is built back on connection

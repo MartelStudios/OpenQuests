@@ -3,10 +3,10 @@ package com.martelstudios.openquests.extension.map;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.QuestVisibility;
 import com.martelstudios.openquests.core.targets.QuestTarget;
-import com.martelstudios.openquests.extension.constraints.location.InWorldConstraint;
-import com.martelstudios.openquests.extension.quests.composite.CompositeQuestAsset;
+import com.martelstudios.openquests.extension.constraints.location.OpenQuestsInWorldConstraint;
+import com.martelstudios.openquests.extension.quests.composite.OpenQuestsCompositeAsset;
 import com.martelstudios.openquests.extension.quests.composite.CompositeScene;
-import com.martelstudios.openquests.extension.quests.reachlocation.ReachLocationQuestAsset;
+import com.martelstudios.openquests.extension.quests.reachlocation.OpenQuestsReachLocationAsset;
 import org.joml.Vector3d;
 import org.junit.jupiter.api.Test;
 
@@ -58,7 +58,7 @@ class QuestTargetsTest {
 
     @Test
     void parentWorldConstraintHidesLocation() {
-        CompositeScene scene = scene(QuestVisibility.ALWAYS).constrain(decode(InWorldConstraint.CODEC, "{\"WorldNamePattern\": \"arena\"}"));
+        CompositeScene scene = scene(QuestVisibility.ALWAYS).constrain(decode(OpenQuestsInWorldConstraint.CODEC, "{\"WorldNamePattern\": \"arena\"}"));
         AbstractQuestProgression<?> step = scene.step(spot("Always"));
 
         assertTrue(targets(scene, Set.of()).shownIn(step, "arena"));
@@ -67,7 +67,7 @@ class QuestTargetsTest {
 
     @Test
     void showOnMapFalseHasNoTarget() {
-        ReachLocationQuestAsset hidden = decode(ReachLocationQuestAsset.CODEC, "{\"Position\": {\"X\": 1, \"Y\": 2, \"Z\": 3}, \"Radius\": 2, \"ShowOnMap\": false}");
+        OpenQuestsReachLocationAsset hidden = decode(OpenQuestsReachLocationAsset.CODEC, "{\"Position\": {\"X\": 1, \"Y\": 2, \"Z\": 3}, \"Radius\": 2, \"ShowOnMap\": false}");
 
         assertNull(hidden.target());
     }
@@ -118,13 +118,13 @@ class QuestTargetsTest {
     }
 
     private static CompositeScene scene(QuestVisibility visibility) {
-        return new CompositeScene(CompositeQuestAsset.Operator.AND, visibility);
+        return new CompositeScene(OpenQuestsCompositeAsset.Operator.AND, visibility);
     }
 
     /**
      * Read through the codec, as a pack author writes it.
      */
-    private static ReachLocationQuestAsset spot(String visibility) {
-        return decode(ReachLocationQuestAsset.CODEC, "{\"Position\": {\"X\": 1, \"Y\": 2, \"Z\": 3}, \"Radius\": 2, \"Visibility\": \"" + visibility + "\"}");
+    private static OpenQuestsReachLocationAsset spot(String visibility) {
+        return decode(OpenQuestsReachLocationAsset.CODEC, "{\"Position\": {\"X\": 1, \"Y\": 2, \"Z\": 3}, \"Radius\": 2, \"Visibility\": \"" + visibility + "\"}");
     }
 }

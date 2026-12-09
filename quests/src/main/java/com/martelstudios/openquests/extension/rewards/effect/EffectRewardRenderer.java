@@ -19,12 +19,12 @@ public final class EffectRewardRenderer implements QuestRewardRenderer {
     @Nonnull
     @Override
     public Class<?> getRewardType() {
-        return EffectReward.class;
+        return OpenQuestsEffectReward.class;
     }
 
     @Override
     public void renderPreview(@Nonnull QuestPageContext context, @Nonnull QuestReward reward) {
-        var effectReward = (EffectReward) reward;
+        var effectReward = (OpenQuestsEffectReward) reward;
         EntityEffect asset = EntityEffect.getAssetMap().getAsset(effectReward.getEffect());
 
         Message label = Message.translation("openquests.page.reward.effect")

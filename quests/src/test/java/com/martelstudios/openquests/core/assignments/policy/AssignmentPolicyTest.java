@@ -20,13 +20,13 @@ class AssignmentPolicyTest {
     private static final String WEEK_TWO = "period:2026-10-17T18:00:00Z";
 
     /** v5 {@code Once}, the default. */
-    private static final AssignmentPolicy ONCE = new AssignmentPolicy();
+    private static final OpenQuestsAssignmentPolicy ONCE = new OpenQuestsAssignmentPolicy();
 
     /** v5 {@code AfterEnd}. */
-    private static final AssignmentPolicy AFTER_END = new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0);
+    private static final OpenQuestsAssignmentPolicy AFTER_END = new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0);
 
     /** v5 {@code Replace}. */
-    private static final AssignmentPolicy REPLACING = new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0);
+    private static final OpenQuestsAssignmentPolicy REPLACING = new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0);
 
     @Test
     void theDefaultsAreOncePerOccasionStackingWithoutCap() {
@@ -81,14 +81,14 @@ class AssignmentPolicyTest {
 
     @Test
     void eachTimeStackingOnAnInstantOccasionHandsOutWhileALineRuns() {
-        AssignmentPolicy stacking = new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0);
+        OpenQuestsAssignmentPolicy stacking = new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0);
 
         assertEquals(HAND_OUT, stacking.decide(history(handed(3, "use"), "use", false, true, true)));
     }
 
     @Test
     void aLastingPeriodSeenOnceIsSkippedUnderEachTime() {
-        AssignmentPolicy stacking = new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0);
+        OpenQuestsAssignmentPolicy stacking = new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0);
 
         assertEquals(SKIP, stacking.decide(history(handed(1, WEEK_ONE), WEEK_ONE, true, true, false)));
     }
@@ -100,7 +100,7 @@ class AssignmentPolicyTest {
 
     @Test
     void theCapStopsEveryPolicyOnEitherKindOfOccasion() {
-        for (AssignmentPolicy policy : List.of(capped(PerOccasion.ONCE, WhileRunning.STACK), capped(PerOccasion.EACH_TIME, WhileRunning.WAIT), capped(PerOccasion.EACH_TIME, WhileRunning.REPLACE), capped(PerOccasion.EACH_TIME, WhileRunning.STACK))) {
+        for (OpenQuestsAssignmentPolicy policy : List.of(capped(PerOccasion.ONCE, WhileRunning.STACK), capped(PerOccasion.EACH_TIME, WhileRunning.WAIT), capped(PerOccasion.EACH_TIME, WhileRunning.REPLACE), capped(PerOccasion.EACH_TIME, WhileRunning.STACK))) {
             assertEquals(SKIP, policy.decide(history(handed(7, "connect"), "enter@world:lair", false, false, false)));
             assertEquals(SKIP, policy.decide(history(handed(7, WEEK_ONE), WEEK_TWO, true, false, false)));
             assertEquals(HAND_OUT, policy.decide(history(handed(6, WEEK_ONE), WEEK_TWO, true, false, false)));
@@ -109,7 +109,7 @@ class AssignmentPolicyTest {
 
     @Test
     void aNegativeCapIsRefused() {
-        assertNotNull(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, -1).findInconsistency());
+        assertNotNull(new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, -1).findInconsistency());
         assertNull(ONCE.findInconsistency());
     }
 
@@ -168,8 +168,8 @@ class AssignmentPolicyTest {
         return new AssignmentHistory(record, occasion, lasting, () -> { throw new AssertionError("line read"); });
     }
 
-    private static AssignmentPolicy capped(PerOccasion perOccasion, WhileRunning whileRunning) {
-        return new AssignmentPolicy(perOccasion, whileRunning, 7);
+    private static OpenQuestsAssignmentPolicy capped(PerOccasion perOccasion, WhileRunning whileRunning) {
+        return new OpenQuestsAssignmentPolicy(perOccasion, whileRunning, 7);
     }
 
     private static AssignmentRecord handed(int count, String occasion) {

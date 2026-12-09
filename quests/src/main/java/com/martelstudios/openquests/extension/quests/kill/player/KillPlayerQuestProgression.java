@@ -25,8 +25,8 @@ public class KillPlayerQuestProgression extends QuantityQuestProgression<KillPla
     private String playerToKill;
 
     @Override
-    public KillPlayerQuestAsset getAsset() {
-        return (KillPlayerQuestAsset) super.getAsset();
+    public OpenQuestsKillPlayerAsset getAsset() {
+        return (OpenQuestsKillPlayerAsset) super.getAsset();
     }
 
     /**
@@ -44,7 +44,7 @@ public class KillPlayerQuestProgression extends QuantityQuestProgression<KillPla
      * Sets up a player kill quest, whose target can be overridden for that quest alone.
      */
     public static final class Builder extends QuantityQuestProgression.Builder<KillPlayerQuestProgression, Builder> {
-        Builder(@Nonnull KillPlayerQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsKillPlayerAsset asset) {
             super(new KillPlayerQuestProgression(), asset.getId());
         }
 

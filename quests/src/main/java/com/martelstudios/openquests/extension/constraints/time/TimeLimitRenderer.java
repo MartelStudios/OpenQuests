@@ -21,7 +21,7 @@ public final class TimeLimitRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return TimeLimitConstraint.class;
+        return OpenQuestsTimeLimitConstraint.class;
     }
 
     @Nullable
@@ -29,7 +29,7 @@ public final class TimeLimitRenderer implements QuestConstraintRenderer {
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
         if (QuestConstraintRenderer.isOver(quest)) return null;
 
-        TimeLimitConstraint timeLimit = (TimeLimitConstraint) constraint;
+        OpenQuestsTimeLimitConstraint timeLimit = (OpenQuestsTimeLimitConstraint) constraint;
         Instant deadline = quest == null ? null : timeLimit.getDeadline(quest);
 
         if (deadline == null) {

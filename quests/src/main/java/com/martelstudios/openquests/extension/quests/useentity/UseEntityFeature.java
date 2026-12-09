@@ -14,7 +14,7 @@ public final class UseEntityFeature {
     private UseEntityFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, UseEntityQuestAsset.class, UseEntityQuestAsset.CODEC, UseEntityQuestProgression.class, UseEntityQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsUseEntityAsset.class, OpenQuestsUseEntityAsset.CODEC, UseEntityQuestProgression.class, UseEntityQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new UseEntityEventSystem(services.getQuestProgressionService()));
     }

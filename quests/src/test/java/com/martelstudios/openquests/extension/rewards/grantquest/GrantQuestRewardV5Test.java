@@ -23,7 +23,7 @@ class GrantQuestRewardV5Test {
         StringBuilder messages = new StringBuilder();
         Throwable error = assertThrows(Exception.class, () -> {
             try (var reader = RawJsonReader.fromBuffer(json.toCharArray())) {
-                GrantQuestReward.CODEC.decodeJson(reader, new ExtraInfo());
+                OpenQuestsGrantQuestReward.CODEC.decodeJson(reader, new ExtraInfo());
             }
         });
         for (; error != null; error = error.getCause()) messages.append(error.getMessage()).append('\n');

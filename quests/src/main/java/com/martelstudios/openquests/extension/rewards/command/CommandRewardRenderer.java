@@ -15,7 +15,7 @@ public final class CommandRewardRenderer implements QuestRewardRenderer {
     @Nonnull
     @Override
     public Class<?> getRewardType() {
-        return CommandReward.class;
+        return OpenQuestsCommandReward.class;
     }
 
     @Override

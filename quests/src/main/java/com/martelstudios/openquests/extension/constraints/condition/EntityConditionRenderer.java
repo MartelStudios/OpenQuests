@@ -19,7 +19,7 @@ public final class EntityConditionRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return EntityConditionConstraint.class;
+        return OpenQuestsEntityConditionConstraint.class;
     }
 
     @Nullable

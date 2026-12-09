@@ -21,7 +21,7 @@ public final class CompositeFeature {
     private CompositeFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, CompositeQuestAsset.class, CompositeQuestAsset.CODEC, CompositeQuestProgression.class, CompositeQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsCompositeAsset.class, OpenQuestsCompositeAsset.CODEC, CompositeQuestProgression.class, CompositeQuestProgression.CODEC);
 
         CompositeSteps steps = new CompositeSteps(services.getQuestProgressionService()::getQuest, OpenQuestAsset::getAsset);
         QuestHudService.register(new CompositeQuestHudRenderer(steps));

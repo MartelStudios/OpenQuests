@@ -89,7 +89,7 @@ public final class QuestMarkers {
          * @return a marker for that spot, or {@code null} for a spot that has none.
          */
         @Nullable
-        public static Marker of(@Nonnull ReachLocationQuestAsset spot) {
+        public static Marker of(@Nonnull OpenQuestsReachLocationAsset spot) {
             return spot.getMarker() == null || spot.getPosition() == null ? null : new Marker(spot.getMarker(), new Vector3d(spot.getPosition()), null);
         }
 

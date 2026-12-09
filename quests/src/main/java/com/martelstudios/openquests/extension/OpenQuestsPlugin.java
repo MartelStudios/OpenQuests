@@ -15,21 +15,21 @@ import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.Platform;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
-import com.martelstudios.openquests.core.assignments.pick.AllPick;
+import com.martelstudios.openquests.core.assignments.pick.OpenQuestsAllPick;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
-import com.martelstudios.openquests.core.assignments.pick.OnePick;
+import com.martelstudios.openquests.core.assignments.pick.OpenQuestsOnePick;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.TeamAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.UniverseAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.WorldAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.WorldsAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsChainAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsPlayerAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsTeamAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsUniverseAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsWorldAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsWorldsAssignmentScope;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
-import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
-import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
-import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsEnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsOnDemandSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsScheduleSource;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapterGroup;
 import com.martelstudios.openquests.core.commands.QuestCommand;
@@ -239,18 +239,18 @@ public class OpenQuestsPlugin extends JavaPlugin {
         QuestScope.CODEC.register(UniverseQuestScope.TYPE, UniverseQuestScope.class, UniverseQuestScope.CODEC);
         QuestScope.CODEC.register(TeamQuestScope.TYPE, TeamQuestScope.class, TeamQuestScope.CODEC);
 
-        AssignmentSource.CODEC.register(ConnectSource.TYPE, ConnectSource.class, ConnectSource.CODEC);
-        AssignmentSource.CODEC.register(EnterWorldSource.TYPE, EnterWorldSource.class, EnterWorldSource.CODEC);
-        AssignmentSource.CODEC.register(ScheduleSource.TYPE, ScheduleSource.class, ScheduleSource.CODEC);
-        AssignmentSource.CODEC.register(OnDemandSource.TYPE, OnDemandSource.class, OnDemandSource.CODEC);
-        AssignmentScope.CODEC.register(PlayerAssignmentScope.TYPE, PlayerAssignmentScope.class, PlayerAssignmentScope.CODEC);
-        AssignmentScope.CODEC.register(WorldAssignmentScope.TYPE, WorldAssignmentScope.class, WorldAssignmentScope.CODEC);
-        AssignmentScope.CODEC.register(WorldsAssignmentScope.TYPE, WorldsAssignmentScope.class, WorldsAssignmentScope.CODEC);
-        AssignmentScope.CODEC.register(UniverseAssignmentScope.TYPE, UniverseAssignmentScope.class, UniverseAssignmentScope.CODEC);
-        AssignmentScope.CODEC.register(TeamAssignmentScope.TYPE, TeamAssignmentScope.class, TeamAssignmentScope.CODEC);
-        AssignmentScope.CODEC.register(ChainAssignmentScope.TYPE, ChainAssignmentScope.class, ChainAssignmentScope.CODEC);
-        AssignmentPick.CODEC.register(AllPick.TYPE, AllPick.class, AllPick.CODEC);
-        AssignmentPick.CODEC.register(OnePick.TYPE, OnePick.class, OnePick.CODEC);
+        AssignmentSource.CODEC.register(OpenQuestsConnectSource.TYPE, OpenQuestsConnectSource.class, OpenQuestsConnectSource.CODEC);
+        AssignmentSource.CODEC.register(OpenQuestsEnterWorldSource.TYPE, OpenQuestsEnterWorldSource.class, OpenQuestsEnterWorldSource.CODEC);
+        AssignmentSource.CODEC.register(OpenQuestsScheduleSource.TYPE, OpenQuestsScheduleSource.class, OpenQuestsScheduleSource.CODEC);
+        AssignmentSource.CODEC.register(OpenQuestsOnDemandSource.TYPE, OpenQuestsOnDemandSource.class, OpenQuestsOnDemandSource.CODEC);
+        AssignmentScope.CODEC.register(OpenQuestsPlayerAssignmentScope.TYPE, OpenQuestsPlayerAssignmentScope.class, OpenQuestsPlayerAssignmentScope.CODEC);
+        AssignmentScope.CODEC.register(OpenQuestsWorldAssignmentScope.TYPE, OpenQuestsWorldAssignmentScope.class, OpenQuestsWorldAssignmentScope.CODEC);
+        AssignmentScope.CODEC.register(OpenQuestsWorldsAssignmentScope.TYPE, OpenQuestsWorldsAssignmentScope.class, OpenQuestsWorldsAssignmentScope.CODEC);
+        AssignmentScope.CODEC.register(OpenQuestsUniverseAssignmentScope.TYPE, OpenQuestsUniverseAssignmentScope.class, OpenQuestsUniverseAssignmentScope.CODEC);
+        AssignmentScope.CODEC.register(OpenQuestsTeamAssignmentScope.TYPE, OpenQuestsTeamAssignmentScope.class, OpenQuestsTeamAssignmentScope.CODEC);
+        AssignmentScope.CODEC.register(OpenQuestsChainAssignmentScope.TYPE, OpenQuestsChainAssignmentScope.class, OpenQuestsChainAssignmentScope.CODEC);
+        AssignmentPick.CODEC.register(OpenQuestsAllPick.TYPE, OpenQuestsAllPick.class, OpenQuestsAllPick.CODEC);
+        AssignmentPick.CODEC.register(OpenQuestsOnePick.TYPE, OpenQuestsOnePick.class, OpenQuestsOnePick.CODEC);
 
         services.listen(getEventRegistry());
 
@@ -408,7 +408,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
     private Set<String> groupsOfAssignments() {
         Set<String> groups = new HashSet<>();
         for (OpenQuestAssignment assignment : OpenQuestAssignment.getAssetMap().getAssetMap().values()) {
-            if (assignment.getScope() instanceof WorldsAssignmentScope) groups.add(assignment.getId());
+            if (assignment.getScope() instanceof OpenQuestsWorldsAssignmentScope) groups.add(assignment.getId());
         }
         return groups;
     }

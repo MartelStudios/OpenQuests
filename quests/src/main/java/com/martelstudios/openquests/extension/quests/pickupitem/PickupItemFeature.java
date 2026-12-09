@@ -18,7 +18,7 @@ public final class PickupItemFeature {
      * Registers the type and the systems that tell a pickup apart, which share what they saw.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, PickupItemQuestAsset.class, PickupItemQuestAsset.CODEC, PickupItemQuestProgression.class, PickupItemQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsPickupItemAsset.class, OpenQuestsPickupItemAsset.CODEC, PickupItemQuestProgression.class, PickupItemQuestProgression.CODEC);
 
         PickupItemSystems systems = new PickupItemSystems(services.getQuestProgressionService());
         plugin.getEntityStoreRegistry().registerSystem(systems.leftGroundSystem());

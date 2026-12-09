@@ -19,7 +19,7 @@ public final class RandomRewardFeature {
      * Registers the reward type and its journal preview.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestReward.CODEC.register(TYPE_ID, RandomReward.class, RandomReward.CODEC);
+        QuestReward.CODEC.register(TYPE_ID, OpenQuestsRandomReward.class, OpenQuestsRandomReward.CODEC);
 
         QuestPageService.register(new RandomRewardRenderer());
     }

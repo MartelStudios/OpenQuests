@@ -13,6 +13,6 @@ public final class WaitFeature {
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         QuestProgressionService service = services.getQuestProgressionService();
-        service.registerQuestType(TYPE_ID, WaitQuestAsset.class, WaitQuestAsset.CODEC, WaitQuestProgression.class, WaitQuestProgression.CODEC);
+        service.registerQuestType(TYPE_ID, OpenQuestsWaitAsset.class, OpenQuestsWaitAsset.CODEC, WaitQuestProgression.class, WaitQuestProgression.CODEC);
     }
 }

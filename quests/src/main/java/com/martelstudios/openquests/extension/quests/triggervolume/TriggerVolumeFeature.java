@@ -17,7 +17,7 @@ public final class TriggerVolumeFeature {
     private TriggerVolumeFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, TriggerVolumeQuestAsset.class, TriggerVolumeQuestAsset.CODEC, TriggerVolumeQuestProgression.class, TriggerVolumeQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsTriggerVolumeAsset.class, OpenQuestsTriggerVolumeAsset.CODEC, TriggerVolumeQuestProgression.class, TriggerVolumeQuestProgression.CODEC);
 
         TriggerVolumeQuestEvents events = new TriggerVolumeQuestEvents(services.getQuestProgressionService());
         plugin.getEventRegistry()

@@ -14,7 +14,7 @@ class AssignmentDrawTest {
 
     private static final List<String> QUESTS = List.of("Common", "Rare");
 
-    private static final OnePick ONE = new OnePick(Map.of("Common", 3.0));
+    private static final OpenQuestsOnePick ONE = new OpenQuestsOnePick(Map.of("Common", 3.0));
 
     @Test
     void theSameInputsDrawTheSame() {
@@ -80,7 +80,7 @@ class AssignmentDrawTest {
         AssignmentDraw used = AssignmentDraw.seeded("bounty", "player:a", "connect", 0);
         AssignmentDraw fresh = AssignmentDraw.seeded("bounty", "player:a", "connect", 0);
 
-        assertEquals(QUESTS, new AllPick().choose(QUESTS, used));
+        assertEquals(QUESTS, new OpenQuestsAllPick().choose(QUESTS, used));
         assertEquals(fresh.nextDouble(), used.nextDouble());
     }
 

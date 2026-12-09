@@ -15,20 +15,6 @@ import java.util.Set;
  * but a quest that only has a title to show gets it from here.
  */
 public final class QuestHudRows {
-    /** @deprecated a theme may replace it: ask {@link QuestHudContext#document} for {@link HudDocuments#ROW}. */
-    @Deprecated
-    public static final String ROW_DOCUMENT = "OpenQuests/Hud/QuestTrackerRow.ui";
-
-    /** @deprecated the Classic colours; a line now reads its colours from the theme's common document. */
-    @Deprecated
-    public static final String COLOR_TITLE = "#E8A93B";
-    /** @deprecated see {@link #COLOR_TITLE}. */
-    @Deprecated
-    public static final String COLOR_PROGRESS = "#bfcdd5";
-    /** @deprecated see {@link #COLOR_TITLE}. */
-    @Deprecated
-    public static final String COLOR_COMPLETE = "#797b7c";
-
     // Their names in the theme's common document, which the colours are read from at draw time
     private static final String NAME_TITLE = "ColorQuestTitle";
     private static final String NAME_PROGRESS = "ColorQuestProgress";

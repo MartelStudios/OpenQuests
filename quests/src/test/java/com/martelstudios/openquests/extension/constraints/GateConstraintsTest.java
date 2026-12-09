@@ -2,10 +2,10 @@ package com.martelstudios.openquests.extension.constraints;
 
 import com.hypixel.hytale.server.core.modules.entity.condition.Condition;
 import com.hypixel.hytale.server.core.modules.entity.condition.SprintingCondition;
-import com.martelstudios.openquests.extension.constraints.condition.EntityConditionConstraint;
-import com.martelstudios.openquests.extension.constraints.location.InWorldConstraint;
-import com.martelstudios.openquests.extension.constraints.location.NearPositionConstraint;
-import com.martelstudios.openquests.extension.constraints.players.MinPlayersOnlineConstraint;
+import com.martelstudios.openquests.extension.constraints.condition.OpenQuestsEntityConditionConstraint;
+import com.martelstudios.openquests.extension.constraints.location.OpenQuestsInWorldConstraint;
+import com.martelstudios.openquests.extension.constraints.location.OpenQuestsNearPositionConstraint;
+import com.martelstudios.openquests.extension.constraints.players.OpenQuestsMinPlayersOnlineConstraint;
 import org.joml.Vector3d;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -33,7 +33,7 @@ class GateConstraintsTest {
 
     @Test
     void aWorldPatternMatchesTheWholeName() {
-        InWorldConstraint constraint = decode(InWorldConstraint.CODEC, "{\"WorldNamePattern\": \"Arena_.*\"}");
+        OpenQuestsInWorldConstraint constraint = decode(OpenQuestsInWorldConstraint.CODEC, "{\"WorldNamePattern\": \"Arena_.*\"}");
 
         assertTrue(constraint.matches("Arena_1"));
         assertFalse(constraint.matches("Lobby_Arena_1"));
@@ -43,13 +43,13 @@ class GateConstraintsTest {
 
     @Test
     void walkingOutOfTheWorldOnlyHoldsTheQuestBackUnlessTheAssetSaysOtherwise() {
-        assertFalse(decode(InWorldConstraint.CODEC, "{\"WorldNamePattern\": \"Arena_.*\"}").failsOnLeave());
-        assertTrue(decode(InWorldConstraint.CODEC, "{\"WorldNamePattern\": \"Arena_.*\", \"OnLeave\": \"Fail\"}").failsOnLeave());
+        assertFalse(decode(OpenQuestsInWorldConstraint.CODEC, "{\"WorldNamePattern\": \"Arena_.*\"}").failsOnLeave());
+        assertTrue(decode(OpenQuestsInWorldConstraint.CODEC, "{\"WorldNamePattern\": \"Arena_.*\", \"OnLeave\": \"Fail\"}").failsOnLeave());
     }
 
     @Test
     void aMalformedWorldPatternIsRefusedAtBootWithItsReason() {
-        InWorldConstraint constraint = decode(InWorldConstraint.CODEC, "{\"WorldNamePattern\": \"Arena_(\"}");
+        OpenQuestsInWorldConstraint constraint = decode(OpenQuestsInWorldConstraint.CODEC, "{\"WorldNamePattern\": \"Arena_(\"}");
 
         assertNotNull(constraint.validate(asset()));
         assertFalse(constraint.matches("Arena_("));
@@ -57,7 +57,7 @@ class GateConstraintsTest {
 
     @Test
     void anAreaIncludesItsEdge() {
-        NearPositionConstraint constraint = decode(NearPositionConstraint.CODEC, "{\"Position\": {\"X\": 10, \"Y\": 64, \"Z\": -5}, \"Radius\": 8}");
+        OpenQuestsNearPositionConstraint constraint = decode(OpenQuestsNearPositionConstraint.CODEC, "{\"Position\": {\"X\": 10, \"Y\": 64, \"Z\": -5}, \"Radius\": 8}");
 
         assertTrue(constraint.isWithin(new Vector3d(10, 64, -5)));
         assertTrue(constraint.isWithin(new Vector3d(18, 64, -5)));
@@ -67,19 +67,19 @@ class GateConstraintsTest {
 
     @Test
     void anAreaWithNoRadiusDoesNotDecode() {
-        assertNull(tryDecode(NearPositionConstraint.CODEC, "{\"Position\": {\"X\": 0, \"Y\": 0, \"Z\": 0}, \"Radius\": 0}"));
+        assertNull(tryDecode(OpenQuestsNearPositionConstraint.CODEC, "{\"Position\": {\"X\": 0, \"Y\": 0, \"Z\": 0}, \"Radius\": 0}"));
     }
 
     @Test
     void anAreaNamingAMalformedWorldIsRefusedAtBoot() {
-        NearPositionConstraint constraint = decode(NearPositionConstraint.CODEC, "{\"Position\": {\"X\": 0, \"Y\": 0, \"Z\": 0}, \"Radius\": 4, \"WorldNamePattern\": \"[\"}");
+        OpenQuestsNearPositionConstraint constraint = decode(OpenQuestsNearPositionConstraint.CODEC, "{\"Position\": {\"X\": 0, \"Y\": 0, \"Z\": 0}, \"Radius\": 4, \"WorldNamePattern\": \"[\"}");
 
         assertNotNull(constraint.validate(asset()));
     }
 
     @Test
     void enoughPlayersCountsTheOneActing() {
-        MinPlayersOnlineConstraint constraint = decode(MinPlayersOnlineConstraint.CODEC, "{\"Count\": 3}");
+        OpenQuestsMinPlayersOnlineConstraint constraint = decode(OpenQuestsMinPlayersOnlineConstraint.CODEC, "{\"Count\": 3}");
 
         assertFalse(constraint.isMet(2));
         assertTrue(constraint.isMet(3));
@@ -87,12 +87,12 @@ class GateConstraintsTest {
 
     @Test
     void askingForNobodyDoesNotDecode() {
-        assertNull(tryDecode(MinPlayersOnlineConstraint.CODEC, "{\"Count\": 0}"));
+        assertNull(tryDecode(OpenQuestsMinPlayersOnlineConstraint.CODEC, "{\"Count\": 0}"));
     }
 
     @Test
     void conditionsAreTheGamesOwn() {
-        EntityConditionConstraint constraint = decode(EntityConditionConstraint.CODEC, "{\"Conditions\": [{\"Id\": \"Sprinting\"}]}");
+        OpenQuestsEntityConditionConstraint constraint = decode(OpenQuestsEntityConditionConstraint.CODEC, "{\"Conditions\": [{\"Id\": \"Sprinting\"}]}");
 
         assertEquals(1, constraint.getConditions().length);
         assertInstanceOf(SprintingCondition.class, constraint.getConditions()[0]);
@@ -100,6 +100,6 @@ class GateConstraintsTest {
 
     @Test
     void anEmptyListOfConditionsDoesNotDecode() {
-        assertNull(tryDecode(EntityConditionConstraint.CODEC, "{\"Conditions\": []}"));
+        assertNull(tryDecode(OpenQuestsEntityConditionConstraint.CODEC, "{\"Conditions\": []}"));
     }
 }

@@ -18,7 +18,7 @@ public final class FailOnDeathRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return FailOnDeathConstraint.class;
+        return OpenQuestsFailOnDeathConstraint.class;
     }
 
     @Nullable

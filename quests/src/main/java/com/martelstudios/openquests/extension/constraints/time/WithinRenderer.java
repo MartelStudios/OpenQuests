@@ -19,7 +19,7 @@ public final class WithinRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return WithinConstraint.class;
+        return OpenQuestsWithinConstraint.class;
     }
 
     @Nullable
@@ -27,6 +27,6 @@ public final class WithinRenderer implements QuestConstraintRenderer {
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
         if (QuestConstraintRenderer.isOver(quest)) return null;
 
-        return new Line(Message.translation("openquests.page.constraint.within"), QuestPageRows.formatDuration(((WithinConstraint) constraint).getWindow()));
+        return new Line(Message.translation("openquests.page.constraint.within"), QuestPageRows.formatDuration(((OpenQuestsWithinConstraint) constraint).getWindow()));
     }
 }

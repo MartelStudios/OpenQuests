@@ -6,7 +6,7 @@ import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.targets.QuestTarget;
 import com.martelstudios.openquests.core.targets.TargetedQuest;
-import com.martelstudios.openquests.extension.constraints.location.InWorldConstraint;
+import com.martelstudios.openquests.extension.constraints.location.OpenQuestsInWorldConstraint;
 import com.martelstudios.openquests.extension.quests.composite.CompositeQuestProgression;
 import com.martelstudios.openquests.extension.quests.composite.CompositeStep;
 import com.martelstudios.openquests.extension.quests.composite.CompositeSteps;
@@ -74,7 +74,7 @@ public final class QuestTargets {
     }
 
     /**
-     * Reads only {@link InWorldConstraint}: the other constraints would hide a target until the
+     * Reads only {@link OpenQuestsInWorldConstraint}: the other constraints would hide a target until the
      * player is already there.
      *
      * @return whether the quest and every group it is a step of count progress in that world.
@@ -84,7 +84,7 @@ public final class QuestTargets {
             OpenQuestAsset asset = current.getAsset();
             if (asset == null) continue;
             for (QuestConstraint constraint : asset.getConstraints()) {
-                if (constraint instanceof InWorldConstraint inWorld && !inWorld.matches(worldName)) return false;
+                if (constraint instanceof OpenQuestsInWorldConstraint inWorld && !inWorld.matches(worldName)) return false;
             }
         }
         return true;

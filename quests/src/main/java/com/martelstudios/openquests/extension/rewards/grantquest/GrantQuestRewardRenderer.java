@@ -19,12 +19,12 @@ public final class GrantQuestRewardRenderer implements QuestRewardRenderer {
     @Nonnull
     @Override
     public Class<?> getRewardType() {
-        return GrantQuestReward.class;
+        return OpenQuestsGrantQuestReward.class;
     }
 
     @Override
     public void renderPreview(@Nonnull QuestPageContext context, @Nonnull QuestReward reward) {
-        for (String questAssetId : ((GrantQuestReward) reward).getQuestAssetIds()) {
+        for (String questAssetId : ((OpenQuestsGrantQuestReward) reward).getQuestAssetIds()) {
             OpenQuestAsset asset = OpenQuestAsset.getAsset(questAssetId);
             if (asset == null) continue;
 

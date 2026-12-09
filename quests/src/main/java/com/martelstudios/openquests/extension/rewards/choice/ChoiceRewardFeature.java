@@ -19,7 +19,7 @@ public final class ChoiceRewardFeature {
      * Registers the reward type and its journal preview.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestReward.CODEC.register(TYPE_ID, ChoiceReward.class, ChoiceReward.CODEC);
+        QuestReward.CODEC.register(TYPE_ID, OpenQuestsChoiceReward.class, OpenQuestsChoiceReward.CODEC);
 
         QuestPageService.register(new ChoiceRewardRenderer());
     }

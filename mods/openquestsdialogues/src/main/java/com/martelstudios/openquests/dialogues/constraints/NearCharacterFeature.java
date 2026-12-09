@@ -15,7 +15,7 @@ public final class NearCharacterFeature {
      * Registers the constraint under its type id, and how the journal describes it.
      */
     public static void register() {
-        QuestConstraint.CODEC.register(TYPE_ID, NearCharacterConstraint.class, NearCharacterConstraint.CODEC);
+        QuestConstraint.CODEC.register(TYPE_ID, OpenQuestsNearCharacterConstraint.class, OpenQuestsNearCharacterConstraint.CODEC);
         QuestPageService.register(new NearCharacterRenderer());
     }
 }

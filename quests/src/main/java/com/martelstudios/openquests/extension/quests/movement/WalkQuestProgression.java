@@ -16,8 +16,8 @@ public class WalkQuestProgression extends TravelQuestProgression<WalkQuestProgre
     protected WalkQuestProgression() {}
 
     @Override
-    public WalkQuestAsset getAsset() {
-        return (WalkQuestAsset) super.getAsset();
+    public OpenQuestsWalkAsset getAsset() {
+        return (OpenQuestsWalkAsset) super.getAsset();
     }
 
     /**

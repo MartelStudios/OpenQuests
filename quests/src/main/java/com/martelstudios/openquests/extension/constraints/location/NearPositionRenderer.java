@@ -19,7 +19,7 @@ public final class NearPositionRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return NearPositionConstraint.class;
+        return OpenQuestsNearPositionConstraint.class;
     }
 
     @Nullable
@@ -27,7 +27,7 @@ public final class NearPositionRenderer implements QuestConstraintRenderer {
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
         if (QuestConstraintRenderer.isOver(quest)) return null;
 
-        NearPositionConstraint nearPosition = (NearPositionConstraint) constraint;
+        OpenQuestsNearPositionConstraint nearPosition = (OpenQuestsNearPositionConstraint) constraint;
         Vector3d position = nearPosition.getPosition();
 
         return Line.of(Message.translation("openquests.page.constraint.near-position")

@@ -27,7 +27,7 @@ public class ReachPathQuestVisitor implements QuestVisitor<ReachPathQuestProgres
     public void progress(ReachPathQuestProgression quest) {
         if (!quest.getPlayers().contains(player.getUuid()) || quest.isOver()) return;
 
-        ReachPathQuestAsset asset = quest.getAsset();
+        OpenQuestsReachPathAsset asset = quest.getAsset();
         int spot = asset.spotAt(position);
 
         if (quest.apply(new ReachPathQuestProgression.Reach(spot))) {
@@ -35,10 +35,10 @@ public class ReachPathQuestVisitor implements QuestVisitor<ReachPathQuestProgres
             return;
         }
 
-        boolean skipped = asset.isOrdered() && spot > quest.getCurrentQuantity() && asset.resetsOn(ReachPathQuestAsset.Reset.Skip);
-        boolean landed = spot < 0 && onGround && asset.resetsOn(ReachPathQuestAsset.Reset.Landing);
+        boolean skipped = asset.isOrdered() && spot > quest.getCurrentQuantity() && asset.resetsOn(OpenQuestsReachPathAsset.Reset.Skip);
+        boolean landed = spot < 0 && onGround && asset.resetsOn(OpenQuestsReachPathAsset.Reset.Landing);
         if ((skipped || landed) && quest.apply(new ReachPathQuestProgression.Restart())) {
-            ReachLocationQuestAsset.playSound(player, asset.getResetSound(), 1);
+            OpenQuestsReachLocationAsset.playSound(player, asset.getResetSound(), 1);
         }
     }
 

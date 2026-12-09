@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The popup of a {@link ChoiceReward}: one row per reward left, each with its button. Every pick
+ * The popup of a {@link OpenQuestsChoiceReward}: one row per reward left, each with its button. Every pick
  * is written back into what the player is owed at once, so closing the popup loses nothing.
  */
 public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.EventDataModel> {
@@ -47,7 +47,7 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
      * one quest can be equal and still be two debts.
      */
     @Nonnull
-    private ChoiceReward reward;
+    private OpenQuestsChoiceReward reward;
 
     /** Kept for the page's whole life: its redraws land in the root document it opened with. */
     private final Theme theme;
@@ -56,14 +56,14 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
      * @param sourceQuestId the completion paying the choice
      * @param reward        the choice as it stands in what the player is owed
      */
-    public ChoiceRewardPage(@Nonnull OpenQuestsServices services, @Nonnull PlayerRef playerRef, @Nonnull UUID sourceQuestId, @Nonnull ChoiceReward reward) {
+    public ChoiceRewardPage(@Nonnull OpenQuestsServices services, @Nonnull PlayerRef playerRef, @Nonnull UUID sourceQuestId, @Nonnull OpenQuestsChoiceReward reward) {
         this(services, playerRef, sourceQuestId, reward, QuestThemes.classicJournalTheme());
     }
 
     /**
      * Same, drawn with the documents of that journal theme.
      */
-    public ChoiceRewardPage(@Nonnull OpenQuestsServices services, @Nonnull PlayerRef playerRef, @Nonnull UUID sourceQuestId, @Nonnull ChoiceReward reward, @Nonnull Theme theme) {
+    public ChoiceRewardPage(@Nonnull OpenQuestsServices services, @Nonnull PlayerRef playerRef, @Nonnull UUID sourceQuestId, @Nonnull OpenQuestsChoiceReward reward, @Nonnull Theme theme) {
         super(playerRef, CustomPageLifetime.CanDismiss, EventDataModel.CODEC);
 
         this.services = services;
@@ -81,10 +81,10 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#CloseButton", EventData.of(EventDataModel.KEY_ACTION, EventDataModel.ACTION_CLOSE), false);
 
         var context = new QuestPageContext(commandBuilder, eventBuilder, QuestPageContext.NO_LOOKUP, playerRef.getUuid(), theme);
-        ChoiceReward.Entry[] entries = reward.getEntries();
+        OpenQuestsChoiceReward.OpenQuestsChoiceEntry[] entries = reward.getEntries();
 
         for (int index = 0; index < entries.length; index++) {
-            ChoiceReward.Entry entry = entries[index];
+            OpenQuestsChoiceReward.OpenQuestsChoiceEntry entry = entries[index];
             String optionSelector = OPTIONS_CONTAINER + "[" + index + "] ";
             commandBuilder.append(OPTIONS_CONTAINER, theme.document(JournalDocuments.CHOICE_OPTION));
 
@@ -132,12 +132,12 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
             return;
         }
 
-        ChoiceReward.Entry[] entries = reward.getEntries();
+        OpenQuestsChoiceReward.OpenQuestsChoiceEntry[] entries = reward.getEntries();
         if (index < 0 || index >= entries.length) return;
 
         if (!entries[index].getReward().grant(services, sourceQuestId, components)) return;
 
-        ChoiceReward left = reward.afterPicking(index);
+        OpenQuestsChoiceReward left = reward.afterPicking(index);
         if (left == null) {
             rewards.remove(position);
         } else {

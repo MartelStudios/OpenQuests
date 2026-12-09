@@ -3,13 +3,13 @@ package com.martelstudios.openquests.core.assignments;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.martelstudios.openquests.core.QuestHarness;
 import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
-import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
-import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsEnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsScheduleSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -65,9 +65,9 @@ class V5ReplayTest {
 
     @BeforeAll
     static void registerSources() {
-        AssignmentSource.CODEC.register(ConnectSource.TYPE, ConnectSource.class, ConnectSource.CODEC);
-        AssignmentSource.CODEC.register(EnterWorldSource.TYPE, EnterWorldSource.class, EnterWorldSource.CODEC);
-        AssignmentSource.CODEC.register(ScheduleSource.TYPE, ScheduleSource.class, ScheduleSource.CODEC);
+        AssignmentSource.CODEC.register(OpenQuestsConnectSource.TYPE, OpenQuestsConnectSource.class, OpenQuestsConnectSource.CODEC);
+        AssignmentSource.CODEC.register(OpenQuestsEnterWorldSource.TYPE, OpenQuestsEnterWorldSource.class, OpenQuestsEnterWorldSource.CODEC);
+        AssignmentSource.CODEC.register(OpenQuestsScheduleSource.TYPE, OpenQuestsScheduleSource.class, OpenQuestsScheduleSource.CODEC);
         AssignmentSource.CODEC.register(LweSource.TYPE, LweSource.class, LweSource.CODEC);
     }
 
@@ -76,14 +76,14 @@ class V5ReplayTest {
     void aV5SaveReplayedUnderV6HandsNothingOutTwice(String backend) throws ReflectiveOperationException {
         Supplier<QuestStorage> storage = backend.equals("jdbc") ? () -> jdbc(url) : () -> new DiskQuestStorage(folder.resolve("quests"));
         List<OpenQuestAssignment> assignments = List.of(
-            assignment("Welcome", new ConnectSource(), new AssignmentPolicy()),
-            assignment("Entry", new EnterWorldSource(null), new AssignmentPolicy()),
+            assignment("Welcome", new OpenQuestsConnectSource(), new OpenQuestsAssignmentPolicy()),
+            assignment("Entry", new OpenQuestsEnterWorldSource(null), new OpenQuestsAssignmentPolicy()),
             // v5 AfterEnd, as the pack migration maps it
-            assignment("Daily", new ConnectSource(), new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0)),
-            assignment("Weekly", new ScheduleSource("2026-10-10T18:00:00Z", "P1D"), new AssignmentPolicy()),
-            assignment("Boss", new LweSource(), new AssignmentPolicy()),
+            assignment("Daily", new OpenQuestsConnectSource(), new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0)),
+            assignment("Weekly", new OpenQuestsScheduleSource("2026-10-10T18:00:00Z", "P1D"), new OpenQuestsAssignmentPolicy()),
+            assignment("Boss", new LweSource(), new OpenQuestsAssignmentPolicy()),
             // Its quest leaves the player's index as it ends: only the record remembers the hand-out
-            assignment("Greeting", new ConnectSource(), new AssignmentPolicy(), EPHEMERAL));
+            assignment("Greeting", new OpenQuestsConnectSource(), new OpenQuestsAssignmentPolicy(), EPHEMERAL));
         UUID playerId = UUID.randomUUID();
 
         Map<String, Long> v5Lines;
@@ -184,11 +184,11 @@ class V5ReplayTest {
         harness.services().getQuestPlayerStateService().host(playerId, harness.players().of(playerId));
     }
 
-    private static OpenQuestAssignment assignment(String id, AssignmentSource source, AssignmentPolicy policy) {
+    private static OpenQuestAssignment assignment(String id, AssignmentSource source, OpenQuestsAssignmentPolicy policy) {
         return assignment(id, source, policy, QUEST);
     }
 
-    private static OpenQuestAssignment assignment(String id, AssignmentSource source, AssignmentPolicy policy, String questAssetId) {
+    private static OpenQuestAssignment assignment(String id, AssignmentSource source, OpenQuestsAssignmentPolicy policy, String questAssetId) {
         var assignment = new OpenQuestAssignment();
         assignment.id = id;
         assignment.source = source;

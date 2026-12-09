@@ -32,8 +32,8 @@ public class LoseStatQuestProgression extends QuantityQuestProgression<LoseStatQ
     protected LoseStatQuestProgression() {}
 
     @Override
-    public LoseStatQuestAsset getAsset() {
-        return (LoseStatQuestAsset) super.getAsset();
+    public OpenQuestsLoseStatAsset getAsset() {
+        return (OpenQuestsLoseStatAsset) super.getAsset();
     }
 
     /**

@@ -17,16 +17,16 @@ public final class RandomRewardRenderer implements QuestRewardRenderer {
     @Nonnull
     @Override
     public Class<?> getRewardType() {
-        return RandomReward.class;
+        return OpenQuestsRandomReward.class;
     }
 
     @Override
     public void renderPreview(@Nonnull QuestPageContext context, @Nonnull QuestReward reward) {
-        var randomReward = (RandomReward) reward;
+        var randomReward = (OpenQuestsRandomReward) reward;
         double total = randomReward.getTotalWeight();
 
         QuestPageRows.appendLine(context, Message.translation("openquests.page.reward.random"));
-        for (RandomReward.Entry entry : randomReward.getEntries()) {
+        for (OpenQuestsRandomReward.OpenQuestsRandomEntry entry : randomReward.getEntries()) {
             QuestPageRows.appendLine(context, Message.translation("openquests.page.reward.random.chance").param("chance", (int) Math.round(entry.getWeight() * 100 / total)));
             QuestPageRows.renderReward(context, entry.getReward());
         }

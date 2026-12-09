@@ -21,8 +21,8 @@ public final class RepeatConstraintsFeature {
      * Registers both constraints under their type ids, and how the journal describes them.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestConstraint.CODEC.register(COOLDOWN_TYPE_ID, CooldownConstraint.class, CooldownConstraint.CODEC);
-        QuestConstraint.CODEC.register(MAX_QUESTS_TYPE_ID, MaxQuestsConstraint.class, MaxQuestsConstraint.CODEC);
+        QuestConstraint.CODEC.register(COOLDOWN_TYPE_ID, OpenQuestsCooldownConstraint.class, OpenQuestsCooldownConstraint.CODEC);
+        QuestConstraint.CODEC.register(MAX_QUESTS_TYPE_ID, OpenQuestsMaxQuestsConstraint.class, OpenQuestsMaxQuestsConstraint.CODEC);
 
         QuestPageService.register(new CooldownRenderer(services.getQuestPlayerStateService()));
         QuestPageService.register(new MaxQuestsRenderer(services.getQuestPlayerStateService()));

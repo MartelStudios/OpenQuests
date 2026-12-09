@@ -11,8 +11,8 @@ class TravelMeasureTest {
 
     @Test
     void aPaceIsCountedInMetresUnlessTheAssetAsksForTime() {
-        SprintQuestAsset distance = CodecJson.decode(SprintQuestAsset.CODEC, "{ \"TargetQuantity\": 50 }", "asset");
-        SprintQuestAsset duration = CodecJson.decode(SprintQuestAsset.CODEC, "{ \"TargetQuantity\": 60, \"Measure\": \"Seconds\" }", "asset");
+        OpenQuestsSprintAsset distance = CodecJson.decode(OpenQuestsSprintAsset.CODEC, "{ \"TargetQuantity\": 50 }", "asset");
+        OpenQuestsSprintAsset duration = CodecJson.decode(OpenQuestsSprintAsset.CODEC, "{ \"TargetQuantity\": 60, \"Measure\": \"Seconds\" }", "asset");
 
         assertNotNull(distance);
         assertNotNull(duration);

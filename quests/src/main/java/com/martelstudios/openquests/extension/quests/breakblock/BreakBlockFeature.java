@@ -14,7 +14,7 @@ public final class BreakBlockFeature {
     private BreakBlockFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, BreakBlockQuestAsset.class, BreakBlockQuestAsset.CODEC, BreakBlockQuestProgression.class, BreakBlockQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsBreakBlockAsset.class, OpenQuestsBreakBlockAsset.CODEC, BreakBlockQuestProgression.class, BreakBlockQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new BreakBlockEventSystem(services.getQuestProgressionService()));
     }

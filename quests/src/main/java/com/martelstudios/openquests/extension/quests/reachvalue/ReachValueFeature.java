@@ -30,9 +30,9 @@ public final class ReachValueFeature {
      * Registers the sources shipped with OpenQuests; registering again replaces them.
      */
     public static void registerSources() {
-        ValueSource.CODEC.register(GameFlagSource.TYPE, GameFlagSource.class, GameFlagSource.CODEC);
-        ValueSource.CODEC.register(MemoriesSource.TYPE, MemoriesSource.class, MemoriesSource.CODEC);
-        ValueSource.CODEC.register(BenchTierSource.TYPE, BenchTierSource.class, BenchTierSource.CODEC);
+        ValueSource.CODEC.register(OpenQuestsGameFlagSource.TYPE, OpenQuestsGameFlagSource.class, OpenQuestsGameFlagSource.CODEC);
+        ValueSource.CODEC.register(OpenQuestsMemoriesSource.TYPE, OpenQuestsMemoriesSource.class, OpenQuestsMemoriesSource.CODEC);
+        ValueSource.CODEC.register(OpenQuestsBenchTierSource.TYPE, OpenQuestsBenchTierSource.class, OpenQuestsBenchTierSource.CODEC);
     }
 
     /**
@@ -41,7 +41,7 @@ public final class ReachValueFeature {
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         registerSources();
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, ReachValueQuestAsset.class, ReachValueQuestAsset.CODEC, ReachValueQuestProgression.class, ReachValueQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsReachValueAsset.class, OpenQuestsReachValueAsset.CODEC, ReachValueQuestProgression.class, ReachValueQuestProgression.CODEC);
 
         // Codec-less, which keeps it out of the player file: it is built back on connection
         listenerType = plugin.getEntityStoreRegistry().registerComponent(ReachValueQuestListener.class, ReachValueQuestListener::new);

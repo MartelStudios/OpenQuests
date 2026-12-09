@@ -14,7 +14,7 @@ public final class CastSpellFeature {
     private CastSpellFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, CastSpellQuestAsset.class, CastSpellQuestAsset.CODEC, CastSpellQuestProgression.class, CastSpellQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsCastSpellAsset.class, OpenQuestsCastSpellAsset.CODEC, CastSpellQuestProgression.class, CastSpellQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new CastSpellEventSystem(services.getQuestProgressionService()));
     }

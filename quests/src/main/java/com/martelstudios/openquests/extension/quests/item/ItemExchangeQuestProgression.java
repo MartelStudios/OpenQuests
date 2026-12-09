@@ -41,7 +41,7 @@ public abstract class ItemExchangeQuestProgression<Q extends ItemExchangeQuestPr
      * @return the items this quest counts.
      */
     @Nonnull
-    public abstract QuestItemFilter getItemFilter();
+    public abstract OpenQuestsItemFilter getItemFilter();
 
     /**
      * @return whether this quest counts that move at all, the other one only feeding its counters.

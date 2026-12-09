@@ -16,7 +16,7 @@ public final class GatherFeature {
     private GatherFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, GatherQuestAsset.class, GatherQuestAsset.CODEC, GatherQuestProgression.class, GatherQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsGatherAsset.class, OpenQuestsGatherAsset.CODEC, GatherQuestProgression.class, GatherQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new GatherItemEventSystem(services.getQuestProgressionService()));
         plugin.getEventRegistry().registerGlobal(QuestAddedToPlayerStoreEvent.class, GatherEvents::handleQuestAssignedToPlayer);

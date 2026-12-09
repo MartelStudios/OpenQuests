@@ -19,7 +19,7 @@ public final class DroplistRewardFeature {
      * Registers the reward and its journal line.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestReward.CODEC.register(TYPE_ID, DroplistReward.class, DroplistReward.CODEC);
+        QuestReward.CODEC.register(TYPE_ID, OpenQuestsDroplistReward.class, OpenQuestsDroplistReward.CODEC);
 
         QuestPageService.register(new DroplistRewardRenderer());
     }

@@ -20,25 +20,6 @@ import java.util.Set;
  * append its own document, but one that only has a label and a figure to show gets it from here.
  */
 public final class QuestPageRows {
-    /** @deprecated a theme may replace it: ask {@link QuestPageContext#document} for {@link JournalDocuments#ROW}. */
-    @Deprecated
-    public static final String ROW_DOCUMENT = "OpenQuests/Pages/QuestPageRow.ui";
-    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#LINE_ROW}. */
-    @Deprecated
-    public static final String LINE_DOCUMENT = "OpenQuests/Pages/QuestPageLineRow.ui";
-    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#QUEST_LINE}. */
-    @Deprecated
-    public static final String QUEST_LINE_DOCUMENT = "OpenQuests/Pages/QuestPageQuestLine.ui";
-    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#ITEM_LINE}. */
-    @Deprecated
-    public static final String ITEM_LINE_DOCUMENT = "OpenQuests/Pages/QuestPageItemLine.ui";
-    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#IMAGE_LINE}. */
-    @Deprecated
-    public static final String IMAGE_LINE_DOCUMENT = "OpenQuests/Pages/QuestPageImageLine.ui";
-    /** @deprecated ask {@link QuestPageContext#document} for {@link JournalDocuments#CONDITION_LINE}. */
-    @Deprecated
-    public static final String CONDITION_LINE_DOCUMENT = "OpenQuests/Pages/QuestPageConditionLine.ui";
-
     /** The mark of a detail line, one level in: the column around it keeps the labels aligned. */
     private static final String LINE_ICON = "#IconSlot #Icon";
 

@@ -45,7 +45,7 @@ public class OpenQuestChapter implements JsonAssetWithMap<String, DefaultAssetMa
                                                                                              .addValidator(OpenQuestAsset.ICON_VALIDATOR)
                                                                                              .documentation("Optional image path under Common/Icons for the chapter.")
                                                                                              .add()
-                                                                                             .append(new KeyedCodec<>("Quests", new ArrayCodec<>(ChapterQuest.CODEC, ChapterQuest[]::new)), (chapter, quests) -> chapter.quests = quests, chapter -> chapter.quests)
+                                                                                             .append(new KeyedCodec<>("Quests", new ArrayCodec<>(OpenQuestsChapterQuest.CODEC, OpenQuestsChapterQuest[]::new)), (chapter, quests) -> chapter.quests = quests, chapter -> chapter.quests)
                                                                                              .documentation("Quest entries shown in the listed order, empty by default.")
                                                                                              .add()
                                                                                              .documentation("Defines a chapter and its entries in the quest journal.")
@@ -61,7 +61,7 @@ public class OpenQuestChapter implements JsonAssetWithMap<String, DefaultAssetMa
     protected String icon;
 
     @Nonnull
-    protected ChapterQuest[] quests = new ChapterQuest[0];
+    protected OpenQuestsChapterQuest[] quests = new OpenQuestsChapterQuest[0];
 
     protected OpenQuestChapter() {}
 
@@ -69,7 +69,7 @@ public class OpenQuestChapter implements JsonAssetWithMap<String, DefaultAssetMa
      * @return the quests of this chapter as it shows them, in the order they are read.
      */
     @Nonnull
-    public ChapterQuest[] getQuests() {
+    public OpenQuestsChapterQuest[] getQuests() {
         return quests;
     }
 
@@ -80,7 +80,7 @@ public class OpenQuestChapter implements JsonAssetWithMap<String, DefaultAssetMa
      * @param positions the new cell by quest asset id, X the column and Y the row.
      */
     public void place(@Nonnull Map<String, Vector2i> positions) {
-        for (ChapterQuest quest : quests) {
+        for (OpenQuestsChapterQuest quest : quests) {
             Vector2i position = positions.get(quest.getQuest());
             if (position != null) quest.setPosition(position);
         }
@@ -92,7 +92,7 @@ public class OpenQuestChapter implements JsonAssetWithMap<String, DefaultAssetMa
      * no visibility of its own, so a quest kept out of sight cannot be glimpsed through it.
      */
     public boolean isVisible(@Nonnull Function<String, AbstractQuestProgression<?>> runOf) {
-        for (ChapterQuest quest : quests) {
+        for (OpenQuestsChapterQuest quest : quests) {
             if (isShown(quest.getQuest(), runOf.apply(quest.getQuest()))) return true;
         }
         return false;

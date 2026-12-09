@@ -5,7 +5,7 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.map.MapCodec;
 import com.martelstudios.openquests.core.models.QuestOperation;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
 import javax.annotation.Nonnull;
@@ -34,7 +34,7 @@ public abstract class BlockActionQuestProgression<Q extends BlockActionQuestProg
      * @return the blocks this quest counts.
      */
     @Nonnull
-    public abstract QuestItemFilter getBlockFilter();
+    public abstract OpenQuestsItemFilter getBlockFilter();
 
     /**
      * @return whether this quest counts that action at all, the other one only feeding its counters.

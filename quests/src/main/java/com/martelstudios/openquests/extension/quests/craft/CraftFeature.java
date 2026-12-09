@@ -14,7 +14,7 @@ public final class CraftFeature {
     private CraftFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, CraftQuestAsset.class, CraftQuestAsset.CODEC, CraftQuestProgression.class, CraftQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsCraftAsset.class, OpenQuestsCraftAsset.CODEC, CraftQuestProgression.class, CraftQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new CraftRecipeEventSystem(services.getQuestProgressionService()));
     }

@@ -20,7 +20,7 @@ public final class DeathConstraintsFeature {
      * hearing the deaths.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestConstraint.CODEC.register(FAIL_ON_DEATH_TYPE_ID, FailOnDeathConstraint.class, FailOnDeathConstraint.CODEC);
+        QuestConstraint.CODEC.register(FAIL_ON_DEATH_TYPE_ID, OpenQuestsFailOnDeathConstraint.class, OpenQuestsFailOnDeathConstraint.CODEC);
         QuestPageService.register(new FailOnDeathRenderer());
 
         plugin.getEntityStoreRegistry().registerSystem(new FailOnDeathSystem(services.getQuestProgressionService()));

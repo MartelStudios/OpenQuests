@@ -19,7 +19,7 @@ public final class InWorldRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return InWorldConstraint.class;
+        return OpenQuestsInWorldConstraint.class;
     }
 
     @Nullable
@@ -27,7 +27,7 @@ public final class InWorldRenderer implements QuestConstraintRenderer {
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
         if (QuestConstraintRenderer.isOver(quest)) return null;
 
-        InWorldConstraint inWorld = (InWorldConstraint) constraint;
+        OpenQuestsInWorldConstraint inWorld = (OpenQuestsInWorldConstraint) constraint;
         String key = inWorld.failsOnLeave() ? "openquests.page.constraint.in-world.fail" : "openquests.page.constraint.in-world";
 
         return Line.of(Message.translation(key).param("world", inWorld.getWorldNamePattern()));

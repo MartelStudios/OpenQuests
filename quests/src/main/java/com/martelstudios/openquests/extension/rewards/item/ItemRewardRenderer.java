@@ -17,12 +17,12 @@ public final class ItemRewardRenderer implements QuestRewardRenderer {
     @Nonnull
     @Override
     public Class<?> getRewardType() {
-        return ItemReward.class;
+        return OpenQuestsItemReward.class;
     }
 
     @Override
     public void renderPreview(@Nonnull QuestPageContext context, @Nonnull QuestReward reward) {
-        var itemReward = (ItemReward) reward;
+        var itemReward = (OpenQuestsItemReward) reward;
         Item asset = Item.getAssetMap().getAsset(itemReward.getItemId());
 
         // An id the server cannot resolve is one the client will not either, so the slot is left

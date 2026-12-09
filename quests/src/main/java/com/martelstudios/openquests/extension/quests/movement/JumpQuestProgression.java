@@ -25,8 +25,8 @@ public class JumpQuestProgression extends PlayerTickQuestProgression<JumpQuestPr
     protected JumpQuestProgression() {}
 
     @Override
-    public JumpQuestAsset getAsset() {
-        return (JumpQuestAsset) super.getAsset();
+    public OpenQuestsJumpAsset getAsset() {
+        return (OpenQuestsJumpAsset) super.getAsset();
     }
 
     /**

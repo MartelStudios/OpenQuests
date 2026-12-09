@@ -29,8 +29,8 @@ public class QuestStateQuestProgression extends AbstractQuestProgression<QuestSt
     private String questAssetId;
 
     @Override
-    public QuestStateQuestAsset getAsset() {
-        return (QuestStateQuestAsset) super.getAsset();
+    public OpenQuestsQuestStateAsset getAsset() {
+        return (OpenQuestsQuestStateAsset) super.getAsset();
     }
 
     /**
@@ -56,7 +56,7 @@ public class QuestStateQuestProgression extends AbstractQuestProgression<QuestSt
      * Sets up a quest state quest, whose watched quest can be overridden for that quest alone. Set before anyone holds it, so the index files it once, under what it watches.
      */
     public static final class Builder extends AbstractQuestProgression.Builder<QuestStateQuestProgression, Builder> {
-        Builder(@Nonnull QuestStateQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsQuestStateAsset asset) {
             super(new QuestStateQuestProgression(), asset.getId());
         }
 

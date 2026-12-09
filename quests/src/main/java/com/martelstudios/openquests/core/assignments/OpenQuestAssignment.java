@@ -13,13 +13,13 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.Validators;
-import com.martelstudios.openquests.core.assignments.pick.AllPick;
+import com.martelstudios.openquests.core.assignments.pick.OpenQuestsAllPick;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsPlayerAssignmentScope;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
-import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsOnDemandSource;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.utils.V5Fields;
 import org.bson.BsonDocument;
@@ -39,7 +39,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
 
     private static final String[] NO_QUESTS = new String[0];
 
-    private static final OnDemandSource ON_DEMAND = new OnDemandSource();
+    private static final OpenQuestsOnDemandSource ON_DEMAND = new OpenQuestsOnDemandSource();
 
     public static final AssetBuilderCodec<String, OpenQuestAssignment> CODEC = AssetBuilderCodec.builder(OpenQuestAssignment.class, OpenQuestAssignment::new, Codec.STRING, (assignment, id) -> assignment.id = id, assignment -> assignment.id, (assignment, data) -> assignment.data = data, assignment -> assignment.data)
                                                                                                 .append(new KeyedCodec<>("Trigger", Codec.BSON_DOCUMENT), (assignment, trigger, info) -> assignment.v5Trigger = refuseAsV5(trigger, info), (assignment, info) -> assignment.v5Trigger)
@@ -56,7 +56,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
                                                                                                 .append(new KeyedCodec<>("Scope", AssignmentScope.CODEC), (assignment, scope) -> assignment.scope = scope, assignment -> assignment.scope)
                                                                                                 .documentation("Recipients who receive or share each quest, defaulting to Player.")
                                                                                                 .add()
-                                                                                                .append(new KeyedCodec<>("Policy", AssignmentPolicy.CODEC), (assignment, policy) -> assignment.policy = policy, assignment -> assignment.policy)
+                                                                                                .append(new KeyedCodec<>("Policy", OpenQuestsAssignmentPolicy.CODEC), (assignment, policy) -> assignment.policy = policy, assignment -> assignment.policy)
                                                                                                 .documentation("Rule for handing out a quest again, defaulting to once per occasion, stacking, uncapped.")
                                                                                                 .add()
                                                                                                 .append(new KeyedCodec<>("Pick", AssignmentPick.CODEC), (assignment, pick) -> { if (pick != null) assignment.pick = pick; }, assignment -> assignment.pick)
@@ -93,13 +93,13 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
     protected AssignmentSource source;
 
     @Nonnull
-    protected AssignmentScope scope = new PlayerAssignmentScope();
+    protected AssignmentScope scope = new OpenQuestsPlayerAssignmentScope();
 
     @Nonnull
-    protected AssignmentPolicy policy = new AssignmentPolicy();
+    protected OpenQuestsAssignmentPolicy policy = new OpenQuestsAssignmentPolicy();
 
     @Nonnull
-    protected AssignmentPick pick = new AllPick();
+    protected AssignmentPick pick = new OpenQuestsAllPick();
 
     protected double chance = 1;
 
@@ -156,7 +156,7 @@ public class OpenQuestAssignment implements JsonAssetWithMap<String, DefaultAsse
      * @return whether the quests are handed out again, once per occasion when unwritten.
      */
     @Nonnull
-    public AssignmentPolicy getPolicy() {
+    public OpenQuestsAssignmentPolicy getPolicy() {
         return policy;
     }
 

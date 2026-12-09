@@ -16,7 +16,7 @@ import com.martelstudios.openquests.core.services.QuestProgressionService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
 import com.martelstudios.openquests.core.utils.EntityComponents;
 import com.martelstudios.openquests.core.visitors.SetStateVisitor;
-import com.martelstudios.openquests.dialogues.constraints.NearCharacterConstraint;
+import com.martelstudios.openquests.dialogues.constraints.OpenQuestsNearCharacterConstraint;
 import com.martelstudios.openquests.dialogues.quests.LostCharacterQuests;
 import com.martelstudios.openquests.dialogues.quests.deliver.OpenQuestsDeliverAsset;
 import com.martelstudios.openquests.dialogues.quests.dialogue.OpenQuestsDialogueAsset;
@@ -76,7 +76,7 @@ public final class ReleasedGiverQuests {
         if (asset instanceof OpenQuestsDeliverAsset deliver && deliver.getTargetMode() == TargetMode.GiverNpc) return true;
         if (asset == null) return false;
         for (QuestConstraint constraint : asset.getConstraints()) {
-            if (constraint instanceof NearCharacterConstraint near && near.getTargetMode() == TargetMode.GiverNpc) return true;
+            if (constraint instanceof OpenQuestsNearCharacterConstraint near && near.getTargetMode() == TargetMode.GiverNpc) return true;
         }
         return false;
     }

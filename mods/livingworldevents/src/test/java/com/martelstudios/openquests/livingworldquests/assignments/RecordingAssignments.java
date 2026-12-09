@@ -5,7 +5,7 @@ import com.martelstudios.openquests.core.assignments.ArrivalHandler;
 import com.martelstudios.openquests.core.assignments.Occasion;
 import com.martelstudios.openquests.core.assignments.QuestAssignmentService;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentHistory;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.Decision;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
@@ -57,7 +57,7 @@ final class RecordingAssignments extends QuestAssignmentService {
         // The identity is the key of a holder that does not move, read without a running world.
         var key = occasion.getIdentity();
         var history = new AssignmentHistory(record, key, !source.instant(), () -> new AssignmentHistory.Line(false, List.of()));
-        if (new AssignmentPolicy().decide(history) == Decision.HAND_OUT) {
+        if (new OpenQuestsAssignmentPolicy().decide(history) == Decision.HAND_OUT) {
             offers.add(occasion);
             record = AssignmentRecord.next(record, key, Instant.EPOCH);
         }

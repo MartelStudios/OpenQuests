@@ -21,7 +21,7 @@ public final class QuestStateFeature {
     private QuestStateFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, QuestStateQuestAsset.class, QuestStateQuestAsset.CODEC, QuestStateQuestProgression.class, QuestStateQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsQuestStateAsset.class, OpenQuestsQuestStateAsset.CODEC, QuestStateQuestProgression.class, QuestStateQuestProgression.CODEC);
 
         QuestPageService.register(new QuestStateQuestPageRenderer());
 

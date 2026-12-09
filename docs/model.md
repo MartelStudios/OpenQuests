@@ -175,7 +175,7 @@ classDiagram
             String id
             AssignmentSource source
             AssignmentScope scope
-            AssignmentPolicy policy
+            OpenQuestsAssignmentPolicy policy
             AssignmentPick pick
             double chance
             Line line
@@ -184,24 +184,24 @@ classDiagram
         class AssignmentSource {
             <<abstract>>
         }
-        class ConnectSource
-        class EnterWorldSource
-        class ScheduleSource
-        class OnDemandSource
+        class OpenQuestsConnectSource
+        class OpenQuestsEnterWorldSource
+        class OpenQuestsScheduleSource
+        class OpenQuestsOnDemandSource
         class AssignmentScope {
             <<abstract>>
             +reach(assignment, occasion, targets)
         }
-        class PlayerAssignmentScope
-        class UniverseAssignmentScope
+        class OpenQuestsPlayerAssignmentScope
+        class OpenQuestsUniverseAssignmentScope
         class AbstractWorldAssignmentScope {
             <<abstract>>
         }
-        class WorldAssignmentScope
-        class WorldsAssignmentScope
-        class TeamAssignmentScope
-        class ChainAssignmentScope
-        class AssignmentPolicy {
+        class OpenQuestsWorldAssignmentScope
+        class OpenQuestsWorldsAssignmentScope
+        class OpenQuestsTeamAssignmentScope
+        class OpenQuestsChainAssignmentScope
+        class OpenQuestsAssignmentPolicy {
             PerOccasion perOccasion
             WhileRunning whileRunning
             int max
@@ -220,8 +220,8 @@ classDiagram
         class AssignmentPick {
             <<abstract>>
         }
-        class AllPick
-        class OnePick
+        class OpenQuestsAllPick
+        class OpenQuestsOnePick
         class Line {
             <<enumeration>>
             NEW
@@ -253,26 +253,26 @@ classDiagram
     AssignmentRecord --> QuestCompletions
     OpenQuestAssignment *-- AssignmentSource
     OpenQuestAssignment *-- AssignmentScope
-    OpenQuestAssignment *-- AssignmentPolicy
+    OpenQuestAssignment *-- OpenQuestsAssignmentPolicy
     OpenQuestAssignment *-- AssignmentPick
     OpenQuestAssignment --> Line
     OpenQuestAssignment ..> OpenQuestAsset : questAssetIds
-    AssignmentSource <|-- ConnectSource
-    AssignmentSource <|-- EnterWorldSource
-    AssignmentSource <|-- ScheduleSource
-    AssignmentSource <|-- OnDemandSource
-    AssignmentScope <|-- PlayerAssignmentScope
-    AssignmentScope <|-- UniverseAssignmentScope
+    AssignmentSource <|-- OpenQuestsConnectSource
+    AssignmentSource <|-- OpenQuestsEnterWorldSource
+    AssignmentSource <|-- OpenQuestsScheduleSource
+    AssignmentSource <|-- OpenQuestsOnDemandSource
+    AssignmentScope <|-- OpenQuestsPlayerAssignmentScope
+    AssignmentScope <|-- OpenQuestsUniverseAssignmentScope
     AssignmentScope <|-- AbstractWorldAssignmentScope
-    AbstractWorldAssignmentScope <|-- WorldAssignmentScope
-    AbstractWorldAssignmentScope <|-- WorldsAssignmentScope
-    AssignmentScope <|-- ChainAssignmentScope
-    AssignmentScope <|-- TeamAssignmentScope
+    AbstractWorldAssignmentScope <|-- OpenQuestsWorldAssignmentScope
+    AbstractWorldAssignmentScope <|-- OpenQuestsWorldsAssignmentScope
+    AssignmentScope <|-- OpenQuestsChainAssignmentScope
+    AssignmentScope <|-- OpenQuestsTeamAssignmentScope
     AssignmentScope ..> QuestScope : writes
-    AssignmentPolicy --> PerOccasion
-    AssignmentPolicy --> WhileRunning
-    AssignmentPick <|-- AllPick
-    AssignmentPick <|-- OnePick
+    OpenQuestsAssignmentPolicy --> PerOccasion
+    OpenQuestsAssignmentPolicy --> WhileRunning
+    AssignmentPick <|-- OpenQuestsAllPick
+    AssignmentPick <|-- OpenQuestsOnePick
 
     note for WorldsQuestScope "3. Worlds extends World here, siblings under AbstractWorld on the assignment side"
     note for QuestScope "3. Javadoc on the quest field says data only, yet it shares, releases and retires"
@@ -283,7 +283,7 @@ classDiagram
 `QuestAssignmentService` handles arrivals through `onArrival(type, handler)` and pushed
 occasions through `occur(type, occasionOf)`. `assignOnDemand` and `previewOnDemand` serve direct
 calls. Sources describe where and how long occasions apply. A policy decides from the holder's
-assignment history, and a pick selects among eligible quests. `ChainAssignmentScope` follows
+assignment history, and a pick selects among eligible quests. `OpenQuestsChainAssignmentScope` follows
 the parent chain's sharing when the assignment uses `Line: Continue`.
 
 ## Extension
@@ -317,7 +317,7 @@ classDiagram
             int quantity
             Integer targetQuantity
         }
-        class QuestItemFilter {
+        class OpenQuestsItemFilter {
             String itemId
             String blockTag
             String resourceTypeId
@@ -332,47 +332,47 @@ classDiagram
         class ItemExchangeQuestProgression~Q~ {
             <<abstract>>
         }
-        class DropItemQuestAsset {
-            QuestItemFilter itemToDrop
+        class OpenQuestsDropItemAsset {
+            OpenQuestsItemFilter itemToDrop
         }
         class DropItemQuestProgression {
-            QuestItemFilter itemToDrop
+            OpenQuestsItemFilter itemToDrop
         }
-        class PickupItemQuestAsset {
-            QuestItemFilter itemToPickup
+        class OpenQuestsPickupItemAsset {
+            OpenQuestsItemFilter itemToPickup
         }
         class PickupItemQuestProgression {
-            QuestItemFilter itemToPickup
+            OpenQuestsItemFilter itemToPickup
         }
-        class GatherQuestAsset {
-            QuestItemFilter itemToGather
+        class OpenQuestsGatherAsset {
+            OpenQuestsItemFilter itemToGather
         }
         class GatherQuestProgression {
-            QuestItemFilter itemToGather
+            OpenQuestsItemFilter itemToGather
         }
-        class CastSpellQuestAsset {
-            QuestSpellFilter spellToCast
+        class OpenQuestsCastSpellAsset {
+            OpenQuestsSpellFilter spellToCast
         }
         class CastSpellQuestProgression {
-            QuestSpellFilter spellToCast
+            OpenQuestsSpellFilter spellToCast
         }
-        class ConsumeItemQuestAsset {
-            QuestItemFilter itemToConsume
+        class OpenQuestsConsumeItemAsset {
+            OpenQuestsItemFilter itemToConsume
         }
         class ConsumeItemQuestProgression {
-            QuestItemFilter itemToConsume
+            OpenQuestsItemFilter itemToConsume
         }
-        class CraftQuestAsset {
-            QuestItemFilter itemToCraft
+        class OpenQuestsCraftAsset {
+            OpenQuestsItemFilter itemToCraft
         }
         class CraftQuestProgression {
-            QuestItemFilter itemToCraft
+            OpenQuestsItemFilter itemToCraft
         }
-        class InteractivelyPickupQuestAsset {
-            QuestItemFilter itemToPickup
+        class OpenQuestsInteractivelyPickupAsset {
+            OpenQuestsItemFilter itemToPickup
         }
         class InteractivelyPickupQuestProgression {
-            QuestItemFilter itemToPickup
+            OpenQuestsItemFilter itemToPickup
         }
     }
 
@@ -384,23 +384,23 @@ classDiagram
         class BlockActionQuestProgression~Q~ {
             <<abstract>>
         }
-        class BreakBlockQuestAsset {
-            QuestItemFilter blockToBreak
+        class OpenQuestsBreakBlockAsset {
+            OpenQuestsItemFilter blockToBreak
         }
         class BreakBlockQuestProgression {
-            QuestItemFilter blockToBreak
+            OpenQuestsItemFilter blockToBreak
         }
-        class PlaceBlockQuestAsset {
-            QuestItemFilter blockToPlace
+        class OpenQuestsPlaceBlockAsset {
+            OpenQuestsItemFilter blockToPlace
         }
         class PlaceBlockQuestProgression {
-            QuestItemFilter blockToPlace
+            OpenQuestsItemFilter blockToPlace
         }
-        class UseBlockQuestAsset {
-            QuestItemFilter blockToUse
+        class OpenQuestsUseBlockAsset {
+            OpenQuestsItemFilter blockToUse
         }
         class UseBlockQuestProgression {
-            QuestItemFilter blockToUse
+            OpenQuestsItemFilter blockToUse
         }
     }
 
@@ -418,24 +418,24 @@ classDiagram
         class TravelQuestProgression~Q~ {
             <<abstract>>
         }
-        class WalkQuestAsset
+        class OpenQuestsWalkAsset
         class WalkQuestProgression
-        class RunQuestAsset
+        class OpenQuestsRunAsset
         class RunQuestProgression
-        class SprintQuestAsset
+        class OpenQuestsSprintAsset
         class SprintQuestProgression
-        class JumpQuestAsset
+        class OpenQuestsJumpAsset
         class JumpQuestProgression {
             boolean wasJumping
         }
     }
     namespace extension_wait {
-        class WaitQuestAsset
+        class OpenQuestsWaitAsset
         class WaitQuestProgression
     }
 
     namespace extension_stat {
-        class LoseStatQuestAsset {
+        class OpenQuestsLoseStatAsset {
             String stat
         }
         class LoseStatQuestProgression {
@@ -444,21 +444,21 @@ classDiagram
     }
 
     namespace extension_kill {
-        class KillNpcQuestAsset {
+        class OpenQuestsKillNpcAsset {
             String npcGroupId
         }
         class KillNpcQuestProgression {
             String npcGroupId
         }
-        class KillPlayerQuestAsset {
+        class OpenQuestsKillPlayerAsset {
             String playerToKill
         }
         class KillPlayerQuestProgression {
             String playerToKill
         }
-        class LootNpcQuestAsset {
+        class OpenQuestsLootNpcAsset {
             String itemId
-            LootNpcDrop[] drops
+            OpenQuestsLootNpcDrop[] drops
         }
         class LootNpcQuestProgression {
             int[] misses
@@ -466,7 +466,7 @@ classDiagram
     }
 
     namespace extension_other {
-        class CompositeQuestAsset {
+        class OpenQuestsCompositeAsset {
             String[] assetIds
             Operator operator
             boolean persistChildrenHistory
@@ -475,19 +475,19 @@ classDiagram
             Map childOutcomes
             Map childVersions
         }
-        class EnterWorldQuestAsset {
+        class OpenQuestsEnterWorldAsset {
             WorldNamePattern worldNamePattern
         }
         class EnterWorldQuestProgression {
             WorldNamePattern worldNamePattern
         }
-        class ReachLocationQuestAsset {
+        class OpenQuestsReachLocationAsset {
             Vector3d position
             double radius
             boolean showOnMap
         }
         class ReachLocationQuestProgression
-        class QuestStateQuestAsset {
+        class OpenQuestsQuestStateAsset {
             String questAssetId
             QuestStateRequirement questStateRequirement
             boolean not
@@ -496,7 +496,7 @@ classDiagram
             String questAssetId
             QuestStateRequirement questStateRequirement
         }
-        class NoOpQuestAsset
+        class OpenQuestsNoOpAsset
         class NoOpQuestProgression
     }
 
@@ -506,70 +506,70 @@ classDiagram
 
     QuantityQuestAsset <|-- ItemExchangeQuestAsset
     QuantityQuestProgression <|-- ItemExchangeQuestProgression
-    ItemExchangeQuestAsset <|-- DropItemQuestAsset
+    ItemExchangeQuestAsset <|-- OpenQuestsDropItemAsset
     ItemExchangeQuestProgression <|-- DropItemQuestProgression
-    ItemExchangeQuestAsset <|-- PickupItemQuestAsset
+    ItemExchangeQuestAsset <|-- OpenQuestsPickupItemAsset
     ItemExchangeQuestProgression <|-- PickupItemQuestProgression
-    QuantityQuestAsset <|-- GatherQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsGatherAsset
     QuantityQuestProgression <|-- GatherQuestProgression
-    QuantityQuestAsset <|-- ConsumeItemQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsConsumeItemAsset
     QuantityQuestProgression <|-- ConsumeItemQuestProgression
-    QuantityQuestAsset <|-- CastSpellQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsCastSpellAsset
     QuantityQuestProgression <|-- CastSpellQuestProgression
-    QuantityQuestAsset <|-- CraftQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsCraftAsset
     QuantityQuestProgression <|-- CraftQuestProgression
-    QuantityQuestAsset <|-- InteractivelyPickupQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsInteractivelyPickupAsset
     QuantityQuestProgression <|-- InteractivelyPickupQuestProgression
 
     QuantityQuestAsset <|-- BlockActionQuestAsset
     QuantityQuestProgression <|-- BlockActionQuestProgression
-    BlockActionQuestAsset <|-- BreakBlockQuestAsset
+    BlockActionQuestAsset <|-- OpenQuestsBreakBlockAsset
     BlockActionQuestProgression <|-- BreakBlockQuestProgression
-    BlockActionQuestAsset <|-- PlaceBlockQuestAsset
+    BlockActionQuestAsset <|-- OpenQuestsPlaceBlockAsset
     BlockActionQuestProgression <|-- PlaceBlockQuestProgression
-    QuantityQuestAsset <|-- UseBlockQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsUseBlockAsset
     QuantityQuestProgression <|-- UseBlockQuestProgression
 
     QuantityQuestProgression <|-- PlayerTickQuestProgression
     QuantityQuestAsset <|-- TravelQuestAsset
     PlayerTickQuestProgression <|-- TravelQuestProgression
-    TravelQuestAsset <|-- WalkQuestAsset
+    TravelQuestAsset <|-- OpenQuestsWalkAsset
     TravelQuestProgression <|-- WalkQuestProgression
-    TravelQuestAsset <|-- RunQuestAsset
+    TravelQuestAsset <|-- OpenQuestsRunAsset
     TravelQuestProgression <|-- RunQuestProgression
-    TravelQuestAsset <|-- SprintQuestAsset
+    TravelQuestAsset <|-- OpenQuestsSprintAsset
     TravelQuestProgression <|-- SprintQuestProgression
-    QuantityQuestAsset <|-- JumpQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsJumpAsset
     PlayerTickQuestProgression <|-- JumpQuestProgression
-    QuantityQuestAsset <|-- WaitQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsWaitAsset
     PlayerTickQuestProgression <|-- WaitQuestProgression
-    QuantityQuestAsset <|-- LoseStatQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsLoseStatAsset
     QuantityQuestProgression <|-- LoseStatQuestProgression
 
-    QuantityQuestAsset <|-- KillNpcQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsKillNpcAsset
     QuantityQuestProgression <|-- KillNpcQuestProgression
-    QuantityQuestAsset <|-- KillPlayerQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsKillPlayerAsset
     QuantityQuestProgression <|-- KillPlayerQuestProgression
-    QuantityQuestAsset <|-- LootNpcQuestAsset
+    QuantityQuestAsset <|-- OpenQuestsLootNpcAsset
     QuantityQuestProgression <|-- LootNpcQuestProgression
 
-    OpenQuestAsset <|-- CompositeQuestAsset
+    OpenQuestAsset <|-- OpenQuestsCompositeAsset
     AbstractCompositeQuestProgression <|-- CompositeQuestProgression
-    OpenQuestAsset <|-- EnterWorldQuestAsset
+    OpenQuestAsset <|-- OpenQuestsEnterWorldAsset
     AbstractQuestProgression <|-- EnterWorldQuestProgression
-    OpenQuestAsset <|-- ReachLocationQuestAsset
+    OpenQuestAsset <|-- OpenQuestsReachLocationAsset
     AbstractQuestProgression <|-- ReachLocationQuestProgression
-    OpenQuestAsset <|-- QuestStateQuestAsset
+    OpenQuestAsset <|-- OpenQuestsQuestStateAsset
     AbstractQuestProgression <|-- QuestStateQuestProgression
-    OpenQuestAsset <|-- NoOpQuestAsset
+    OpenQuestAsset <|-- OpenQuestsNoOpAsset
     AbstractQuestProgression <|-- NoOpQuestProgression
 
     note for GatherQuestProgression "1. instance override of the asset parameter, ignored by the default title"
     note for ReachLocationQuestProgression "1. no instance override"
-    note for JumpQuestAsset "2. no MovementQuestAsset: asset and progression trees diverge"
-    note for UseBlockQuestAsset "2. a block action outside BlockAction"
-    note for GatherQuestAsset "2. item quests split between ItemExchange and Quantity"
-    note for KillNpcQuestAsset "2. NPC and player kills share a death system, not a base"
+    note for OpenQuestsJumpAsset "2. no MovementQuestAsset: asset and progression trees diverge"
+    note for OpenQuestsUseBlockAsset "2. a block action outside BlockAction"
+    note for OpenQuestsGatherAsset "2. item quests split between ItemExchange and Quantity"
+    note for OpenQuestsKillNpcAsset "2. NPC and player kills share a death system, not a base"
 ```
 
 ## Inconsistencies
@@ -587,10 +587,10 @@ classDiagram
      dirty, and on a quest other servers write too it is never written at all. They hold only
      before registration, like `setPersistHistory`, but nothing says or checks so.
 2. **Asset and progression trees do not mirror each other.** `JumpQuestProgression` sits under
-   `PlayerTickQuestProgression`, `JumpQuestAsset` straight under `QuantityQuestAsset`. Block quests:
+   `PlayerTickQuestProgression`, `OpenQuestsJumpAsset` straight under `QuantityQuestAsset`. Block quests:
    break and place share `BlockAction`, use does not. Item quests: drop and pickup share
    `ItemExchange` (anti-abuse), gather, consume, craft and interactive pickup do not, although all
-   six filter on a `QuestItemFilter`. Kill NPC and kill player share a death system and no base.
+   six filter on a `OpenQuestsItemFilter`. Kill NPC and kill player share a death system and no base.
 3. **Two parallel scope hierarchies of different shapes.** `QuestScope` (in `models`, subclasses in
    `scopes`) and `AssignmentScope` (in `assignments.scope`) both model universe, world and group of
    worlds, but `WorldsQuestScope extends WorldQuestScope` while the assignment side has two

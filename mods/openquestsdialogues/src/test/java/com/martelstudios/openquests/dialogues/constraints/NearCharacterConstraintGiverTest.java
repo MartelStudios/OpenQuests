@@ -26,22 +26,22 @@ class NearCharacterConstraintGiverTest {
         new CharacterPositions.Spot(A, new Vector3d(500, 0, 0), null),
         new CharacterPositions.Spot(B, new Vector3d(5, 0, 0), null)));
 
-    private static NearCharacterConstraint decode(String json) throws IOException {
+    private static OpenQuestsNearCharacterConstraint decode(String json) throws IOException {
         try (RawJsonReader reader = RawJsonReader.fromBuffer(json.toCharArray())) {
-            return NearCharacterConstraint.CODEC.decodeJson(reader, new ExtraInfo());
+            return OpenQuestsNearCharacterConstraint.CODEC.decodeJson(reader, new ExtraInfo());
         }
     }
 
     @Test
     void giverNpcChecksOnlyTheGiversSpot() {
-        assertFalse(NearCharacterConstraint.within(new QuestTarget.Npc(A, "Farmer"), SPOTS, new Vector3d(), 20));
-        assertTrue(NearCharacterConstraint.within(new QuestTarget.Npc(B, "Farmer"), SPOTS, new Vector3d(), 20));
+        assertFalse(OpenQuestsNearCharacterConstraint.within(new QuestTarget.Npc(A, "Farmer"), SPOTS, new Vector3d(), 20));
+        assertTrue(OpenQuestsNearCharacterConstraint.within(new QuestTarget.Npc(B, "Farmer"), SPOTS, new Vector3d(), 20));
     }
 
     @Test
     void aCharacterTargetChecksEveryNpcOfIt() {
-        assertTrue(NearCharacterConstraint.within(new QuestTarget.Character("Farmer"), SPOTS, new Vector3d(), 20));
-        assertFalse(NearCharacterConstraint.within(null, SPOTS, new Vector3d(), 20));
+        assertTrue(OpenQuestsNearCharacterConstraint.within(new QuestTarget.Character("Farmer"), SPOTS, new Vector3d(), 20));
+        assertFalse(OpenQuestsNearCharacterConstraint.within(null, SPOTS, new Vector3d(), 20));
     }
 
     @Test

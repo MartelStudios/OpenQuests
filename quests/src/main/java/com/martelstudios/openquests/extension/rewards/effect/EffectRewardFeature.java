@@ -19,7 +19,7 @@ public final class EffectRewardFeature {
      * Registers the reward and its journal line.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestReward.CODEC.register(TYPE_ID, EffectReward.class, EffectReward.CODEC);
+        QuestReward.CODEC.register(TYPE_ID, OpenQuestsEffectReward.class, OpenQuestsEffectReward.CODEC);
 
         QuestPageService.register(new EffectRewardRenderer());
     }

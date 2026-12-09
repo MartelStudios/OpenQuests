@@ -20,31 +20,31 @@ class ReachValueQuestAssetTest {
 
     @Test
     void aGameFlagSourceReachesLevelOneByDefault() {
-        ReachValueQuestAsset asset = decode("\"Source\": { \"Type\": \"GameFlag\", \"Flag\": \"goblin_lab_power\" }");
+        OpenQuestsReachValueAsset asset = decode("\"Source\": { \"Type\": \"GameFlag\", \"Flag\": \"goblin_lab_power\" }");
 
         assertNotNull(asset);
         assertEquals(1, asset.getTargetQuantity());
         assertFalse(asset.isRelative());
-        assertEquals("goblin_lab_power", assertInstanceOf(GameFlagSource.class, asset.getSource()).getFlag());
+        assertEquals("goblin_lab_power", assertInstanceOf(OpenQuestsGameFlagSource.class, asset.getSource()).getFlag());
     }
 
     @Test
     void aMemoriesSourceReadsItsMeasure() {
-        ReachValueQuestAsset asset = decode("\"Source\": { \"Type\": \"Memories\", \"Measure\": \"Found\" }, \"TargetQuantity\": 5, \"Relative\": true");
+        OpenQuestsReachValueAsset asset = decode("\"Source\": { \"Type\": \"Memories\", \"Measure\": \"Found\" }, \"TargetQuantity\": 5, \"Relative\": true");
 
         assertNotNull(asset);
         assertEquals(5, asset.getTargetQuantity());
         assertTrue(asset.isRelative());
-        assertEquals(MemoriesSource.Measure.FOUND, assertInstanceOf(MemoriesSource.class, asset.getSource()).getMeasure());
+        assertEquals(OpenQuestsMemoriesSource.Measure.FOUND, assertInstanceOf(OpenQuestsMemoriesSource.class, asset.getSource()).getMeasure());
     }
 
     @Test
     void aBenchTierSourceReadsItsBench() {
-        ReachValueQuestAsset asset = decode("\"Source\": { \"Type\": \"BenchTier\", \"Bench\": \"Fishing_Bench\" }, \"TargetQuantity\": 2");
+        OpenQuestsReachValueAsset asset = decode("\"Source\": { \"Type\": \"BenchTier\", \"Bench\": \"Fishing_Bench\" }, \"TargetQuantity\": 2");
 
         assertNotNull(asset);
         assertEquals(2, asset.getTargetQuantity());
-        assertEquals("Fishing_Bench", assertInstanceOf(BenchTierSource.class, asset.getSource()).getBench());
+        assertEquals("Fishing_Bench", assertInstanceOf(OpenQuestsBenchTierSource.class, asset.getSource()).getBench());
     }
 
     @Test
@@ -62,7 +62,7 @@ class ReachValueQuestAssetTest {
         assertNull(decode("\"Source\": { \"Type\": \"GameFlag\" }"));
     }
 
-    private static ReachValueQuestAsset decode(String fields) {
-        return CodecJson.decode(ReachValueQuestAsset.CODEC, "{ " + fields + " }", "quest");
+    private static OpenQuestsReachValueAsset decode(String fields) {
+        return CodecJson.decode(OpenQuestsReachValueAsset.CODEC, "{ " + fields + " }", "quest");
     }
 }

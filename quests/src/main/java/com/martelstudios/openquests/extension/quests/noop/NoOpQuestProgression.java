@@ -15,7 +15,7 @@ public class NoOpQuestProgression extends AbstractQuestProgression<NoOpQuestProg
     protected NoOpQuestProgression() {}
 
     @Override
-    public NoOpQuestAsset getAsset() {
-        return (NoOpQuestAsset) super.getAsset();
+    public OpenQuestsNoOpAsset getAsset() {
+        return (OpenQuestsNoOpAsset) super.getAsset();
     }
 }

@@ -4,11 +4,11 @@ import com.hypixel.hytale.codec.ExtraInfo;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.util.RawJsonReader;
 import com.martelstudios.openquests.core.constraints.QuestConstraint;
-import com.martelstudios.openquests.dialogues.constraints.NearCharacterConstraint;
+import com.martelstudios.openquests.dialogues.constraints.OpenQuestsNearCharacterConstraint;
 import com.martelstudios.openquests.dialogues.constraints.NearCharacterFeature;
 import com.martelstudios.openquests.dialogues.quests.deliver.OpenQuestsDeliverAsset;
 import com.martelstudios.openquests.dialogues.quests.dialogue.OpenQuestsDialogueAsset;
-import com.martelstudios.openquests.extension.quests.placeblock.PlaceBlockQuestAsset;
+import com.martelstudios.openquests.extension.quests.placeblock.OpenQuestsPlaceBlockAsset;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ReleasedGiverQuestsTest {
 
     static {
-        QuestConstraint.CODEC.register(NearCharacterFeature.TYPE_ID, NearCharacterConstraint.class, NearCharacterConstraint.CODEC);
+        QuestConstraint.CODEC.register(NearCharacterFeature.TYPE_ID, OpenQuestsNearCharacterConstraint.class, OpenQuestsNearCharacterConstraint.CODEC);
     }
 
     private static final Instant RELEASE = Instant.ofEpochMilli(10_000);
@@ -51,7 +51,7 @@ class ReleasedGiverQuestsTest {
 
     @Test
     void nearCharacterConstraintCountsAsAimed() throws IOException {
-        PlaceBlockQuestAsset placeBlock = decode(PlaceBlockQuestAsset.CODEC, "{\"Constraints\":[{\"Type\":\"NearCharacter\",\"Radius\":20,\"Target\":\"GiverNpc\"}]}");
+        OpenQuestsPlaceBlockAsset placeBlock = decode(OpenQuestsPlaceBlockAsset.CODEC, "{\"Constraints\":[{\"Type\":\"NearCharacter\",\"Radius\":20,\"Target\":\"GiverNpc\"}]}");
 
         assertTrue(ReleasedGiverQuests.aimsAtGiverNpc(placeBlock));
     }
@@ -60,7 +60,7 @@ class ReleasedGiverQuestsTest {
     void giverCharacterTargetIsNotAimedAtTheNpc() throws IOException {
         assertFalse(ReleasedGiverQuests.aimsAtGiverNpc(decode(OpenQuestsDialogueAsset.CODEC, "{\"Target\":\"GiverCharacter\"}")));
         assertFalse(ReleasedGiverQuests.aimsAtGiverNpc(decode(OpenQuestsDeliverAsset.CODEC, "{\"Character\":\"Farmer\"}")));
-        assertFalse(ReleasedGiverQuests.aimsAtGiverNpc(decode(PlaceBlockQuestAsset.CODEC, "{\"Constraints\":[{\"Type\":\"NearCharacter\",\"Radius\":20,\"Target\":\"GiverCharacter\"}]}")));
+        assertFalse(ReleasedGiverQuests.aimsAtGiverNpc(decode(OpenQuestsPlaceBlockAsset.CODEC, "{\"Constraints\":[{\"Type\":\"NearCharacter\",\"Radius\":20,\"Target\":\"GiverCharacter\"}]}")));
         assertFalse(ReleasedGiverQuests.aimsAtGiverNpc(null));
     }
 

@@ -18,8 +18,8 @@ public class ReachLocationQuestProgression extends AbstractQuestProgression<Reac
     protected ReachLocationQuestProgression() {}
 
     @Override
-    public ReachLocationQuestAsset getAsset() {
-        return (ReachLocationQuestAsset) super.getAsset();
+    public OpenQuestsReachLocationAsset getAsset() {
+        return (OpenQuestsReachLocationAsset) super.getAsset();
     }
 
     @Nonnull

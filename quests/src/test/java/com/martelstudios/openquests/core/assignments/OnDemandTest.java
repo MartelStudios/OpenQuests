@@ -2,12 +2,12 @@ package com.martelstudios.openquests.core.assignments;
 
 import com.martelstudios.openquests.core.QuestHarness;
 import com.martelstudios.openquests.core.assignments.V5ReplayTest.ReadAsset;
-import com.martelstudios.openquests.core.assignments.pick.OnePick;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.pick.OpenQuestsOnePick;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
-import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsOnDemandSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestGiver;
@@ -43,7 +43,7 @@ class OnDemandTest {
             UUID alice = harness.players().connect();
             Service service = new Service(harness);
 
-            assertEquals(AssignmentResult.HANDED_OUT, service.assignOnDemand(onDemand(new AssignmentPolicy()), use(harness, alice)));
+            assertEquals(AssignmentResult.HANDED_OUT, service.assignOnDemand(onDemand(new OpenQuestsAssignmentPolicy()), use(harness, alice)));
 
             assertEquals(1, quests(harness, alice, SCROLL).size());
         }
@@ -53,7 +53,7 @@ class OnDemandTest {
     void aMissedChanceHandsNothing() {
         try (QuestHarness harness = new QuestHarness()) {
             UUID alice = harness.players().connect();
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy());
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy());
             assignment.chance = 0;
 
             assertEquals(AssignmentResult.MISSED, new Service(harness).assignOnDemand(assignment, use(harness, alice)));
@@ -67,7 +67,7 @@ class OnDemandTest {
         try (QuestHarness harness = new QuestHarness()) {
             UUID alice = harness.players().connect();
             Service service = new Service(harness);
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy());
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy());
 
             service.assignOnDemand(assignment, use(harness, alice));
 
@@ -81,7 +81,7 @@ class OnDemandTest {
         try (QuestHarness harness = new QuestHarness()) {
             UUID alice = harness.players().connect();
             Service service = new Service(harness);
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 2));
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 2));
 
             assertEquals(AssignmentResult.HANDED_OUT, service.assignOnDemand(assignment, use(harness, alice)));
             assertEquals(AssignmentResult.HANDED_OUT, service.assignOnDemand(assignment, use(harness, alice)));
@@ -95,8 +95,8 @@ class OnDemandTest {
     void anotherSourceIsRefused() {
         try (QuestHarness harness = new QuestHarness()) {
             UUID alice = harness.players().connect();
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy());
-            assignment.source = new ConnectSource();
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy());
+            assignment.source = new OpenQuestsConnectSource();
 
             assertEquals(AssignmentResult.NOTHING_ELIGIBLE, new Service(harness).assignOnDemand(assignment, use(harness, alice)));
 
@@ -110,7 +110,7 @@ class OnDemandTest {
             UUID alice = harness.players().connect();
             QuestGiver giver = new QuestGiver() {};
 
-            new Service(harness).assignOnDemand(onDemand(new AssignmentPolicy()), use(harness, alice).givenBy(giver));
+            new Service(harness).assignOnDemand(onDemand(new OpenQuestsAssignmentPolicy()), use(harness, alice).givenBy(giver));
 
             assertSame(giver, quests(harness, alice, SCROLL).getFirst().getGiver());
         }
@@ -123,7 +123,7 @@ class OnDemandTest {
             UUID bob = harness.players().connect();
             AbstractQuestProgression<?> parent = SCROLL_ASSET.builder().build();
             harness.services().getQuestProgressionService().assignQuest(parent, alice);
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy());
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy());
             assignment.questAssetIds = new String[]{NEXT};
             assignment.line = Line.CONTINUE;
 
@@ -143,7 +143,7 @@ class OnDemandTest {
             AbstractQuestProgression<?> found = SCROLL_ASSET.builder().build();
             harness.services().getQuestProgressionService().assignQuest(given, alice);
             harness.services().getQuestProgressionService().assignQuest(found, alice);
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy());
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy());
             assignment.questAssetIds = new String[]{NEXT};
             assignment.line = Line.CONTINUE;
             Service service = new Service(harness);
@@ -165,9 +165,9 @@ class OnDemandTest {
         try (QuestHarness harness = new QuestHarness()) {
             UUID alice = harness.players().connect();
             Service service = new Service(harness);
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0));
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0));
             assignment.questAssetIds = new String[]{SCROLL, NEXT};
-            assignment.pick = new OnePick();
+            assignment.pick = new OpenQuestsOnePick();
             assignment.chance = 0.5;
 
             Set<AssignmentResult> seen = EnumSet.noneOf(AssignmentResult.class);
@@ -184,7 +184,7 @@ class OnDemandTest {
     void aPreviewStoresNothing() {
         try (QuestHarness harness = new QuestHarness()) {
             UUID alice = harness.players().connect();
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy());
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy());
             assignment.chance = 0.5;
 
             new Service(harness).previewOnDemand(assignment, use(harness, alice));
@@ -199,7 +199,7 @@ class OnDemandTest {
         try (QuestHarness harness = new QuestHarness()) {
             UUID alice = harness.players().connect();
             Service service = new Service(harness);
-            OpenQuestAssignment assignment = onDemand(new AssignmentPolicy());
+            OpenQuestAssignment assignment = onDemand(new OpenQuestsAssignmentPolicy());
 
             assertEquals(AssignmentResult.HANDED_OUT, service.previewOnDemand(assignment, use(harness, alice)));
             service.assignOnDemand(assignment, use(harness, alice));
@@ -217,10 +217,10 @@ class OnDemandTest {
         return harness.questsOf(playerId).stream().map(progression::getQuest).filter(quest -> quest.getAsset() != null && questAssetId.equals(quest.getAsset().getId())).toList();
     }
 
-    static OpenQuestAssignment onDemand(AssignmentPolicy policy) {
+    static OpenQuestAssignment onDemand(OpenQuestsAssignmentPolicy policy) {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
         assignment.id = "Notice";
-        assignment.source = new OnDemandSource();
+        assignment.source = new OpenQuestsOnDemandSource();
         assignment.questAssetIds = new String[]{SCROLL};
         assignment.policy = policy;
         return assignment;

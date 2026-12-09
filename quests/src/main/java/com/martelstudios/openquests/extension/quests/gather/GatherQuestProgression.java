@@ -3,7 +3,7 @@ package com.martelstudios.openquests.extension.quests.gather;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.HeldQuantityQuestProgression;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
@@ -17,25 +17,25 @@ import javax.annotation.Nullable;
 public class GatherQuestProgression extends HeldQuantityQuestProgression<GatherQuestProgression> {
 
     public static final BuilderCodec<GatherQuestProgression> CODEC = BuilderCodec.builder(GatherQuestProgression.class, GatherQuestProgression::new, QuantityQuestProgression.BASE_CODEC)
-                                                                                 .append(new KeyedCodec<>("ItemToGather", QuestItemFilter.CODEC), (quest, item) -> quest.itemToGather = item, quest -> quest.itemToGather)
+                                                                                 .append(new KeyedCodec<>("ItemToGather", OpenQuestsItemFilter.CODEC), (quest, item) -> quest.itemToGather = item, quest -> quest.itemToGather)
                                                                                  .documentation("Overrides the item filter for this instance, falling back to the asset when omitted.")
                                                                                  .add()
                                                                                  .documentation("Stores progress for a quest about holding a target quantity of items.")
                                                                                  .build();
 
     @Nullable
-    private QuestItemFilter itemToGather;
+    private OpenQuestsItemFilter itemToGather;
 
     @Override
-    public GatherQuestAsset getAsset() {
-        return (GatherQuestAsset) super.getAsset();
+    public OpenQuestsGatherAsset getAsset() {
+        return (OpenQuestsGatherAsset) super.getAsset();
     }
 
     /**
      * @return this instance's item if one was set on it, the asset's otherwise.
      */
     @Nonnull
-    public QuestItemFilter getItemToGather() {
+    public OpenQuestsItemFilter getItemToGather() {
         return itemToGather != null ? itemToGather : getAsset().getItemToGather();
     }
 
@@ -45,14 +45,14 @@ public class GatherQuestProgression extends HeldQuantityQuestProgression<GatherQ
      * Sets up a gather quest, whose item can be overridden for that quest alone.
      */
     public static final class Builder extends QuantityQuestProgression.Builder<GatherQuestProgression, Builder> {
-        Builder(@Nonnull GatherQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsGatherAsset asset) {
             super(new GatherQuestProgression(), asset.getId());
         }
 
         /**
          * Overrides the asset's item for this quest alone.
          */
-        public Builder itemToGather(@Nullable QuestItemFilter itemToGather) {
+        public Builder itemToGather(@Nullable OpenQuestsItemFilter itemToGather) {
             quest().itemToGather = itemToGather;
             return this;
         }

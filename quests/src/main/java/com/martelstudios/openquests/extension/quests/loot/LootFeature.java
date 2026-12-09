@@ -3,7 +3,7 @@ package com.martelstudios.openquests.extension.quests.loot;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.extension.quests.loot.npc.LootNpcDeathSystem;
-import com.martelstudios.openquests.extension.quests.loot.npc.LootNpcQuestAsset;
+import com.martelstudios.openquests.extension.quests.loot.npc.OpenQuestsLootNpcAsset;
 import com.martelstudios.openquests.extension.quests.loot.npc.LootNpcQuestProgression;
 
 import javax.annotation.Nonnull;
@@ -20,7 +20,7 @@ public final class LootFeature {
      * Registers the {@code LootNpc} type and the death system dropping its items.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(LOOT_NPC_TYPE_ID, LootNpcQuestAsset.class, LootNpcQuestAsset.CODEC, LootNpcQuestProgression.class, LootNpcQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(LOOT_NPC_TYPE_ID, OpenQuestsLootNpcAsset.class, OpenQuestsLootNpcAsset.CODEC, LootNpcQuestProgression.class, LootNpcQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new LootNpcDeathSystem(services.getQuestProgressionService()));
     }

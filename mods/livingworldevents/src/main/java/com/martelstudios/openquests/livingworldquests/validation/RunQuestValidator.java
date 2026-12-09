@@ -4,8 +4,8 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.martelstudios.openquests.core.assignments.OpenQuestAssignment;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestState;
-import com.martelstudios.openquests.extension.quests.composite.CompositeQuestAsset;
-import com.martelstudios.openquests.extension.rewards.grantquest.GrantQuestReward;
+import com.martelstudios.openquests.extension.quests.composite.OpenQuestsCompositeAsset;
+import com.martelstudios.openquests.extension.rewards.grantquest.OpenQuestsGrantQuestReward;
 import com.martelstudios.openquests.livingworldquests.assignments.LivingWorldQuestsRunStartedSource;
 import com.martelstudios.openquests.livingworldquests.constraints.RunQuestGate;
 import com.martelstudios.openquests.livingworldquests.quests.rewardspaid.LivingWorldQuestsRewardsPaidQuestAsset;
@@ -62,7 +62,7 @@ public final class RunQuestValidator {
     }
 
     private static List<String> childrenOf(String id) {
-        return OpenQuestAsset.getAsset(id) instanceof CompositeQuestAsset composite ? List.of(composite.getAssetIds()) : List.of();
+        return OpenQuestAsset.getAsset(id) instanceof OpenQuestsCompositeAsset composite ? List.of(composite.getAssetIds()) : List.of();
     }
 
     private Set<String> reachableAssets() {
@@ -79,14 +79,14 @@ public final class RunQuestValidator {
             if (!visited.add(id)) continue;
 
             var asset = OpenQuestAsset.getAsset(id);
-            if (asset instanceof CompositeQuestAsset composite) {
+            if (asset instanceof OpenQuestsCompositeAsset composite) {
                 Collections.addAll(pending, composite.getAssetIds());
             }
             if (asset == null) continue;
 
             for (QuestState state : QuestState.values()) {
                 for (var reward : asset.getRewards(state)) {
-                    if (reward instanceof GrantQuestReward grant) Collections.addAll(pending, grant.getQuestAssetIds());
+                    if (reward instanceof OpenQuestsGrantQuestReward grant) Collections.addAll(pending, grant.getQuestAssetIds());
                 }
             }
         }

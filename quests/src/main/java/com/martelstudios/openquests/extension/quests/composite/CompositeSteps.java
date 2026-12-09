@@ -36,7 +36,7 @@ public final class CompositeSteps {
      */
     @Nonnull
     public List<CompositeStep> listedIn(@Nonnull CompositeQuestProgression composite) {
-        CompositeQuestAsset asset = composite.getAsset();
+        OpenQuestsCompositeAsset asset = composite.getAsset();
         String[] assetIds = asset == null ? new String[0] : asset.getAssetIds();
         UUID[] questIds = composite.getChildIds();
 
@@ -56,7 +56,7 @@ public final class CompositeSteps {
      * @return the steps a preview of this group may name, with no run to ask.
      */
     @Nonnull
-    public List<OpenQuestAsset> previewedIn(@Nonnull CompositeQuestAsset composite, @Nullable QuestMark mark) {
+    public List<OpenQuestAsset> previewedIn(@Nonnull OpenQuestsCompositeAsset composite, @Nullable QuestMark mark) {
         List<OpenQuestAsset> previewed = new ArrayList<>();
 
         for (String assetId : composite.getAssetIds()) {
@@ -70,8 +70,8 @@ public final class CompositeSteps {
      * An OR that succeeded never says through which branch, and a lost group not even how it ended.
      * With no mark at all the steps count as never handed out.
      */
-    private static boolean isPreviewed(@Nonnull QuestVisibility visibility, @Nonnull CompositeQuestAsset composite, @Nullable QuestMark mark) {
-        boolean wonByUnknownBranch = composite.getOperator() == CompositeQuestAsset.Operator.OR && mark == QuestMark.SUCCESSFUL;
+    private static boolean isPreviewed(@Nonnull QuestVisibility visibility, @Nonnull OpenQuestsCompositeAsset composite, @Nullable QuestMark mark) {
+        boolean wonByUnknownBranch = composite.getOperator() == OpenQuestsCompositeAsset.Operator.OR && mark == QuestMark.SUCCESSFUL;
         if (wonByUnknownBranch || mark == QuestMark.LOST) return visibility.isReachedByOutcome(null);
 
         QuestState outcome = mark == null ? null : mark.toState();

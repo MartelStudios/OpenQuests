@@ -38,8 +38,8 @@ public class ReachPathQuestProgression extends QuantityQuestProgression<ReachPat
     protected ReachPathQuestProgression() {}
 
     @Override
-    public ReachPathQuestAsset getAsset() {
-        return (ReachPathQuestAsset) super.getAsset();
+    public OpenQuestsReachPathAsset getAsset() {
+        return (OpenQuestsReachPathAsset) super.getAsset();
     }
 
     /**

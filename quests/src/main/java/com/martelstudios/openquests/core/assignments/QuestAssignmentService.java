@@ -9,10 +9,10 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
-import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
-import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
-import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsEnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsOnDemandSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsScheduleSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestScope;
@@ -114,17 +114,17 @@ public class QuestAssignmentService {
         this.clock = clock;
         this.scheduler = scheduler;
 
-        onArrival(ConnectSource.class, (source, arrival, offer) -> {
+        onArrival(OpenQuestsConnectSource.class, (source, arrival, offer) -> {
             if (arrival.kind() == Arrival.Kind.CONNECT) offer.accept(Occasion.of(Occasion.CONNECT).concerning(arrival.playerId(), arrival.player()));
         });
-        onArrival(EnterWorldSource.class, (source, arrival, offer) -> {
+        onArrival(OpenQuestsEnterWorldSource.class, (source, arrival, offer) -> {
             World world = arrival.world();
             if (arrival.kind() == Arrival.Kind.ENTER_WORLD && world != null && source.matches(world.getName())) {
                 offer.accept(Occasion.of(Occasion.ENTER).concerning(arrival.playerId(), arrival.player()).in(world));
             }
         });
         // A player connecting while a period runs is handed it, not only those online as it began
-        onArrival(ScheduleSource.class, (source, arrival, offer) -> {
+        onArrival(OpenQuestsScheduleSource.class, (source, arrival, offer) -> {
             if (arrival.kind() == Arrival.Kind.CONNECT) source.occasionAt(clock.instant()).ifPresent(period -> offer.accept(period.concerning(arrival.playerId(), arrival.player())));
         });
     }
@@ -180,7 +180,7 @@ public class QuestAssignmentService {
 
     @Nonnull
     private AssignmentResult onDemand(@Nonnull OpenQuestAssignment assignment, @Nonnull Occasion occasion, boolean preview) {
-        if (!(assignment.getSource() instanceof OnDemandSource)) {
+        if (!(assignment.getSource() instanceof OpenQuestsOnDemandSource)) {
             LOGGER.atWarning().log("Assignment %s was asked for on demand, but its source is not OnDemand: nothing handed out", assignment.getId());
             return AssignmentResult.NOTHING_ELIGIBLE;
         }
@@ -247,7 +247,7 @@ public class QuestAssignmentService {
     private void tick() {
         try {
             Instant now = clock.instant();
-            occur(ScheduleSource.class, source -> source.occasionAt(now));
+            occur(OpenQuestsScheduleSource.class, source -> source.occasionAt(now));
         } catch (Throwable e) {
             // Anything thrown out of a scheduled task cancels every tick after it, silently
             LOGGER.atWarning().withCause(e).log("Handing out scheduled quests failed");

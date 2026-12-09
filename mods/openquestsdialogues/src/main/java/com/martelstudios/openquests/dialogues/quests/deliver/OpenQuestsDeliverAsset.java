@@ -7,7 +7,7 @@ import com.hypixel.hytale.codec.codecs.EnumCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.martelstudios.opendialogues.routers.OpenDialoguesTarget;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestAsset;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
@@ -28,10 +28,10 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
     /**
      * One requested item and how many of it.
      */
-    public static class DeliverItem {
+    public static class OpenQuestsDeliverItem {
 
-        public static final BuilderCodec<DeliverItem> CODEC = BuilderCodec.builder(DeliverItem.class, DeliverItem::new)
-                                                                           .append(new KeyedCodec<>("Item", QuestItemFilter.CODEC, true), (item, filter) -> item.item = filter, item -> item.item)
+        public static final BuilderCodec<OpenQuestsDeliverItem> CODEC = BuilderCodec.builder(OpenQuestsDeliverItem.class, OpenQuestsDeliverItem::new)
+                                                                           .append(new KeyedCodec<>("Item", OpenQuestsItemFilter.CODEC, true), (item, filter) -> item.item = filter, item -> item.item)
                                                                            .addValidator(Validators.nonNull())
                                                                            .documentation("Criteria for inventory items that can satisfy this delivery requirement.")
                                                                            .add()
@@ -42,16 +42,16 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
                                                                            .documentation("Defines which items to deliver and how many.")
                                                                            .build();
 
-        protected QuestItemFilter item;
+        protected OpenQuestsItemFilter item;
 
         protected int quantity = 1;
 
-        protected DeliverItem() {}
+        protected OpenQuestsDeliverItem() {}
 
         /**
          * @return which items count towards this entry.
          */
-        public QuestItemFilter getItem() {
+        public OpenQuestsItemFilter getItem() {
             return item;
         }
 
@@ -71,7 +71,7 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
                     .append(new KeyedCodec<>("Target", new EnumCodec<>(TargetMode.class)), (asset, target) -> asset.target = target, asset -> asset.target)
                     .documentation(TargetMode.DOCUMENTATION)
                     .add()
-                    .append(new KeyedCodec<>("Items", new ArrayCodec<>(DeliverItem.CODEC, DeliverItem[]::new), true), (asset, items) -> asset.items = items, asset -> asset.items)
+                    .append(new KeyedCodec<>("Items", new ArrayCodec<>(OpenQuestsDeliverItem.CODEC, OpenQuestsDeliverItem[]::new), true), (asset, items) -> asset.items = items, asset -> asset.items)
                     .addValidator(Validators.nonEmptyArray())
                     .documentation("Item requirements the player must fulfill to complete the delivery.")
                     .add()
@@ -96,7 +96,7 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
     @Nonnull
     protected TargetMode target = TargetMode.Character;
 
-    protected DeliverItem[] items = new DeliverItem[0];
+    protected OpenQuestsDeliverItem[] items = new OpenQuestsDeliverItem[0];
 
     /**
      * The author's delivery dialogue or router, {@code null} for a generated screen.
@@ -135,7 +135,7 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
     @Override
     public int getTargetQuantity() {
         int total = 0;
-        for (DeliverItem item : items) total += item.quantity;
+        for (OpenQuestsDeliverItem item : items) total += item.quantity;
         return total;
     }
 
@@ -171,7 +171,7 @@ public class OpenQuestsDeliverAsset extends QuantityQuestAsset implements Target
      * @return the requested items, in the order their counts are kept.
      */
     @Nonnull
-    public DeliverItem[] getItems() {
+    public OpenQuestsDeliverItem[] getItems() {
         return items;
     }
 

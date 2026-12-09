@@ -33,8 +33,8 @@ public class ReachValueQuestProgression extends HeldQuantityQuestProgression<Rea
     protected ReachValueQuestProgression() {}
 
     @Override
-    public ReachValueQuestAsset getAsset() {
-        return (ReachValueQuestAsset) super.getAsset();
+    public OpenQuestsReachValueAsset getAsset() {
+        return (OpenQuestsReachValueAsset) super.getAsset();
     }
 
     /**

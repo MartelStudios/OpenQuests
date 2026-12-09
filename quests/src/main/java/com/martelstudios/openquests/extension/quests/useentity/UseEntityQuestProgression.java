@@ -27,8 +27,8 @@ public class UseEntityQuestProgression extends QuantityQuestProgression<UseEntit
     private String npcGroupId;
 
     @Override
-    public UseEntityQuestAsset getAsset() {
-        return (UseEntityQuestAsset) super.getAsset();
+    public OpenQuestsUseEntityAsset getAsset() {
+        return (OpenQuestsUseEntityAsset) super.getAsset();
     }
 
     /**
@@ -45,7 +45,7 @@ public class UseEntityQuestProgression extends QuantityQuestProgression<UseEntit
      * Sets up a use entity quest, whose NPC group can be overridden for that quest alone.
      */
     public static final class Builder extends QuantityQuestProgression.Builder<UseEntityQuestProgression, Builder> {
-        Builder(@Nonnull UseEntityQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsUseEntityAsset asset) {
             super(new UseEntityQuestProgression(), asset.getId());
         }
 

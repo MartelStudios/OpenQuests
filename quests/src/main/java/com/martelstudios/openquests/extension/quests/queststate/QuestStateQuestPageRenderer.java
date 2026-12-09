@@ -37,7 +37,7 @@ public final class QuestStateQuestPageRenderer implements QuestPageRenderer {
             return;
         }
 
-        if (asset instanceof QuestStateQuestAsset stateAsset && stateAsset.getQuestAssetId() != null) {
+        if (asset instanceof OpenQuestsQuestStateAsset stateAsset && stateAsset.getQuestAssetId() != null) {
             appendWatched(context, stateAsset.getQuestAssetId(), stateAsset.getRequirement());
         }
     }

@@ -4,9 +4,9 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.martelstudios.openquests.core.QuestHarness;
 import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
-import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
-import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsEnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsScheduleSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -34,9 +34,9 @@ class ArrivalTest {
 
     @Test
     void connectArrivalOffersTheConnection() {
-        var connect = assignment(new ConnectSource());
+        var connect = assignment(new OpenQuestsConnectSource());
         try (var harness = new QuestHarness()) {
-            var service = new RecordingAssignments(harness, harness.clock(), List.of(connect, assignment(new EnterWorldSource(null))));
+            var service = new RecordingAssignments(harness, harness.clock(), List.of(connect, assignment(new OpenQuestsEnterWorldSource(null))));
             service.arrive(connecting(harness));
             assertEquals(List.of(new Evaluated(connect, "connect")), service.evaluated);
         }
@@ -44,10 +44,10 @@ class ArrivalTest {
 
     @Test
     void enterArrivalOffersOnlyMatchingWorlds() throws ReflectiveOperationException {
-        var anyWorld = assignment(new EnterWorldSource(null));
+        var anyWorld = assignment(new OpenQuestsEnterWorldSource(null));
         UUID templeId = UUID.randomUUID();
         try (var harness = new QuestHarness()) {
-            var service = new RecordingAssignments(harness, harness.clock(), List.of(assignment(new EnterWorldSource("Kweebec.*")), anyWorld));
+            var service = new RecordingAssignments(harness, harness.clock(), List.of(assignment(new OpenQuestsEnterWorldSource("Kweebec.*")), anyWorld));
             World temple = world("Temple");
             service.worldIds.put(temple, templeId);
             UUID playerId = harness.players().connect();
@@ -58,7 +58,7 @@ class ArrivalTest {
 
     @Test
     void scheduleCatchesTheCurrentPeriodUpOnConnect() {
-        var daily = assignment(new ScheduleSource("2026-10-10T18:00:00Z", "P1D"));
+        var daily = assignment(new OpenQuestsScheduleSource("2026-10-10T18:00:00Z", "P1D"));
         try (var harness = new QuestHarness()) {
             var service = new RecordingAssignments(harness, SECOND_DAY, List.of(daily));
             service.arrive(connecting(harness));
@@ -74,7 +74,7 @@ class ArrivalTest {
     void aHandlerOnlyHearsItsOwnSourceType() {
         List<TestSource> heard = new ArrayList<>();
         try (var harness = new QuestHarness()) {
-            var service = new RecordingAssignments(harness, harness.clock(), List.of(assignment(new ConnectSource())));
+            var service = new RecordingAssignments(harness, harness.clock(), List.of(assignment(new OpenQuestsConnectSource())));
             service.onArrival(TestSource.class, (source, arrival, offer) -> heard.add(source));
             service.arrive(connecting(harness));
             assertTrue(heard.isEmpty());
@@ -113,7 +113,7 @@ class ArrivalTest {
 
     @Test
     void reconnectingDuringAPeriodHandsItOutOnce() {
-        var daily = assignment(new ScheduleSource("2026-10-10T18:00:00Z", "P1D"));
+        var daily = assignment(new OpenQuestsScheduleSource("2026-10-10T18:00:00Z", "P1D"));
         daily.id = "Daily";
         daily.questAssetIds = new String[] {"Test"};
         try (var harness = new QuestHarness()) {
@@ -132,7 +132,7 @@ class ArrivalTest {
 
     @Test
     void reconnectingDuringAPeriodDrawsOnce() {
-        var daily = assignment(new ScheduleSource("2026-10-10T18:00:00Z", "P1D"));
+        var daily = assignment(new OpenQuestsScheduleSource("2026-10-10T18:00:00Z", "P1D"));
         daily.id = "Daily";
         daily.questAssetIds = new String[] {"Test"};
         daily.chance = 0.5;
@@ -160,7 +160,7 @@ class ArrivalTest {
      */
     @Test
     void enteringAWorldAgainHandsNothingMoreOut() {
-        var entry = assignment(new EnterWorldSource(null));
+        var entry = assignment(new OpenQuestsEnterWorldSource(null));
         entry.id = "Entry";
         try (var harness = new QuestHarness()) {
             var holders = new AssignmentHolders(new SharedAssignmentRecords(harness.storage()), harness.services().getQuestProgressionService(),

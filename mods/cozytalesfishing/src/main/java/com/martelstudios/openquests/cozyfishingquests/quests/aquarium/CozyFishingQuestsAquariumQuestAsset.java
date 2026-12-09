@@ -3,7 +3,7 @@ package com.martelstudios.openquests.cozyfishingquests.quests.aquarium;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestAsset;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 import javax.annotation.Nonnull;
@@ -16,7 +16,7 @@ public class CozyFishingQuestsAquariumQuestAsset extends QuantityQuestAsset {
             .append(new KeyedCodec<>("Content", new EnumCodec<>(AquariumContent.class)), (a, v) -> a.content = v, a -> a.content)
             .documentation("What counts going into the aquarium: Any, Fish or Decoration. Any by default.")
             .add()
-            .append(new KeyedCodec<>("ItemToPlace", QuestItemFilter.CODEC), (a, v) -> a.itemToPlace = v, a -> a.itemToPlace)
+            .append(new KeyedCodec<>("ItemToPlace", OpenQuestsItemFilter.CODEC), (a, v) -> a.itemToPlace = v, a -> a.itemToPlace)
             .documentation("Filter on the item put into the aquarium; any item when omitted.")
             .add()
             .documentation("Counts fish and decorations put into Cozy Tales: Fishing aquariums. A refused item never counts.")
@@ -25,7 +25,7 @@ public class CozyFishingQuestsAquariumQuestAsset extends QuantityQuestAsset {
     @Nullable
     private AquariumContent content;
     @Nullable
-    private QuestItemFilter itemToPlace;
+    private OpenQuestsItemFilter itemToPlace;
 
     private CozyFishingQuestsAquariumQuestAsset() {}
 
@@ -37,7 +37,7 @@ public class CozyFishingQuestsAquariumQuestAsset extends QuantityQuestAsset {
 
     /** @return the item filter, or null for any item */
     @Nullable
-    public QuestItemFilter getItemToPlace() {
+    public OpenQuestsItemFilter getItemToPlace() {
         return itemToPlace;
     }
 

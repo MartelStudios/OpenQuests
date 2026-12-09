@@ -16,7 +16,7 @@ public final class ItemRewardFeature {
     private ItemRewardFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestReward.CODEC.register(TYPE_ID, ItemReward.class, ItemReward.CODEC);
+        QuestReward.CODEC.register(TYPE_ID, OpenQuestsItemReward.class, OpenQuestsItemReward.CODEC);
 
         QuestPageService.register(new ItemRewardRenderer());
     }

@@ -32,7 +32,7 @@ class RepeatConstraintsTest {
 
     @Test
     void aPlayerWhoNeverEndedOneMayTakeItRightAway() {
-        CooldownConstraint cooldown = decode(CooldownConstraint.CODEC, "{\"Seconds\": 86400}");
+        OpenQuestsCooldownConstraint cooldown = decode(OpenQuestsCooldownConstraint.CODEC, "{\"Seconds\": 86400}");
 
         assertNull(cooldown.getAvailableAt(tally(QuestCompletions.NONE)));
         assertTrue(cooldown.allowsAssignment(request(QuestCompletions.NONE, STARTED)));
@@ -40,7 +40,7 @@ class RepeatConstraintsTest {
 
     @Test
     void theWaitRunsFromTheEndOfTheLastOneByDefault() {
-        CooldownConstraint cooldown = decode(CooldownConstraint.CODEC, "{\"Seconds\": 86400}");
+        OpenQuestsCooldownConstraint cooldown = decode(OpenQuestsCooldownConstraint.CODEC, "{\"Seconds\": 86400}");
         QuestCompletions once = QuestCompletions.NONE.record(QuestState.SUCCESSFUL, STARTED, ENDED);
 
         assertEquals(Duration.ofDays(1), cooldown.getDuration());
@@ -51,7 +51,7 @@ class RepeatConstraintsTest {
 
     @Test
     void givingUpDoesNotSkipTheWait() {
-        CooldownConstraint cooldown = decode(CooldownConstraint.CODEC, "{\"Seconds\": 3600}");
+        OpenQuestsCooldownConstraint cooldown = decode(OpenQuestsCooldownConstraint.CODEC, "{\"Seconds\": 3600}");
         QuestCompletions abandoned = QuestCompletions.NONE.record(QuestState.ABANDONED, STARTED, ENDED);
 
         assertFalse(cooldown.allowsAssignment(request(abandoned, ENDED.plus(Duration.ofMinutes(30)))));
@@ -59,7 +59,7 @@ class RepeatConstraintsTest {
 
     @Test
     void theWaitCanRunFromTheStartInstead() {
-        CooldownConstraint cooldown = decode(CooldownConstraint.CODEC, "{\"Seconds\": 86400, \"From\": \"Start\"}");
+        OpenQuestsCooldownConstraint cooldown = decode(OpenQuestsCooldownConstraint.CODEC, "{\"Seconds\": 86400, \"From\": \"Start\"}");
         QuestCompletions once = QuestCompletions.NONE.record(QuestState.SUCCESSFUL, STARTED, ENDED);
 
         assertEquals(STARTED.plus(Duration.ofDays(1)), cooldown.getAvailableAt(tally(once)));
@@ -67,12 +67,12 @@ class RepeatConstraintsTest {
 
     @Test
     void aCooldownOfNothingDoesNotDecode() {
-        assertNull(tryDecode(CooldownConstraint.CODEC, "{\"Seconds\": 0}"));
+        assertNull(tryDecode(OpenQuestsCooldownConstraint.CODEC, "{\"Seconds\": 0}"));
     }
 
     @Test
     void everyStateCountsByDefault() {
-        MaxQuestsConstraint max = decode(MaxQuestsConstraint.CODEC, "{\"Count\": 3}");
+        OpenQuestsMaxQuestsConstraint max = decode(OpenQuestsMaxQuestsConstraint.CODEC, "{\"Count\": 3}");
         QuestTally tally = withRunning(QuestCompletions.NONE.record(QuestState.FAILED, null, null).record(QuestState.ABANDONED, null, null), 1);
 
         assertEquals(0, max.getRemaining(tally));
@@ -81,7 +81,7 @@ class RepeatConstraintsTest {
 
     @Test
     void successesAloneMakeANumberOfWins() {
-        MaxQuestsConstraint max = decode(MaxQuestsConstraint.CODEC, "{\"Count\": 2, \"States\": [\"Successful\"]}");
+        OpenQuestsMaxQuestsConstraint max = decode(OpenQuestsMaxQuestsConstraint.CODEC, "{\"Count\": 2, \"States\": [\"Successful\"]}");
         QuestCompletions completions = QuestCompletions.NONE
             .record(QuestState.SUCCESSFUL, null, null)
             .record(QuestState.FAILED, null, null)
@@ -93,7 +93,7 @@ class RepeatConstraintsTest {
 
     @Test
     void runningQuestsAloneMakeOneAtATime() {
-        MaxQuestsConstraint max = decode(MaxQuestsConstraint.CODEC, "{\"Count\": 1, \"States\": [\"InProgress\"]}");
+        OpenQuestsMaxQuestsConstraint max = decode(OpenQuestsMaxQuestsConstraint.CODEC, "{\"Count\": 1, \"States\": [\"InProgress\"]}");
         QuestCompletions done = QuestCompletions.NONE.record(QuestState.SUCCESSFUL, null, null);
 
         assertTrue(max.isAtOnce());
@@ -103,7 +103,7 @@ class RepeatConstraintsTest {
 
     @Test
     void runningOrWonKeepsAQuestFromRunningTwiceOrComingBack() {
-        MaxQuestsConstraint max = decode(MaxQuestsConstraint.CODEC, "{\"Count\": 1, \"States\": [\"InProgress\", \"Successful\"]}");
+        OpenQuestsMaxQuestsConstraint max = decode(OpenQuestsMaxQuestsConstraint.CODEC, "{\"Count\": 1, \"States\": [\"InProgress\", \"Successful\"]}");
         QuestCompletions failed = QuestCompletions.NONE.record(QuestState.FAILED, null, null);
 
         assertTrue(max.allowsAssignment(request(withRunning(failed, 0), ENDED)));
@@ -113,8 +113,8 @@ class RepeatConstraintsTest {
 
     @Test
     void allowingNothingOrCountingNothingDoesNotDecode() {
-        assertNull(tryDecode(MaxQuestsConstraint.CODEC, "{\"Count\": 0}"));
-        assertNull(tryDecode(MaxQuestsConstraint.CODEC, "{\"Count\": 1, \"States\": []}"));
+        assertNull(tryDecode(OpenQuestsMaxQuestsConstraint.CODEC, "{\"Count\": 0}"));
+        assertNull(tryDecode(OpenQuestsMaxQuestsConstraint.CODEC, "{\"Count\": 1, \"States\": []}"));
     }
 
     /**

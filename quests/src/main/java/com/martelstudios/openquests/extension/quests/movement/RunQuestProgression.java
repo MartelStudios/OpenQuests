@@ -16,8 +16,8 @@ public class RunQuestProgression extends TravelQuestProgression<RunQuestProgress
     protected RunQuestProgression() {}
 
     @Override
-    public RunQuestAsset getAsset() {
-        return (RunQuestAsset) super.getAsset();
+    public OpenQuestsRunAsset getAsset() {
+        return (OpenQuestsRunAsset) super.getAsset();
     }
 
     /**

@@ -38,6 +38,6 @@ public class FailOnDeathSystem extends DeathSystems.OnDeathSystem {
         var questStore = store.getComponent(victimRef, QuestStoreComponent.getComponentType());
         if (playerRef == null || questStore == null) return;
 
-        progression.progress(new ConstraintEndVisitor(playerRef.getUuid(), constraint -> ConstraintEndVisitor.failIf(constraint instanceof FailOnDeathConstraint)), questStore.getQuestIds());
+        progression.progress(new ConstraintEndVisitor(playerRef.getUuid(), constraint -> ConstraintEndVisitor.failIf(constraint instanceof OpenQuestsFailOnDeathConstraint)), questStore.getQuestIds());
     }
 }

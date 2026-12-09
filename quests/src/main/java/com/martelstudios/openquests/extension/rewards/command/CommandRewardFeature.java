@@ -16,7 +16,7 @@ public final class CommandRewardFeature {
     private CommandRewardFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestReward.CODEC.register(TYPE_ID, CommandReward.class, CommandReward.CODEC);
+        QuestReward.CODEC.register(TYPE_ID, OpenQuestsCommandReward.class, OpenQuestsCommandReward.CODEC);
 
         QuestPageService.register(new CommandRewardRenderer());
     }

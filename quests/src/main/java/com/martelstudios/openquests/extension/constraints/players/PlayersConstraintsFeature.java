@@ -19,7 +19,7 @@ public final class PlayersConstraintsFeature {
      * Registers the constraint under its type id, and how the journal describes it.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestConstraint.CODEC.register(MIN_PLAYERS_ONLINE_TYPE_ID, MinPlayersOnlineConstraint.class, MinPlayersOnlineConstraint.CODEC);
+        QuestConstraint.CODEC.register(MIN_PLAYERS_ONLINE_TYPE_ID, OpenQuestsMinPlayersOnlineConstraint.class, OpenQuestsMinPlayersOnlineConstraint.CODEC);
 
         QuestPageService.register(new MinPlayersOnlineRenderer());
     }
