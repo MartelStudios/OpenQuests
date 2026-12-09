@@ -1,0 +1,38 @@
+// Shared by the Classic documents. An appended document is parsed on its own, so each one imports
+// what it needs from here. The side list copies the OpenQuests journal's chapter list.
+$C = "../../Common.ui";
+
+@ColorTitle = $C.@ColorDefault;
+@ColorMuted = $C.@ColorDefaultLabel;
+@ColorAccent = $C.@ColorGoldHighlight;
+
+@GroupLabelStyle = (FontSize: 13, RenderBold: true, TextColor: @ColorTitle, HorizontalAlignment: Start, VerticalAlignment: Center);
+
+@GroupStyle = ButtonStyle(
+  Default: (Background: #1e2a38),
+  Hovered: (Background: #2a3a4e),
+  Pressed: (Background: #142030),
+  Sounds: $C.@ButtonSounds
+);
+
+@PageLabelStyle = (FontSize: 12, TextColor: @ColorMuted, HorizontalAlignment: Start, VerticalAlignment: Center, Wrap: true, WrapMaxLines: 1);
+
+// The open page is drawn disabled, which is what marks it
+@PageStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @PageLabelStyle),
+  Hovered: (Background: (Color: #2a3a4e), LabelStyle: @PageLabelStyle),
+  Pressed: (Background: (Color: #142030), LabelStyle: @PageLabelStyle),
+  Disabled: (Background: (Color: #2c3a52), LabelStyle: (...@PageLabelStyle, RenderBold: true, TextColor: @ColorAccent)),
+  Sounds: $C.@ButtonSounds
+);
+
+// Save wears the journal's gold frame while there is something to save, and greys out otherwise
+@SaveBackground = PatchStyle(TexturePath: "../../Common/Buttons/Tertiary_Active.png", Border: $C.@ButtonBorder);
+
+@SaveStyle = TextButtonStyle(
+  Default: (Background: @SaveBackground, LabelStyle: $C.@SmallSecondaryButtonLabelStyle),
+  Hovered: (Background: @SaveBackground, LabelStyle: (...$C.@SmallSecondaryButtonLabelStyle, TextColor: @ColorAccent)),
+  Pressed: (Background: @SaveBackground, LabelStyle: (...$C.@SmallSecondaryButtonLabelStyle, TextColor: @ColorAccent)),
+  Disabled: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Disabled.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonDisabledLabelStyle),
+  Sounds: $C.@ButtonSounds
+);

@@ -1,16 +1,24 @@
 package com.martelstudios.opensettings;
 
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
+import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.Config;
+import com.martelstudios.opennavigation.events.RouteChangedEvent;
 import com.martelstudios.opensettings.api.OpenSettings;
 import com.martelstudios.opensettings.api.SettingsChangedEvent;
+import com.martelstudios.opensettings.screen.SettingsCommand;
+import com.martelstudios.opensettings.screen.SettingsRoutes;
+import com.martelstudios.opensettings.screen.SettingsScreen;
 import com.martelstudios.opensettings.storage.SettingsStorage;
 import com.martelstudios.opensettings.storage.SettingsStorageProvider;
 import com.martelstudios.opensettings.storage.disk.DiskSettingsStorageProvider;
@@ -57,7 +65,8 @@ public class OpenSettingsPlugin extends JavaPlugin {
 
         storage = config.get().getStorage().create(getDataDirectory());
         values = new SettingValues(storage);
-        OpenSettings.install(new OpenSettings(values, new SettingsRegistry(), event ->
+        SettingsRegistry registry = new SettingsRegistry();
+        OpenSettings.install(new OpenSettings(values, registry, event ->
             HytaleServer.get().getEventBus().dispatchFor(SettingsChangedEvent.class, event.getNamespace()).dispatch(event)));
 
         getEventRegistry().registerGlobal(PlayerConnectEvent.class, event -> values.load(event.getPlayerRef().getUuid()));
@@ -72,6 +81,22 @@ public class OpenSettingsPlugin extends JavaPlugin {
         OpenSettings.get().group(SettingsThemes.NAMESPACE, "opensettings.settings.group", 100, null)
                     .page("appearance", "opensettings.settings.appearance", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
                     .dropdown(SettingsThemes.THEME, SettingsThemes.THEMES);
+
+        getCommandRegistry().registerCommand(new SettingsCommand(registry));
+        getEventRegistry().register(RouteChangedEvent.class, SettingsRoutes.NAMESPACE, event -> show(event, registry));
+    }
+
+    /**
+     * Redraws the screen already open rather than sending a new one, which would dismiss it first.
+     */
+    private static void show(@Nonnull RouteChangedEvent event, @Nonnull SettingsRegistry registry) {
+        Ref<EntityStore> reference = event.getReference();
+        Store<EntityStore> store = reference.getStore();
+        Player player = store.getComponent(reference, Player.getComponentType());
+        if (player == null) return;
+
+        if (player.getPageManager().getCustomPage() instanceof SettingsScreen screen) screen.navigatedTo(event.getRoute());
+        else player.getPageManager().openCustomPage(reference, store, new SettingsScreen(event.getPlayer(), registry, event.getRoute()));
     }
 
     @Override

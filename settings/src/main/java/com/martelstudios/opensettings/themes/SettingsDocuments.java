@@ -16,13 +16,13 @@ public final class SettingsDocuments {
 
     /** The page: {@code #Groups} side list, {@code #PageTitle}, {@code #Components}, {@code #Save}, {@code #Cancel}, {@code #Reset}. */
     public static final String FRAME = "Frame";
-    /** A group heading in {@code #Groups}: {@code #Name}. */
+    /** A group appended into {@code #Groups}, a button folding it: {@code #Fold}, {@code #Icon}, {@code #Name}. */
     public static final String GROUP_ENTRY = "GroupEntry";
-    /** A page link in {@code #Groups}: {@code #Link}, a text button. */
+    /** A page link appended into {@code #Groups} under its unfolded group, the text button itself. */
     public static final String PAGE_ENTRY = "PageEntry";
-    /** {@code #Text}. */
+    /** A label, the element itself. */
     public static final String TITLE = "Title";
-    /** {@code #Text}. */
+    /** A label, the element itself. */
     public static final String HELP = "Help";
     /** {@code #Label}, {@code #CheckBox}. */
     public static final String TOGGLE = "Toggle";

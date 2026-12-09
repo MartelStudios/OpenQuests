@@ -1,6 +1,7 @@
 package com.martelstudios.opensettings.api;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
@@ -21,9 +22,9 @@ public interface Options<T> {
     List<T> values();
 
     /**
-     * @return the translation key of {@code value}'s label.
+     * @return the translation key of {@code value}'s label, {@code null} to show the value as is.
      */
-    @Nonnull
+    @Nullable
     String labelKey(@Nonnull T value);
 
     /**
@@ -39,7 +40,7 @@ public interface Options<T> {
                 return constants;
             }
 
-            @Nonnull
+            @Nullable
             @Override
             public String labelKey(@Nonnull E value) {
                 return labelKey.apply(value);
@@ -49,7 +50,7 @@ public interface Options<T> {
 
     /**
      * @param ids read on every draw
-     * @param labelKey a translation key, or the id itself to show it as is
+     * @param labelKey a translation key, or {@code null} to show the id as is
      */
     @Nonnull
     static Options<String> of(@Nonnull Supplier<List<String>> ids, @Nonnull Function<String, String> labelKey) {
@@ -60,7 +61,7 @@ public interface Options<T> {
                 return ids.get();
             }
 
-            @Nonnull
+            @Nullable
             @Override
             public String labelKey(@Nonnull String value) {
                 return labelKey.apply(value);

@@ -21,7 +21,7 @@ public final class SettingsThemes {
     public static final Setting<String> THEME = Setting.server(NAMESPACE, "theme", Codec.STRING, CLASSIC);
 
     /** The installed themes, as the appearance page lists them. */
-    public static final Options<String> THEMES = Options.of(() -> List.copyOf(SettingsTheme.getAssetMap().getAssetMap().keySet()), id -> id);
+    public static final Options<String> THEMES = Options.of(() -> List.copyOf(SettingsTheme.getAssetMap().getAssetMap().keySet()), id -> null);
 
     private SettingsThemes() {}
 

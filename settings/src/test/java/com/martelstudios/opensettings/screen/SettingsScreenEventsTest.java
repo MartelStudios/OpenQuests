@@ -1,0 +1,114 @@
+package com.martelstudios.opensettings.screen;
+
+import com.hypixel.hytale.codec.Codec;
+import com.hypixel.hytale.codec.codecs.EnumCodec;
+import com.martelstudios.opensettings.MemoryStorage;
+import com.martelstudios.opensettings.SettingValues;
+import com.martelstudios.opensettings.SettingsRegistry;
+import com.martelstudios.opensettings.api.OpenSettings;
+import com.martelstudios.opensettings.api.Options;
+import com.martelstudios.opensettings.api.Setting;
+import com.martelstudios.opensettings.api.SettingsDraft;
+import com.martelstudios.opensettings.api.SettingsPage;
+import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+
+import static com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider.GROUP_ADVENTURER;
+import static com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider.GROUP_WORLD_EDITOR;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class SettingsScreenEventsTest {
+
+    enum Side { LEFT, RIGHT }
+
+    private static final UUID PLAYER = UUID.fromString("00000000-0000-0000-0000-000000000001");
+    private static final Setting<Integer> TOP = Setting.player("openquests", "hud.top", Codec.INTEGER, 24);
+    private static final Setting<Side> SIDE = Setting.player("openquests", "hud.side", new EnumCodec<>(Side.class), Side.RIGHT);
+    private static final Setting<Boolean> VISIBLE = Setting.player("openquests", "hud.visible", Codec.BOOLEAN, true);
+
+    private final SettingsRegistry registry = new SettingsRegistry();
+    private final OpenSettings settings = new OpenSettings(new SettingValues(new MemoryStorage()), registry, event -> {});
+    private final SettingsPage hud = registry.group("openquests", "g", 0, null).page("hud", "k", 0, GROUP_ADVENTURER)
+                                             .toggle(VISIBLE)
+                                             .slider(TOP, 0, 100, 1)
+                                             .dropdown(SIDE, Options.of(Side.class, side -> side.name()));
+    private final SettingsPage defaults = registry.group("openquests", "g", 0, null).page("hud-defaults", "k", 0, GROUP_WORLD_EDITOR).slider(TOP, 0, 100, 1);
+
+    @Test
+    void valueChangeOnHiddenPageIgnored() {
+        SettingsDraft draft = settings.draft(null);
+
+        assertFalse(SettingsScreenEvents.change(defaults, node -> false, 0, null, 40.0, null, draft));
+        assertTrue(draft.isEmpty());
+    }
+
+    @Test
+    void sliderValueOutOfRangeIgnored() {
+        SettingsDraft draft = settings.draft(PLAYER);
+
+        assertFalse(SettingsScreenEvents.change(hud, node -> true, 1, null, 101.0, null, draft));
+        assertTrue(draft.isEmpty());
+    }
+
+    @Test
+    void sliderValueInRangeIsDrafted() {
+        SettingsDraft draft = settings.draft(PLAYER);
+
+        assertTrue(SettingsScreenEvents.change(hud, node -> true, 1, null, 40.0, null, draft));
+        assertEquals(40, draft.pending(TOP).orElseThrow());
+    }
+
+    @Test
+    void dropdownValueNotInOptionsIgnored() {
+        SettingsDraft draft = settings.draft(PLAYER);
+
+        assertFalse(SettingsScreenEvents.change(hud, node -> true, 2, null, null, "7", draft));
+        assertFalse(SettingsScreenEvents.change(hud, node -> true, 2, null, null, "LEFT", draft));
+        assertTrue(draft.isEmpty());
+    }
+
+    @Test
+    void dropdownValueIsOptionIndex() {
+        SettingsDraft draft = settings.draft(PLAYER);
+
+        assertTrue(SettingsScreenEvents.change(hud, node -> true, 2, null, null, "0", draft));
+        assertEquals(Side.LEFT, draft.pending(SIDE).orElseThrow());
+    }
+
+    @Test
+    void toggleNeedsABoolean() {
+        SettingsDraft draft = settings.draft(PLAYER);
+
+        assertFalse(SettingsScreenEvents.change(hud, node -> true, 0, null, 1.0, null, draft));
+        assertTrue(SettingsScreenEvents.change(hud, node -> true, 0, false, null, null, draft));
+        assertEquals(false, draft.pending(VISIBLE).orElseThrow());
+    }
+
+    @Test
+    void indexOutsidePageIgnored() {
+        assertFalse(SettingsScreenEvents.change(hud, node -> true, 9, true, null, null, settings.draft(PLAYER)));
+    }
+
+    @Test
+    void adminPageWritesServerLayer() {
+        assertNull(SettingsScreenEvents.layer(defaults, PLAYER));
+        assertEquals(PLAYER, SettingsScreenEvents.layer(hud, PLAYER));
+    }
+
+    @Test
+    void resetOfferedOnceTheEditedLayerHoldsAValue() {
+        assertFalse(SettingsScreenEvents.resettable(hud, PLAYER, settings));
+        assertFalse(SettingsScreenEvents.resettable(defaults, PLAYER, settings));
+
+        settings.write(null, TOP, 40);
+        assertFalse(SettingsScreenEvents.resettable(hud, PLAYER, settings));
+        assertTrue(SettingsScreenEvents.resettable(defaults, PLAYER, settings));
+
+        settings.write(PLAYER, SIDE, Side.LEFT);
+        assertTrue(SettingsScreenEvents.resettable(hud, PLAYER, settings));
+    }
+}
