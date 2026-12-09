@@ -11,8 +11,8 @@ Button #Answer {
   Padding: (Left: 60, Right: 10);
   Style: ButtonStyle(
     Default: (Background: #000000(0)),
-    Hovered: (Background: (TexturePath: "Band.png", HorizontalBorder: 180, VerticalBorder: 6, Color: #7a5a1e(0.82))),
-    Pressed: (Background: (TexturePath: "Band.png", HorizontalBorder: 180, VerticalBorder: 6, Color: #7a5a1e)),
+    Hovered: (Background: (TexturePath: "Band.png", HorizontalBorder: 180, VerticalBorder: 6, Color: #14506b(0.82))),
+    Pressed: (Background: (TexturePath: "Band.png", HorizontalBorder: 180, VerticalBorder: 6, Color: #14506b)),
     Sounds: $C.@ButtonSounds
   );
 
@@ -23,7 +23,7 @@ Button #Answer {
       Anchor: (Width: 16, Height: 16);
       Background: "../Shared/WindowFrame.png";
 
-      Group #BulletCore { Background: (TexturePath: "../Shared/WindowCore.png", Color: #ffb83d); }
+      Group #BulletCore { Background: (TexturePath: "../Shared/WindowCore.png", Color: #5cd6ff); }
     }
 
     AssetImage #Icon {

@@ -13,8 +13,8 @@ $C = "../../Common.ui";
 @SpeechStyle = LabelStyle(FontSize: 21, TextColor: @Cream, Wrap: true, VerticalAlignment: Start);
 @PageCountStyle = LabelStyle(FontSize: 13, TextColor: @Muted, HorizontalAlignment: End, VerticalAlignment: Center);
 @NextButtonStyle = (
-  Hovered: (Background: (TexturePath: "Band.png", HorizontalBorder: 180, VerticalBorder: 6, Color: #7a5a1e(0.64))),
-  Pressed: (Background: (TexturePath: "Band.png", HorizontalBorder: 180, VerticalBorder: 6, Color: #7a5a1e))
+  Hovered: (Background: (TexturePath: "Band.png", HorizontalBorder: 180, VerticalBorder: 6, Color: #14506b(0.64))),
+  Pressed: (Background: (TexturePath: "Band.png", HorizontalBorder: 180, VerticalBorder: 6, Color: #14506b))
 );
 
 Group {

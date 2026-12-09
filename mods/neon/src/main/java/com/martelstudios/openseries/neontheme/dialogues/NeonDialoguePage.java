@@ -11,7 +11,7 @@ import com.martelstudios.opendialogues.sessions.DialogueSession;
 import javax.annotation.Nonnull;
 
 /**
- * A {@link DialogueCustomPage} over a blue mist, its answers without background and lit by an amber band on hover.
+ * A {@link DialogueCustomPage} over a blue mist, its answers without background and lit by a blue band on hover.
  */
 public class NeonDialoguePage extends DialogueCustomPage {
 
@@ -31,7 +31,19 @@ public class NeonDialoguePage extends DialogueCustomPage {
     @Override
     protected void tint(@Nonnull UICommandBuilder commandBuilder, @Nonnull String answer, @Nonnull Color color) {
         commandBuilder.set(answer + " #BulletCore.Background.Color", AnswerTints.base(color));
-        commandBuilder.set(answer + ".Style.Hovered.Background.Color", AnswerTints.band(color));
-        commandBuilder.set(answer + ".Style.Pressed.Background.Color", AnswerTints.pressedBand(color));
+        commandBuilder.set(answer + ".Style.Hovered.Background.Color", band(color, 100));
+        commandBuilder.set(answer + ".Style.Pressed.Background.Color", band(color, 133));
+    }
+
+    /**
+     * {@code AnswerTints.band} leaning from this theme's blue, where OpenDialogues leans from gold.
+     */
+    @Nonnull
+    static String band(@Nonnull Color color, int percent) {
+        return String.format("#%02x%02x%02x", lean(0x14, color.red, percent), lean(0x50, color.green, percent), lean(0x6b, color.blue, percent));
+    }
+
+    private static int lean(int blue, byte channel, int percent) {
+        return Math.min(255, (blue + Byte.toUnsignedInt(channel) * 3 / 5) / 2 * percent / 100);
     }
 }

@@ -1,10 +1,10 @@
 // Shared by the neon journal documents, and read by the journal for its named values. Same
-// art direction as the neon dialogue: neon names, cream text, amber bands that light on hover.
+// art direction as the neon dialogue: neon names, cream text, blue bands that light on hover.
 $C = "../../../Common.ui";
 
 @Neon = #5cd6ff;
 @Amber = #ffb83d;
-@Band = #7a5a1e;
+@Band = #14506b;
 @Cream = #eef6f8;
 @Muted = #93b4be;
 @Dim = #557683;
@@ -38,10 +38,10 @@ $C = "../../../Common.ui";
 // After a section header of an opened quest, as after the epithet of a dialogue
 @SectionRule = PatchStyle(TexturePath: "../../Shared/Rule.png", Color: #ffffff(0.6));
 
-// The amber band of a dialogue answer, lit under the mouse
-@BandHovered = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #7a5a1e(0.82));
-@BandPressed = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #7a5a1e);
-@BandFaint = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #7a5a1e(0.4));
+// The blue band of a dialogue answer, lit under the mouse
+@BandHovered = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #14506b(0.82));
+@BandPressed = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #14506b);
+@BandFaint = (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #14506b(0.4));
 
 @HeaderStyle = ButtonStyle(
   Default: (Background: #000000(0)),
@@ -98,16 +98,16 @@ $C = "../../../Common.ui";
   Sounds: $C.@ButtonSounds
 );
 
-// A line waiting on other quests: "Requires:", their names in cream bold over an amber underline
+// A line waiting on other quests: "Requires:", their names in cream bold over a neon underline
 // that turn neon under the mouse, then what is asked of them
 @RequirementLabelStyle = (FontSize: 15, TextColor: @Line, VerticalAlignment: Center);
 @RequirementLinkLabelStyle = (FontSize: 15, RenderBold: true, TextColor: @Cream, VerticalAlignment: Center);
-@RequirementUnderline = (TexturePath: "../Textures/LinkUnderline.png", HorizontalBorder: 1, VerticalBorder: 2, Color: #ffb83d(0.5));
+@RequirementUnderline = (TexturePath: "../Textures/LinkUnderline.png", HorizontalBorder: 1, VerticalBorder: 2, Color: #5cd6ff(0.5));
 
 @RequirementLinkStyle = TextButtonStyle(
   Default: (Background: @RequirementUnderline, LabelStyle: @RequirementLinkLabelStyle),
   Hovered: (Background: @RequirementUnderline, LabelStyle: (...@RequirementLinkLabelStyle, TextColor: @Neon)),
-  Pressed: (Background: @RequirementUnderline, LabelStyle: (...@RequirementLinkLabelStyle, TextColor: @Amber)),
+  Pressed: (Background: @RequirementUnderline, LabelStyle: (...@RequirementLinkLabelStyle, TextColor: @Neon)),
   Sounds: $C.@ButtonSounds
 );
 
@@ -215,8 +215,8 @@ $C = "../../../Common.ui";
 // A quest in a chapter's graph: an opaque dark tile, so no link shows through, that lights like an answer
 @GraphNodeStyle = ButtonStyle(
   Default: (Background: #0a1722),
-  Hovered: (Background: #2a1d08),
-  Pressed: (Background: #3a2708),
+  Hovered: (Background: #0f3247),
+  Pressed: (Background: #154258),
   Sounds: $C.@ButtonSounds
 );
 

@@ -1,5 +1,5 @@
 // One entry of the filter menu: the window of the state it lists, then its name in cream caps, neon
-// once chosen, on the amber band under the mouse.
+// once chosen, on the blue band under the mouse.
 $P = "QuestPageCommon.ui";
 
 Button #FilterEntry {
