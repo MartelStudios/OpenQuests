@@ -293,7 +293,7 @@ jobs:
             version_input: cinematictheme_version
           - name: OpenSeries Neon Theme
             relations: openquests:optionalDependency,opendialogues:optionalDependency,opensettings:optionalDependency
-            project_id: ''
+            project_id: '1864292'
             changelog: neontheme
             file: mods/neon/build/libs/OpenSeriesNeonTheme-*.jar
             version_input: neontheme_version
