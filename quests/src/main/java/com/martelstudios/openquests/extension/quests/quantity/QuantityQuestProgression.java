@@ -9,8 +9,8 @@ import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestOperation;
 import com.martelstudios.openquests.core.models.QuestState;
-import com.martelstudios.openquests.extension.constraints.time.WithinConstraint;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.constraints.time.OpenQuestsWithinConstraint;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 
 import javax.annotation.Nonnull;
 
@@ -87,7 +87,7 @@ public abstract class QuantityQuestProgression<Q extends QuantityQuestProgressio
         if (asset == null) return null;
 
         for (QuestConstraint constraint : asset.getConstraints()) {
-            if (constraint instanceof WithinConstraint within) return within.getWindow();
+            if (constraint instanceof OpenQuestsWithinConstraint within) return within.getWindow();
         }
         return null;
     }
@@ -223,7 +223,7 @@ public abstract class QuantityQuestProgression<Q extends QuantityQuestProgressio
      * @param counted what the quest counts, named when it is an item or a resource type
      */
     @Nonnull
-    protected Message countedTitle(@Nonnull String messageKey, @Nullable QuestItemFilter counted) {
+    protected Message countedTitle(@Nonnull String messageKey, @Nullable OpenQuestsItemFilter counted) {
         Message name = counted == null ? null : counted.getName();
         Message item = name != null ? name : Message.translation("openquests.quest.default.something");
 

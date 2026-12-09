@@ -295,8 +295,8 @@ public class CompositeQuestProgression extends AbstractCompositeQuestProgression
     protected CompositeQuestProgression() {}
 
     @Override
-    public CompositeQuestAsset getAsset() {
-        return (CompositeQuestAsset) super.getAsset();
+    public OpenQuestsCompositeAsset getAsset() {
+        return (OpenQuestsCompositeAsset) super.getAsset();
     }
 
     /**

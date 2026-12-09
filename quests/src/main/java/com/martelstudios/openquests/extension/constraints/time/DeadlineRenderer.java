@@ -21,7 +21,7 @@ public final class DeadlineRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return DeadlineConstraint.class;
+        return OpenQuestsDeadlineConstraint.class;
     }
 
     @Nullable
@@ -30,7 +30,7 @@ public final class DeadlineRenderer implements QuestConstraintRenderer {
         if (QuestConstraintRenderer.isOver(quest)) return null;
 
         Instant now = Instant.now();
-        Instant at = ((DeadlineConstraint) constraint).getAt();
+        Instant at = ((OpenQuestsDeadlineConstraint) constraint).getAt();
         if (!now.isBefore(at)) return null;
 
         return Line.counting(Message.translation("openquests.page.constraint.deadline"), new QuestCountdown(at, null));

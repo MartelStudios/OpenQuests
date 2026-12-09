@@ -16,8 +16,8 @@ public class SprintQuestProgression extends TravelQuestProgression<SprintQuestPr
     protected SprintQuestProgression() {}
 
     @Override
-    public SprintQuestAsset getAsset() {
-        return (SprintQuestAsset) super.getAsset();
+    public OpenQuestsSprintAsset getAsset() {
+        return (OpenQuestsSprintAsset) super.getAsset();
     }
 
     /**

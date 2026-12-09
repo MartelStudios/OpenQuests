@@ -42,10 +42,10 @@ public final class CompositeQuestHudRenderer implements QuestHudRenderer {
      * step.
      */
     private void renderChildren(@Nonnull QuestHudContext context, @Nonnull CompositeQuestProgression composite) {
-        CompositeQuestAsset asset = composite.getAsset();
+        OpenQuestsCompositeAsset asset = composite.getAsset();
         if (asset == null) return;
 
-        boolean separated = asset.getOperator() == CompositeQuestAsset.Operator.OR;
+        boolean separated = asset.getOperator() == OpenQuestsCompositeAsset.Operator.OR;
         boolean drawnOne = false;
 
         for (CompositeStep step : steps.listedIn(composite)) {

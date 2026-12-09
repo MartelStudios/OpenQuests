@@ -8,7 +8,7 @@ class BenchTierSourceTest {
 
     @Test
     void aWindowCountsOnlyTheTiersItGainsWhileOpen() {
-        BenchTierSource source = new BenchTierSource();
+        OpenQuestsBenchTierSource source = new OpenQuestsBenchTierSource();
         Object window = new Object();
 
         assertEquals(0, source.upgradedTier(window, 2));
@@ -18,7 +18,7 @@ class BenchTierSourceTest {
 
     @Test
     void eachOpeningStartsFromTheTierItShows() {
-        BenchTierSource source = new BenchTierSource();
+        OpenQuestsBenchTierSource source = new OpenQuestsBenchTierSource();
         source.upgradedTier(new Object(), 1);
 
         assertEquals(0, source.upgradedTier(new Object(), 3));

@@ -46,7 +46,7 @@ public final class InWorldLeaveTracker {
         if (questStore == null) return;
 
         progression.progress(new ConstraintEndVisitor(playerRef.getUuid(), constraint -> ConstraintEndVisitor.failIf(
-                                   constraint instanceof InWorldConstraint inWorld && inWorld.failsOnLeave() && inWorld.matches(left) && !inWorld.matches(entered))), questStore.getQuestIds());
+                                   constraint instanceof OpenQuestsInWorldConstraint inWorld && inWorld.failsOnLeave() && inWorld.matches(left) && !inWorld.matches(entered))), questStore.getQuestIds());
     }
 
     /**

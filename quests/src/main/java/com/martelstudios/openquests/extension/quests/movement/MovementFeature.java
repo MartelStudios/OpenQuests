@@ -16,9 +16,9 @@ public final class MovementFeature {
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         QuestProgressionService service = services.getQuestProgressionService();
-        service.registerQuestType(WALK_TYPE_ID, WalkQuestAsset.class, WalkQuestAsset.CODEC, WalkQuestProgression.class, WalkQuestProgression.CODEC);
-        service.registerQuestType(RUN_TYPE_ID, RunQuestAsset.class, RunQuestAsset.CODEC, RunQuestProgression.class, RunQuestProgression.CODEC);
-        service.registerQuestType(SPRINT_TYPE_ID, SprintQuestAsset.class, SprintQuestAsset.CODEC, SprintQuestProgression.class, SprintQuestProgression.CODEC);
-        service.registerQuestType(JUMP_TYPE_ID, JumpQuestAsset.class, JumpQuestAsset.CODEC, JumpQuestProgression.class, JumpQuestProgression.CODEC);
+        service.registerQuestType(WALK_TYPE_ID, OpenQuestsWalkAsset.class, OpenQuestsWalkAsset.CODEC, WalkQuestProgression.class, WalkQuestProgression.CODEC);
+        service.registerQuestType(RUN_TYPE_ID, OpenQuestsRunAsset.class, OpenQuestsRunAsset.CODEC, RunQuestProgression.class, RunQuestProgression.CODEC);
+        service.registerQuestType(SPRINT_TYPE_ID, OpenQuestsSprintAsset.class, OpenQuestsSprintAsset.CODEC, SprintQuestProgression.class, SprintQuestProgression.CODEC);
+        service.registerQuestType(JUMP_TYPE_ID, OpenQuestsJumpAsset.class, OpenQuestsJumpAsset.CODEC, JumpQuestProgression.class, JumpQuestProgression.CODEC);
     }
 }

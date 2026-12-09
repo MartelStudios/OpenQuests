@@ -3,7 +3,7 @@ package com.martelstudios.openquests.cozyfishingquests.quests.fishcatch;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.server.core.Message;
 import com.martelstudios.openquests.cozyfishingquests.fishing.Catch;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 import javax.annotation.Nonnull;
 
@@ -28,14 +28,14 @@ public class CatchQuestProgression extends QuantityQuestProgression<CatchQuestPr
         var asset = getAsset();
         if (!asset.getCatchKind().accepts(moment.kind()) || (asset.isNewSpeciesOnly() && !moment.newSpecies())) return false;
 
-        QuestItemFilter filter = asset.getFishToCatch();
+        OpenQuestsItemFilter filter = asset.getFishToCatch();
         return filter == null || (moment.itemId() != null && filter.matches(moment.itemId()));
     }
 
     /** Gives the journal a default when the author supplies no title. */
     @Override
     public Message getDefaultTitle() {
-        QuestItemFilter filter = getAsset() != null ? getAsset().getFishToCatch() : null;
+        OpenQuestsItemFilter filter = getAsset() != null ? getAsset().getFishToCatch() : null;
         if (filter == null) {
             return Message.translation("cozyfishingquests.quest.default.catch").param("quantity", getTargetQuantity());
         }

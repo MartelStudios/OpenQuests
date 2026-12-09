@@ -16,7 +16,7 @@ public final class EnterWorldFeature {
     private EnterWorldFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, EnterWorldQuestAsset.class, EnterWorldQuestAsset.CODEC, EnterWorldQuestProgression.class, EnterWorldQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsEnterWorldAsset.class, OpenQuestsEnterWorldAsset.CODEC, EnterWorldQuestProgression.class, EnterWorldQuestProgression.CODEC);
 
         EnterWorldQuestEvents events = new EnterWorldQuestEvents(services.getQuestProgressionService());
         plugin.getEventRegistry()

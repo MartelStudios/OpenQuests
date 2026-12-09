@@ -29,13 +29,13 @@ public final class CooldownRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return CooldownConstraint.class;
+        return OpenQuestsCooldownConstraint.class;
     }
 
     @Nullable
     @Override
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
-        CooldownConstraint cooldown = (CooldownConstraint) constraint;
+        OpenQuestsCooldownConstraint cooldown = (OpenQuestsCooldownConstraint) constraint;
         Message label = Message.translation("openquests.page.constraint.cooldown").param("duration", QuestPageRows.formatDuration(cooldown.getDuration()));
 
         Instant now = Instant.now();

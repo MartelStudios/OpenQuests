@@ -22,9 +22,9 @@ public final class TimeConstraintsFeature {
      * Registers both constraints under their type ids, and how the journal describes them.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestConstraint.CODEC.register(TIME_LIMIT_TYPE_ID, TimeLimitConstraint.class, TimeLimitConstraint.CODEC);
-        QuestConstraint.CODEC.register(DEADLINE_TYPE_ID, DeadlineConstraint.class, DeadlineConstraint.CODEC);
-        QuestConstraint.CODEC.register(WITHIN_TYPE_ID, WithinConstraint.class, WithinConstraint.CODEC);
+        QuestConstraint.CODEC.register(TIME_LIMIT_TYPE_ID, OpenQuestsTimeLimitConstraint.class, OpenQuestsTimeLimitConstraint.CODEC);
+        QuestConstraint.CODEC.register(DEADLINE_TYPE_ID, OpenQuestsDeadlineConstraint.class, OpenQuestsDeadlineConstraint.CODEC);
+        QuestConstraint.CODEC.register(WITHIN_TYPE_ID, OpenQuestsWithinConstraint.class, OpenQuestsWithinConstraint.CODEC);
 
         QuestPageService.register(new TimeLimitRenderer());
         QuestPageService.register(new DeadlineRenderer());

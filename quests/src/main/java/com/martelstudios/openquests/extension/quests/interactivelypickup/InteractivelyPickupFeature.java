@@ -15,7 +15,7 @@ public final class InteractivelyPickupFeature {
     private InteractivelyPickupFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, InteractivelyPickupQuestAsset.class, InteractivelyPickupQuestAsset.CODEC, InteractivelyPickupQuestProgression.class, InteractivelyPickupQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsInteractivelyPickupAsset.class, OpenQuestsInteractivelyPickupAsset.CODEC, InteractivelyPickupQuestProgression.class, InteractivelyPickupQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new InteractivelyPickupItemEventSystem(services.getQuestProgressionService()));
     }

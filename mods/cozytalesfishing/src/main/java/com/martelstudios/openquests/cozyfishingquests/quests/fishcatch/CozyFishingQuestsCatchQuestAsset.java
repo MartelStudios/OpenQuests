@@ -4,7 +4,7 @@ import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestAsset;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 import javax.annotation.Nonnull;
@@ -17,7 +17,7 @@ public class CozyFishingQuestsCatchQuestAsset extends QuantityQuestAsset {
             .append(new KeyedCodec<>("CatchKind", new EnumCodec<>(CatchKindFilter.class)), (a, v) -> a.catchKind = v, a -> a.catchKind)
             .documentation("Which catches count: All, Fish, Trash, Treasure or Monster. Fish by default.")
             .add()
-            .append(new KeyedCodec<>("FishToCatch", QuestItemFilter.CODEC), (a, v) -> a.fishToCatch = v, a -> a.fishToCatch)
+            .append(new KeyedCodec<>("FishToCatch", OpenQuestsItemFilter.CODEC), (a, v) -> a.fishToCatch = v, a -> a.fishToCatch)
             .documentation("Filter on the caught item (ItemId, ResourceTypeId such as Fish_Rare, BlockTag or Category); any item when omitted. Monsters carry no item of their own.")
             .add()
             .append(new KeyedCodec<>("NewSpeciesOnly", Codec.BOOLEAN), (a, v) -> a.newSpeciesOnly = v, a -> a.newSpeciesOnly)
@@ -29,7 +29,7 @@ public class CozyFishingQuestsCatchQuestAsset extends QuantityQuestAsset {
     @Nullable
     private CatchKindFilter catchKind;
     @Nullable
-    private QuestItemFilter fishToCatch;
+    private OpenQuestsItemFilter fishToCatch;
     private boolean newSpeciesOnly;
 
     private CozyFishingQuestsCatchQuestAsset() {}
@@ -42,7 +42,7 @@ public class CozyFishingQuestsCatchQuestAsset extends QuantityQuestAsset {
 
     /** @return the caught item filter, or null for any item */
     @Nullable
-    public QuestItemFilter getFishToCatch() {
+    public OpenQuestsItemFilter getFishToCatch() {
         return fishToCatch;
     }
 

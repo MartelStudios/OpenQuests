@@ -137,12 +137,89 @@ For plugins built on OpenQuests:
 | Removed | Use instead |
 | --- | --- |
 | `assignments.trigger.AssignmentTrigger` and its hooks `onConnect`, `onEnterWorld`, `onTick`, `hasPlace` | `assignments.source.AssignmentSource` (`instant()`, `placed()`, `happensIn(world)`), arrivals through `QuestAssignmentService.onArrival(type, handler)`, pushed occasions through `occur(type, occasionOf)` |
-| `PlayerConnectTrigger`, `PlayerEnterWorldTrigger`, `ScheduleTrigger` | `ConnectSource`, `EnterWorldSource`, `ScheduleSource` |
+| `PlayerConnectTrigger`, `PlayerEnterWorldTrigger`, `ScheduleTrigger` | `OpenQuestsConnectSource`, `OpenQuestsEnterWorldSource`, `OpenQuestsScheduleSource` |
 | `LivingWorldQuestsRunStartedTrigger`, `LivingWorldQuestsForecastChangedTrigger` | `LivingWorldQuestsRunStartedSource`, `LivingWorldQuestsForecastChangedSource` |
-| `assignments.repeat` (`AssignmentRepeat`, `OnceRepeat`, `AfterEndRepeat`, `ReplaceRepeat`) | `assignments.policy.AssignmentPolicy` (a plain object, not polymorphic) |
+| `assignments.repeat` (`AssignmentRepeat`, `OnceRepeat`, `AfterEndRepeat`, `ReplaceRepeat`) | `assignments.policy.OpenQuestsAssignmentPolicy` (a plain object, not polymorphic) |
 | deprecated `Occasion` methods (`getPeriod`, `isTimed`, `timeKey`, `placeKey`) | `Occasion.of(identity)`, `pushed(key)`, `concerning`, `in`, `givenBy`, `continuing` |
 | `GrantQuestReward.isShared`, `createFrom` | the assignment's scope (`isCollective()` is true for `Chain`) |
 | `OpenDialoguesAssignQuestAction.getQuest` | `getAssignment()` |
 | `QuantityQuestProgression.Count` | `HeldQuantityQuestProgression.Count` on a held quantity quest |
 
-`GrantQuestReward.getQuestAssetIds()` stays and now reads the quests of its loaded assignment (empty while it is not loaded). To hand quests out from code, call `QuestAssignmentService.assignOnDemand(assignment, occasion)`; `previewOnDemand` tells what the next call would do without doing it.
+`OpenQuestsGrantQuestReward.getQuestAssetIds()` stays and now reads the quests of its loaded assignment (empty while it is not loaded). To hand quests out from code, call `QuestAssignmentService.assignOnDemand(assignment, occasion)`; `previewOnDemand` tells what the next call would do without doing it.
+
+### Renamed classes
+
+The Asset Editor names each codec by its bare class name, so a class of another mod with the same name hid ours. Every class the asset schema names now carries the `OpenQuests` prefix. Pack files do not change: type ids such as `Gather` or `Item` stay.
+
+| v5 | v6 |
+| --- | --- |
+| `BreakBlockQuestAsset` | `OpenQuestsBreakBlockAsset` |
+| `CastSpellQuestAsset` | `OpenQuestsCastSpellAsset` |
+| `CompositeQuestAsset` | `OpenQuestsCompositeAsset` |
+| `ConsumeItemQuestAsset` | `OpenQuestsConsumeItemAsset` |
+| `CraftQuestAsset` | `OpenQuestsCraftAsset` |
+| `DropItemQuestAsset` | `OpenQuestsDropItemAsset` |
+| `EnterWorldQuestAsset` | `OpenQuestsEnterWorldAsset` |
+| `GatherQuestAsset` | `OpenQuestsGatherAsset` |
+| `InteractivelyPickupQuestAsset` | `OpenQuestsInteractivelyPickupAsset` |
+| `JumpQuestAsset` | `OpenQuestsJumpAsset` |
+| `KillNpcQuestAsset` | `OpenQuestsKillNpcAsset` |
+| `KillPlayerQuestAsset` | `OpenQuestsKillPlayerAsset` |
+| `LootNpcQuestAsset` | `OpenQuestsLootNpcAsset` |
+| `LoseStatQuestAsset` | `OpenQuestsLoseStatAsset` |
+| `NoOpQuestAsset` | `OpenQuestsNoOpAsset` |
+| `PickupItemQuestAsset` | `OpenQuestsPickupItemAsset` |
+| `PlaceBlockQuestAsset` | `OpenQuestsPlaceBlockAsset` |
+| `QuestStateQuestAsset` | `OpenQuestsQuestStateAsset` |
+| `ReachLocationQuestAsset` | `OpenQuestsReachLocationAsset` |
+| `ReachPathQuestAsset` | `OpenQuestsReachPathAsset` |
+| `ReachValueQuestAsset` | `OpenQuestsReachValueAsset` |
+| `RunQuestAsset` | `OpenQuestsRunAsset` |
+| `SprintQuestAsset` | `OpenQuestsSprintAsset` |
+| `TriggerVolumeQuestAsset` | `OpenQuestsTriggerVolumeAsset` |
+| `UseBlockQuestAsset` | `OpenQuestsUseBlockAsset` |
+| `UseEntityQuestAsset` | `OpenQuestsUseEntityAsset` |
+| `WaitQuestAsset` | `OpenQuestsWaitAsset` |
+| `WalkQuestAsset` | `OpenQuestsWalkAsset` |
+| `ConnectSource` | `OpenQuestsConnectSource` |
+| `EnterWorldSource` | `OpenQuestsEnterWorldSource` |
+| `OnDemandSource` | `OpenQuestsOnDemandSource` |
+| `ScheduleSource` | `OpenQuestsScheduleSource` |
+| `BenchTierSource` | `OpenQuestsBenchTierSource` |
+| `GameFlagSource` | `OpenQuestsGameFlagSource` |
+| `MemoriesSource` | `OpenQuestsMemoriesSource` |
+| `AllPick` | `OpenQuestsAllPick` |
+| `OnePick` | `OpenQuestsOnePick` |
+| `AssignmentPolicy` | `OpenQuestsAssignmentPolicy` |
+| `ChainAssignmentScope` | `OpenQuestsChainAssignmentScope` |
+| `PlayerAssignmentScope` | `OpenQuestsPlayerAssignmentScope` |
+| `TeamAssignmentScope` | `OpenQuestsTeamAssignmentScope` |
+| `UniverseAssignmentScope` | `OpenQuestsUniverseAssignmentScope` |
+| `WorldAssignmentScope` | `OpenQuestsWorldAssignmentScope` |
+| `WorldsAssignmentScope` | `OpenQuestsWorldsAssignmentScope` |
+| `ChapterQuest` | `OpenQuestsChapterQuest` |
+| `ChoiceReward` | `OpenQuestsChoiceReward` |
+| `CommandReward` | `OpenQuestsCommandReward` |
+| `DroplistReward` | `OpenQuestsDroplistReward` |
+| `EffectReward` | `OpenQuestsEffectReward` |
+| `GrantQuestReward` | `OpenQuestsGrantQuestReward` |
+| `ItemReward` | `OpenQuestsItemReward` |
+| `RandomReward` | `OpenQuestsRandomReward` |
+| `CooldownConstraint` | `OpenQuestsCooldownConstraint` |
+| `DeadlineConstraint` | `OpenQuestsDeadlineConstraint` |
+| `EntityConditionConstraint` | `OpenQuestsEntityConditionConstraint` |
+| `FailOnDeathConstraint` | `OpenQuestsFailOnDeathConstraint` |
+| `InWorldConstraint` | `OpenQuestsInWorldConstraint` |
+| `MaxQuestsConstraint` | `OpenQuestsMaxQuestsConstraint` |
+| `MinPlayersOnlineConstraint` | `OpenQuestsMinPlayersOnlineConstraint` |
+| `NearCharacterConstraint` | `OpenQuestsNearCharacterConstraint` |
+| `NearPositionConstraint` | `OpenQuestsNearPositionConstraint` |
+| `RequiresQuestConstraint` | `OpenQuestsRequiresQuestConstraint` |
+| `TimeLimitConstraint` | `OpenQuestsTimeLimitConstraint` |
+| `WithinConstraint` | `OpenQuestsWithinConstraint` |
+| `LootNpcDrop` | `OpenQuestsLootNpcDrop` |
+| `DeliverItem` | `OpenQuestsDeliverItem` |
+| `QuestItemFilter` | `OpenQuestsItemFilter` |
+| `QuestSpellFilter` | `OpenQuestsSpellFilter` |
+| `ChoiceReward.Entry` | `OpenQuestsChoiceReward.OpenQuestsChoiceEntry` |
+| `RandomReward.Entry` | `OpenQuestsRandomReward.OpenQuestsRandomEntry` |

@@ -23,8 +23,8 @@ public final class LocationConstraintsFeature {
      * fails a quest its player walks out of.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestConstraint.CODEC.register(IN_WORLD_TYPE_ID, InWorldConstraint.class, InWorldConstraint.CODEC);
-        QuestConstraint.CODEC.register(NEAR_POSITION_TYPE_ID, NearPositionConstraint.class, NearPositionConstraint.CODEC);
+        QuestConstraint.CODEC.register(IN_WORLD_TYPE_ID, OpenQuestsInWorldConstraint.class, OpenQuestsInWorldConstraint.CODEC);
+        QuestConstraint.CODEC.register(NEAR_POSITION_TYPE_ID, OpenQuestsNearPositionConstraint.class, OpenQuestsNearPositionConstraint.CODEC);
 
         QuestPageService.register(new InWorldRenderer());
         QuestPageService.register(new NearPositionRenderer());

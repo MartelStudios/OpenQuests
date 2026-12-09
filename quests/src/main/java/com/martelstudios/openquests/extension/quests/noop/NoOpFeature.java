@@ -17,6 +17,6 @@ public final class NoOpFeature {
      * Registers the type alone: no system watches the game on its behalf.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, NoOpQuestAsset.class, NoOpQuestAsset.CODEC, NoOpQuestProgression.class, NoOpQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsNoOpAsset.class, OpenQuestsNoOpAsset.CODEC, NoOpQuestProgression.class, NoOpQuestProgression.CODEC);
     }
 }

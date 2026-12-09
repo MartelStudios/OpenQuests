@@ -21,9 +21,9 @@ public final class ConditionConstraintsFeature {
      * Registers both constraints under their type ids, and how the journal describes them.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestConstraint.CODEC.register(ENTITY_CONDITION_TYPE_ID, EntityConditionConstraint.class, EntityConditionConstraint.CODEC);
+        QuestConstraint.CODEC.register(ENTITY_CONDITION_TYPE_ID, OpenQuestsEntityConditionConstraint.class, OpenQuestsEntityConditionConstraint.CODEC);
 
-        QuestConstraint.CODEC.register(REQUIRES_QUEST_TYPE_ID, RequiresQuestConstraint.class, RequiresQuestConstraint.CODEC);
+        QuestConstraint.CODEC.register(REQUIRES_QUEST_TYPE_ID, OpenQuestsRequiresQuestConstraint.class, OpenQuestsRequiresQuestConstraint.CODEC);
 
         QuestPageService.register(new EntityConditionRenderer());
         QuestPageService.register(new RequiresQuestRenderer());

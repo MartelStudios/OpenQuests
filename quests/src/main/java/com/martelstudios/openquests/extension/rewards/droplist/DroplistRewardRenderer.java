@@ -22,12 +22,12 @@ public final class DroplistRewardRenderer implements QuestRewardRenderer {
     @Nonnull
     @Override
     public Class<?> getRewardType() {
-        return DroplistReward.class;
+        return OpenQuestsDroplistReward.class;
     }
 
     @Override
     public void renderPreview(@Nonnull QuestPageContext context, @Nonnull QuestReward reward) {
-        var droplistReward = (DroplistReward) reward;
+        var droplistReward = (OpenQuestsDroplistReward) reward;
 
         // Drop lists carry no translated name, so the name is read from the id
         Message label = Message.translation("openquests.page.reward.droplist")

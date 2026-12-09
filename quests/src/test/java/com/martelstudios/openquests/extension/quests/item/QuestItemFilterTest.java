@@ -17,12 +17,12 @@ class QuestItemFilterTest {
 
     @Test
     void aFilterNamingNothingIsRefused() {
-        assertNull(CodecJson.decode(QuestItemFilter.CODEC, "{}", "filter"));
+        assertNull(CodecJson.decode(OpenQuestsItemFilter.CODEC, "{}", "filter"));
     }
 
     @Test
     void aTagAloneIsEnough() {
-        QuestItemFilter filter = CodecJson.decode(QuestItemFilter.CODEC, "{ \"BlockTag\": \"Wood\" }", "filter");
+        OpenQuestsItemFilter filter = CodecJson.decode(OpenQuestsItemFilter.CODEC, "{ \"BlockTag\": \"Wood\" }", "filter");
 
         assertNotNull(filter);
         assertNull(filter.getItemId());
@@ -31,7 +31,7 @@ class QuestItemFilterTest {
 
     @Test
     void nothingMatchesAMissingId() {
-        QuestItemFilter filter = CodecJson.decode(QuestItemFilter.CODEC, "{ \"BlockTag\": \"Wood\" }", "filter");
+        OpenQuestsItemFilter filter = CodecJson.decode(OpenQuestsItemFilter.CODEC, "{ \"BlockTag\": \"Wood\" }", "filter");
 
         assertNotNull(filter);
         assertFalse(filter.matches(null));
@@ -39,7 +39,7 @@ class QuestItemFilterTest {
 
     @Test
     void aCategoryIsReadOffTheBenchesOfARecipe() {
-        QuestItemFilter filter = CodecJson.decode(QuestItemFilter.CODEC, "{ \"Category\": \"GoblinLab_Runes\" }", "filter");
+        OpenQuestsItemFilter filter = CodecJson.decode(OpenQuestsItemFilter.CODEC, "{ \"Category\": \"GoblinLab_Runes\" }", "filter");
 
         assertNotNull(filter);
         assertTrue(filter.benchesList(new BenchRequirement[] {bench("Other"), bench("GoblinLab_Runes")}));
@@ -50,7 +50,7 @@ class QuestItemFilterTest {
 
     @Test
     void aSeparateRecipeAtABenchOfTheCategoryCounts() {
-        QuestItemFilter filter = CodecJson.decode(QuestItemFilter.CODEC, "{ \"Category\": \"FishingBench_Decorations\" }", "filter");
+        OpenQuestsItemFilter filter = CodecJson.decode(OpenQuestsItemFilter.CODEC, "{ \"Category\": \"FishingBench_Decorations\" }", "filter");
         MaterialQuantity shell = new MaterialQuantity("Decoration_Shell", null, null, 1, null);
         List<CraftingRecipe> recipes = List.of(
                 new CraftingRecipe(MaterialQuantity.EMPTY_ARRAY, null, new MaterialQuantity[] {shell}, 1,

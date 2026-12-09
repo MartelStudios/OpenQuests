@@ -183,7 +183,7 @@ An inline assignment gets the id of its position in the containing asset, such a
 restarts its records. Give an assignment its own file if its records matter or it is reused.
 
 Plugins register source, scope and pick types on `AssignmentSource.CODEC`,
-`AssignmentScope.CODEC` and `AssignmentPick.CODEC`. `AssignmentPolicy` is a plain object. Register
+`AssignmentScope.CODEC` and `AssignmentPick.CODEC`. `OpenQuestsAssignmentPolicy` is a plain object. Register
 arrival handlers with `QuestAssignmentService.onArrival(type, handler)` and push occasions with
 `occur(type, occasionOf)`. For on-demand calls use `assignOnDemand(assignment, occasion)` or
 `previewOnDemand(assignment, occasion)` to see what the next hand-out would do. A scope reaches

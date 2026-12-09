@@ -35,8 +35,8 @@ public class LootNpcQuestProgression extends QuantityQuestProgression<LootNpcQue
     protected LootNpcQuestProgression() {}
 
     @Override
-    public LootNpcQuestAsset getAsset() {
-        return (LootNpcQuestAsset) super.getAsset();
+    public OpenQuestsLootNpcAsset getAsset() {
+        return (OpenQuestsLootNpcAsset) super.getAsset();
     }
 
     /**
@@ -58,7 +58,7 @@ public class LootNpcQuestProgression extends QuantityQuestProgression<LootNpcQue
      * holds it, the first on a tie, {@code -1} when none does.
      */
     public int matchingEntry(@Nonnull NPCEntity victim) {
-        LootNpcDrop[] drops = getAsset().getDrops();
+        OpenQuestsLootNpcDrop[] drops = getAsset().getDrops();
         int best = -1;
 
         for (int entry = 0; entry < drops.length; entry++) {
@@ -91,7 +91,7 @@ public class LootNpcQuestProgression extends QuantityQuestProgression<LootNpcQue
      * sources, or an inline group with a generated id, name nobody.
      */
     @Nullable
-    private static String npcNameKey(@Nonnull LootNpcDrop[] drops) {
+    private static String npcNameKey(@Nonnull OpenQuestsLootNpcDrop[] drops) {
         return drops.length == 1 ? roleNameKey(drops[0].getNpcGroupId()) : null;
     }
 
@@ -139,7 +139,7 @@ public class LootNpcQuestProgression extends QuantityQuestProgression<LootNpcQue
      * Sets up a loot quest from its asset.
      */
     public static final class Builder extends QuantityQuestProgression.Builder<LootNpcQuestProgression, Builder> {
-        Builder(@Nonnull LootNpcQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsLootNpcAsset asset) {
             this(asset.getId());
         }
 

@@ -3,14 +3,14 @@ package com.martelstudios.openquests.core.assignments;
 import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
 import com.martelstudios.openquests.core.assignments.AssignmentOfferTest.FakeHolder;
 import com.martelstudios.openquests.core.assignments.AssignmentOfferTest.StepAsset;
-import com.martelstudios.openquests.core.assignments.pick.AllPick;
+import com.martelstudios.openquests.core.assignments.pick.OpenQuestsAllPick;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
-import com.martelstudios.openquests.core.assignments.pick.OnePick;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.pick.OpenQuestsOnePick;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
-import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsScheduleSource;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import org.junit.jupiter.api.Test;
@@ -40,8 +40,8 @@ class AssignmentPickTest {
 
     @Test
     void reachingAPeriodAgainDrawsNothingNew() {
-        OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy());
-        assignment.source = new ScheduleSource("2026-01-05T00:00Z", "P7D");
+        OpenQuestAssignment assignment = assignment(new OpenQuestsOnePick(), 1, new OpenQuestsAssignmentPolicy());
+        assignment.source = new OpenQuestsScheduleSource("2026-01-05T00:00Z", "P7D");
 
         assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(Handout.of(assignment, holder, WEEK_ONE), assets));
         assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(Handout.of(assignment, holder, WEEK_ONE), assets));
@@ -52,7 +52,7 @@ class AssignmentPickTest {
 
     @Test
     void eachConnectionDrawsAnew() {
-        OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0));
+        OpenQuestAssignment assignment = assignment(new OpenQuestsOnePick(), 1, new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 0));
 
         for (int i = 0; i < 3; i++) offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
 
@@ -62,7 +62,7 @@ class AssignmentPickTest {
 
     @Test
     void aMissIsFinalForTheOccasion() {
-        OpenQuestAssignment assignment = assignment(new AllPick(), 0, new AssignmentPolicy());
+        OpenQuestAssignment assignment = assignment(new OpenQuestsAllPick(), 0, new OpenQuestsAssignmentPolicy());
 
         assertEquals(AssignmentResult.MISSED, offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets));
         assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets));
@@ -73,12 +73,12 @@ class AssignmentPickTest {
 
     @Test
     void nothingEligibleDrawsNothingAndWritesNothing() {
-        OpenQuestAssignment capped = assignment(new OnePick(), 1, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 1));
+        OpenQuestAssignment capped = assignment(new OpenQuestsOnePick(), 1, new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.STACK, 1));
         holder.records.put("Daily/Common", AssignmentRecord.next(null, "connect", Instant.EPOCH));
         holder.ineligible.add("Rare");
 
         assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(Handout.of(capped, holder, "connect"), assets));
-        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(Handout.of(assignment(new AllPick(), 0.5, new AssignmentPolicy()), holder, "connect"), assets));
+        assertEquals(AssignmentResult.NOTHING_ELIGIBLE, offer.offerDrawn(Handout.of(assignment(new OpenQuestsAllPick(), 0.5, new OpenQuestsAssignmentPolicy()), holder, "connect"), assets));
 
         assertNull(drawn());
         assertTrue(holder.quests.isEmpty());
@@ -86,7 +86,7 @@ class AssignmentPickTest {
 
     @Test
     void waitHoldsWhileAnyListedQuestRuns() {
-        OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
+        OpenQuestAssignment assignment = assignment(new OpenQuestsOnePick(), 1, new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
 
         offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
         offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
@@ -100,11 +100,11 @@ class AssignmentPickTest {
 
     @Test
     void replaceFailsEveryRunningLineOfTheAssignment() {
-        OpenQuestAssignment every = assignment(new AllPick(), 1, new AssignmentPolicy());
+        OpenQuestAssignment every = assignment(new OpenQuestsAllPick(), 1, new OpenQuestsAssignmentPolicy());
         for (OpenQuestAsset asset : assets) offer.offer(Handout.of(every, holder, "connect"), asset);
         Set<UUID> running = new HashSet<>(holder.running);
 
-        OpenQuestAssignment one = assignment(new OnePick(Map.of("Rare", 5.0)), 1, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
+        OpenQuestAssignment one = assignment(new OpenQuestsOnePick(Map.of("Rare", 5.0)), 1, new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         assertEquals(AssignmentResult.HANDED_OUT, offer.offerDrawn(Handout.of(one, holder, "connect"), assets));
 
         assertEquals(1, failed.size());
@@ -114,7 +114,7 @@ class AssignmentPickTest {
 
     @Test
     void theSameDrawPicksTheSameQuest() {
-        OpenQuestAssignment assignment = assignment(new OnePick(), 1, new AssignmentPolicy());
+        OpenQuestAssignment assignment = assignment(new OpenQuestsOnePick(), 1, new OpenQuestsAssignmentPolicy());
         FakeHolder other = new FakeHolder();
 
         offer.offerDrawn(Handout.of(assignment, holder, "connect"), assets);
@@ -127,10 +127,10 @@ class AssignmentPickTest {
         return holder.records.get("Daily/" + AssignmentOffer.DRAWN);
     }
 
-    private static OpenQuestAssignment assignment(AssignmentPick pick, double chance, AssignmentPolicy policy) {
+    private static OpenQuestAssignment assignment(AssignmentPick pick, double chance, OpenQuestsAssignmentPolicy policy) {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
         assignment.id = "Daily";
-        assignment.source = new ConnectSource();
+        assignment.source = new OpenQuestsConnectSource();
         assignment.questAssetIds = new String[]{"Common", "Rare"};
         assignment.pick = pick;
         assignment.chance = chance;

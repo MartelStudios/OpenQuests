@@ -3,8 +3,8 @@ package com.martelstudios.openquests.extension.constraints.time;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.QuestCompletions;
 import com.martelstudios.openquests.core.models.QuestState;
-import com.martelstudios.openquests.extension.quests.castspell.CastSpellQuestAsset;
-import com.martelstudios.openquests.extension.quests.gather.GatherQuestAsset;
+import com.martelstudios.openquests.extension.quests.castspell.OpenQuestsCastSpellAsset;
+import com.martelstudios.openquests.extension.quests.gather.OpenQuestsGatherAsset;
 import com.martelstudios.openquests.extension.quests.quantity.HeldQuantityQuestAsset;
 import org.junit.jupiter.api.Test;
 
@@ -29,7 +29,7 @@ class TimeConstraintsTest {
 
     @Test
     void aTimeLimitRunsFromTheStartOfTheQuest() {
-        TimeLimitConstraint constraint = decode(TimeLimitConstraint.CODEC, "{\"Seconds\": 300}");
+        OpenQuestsTimeLimitConstraint constraint = decode(OpenQuestsTimeLimitConstraint.CODEC, "{\"Seconds\": 300}");
 
         assertEquals(Duration.ofMinutes(5), constraint.getDuration());
         assertEquals(START.plus(Duration.ofMinutes(5)), constraint.getDeadline(questStartedAt(START)));
@@ -37,40 +37,40 @@ class TimeConstraintsTest {
 
     @Test
     void aQuestThatNeverSaidWhenItStartedIsLeftUntimed() {
-        TimeLimitConstraint constraint = decode(TimeLimitConstraint.CODEC, "{\"Seconds\": 300}");
+        OpenQuestsTimeLimitConstraint constraint = decode(OpenQuestsTimeLimitConstraint.CODEC, "{\"Seconds\": 300}");
 
         assertNull(constraint.getDeadline(questStartedAt(null)));
     }
 
     @Test
     void runningOutFailsUnlessTheAssetSaysOtherwise() {
-        assertEquals(QuestState.FAILED, decode(TimeLimitConstraint.CODEC, "{\"Seconds\": 60}").getExpiredState());
-        assertEquals(QuestState.SUCCESSFUL, decode(TimeLimitConstraint.CODEC, "{\"Seconds\": 60, \"OnExpire\": \"Successful\"}").getExpiredState());
+        assertEquals(QuestState.FAILED, decode(OpenQuestsTimeLimitConstraint.CODEC, "{\"Seconds\": 60}").getExpiredState());
+        assertEquals(QuestState.SUCCESSFUL, decode(OpenQuestsTimeLimitConstraint.CODEC, "{\"Seconds\": 60, \"OnExpire\": \"Successful\"}").getExpiredState());
     }
 
     @Test
     void runningOutIntoAQuestStillRunningIsRefusedAtBoot() {
-        TimeLimitConstraint constraint = decode(TimeLimitConstraint.CODEC, "{\"Seconds\": 60, \"OnExpire\": \"InProgress\"}");
+        OpenQuestsTimeLimitConstraint constraint = decode(OpenQuestsTimeLimitConstraint.CODEC, "{\"Seconds\": 60, \"OnExpire\": \"InProgress\"}");
 
         assertNotNull(constraint.validate(asset()));
-        assertNull(decode(TimeLimitConstraint.CODEC, "{\"Seconds\": 60}").validate(asset()));
+        assertNull(decode(OpenQuestsTimeLimitConstraint.CODEC, "{\"Seconds\": 60}").validate(asset()));
     }
 
     @Test
     void aTimeLimitOfNothingDoesNotDecode() {
-        assertNull(tryDecode(TimeLimitConstraint.CODEC, "{\"Seconds\": 0}"));
+        assertNull(tryDecode(OpenQuestsTimeLimitConstraint.CODEC, "{\"Seconds\": 0}"));
     }
 
     @Test
     void withinRefusesAQuestThatIsNotCounted() {
-        assertNotNull(decode(WithinConstraint.CODEC, "{\"Seconds\": 10}").validate(asset()));
+        assertNotNull(decode(OpenQuestsWithinConstraint.CODEC, "{\"Seconds\": 10}").validate(asset()));
     }
 
     @Test
     void withinRefusesHeldQuantities() {
-        WithinConstraint within = decode(WithinConstraint.CODEC, "{\"Seconds\": 10}");
+        OpenQuestsWithinConstraint within = decode(OpenQuestsWithinConstraint.CODEC, "{\"Seconds\": 10}");
 
-        assertNotNull(within.validate(decode(GatherQuestAsset.CODEC, "{\"TargetQuantity\": 5}")));
+        assertNotNull(within.validate(decode(OpenQuestsGatherAsset.CODEC, "{\"TargetQuantity\": 5}")));
         assertNotNull(within.validate(new HeldQuantityQuestAsset() {
             @Override
             public AbstractQuestProgression.Builder<?, ?> builder() {
@@ -81,17 +81,17 @@ class TimeConstraintsTest {
 
     @Test
     void withinAcceptsCountedActions() {
-        assertNull(decode(WithinConstraint.CODEC, "{\"Seconds\": 10}").validate(decode(CastSpellQuestAsset.CODEC, "{\"TargetQuantity\": 5}")));
+        assertNull(decode(OpenQuestsWithinConstraint.CODEC, "{\"Seconds\": 10}").validate(decode(OpenQuestsCastSpellAsset.CODEC, "{\"TargetQuantity\": 5}")));
     }
 
     @Test
     void aWithinOfNothingDoesNotDecode() {
-        assertNull(tryDecode(WithinConstraint.CODEC, "{\"Seconds\": 0}"));
+        assertNull(tryDecode(OpenQuestsWithinConstraint.CODEC, "{\"Seconds\": 0}"));
     }
 
     @Test
     void aDeadlineEndsEveryQuestAtTheSameMoment() {
-        DeadlineConstraint constraint = decode(DeadlineConstraint.CODEC, "{\"At\": \"2026-12-31T23:00:00Z\"}");
+        OpenQuestsDeadlineConstraint constraint = decode(OpenQuestsDeadlineConstraint.CODEC, "{\"At\": \"2026-12-31T23:00:00Z\"}");
         Instant at = Instant.parse("2026-12-31T23:00:00Z");
 
         assertEquals(at, constraint.getDeadline(questStartedAt(START)));
@@ -100,7 +100,7 @@ class TimeConstraintsTest {
 
     @Test
     void nothingIsHandedOutOnceTheDeadlineHasPassed() {
-        DeadlineConstraint constraint = decode(DeadlineConstraint.CODEC, "{\"At\": \"2026-12-31T23:00:00Z\"}");
+        OpenQuestsDeadlineConstraint constraint = decode(OpenQuestsDeadlineConstraint.CODEC, "{\"At\": \"2026-12-31T23:00:00Z\"}");
         UUID playerId = UUID.randomUUID();
 
         assertTrue(constraint.allowsAssignment(request(QuestCompletions.NONE, Instant.parse("2026-12-31T22:59:59Z"))));

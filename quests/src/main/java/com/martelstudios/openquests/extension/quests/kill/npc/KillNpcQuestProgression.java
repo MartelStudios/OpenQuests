@@ -27,8 +27,8 @@ public class KillNpcQuestProgression extends QuantityQuestProgression<KillNpcQue
     private String npcGroupId;
 
     @Override
-    public KillNpcQuestAsset getAsset() {
-        return (KillNpcQuestAsset) super.getAsset();
+    public OpenQuestsKillNpcAsset getAsset() {
+        return (OpenQuestsKillNpcAsset) super.getAsset();
     }
 
     /**
@@ -45,7 +45,7 @@ public class KillNpcQuestProgression extends QuantityQuestProgression<KillNpcQue
      * Sets up a kill quest, whose NPC group can be overridden for that quest alone.
      */
     public static final class Builder extends QuantityQuestProgression.Builder<KillNpcQuestProgression, Builder> {
-        Builder(@Nonnull KillNpcQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsKillNpcAsset asset) {
             super(new KillNpcQuestProgression(), asset.getId());
         }
 

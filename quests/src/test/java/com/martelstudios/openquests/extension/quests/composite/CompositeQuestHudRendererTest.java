@@ -22,7 +22,7 @@ class CompositeQuestHudRendererTest {
 
     @Test
     void aHiddenOrBranchDrawsNeitherItsLineNorTheRule() {
-        UICommandBuilder builder = render(CompositeQuestAsset.Operator.OR, QuestVisibility.ALWAYS, QuestVisibility.NEVER);
+        UICommandBuilder builder = render(OpenQuestsCompositeAsset.Operator.OR, QuestVisibility.ALWAYS, QuestVisibility.NEVER);
 
         assertEquals(1, appended(builder, ROW));
         assertEquals(0, appended(builder, SEPARATOR));
@@ -30,7 +30,7 @@ class CompositeQuestHudRendererTest {
 
     @Test
     void aHiddenFirstBranchLeavesNoRuleAboveTheOtherOne() {
-        UICommandBuilder builder = render(CompositeQuestAsset.Operator.OR, QuestVisibility.NEVER, QuestVisibility.ALWAYS);
+        UICommandBuilder builder = render(OpenQuestsCompositeAsset.Operator.OR, QuestVisibility.NEVER, QuestVisibility.ALWAYS);
 
         assertEquals(1, appended(builder, ROW));
         assertEquals(0, appended(builder, SEPARATOR));
@@ -38,7 +38,7 @@ class CompositeQuestHudRendererTest {
 
     @Test
     void twoVisibleBranchesKeepTheirRule() {
-        UICommandBuilder builder = render(CompositeQuestAsset.Operator.OR, QuestVisibility.ALWAYS, QuestVisibility.ALWAYS);
+        UICommandBuilder builder = render(OpenQuestsCompositeAsset.Operator.OR, QuestVisibility.ALWAYS, QuestVisibility.ALWAYS);
 
         assertEquals(2, appended(builder, ROW));
         assertEquals(1, appended(builder, SEPARATOR));
@@ -46,14 +46,14 @@ class CompositeQuestHudRendererTest {
 
     @Test
     void anAndHidesItsHiddenStepToo() {
-        UICommandBuilder builder = render(CompositeQuestAsset.Operator.AND, QuestVisibility.NEVER, QuestVisibility.ALWAYS);
+        UICommandBuilder builder = render(OpenQuestsCompositeAsset.Operator.AND, QuestVisibility.NEVER, QuestVisibility.ALWAYS);
 
         assertEquals(1, appended(builder, ROW));
     }
 
     @Test
     void aLostStepDrawsAGreyLineWithNoMark() {
-        CompositeScene scene = new CompositeScene(CompositeQuestAsset.Operator.AND).gone(QuestVisibility.ALWAYS, null);
+        CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.AND).gone(QuestVisibility.ALWAYS, null);
 
         UICommandBuilder builder = new UICommandBuilder();
         new CompositeQuestHudRenderer(scene.steps()).render(new QuestHudContext(builder, UUID.randomUUID()), scene.group);
@@ -67,7 +67,7 @@ class CompositeQuestHudRendererTest {
         assertTrue(icons.get(1).data.contains("false"));
     }
 
-    private static UICommandBuilder render(CompositeQuestAsset.Operator operator, QuestVisibility... steps) {
+    private static UICommandBuilder render(OpenQuestsCompositeAsset.Operator operator, QuestVisibility... steps) {
         CompositeScene scene = new CompositeScene(operator);
         for (QuestVisibility visibility : steps) scene.running(visibility);
 

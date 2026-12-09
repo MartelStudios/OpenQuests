@@ -28,7 +28,7 @@ public class ReachValueQuestVisitor implements QuestVisitor<ReachValueQuestProgr
         if (!quest.getPlayers().contains(playerId)) return;
         if (quest.isOver()) return;
 
-        ReachValueQuestAsset asset = quest.getAsset();
+        OpenQuestsReachValueAsset asset = quest.getAsset();
         quest.apply(new ReachValueQuestProgression.Read(values.applyAsInt(asset.getSource()), asset.isRelative()));
     }
 

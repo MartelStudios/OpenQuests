@@ -3,7 +3,7 @@ package com.martelstudios.openquests.cozyfishingquests.quests.aquarium;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.server.core.Message;
 import com.martelstudios.openquests.cozyfishingquests.fishing.AquariumStocking;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 import javax.annotation.Nonnull;
 
@@ -26,7 +26,7 @@ public class AquariumQuestProgression extends QuantityQuestProgression<AquariumQ
     /** Determines whether this item put into an aquarium counts toward the quest. */
     public boolean accepts(@Nonnull AquariumStocking moment) {
         var asset = getAsset();
-        QuestItemFilter filter = asset.getItemToPlace();
+        OpenQuestsItemFilter filter = asset.getItemToPlace();
         return asset.getContent().accepts(moment.decoration()) && (filter == null || filter.matches(moment.itemId()));
     }
 

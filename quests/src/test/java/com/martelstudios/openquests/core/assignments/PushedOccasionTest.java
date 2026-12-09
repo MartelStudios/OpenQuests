@@ -2,7 +2,7 @@ package com.martelstudios.openquests.core.assignments;
 
 import com.martelstudios.openquests.core.QuestHarness;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -26,7 +26,7 @@ class PushedOccasionTest {
     void occurEvaluatesOnlyMatchingSourceType() {
         var matching = assignment(new PushedSource(false));
         try (var harness = new QuestHarness()) {
-            var service = new RecordingAssignments(harness, List.of(matching, assignment(new ConnectSource())));
+            var service = new RecordingAssignments(harness, List.of(matching, assignment(new OpenQuestsConnectSource())));
             service.occur(PushedSource.class, source -> Optional.of(Occasion.pushed("lwe:42")));
             assertEquals(List.of(matching), service.evaluated);
         }

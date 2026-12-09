@@ -1,22 +1,22 @@
 package com.martelstudios.openquests.core.assignments;
 
-import com.martelstudios.openquests.core.assignments.pick.AllPick;
+import com.martelstudios.openquests.core.assignments.pick.OpenQuestsAllPick;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
-import com.martelstudios.openquests.core.assignments.pick.OnePick;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.pick.OpenQuestsOnePick;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
 import com.martelstudios.openquests.core.assignments.scope.AssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.PlayerAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.UniverseAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.WorldAssignmentScope;
-import com.martelstudios.openquests.core.assignments.scope.WorldsAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsChainAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsPlayerAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsUniverseAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsWorldAssignmentScope;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsWorldsAssignmentScope;
 import com.martelstudios.openquests.core.assignments.source.AssignmentSource;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
-import com.martelstudios.openquests.core.assignments.source.EnterWorldSource;
-import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
-import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsEnterWorldSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsOnDemandSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsScheduleSource;
 import com.hypixel.hytale.assetstore.AssetExtraInfo;
 import com.hypixel.hytale.codec.ExtraInfo;
 import com.hypixel.hytale.codec.exception.CodecValidationException;
@@ -42,16 +42,16 @@ class OpenQuestAssignmentTest {
 
     @BeforeAll
     static void registerSources() {
-        AssignmentSource.CODEC.register(ConnectSource.TYPE, ConnectSource.class, ConnectSource.CODEC);
-        AssignmentPick.CODEC.register(AllPick.TYPE, AllPick.class, AllPick.CODEC);
-        AssignmentPick.CODEC.register(OnePick.TYPE, OnePick.class, OnePick.CODEC);
+        AssignmentSource.CODEC.register(OpenQuestsConnectSource.TYPE, OpenQuestsConnectSource.class, OpenQuestsConnectSource.CODEC);
+        AssignmentPick.CODEC.register(OpenQuestsAllPick.TYPE, OpenQuestsAllPick.class, OpenQuestsAllPick.CODEC);
+        AssignmentPick.CODEC.register(OpenQuestsOnePick.TYPE, OpenQuestsOnePick.class, OpenQuestsOnePick.CODEC);
     }
 
     @Test
     void anAssignmentReadsItsSource() throws IOException {
         ExtraInfo info = new ExtraInfo();
 
-        assertInstanceOf(ConnectSource.class, decode("{\"Source\": { \"Type\": \"Connect\" }}", info).getSource());
+        assertInstanceOf(OpenQuestsConnectSource.class, decode("{\"Source\": { \"Type\": \"Connect\" }}", info).getSource());
         assertFalse(info.getValidationResults().hasFailed());
     }
 
@@ -93,28 +93,28 @@ class OpenQuestAssignmentTest {
 
     @Test
     void everyCopyOfTheDungeonIsEntered() {
-        EnterWorldSource source = new EnterWorldSource("instance-Dungeons-Dungeon_Goblin-.*");
+        OpenQuestsEnterWorldSource source = new OpenQuestsEnterWorldSource("instance-Dungeons-Dungeon_Goblin-.*");
 
         assertTrue(source.matches(LAIR));
-        assertFalse(new EnterWorldSource("Dungeon_Goblin").matches(LAIR));
+        assertFalse(new OpenQuestsEnterWorldSource("Dungeon_Goblin").matches(LAIR));
     }
 
     @Test
     void enteringAnyWorldCountsWithoutAPattern() {
-        assertTrue(new EnterWorldSource(null).matches(LAIR));
+        assertTrue(new OpenQuestsEnterWorldSource(null).matches(LAIR));
     }
 
     @Test
     void aQuestOfTheirOwnHandedOutOnceUnlessTheAssetSaysOtherwise() {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
 
-        assertInstanceOf(PlayerAssignmentScope.class, assignment.getScope());
+        assertInstanceOf(OpenQuestsPlayerAssignmentScope.class, assignment.getScope());
         assertEquals(PerOccasion.ONCE, assignment.getPolicy().getPerOccasion());
     }
 
     @Test
     void anAssignmentWithoutAPolicyTakesTheDefaults() throws IOException {
-        AssignmentPolicy policy = decode("{\"Source\": { \"Type\": \"Connect\" }}", new ExtraInfo()).getPolicy();
+        OpenQuestsAssignmentPolicy policy = decode("{\"Source\": { \"Type\": \"Connect\" }}", new ExtraInfo()).getPolicy();
 
         assertEquals(PerOccasion.ONCE, policy.getPerOccasion());
         assertEquals(WhileRunning.STACK, policy.getWhileRunning());
@@ -124,7 +124,7 @@ class OpenQuestAssignmentTest {
     @Test
     void anAssignmentReadsItsPolicy() throws IOException {
         ExtraInfo info = new ExtraInfo();
-        AssignmentPolicy policy = decode("{\"Source\": { \"Type\": \"Connect\" }, \"Policy\": { \"PerOccasion\": \"EachTime\", \"WhileRunning\": \"Wait\", \"Max\": 2 }}", info).getPolicy();
+        OpenQuestsAssignmentPolicy policy = decode("{\"Source\": { \"Type\": \"Connect\" }, \"Policy\": { \"PerOccasion\": \"EachTime\", \"WhileRunning\": \"Wait\", \"Max\": 2 }}", info).getPolicy();
 
         assertEquals(PerOccasion.EACH_TIME, policy.getPerOccasion());
         assertEquals(WhileRunning.WAIT, policy.getWhileRunning());
@@ -134,50 +134,50 @@ class OpenQuestAssignmentTest {
 
     @Test
     void aWorldScopeTakesTheWorldEntered() {
-        assertNull(assignment(new EnterWorldSource("instance-Dungeons-Dungeon_Goblin-.*"), new WorldAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new OpenQuestsEnterWorldSource("instance-Dungeons-Dungeon_Goblin-.*"), new OpenQuestsWorldAssignmentScope(null)).findInconsistency());
     }
 
     @Test
     void aWorldScopeNamesItsWorldsWhenTheSourceHasNone() {
-        assertNotNull(assignment(new ConnectSource(), new WorldAssignmentScope(null)).findInconsistency());
-        assertNull(assignment(new ConnectSource(), new WorldAssignmentScope("Arena_.*")).findInconsistency());
+        assertNotNull(assignment(new OpenQuestsConnectSource(), new OpenQuestsWorldAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new OpenQuestsConnectSource(), new OpenQuestsWorldAssignmentScope("Arena_.*")).findInconsistency());
     }
 
     @Test
     void enteringOneWorldCanStartAQuestInOthers() {
-        assertNull(assignment(new EnterWorldSource("Hub"), new WorldAssignmentScope("Arena_.*")).findInconsistency());
+        assertNull(assignment(new OpenQuestsEnterWorldSource("Hub"), new OpenQuestsWorldAssignmentScope("Arena_.*")).findInconsistency());
     }
 
     @Test
     void aGroupOfWorldsIsNamedByItsPatternOrByTheWorldsItsSourceHappensIn() {
-        assertNull(assignment(new EnterWorldSource("Arena_.*"), new WorldsAssignmentScope(null)).findInconsistency());
-        assertNull(assignment(new ScheduleSource("2026-10-04T00:00:00Z", "P1D"), new WorldsAssignmentScope("Arena_.*")).findInconsistency());
-        assertNotNull(assignment(new ScheduleSource("2026-10-04T00:00:00Z", "P1D"), new WorldsAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new OpenQuestsEnterWorldSource("Arena_.*"), new OpenQuestsWorldsAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new OpenQuestsScheduleSource("2026-10-04T00:00:00Z", "P1D"), new OpenQuestsWorldsAssignmentScope("Arena_.*")).findInconsistency());
+        assertNotNull(assignment(new OpenQuestsScheduleSource("2026-10-04T00:00:00Z", "P1D"), new OpenQuestsWorldsAssignmentScope(null)).findInconsistency());
     }
 
     @Test
     void anItemOrAnAnswerSharesTheQuestInTheWorldItIsUsedIn() {
-        assertNull(assignment(new OnDemandSource(), new WorldAssignmentScope(null)).findInconsistency());
-        assertNull(assignment(new OnDemandSource(), new WorldsAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new OpenQuestsOnDemandSource(), new OpenQuestsWorldAssignmentScope(null)).findInconsistency());
+        assertNull(assignment(new OpenQuestsOnDemandSource(), new OpenQuestsWorldsAssignmentScope(null)).findInconsistency());
     }
 
     @Test
     void theServerAndThePlayerNeedNoWorld() {
-        assertNull(assignment(new ConnectSource(), new UniverseAssignmentScope()).findInconsistency());
-        assertNull(assignment(new ConnectSource(), new PlayerAssignmentScope()).findInconsistency());
+        assertNull(assignment(new OpenQuestsConnectSource(), new OpenQuestsUniverseAssignmentScope()).findInconsistency());
+        assertNull(assignment(new OpenQuestsConnectSource(), new OpenQuestsPlayerAssignmentScope()).findInconsistency());
     }
 
     @Test
     void aMalformedPatternIsRefused() {
-        assertNotNull(assignment(new EnterWorldSource("instance-("), new PlayerAssignmentScope()).findInconsistency());
-        assertNotNull(assignment(new EnterWorldSource(null), new WorldAssignmentScope("instance-(")).findInconsistency());
+        assertNotNull(assignment(new OpenQuestsEnterWorldSource("instance-("), new OpenQuestsPlayerAssignmentScope()).findInconsistency());
+        assertNotNull(assignment(new OpenQuestsEnterWorldSource(null), new OpenQuestsWorldAssignmentScope("instance-(")).findInconsistency());
     }
 
     @Test
     void anAssignmentHandsOutEveryQuestForSureUnlessTheAssetSaysOtherwise() throws IOException {
         OpenQuestAssignment assignment = decode("{\"Source\": { \"Type\": \"Connect\" }}", new ExtraInfo());
 
-        assertInstanceOf(AllPick.class, assignment.getPick());
+        assertInstanceOf(OpenQuestsAllPick.class, assignment.getPick());
         assertEquals(1, assignment.getChance());
         assertFalse(assignment.draws());
     }
@@ -187,36 +187,36 @@ class OpenQuestAssignmentTest {
         ExtraInfo info = new ExtraInfo();
         OpenQuestAssignment assignment = decode("{\"Source\": { \"Type\": \"Connect\" }, \"Pick\": { \"Type\": \"One\" }, \"Chance\": 0.25}", info);
 
-        assertInstanceOf(OnePick.class, assignment.getPick());
-        OnePick pick;
+        assertInstanceOf(OpenQuestsOnePick.class, assignment.getPick());
+        OpenQuestsOnePick pick;
         try (var reader = RawJsonReader.fromBuffer("{\"Weights\": { \"Rare\": 0.5 }}".toCharArray())) {
-            pick = OnePick.CODEC.decodeJson(reader, info);
+            pick = OpenQuestsOnePick.CODEC.decodeJson(reader, info);
         }
         assertEquals(0.5, pick.weightOf("Rare"));
         assertEquals(1, pick.weightOf("Common"));
         assertEquals(0.25, assignment.getChance());
         assertTrue(assignment.draws());
-        assertInstanceOf(AllPick.class, decode("{\"Source\": { \"Type\": \"Connect\" }, \"Pick\": { \"Type\": \"All\" }}", info).getPick());
+        assertInstanceOf(OpenQuestsAllPick.class, decode("{\"Source\": { \"Type\": \"Connect\" }, \"Pick\": { \"Type\": \"All\" }}", info).getPick());
         assertFalse(info.getValidationResults().hasFailed());
     }
 
     @Test
     void aChanceOutsideZeroToOneIsRefused() {
-        assertNotNull(drawing(new AllPick(), 1.5).findInconsistency());
-        assertNotNull(drawing(new AllPick(), -0.1).findInconsistency());
-        assertNull(drawing(new AllPick(), 0).findInconsistency());
+        assertNotNull(drawing(new OpenQuestsAllPick(), 1.5).findInconsistency());
+        assertNotNull(drawing(new OpenQuestsAllPick(), -0.1).findInconsistency());
+        assertNull(drawing(new OpenQuestsAllPick(), 0).findInconsistency());
     }
 
     @Test
     void aWeightNotPositiveIsRefused() {
-        assertNotNull(drawing(new OnePick(Map.of("Common", 0.0)), 1).findInconsistency());
-        assertNotNull(drawing(new OnePick(Map.of("Common", -1.0)), 1).findInconsistency());
-        assertNull(drawing(new OnePick(Map.of("Common", 2.0)), 1).findInconsistency());
+        assertNotNull(drawing(new OpenQuestsOnePick(Map.of("Common", 0.0)), 1).findInconsistency());
+        assertNotNull(drawing(new OpenQuestsOnePick(Map.of("Common", -1.0)), 1).findInconsistency());
+        assertNull(drawing(new OpenQuestsOnePick(Map.of("Common", 2.0)), 1).findInconsistency());
     }
 
     @Test
     void aWeightNamingAQuestNotListedIsRefused() {
-        assertNotNull(drawing(new OnePick(Map.of("Elsewhere", 1.0)), 1).findInconsistency());
+        assertNotNull(drawing(new OpenQuestsOnePick(Map.of("Elsewhere", 1.0)), 1).findInconsistency());
     }
 
     @Test
@@ -230,23 +230,23 @@ class OpenQuestAssignmentTest {
 
     @Test
     void aContinuationIsHandedToThePlayerPaid() {
-        assertNull(continuing(new PlayerAssignmentScope(), new AssignmentPolicy()).findInconsistency());
+        assertNull(continuing(new OpenQuestsPlayerAssignmentScope(), new OpenQuestsAssignmentPolicy()).findInconsistency());
     }
 
     @Test
     void aContinuationMayBeSharedTheWayItsChainIs() {
-        assertNull(continuing(new ChainAssignmentScope(), new AssignmentPolicy()).findInconsistency());
+        assertNull(continuing(new OpenQuestsChainAssignmentScope(), new OpenQuestsAssignmentPolicy()).findInconsistency());
     }
 
     @Test
     void aNewLineHasNoChainToShare() {
-        assertNotNull(assignment(new ConnectSource(), new ChainAssignmentScope()).findInconsistency());
+        assertNotNull(assignment(new OpenQuestsConnectSource(), new OpenQuestsChainAssignmentScope()).findInconsistency());
     }
 
     @Test
     void aContinuationSharedOtherwiseThanItsChainIsRefused() {
-        assertNotNull(continuing(new UniverseAssignmentScope(), new AssignmentPolicy()).findInconsistency());
-        assertNotNull(continuing(new WorldAssignmentScope("Arena_.*"), new AssignmentPolicy()).findInconsistency());
+        assertNotNull(continuing(new OpenQuestsUniverseAssignmentScope(), new OpenQuestsAssignmentPolicy()).findInconsistency());
+        assertNotNull(continuing(new OpenQuestsWorldAssignmentScope("Arena_.*"), new OpenQuestsAssignmentPolicy()).findInconsistency());
     }
 
     @Test
@@ -255,7 +255,7 @@ class OpenQuestAssignmentTest {
             @Override public void reach(OpenQuestAssignment a, Occasion o, AssignmentTargets t) {}
             @Override public boolean continuesChains() { return true; }
         };
-        assertNull(continuing(modScope, new AssignmentPolicy()).findInconsistency());
+        assertNull(continuing(modScope, new OpenQuestsAssignmentPolicy()).findInconsistency());
     }
 
     @Test
@@ -265,24 +265,24 @@ class OpenQuestAssignmentTest {
         };
         assertFalse(modScope.continuesChains());
         assertFalse(modScope.sharesChain());
-        assertNotNull(continuing(modScope, new AssignmentPolicy()).findInconsistency());
+        assertNotNull(continuing(modScope, new OpenQuestsAssignmentPolicy()).findInconsistency());
     }
 
     @Test
     void aContinuationSayingWhatToDoWhileItsLineRunsIsRefused() throws IOException {
-        assertNotNull(continuing(new PlayerAssignmentScope(), new AssignmentPolicy(PerOccasion.ONCE, WhileRunning.STACK, 0)).findInconsistency());
-        assertNull(continuing(new PlayerAssignmentScope(), decode("{\"Source\": { \"Type\": \"Connect\" }, \"Policy\": { \"Max\": 1 }}", new ExtraInfo()).getPolicy()).findInconsistency());
+        assertNotNull(continuing(new OpenQuestsPlayerAssignmentScope(), new OpenQuestsAssignmentPolicy(PerOccasion.ONCE, WhileRunning.STACK, 0)).findInconsistency());
+        assertNull(continuing(new OpenQuestsPlayerAssignmentScope(), decode("{\"Source\": { \"Type\": \"Connect\" }, \"Policy\": { \"Max\": 1 }}", new ExtraInfo()).getPolicy()).findInconsistency());
     }
 
-    private static OpenQuestAssignment continuing(AssignmentScope scope, AssignmentPolicy policy) {
-        OpenQuestAssignment assignment = assignment(new ConnectSource(), scope);
+    private static OpenQuestAssignment continuing(AssignmentScope scope, OpenQuestsAssignmentPolicy policy) {
+        OpenQuestAssignment assignment = assignment(new OpenQuestsConnectSource(), scope);
         assignment.line = Line.CONTINUE;
         assignment.policy = policy;
         return assignment;
     }
 
     private static OpenQuestAssignment drawing(AssignmentPick pick, double chance) {
-        OpenQuestAssignment assignment = assignment(new ConnectSource(), new PlayerAssignmentScope());
+        OpenQuestAssignment assignment = assignment(new OpenQuestsConnectSource(), new OpenQuestsPlayerAssignmentScope());
         assignment.questAssetIds = new String[]{"Common", "Rare"};
         assignment.pick = pick;
         assignment.chance = chance;

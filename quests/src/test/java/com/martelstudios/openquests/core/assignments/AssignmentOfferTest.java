@@ -1,11 +1,11 @@
 package com.martelstudios.openquests.core.assignments;
 
 import com.martelstudios.openquests.core.assignments.AssignmentOffer.Handout;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
-import com.martelstudios.openquests.core.assignments.source.ScheduleSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsScheduleSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -39,7 +39,7 @@ class AssignmentOfferTest {
 
     @Test
     void anOccasionIsHandedOutOnceAndRecorded() {
-        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
+        OpenQuestAssignment assignment = assignment(new OpenQuestsAssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
         assertEquals(AssignmentResult.HANDED_OUT, offer.offer(Handout.of(assignment, holder, "connect"), asset));
@@ -52,7 +52,7 @@ class AssignmentOfferTest {
 
     @Test
     void aWorldEnteredBeforeIsKnownByItsQuestsWhenTheRecordMovedOn() {
-        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
+        OpenQuestAssignment assignment = assignment(new OpenQuestsAssignmentPolicy());
         FakeHolder holder = new FakeHolder();
 
         offer.offer(Handout.of(assignment, holder, "enter@world:lair"), asset);
@@ -64,7 +64,7 @@ class AssignmentOfferTest {
 
     @Test
     void afterEndWaitsForTheLineToEnd() {
-        OpenQuestAssignment assignment = assignment(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
+        OpenQuestAssignment assignment = assignment(new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
         FakeHolder holder = new FakeHolder();
 
         offer.offer(Handout.of(assignment, holder, "connect"), asset);
@@ -78,7 +78,7 @@ class AssignmentOfferTest {
 
     @Test
     void aReplacementFailsWhatIsStillRunningOnceTheNewQuestIsOut() {
-        OpenQuestAssignment assignment = scheduled(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
+        OpenQuestAssignment assignment = scheduled(new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         FakeHolder holder = new FakeHolder();
 
         offer.offer(Handout.of(assignment, holder, WEEK_ONE), asset);
@@ -91,7 +91,7 @@ class AssignmentOfferTest {
 
     @Test
     void aRefusedReplacementLeavesTheLineBe() {
-        OpenQuestAssignment assignment = scheduled(new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
+        OpenQuestAssignment assignment = scheduled(new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.REPLACE, 0));
         FakeHolder holder = new FakeHolder();
 
         offer.offer(Handout.of(assignment, holder, WEEK_ONE), asset);
@@ -103,7 +103,7 @@ class AssignmentOfferTest {
 
     @Test
     void aClaimAnotherServerWonIsDecidedOnceMoreOnWhatItWrote() {
-        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
+        OpenQuestAssignment assignment = assignment(new OpenQuestsAssignmentPolicy());
         FakeHolder holder = new FakeHolder();
         holder.shared = true;
         holder.rival = AssignmentRecord.next(null, "connect", Instant.now());
@@ -116,7 +116,7 @@ class AssignmentOfferTest {
 
     @Test
     void aPlayerRefusedIsNotAskedTwice() {
-        OpenQuestAssignment assignment = assignment(new AssignmentPolicy());
+        OpenQuestAssignment assignment = assignment(new OpenQuestsAssignmentPolicy());
         FakeHolder holder = new FakeHolder();
         holder.refusing = true;
 
@@ -124,17 +124,17 @@ class AssignmentOfferTest {
         assertEquals(1, holder.handOuts);
     }
 
-    private static OpenQuestAssignment assignment(AssignmentPolicy policy) {
+    private static OpenQuestAssignment assignment(OpenQuestsAssignmentPolicy policy) {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
         assignment.id = "Daily";
-        assignment.source = new ConnectSource();
+        assignment.source = new OpenQuestsConnectSource();
         assignment.policy = policy;
         return assignment;
     }
 
-    private static OpenQuestAssignment scheduled(AssignmentPolicy policy) {
+    private static OpenQuestAssignment scheduled(OpenQuestsAssignmentPolicy policy) {
         OpenQuestAssignment assignment = assignment(policy);
-        assignment.source = new ScheduleSource("2026-01-05T00:00Z", "P7D");
+        assignment.source = new OpenQuestsScheduleSource("2026-01-05T00:00Z", "P7D");
         return assignment;
     }
 

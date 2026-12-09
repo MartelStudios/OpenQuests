@@ -19,7 +19,7 @@ public final class MinPlayersOnlineRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return MinPlayersOnlineConstraint.class;
+        return OpenQuestsMinPlayersOnlineConstraint.class;
     }
 
     @Nullable
@@ -27,7 +27,7 @@ public final class MinPlayersOnlineRenderer implements QuestConstraintRenderer {
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
         if (QuestConstraintRenderer.isOver(quest)) return null;
 
-        int count = ((MinPlayersOnlineConstraint) constraint).getCount();
+        int count = ((OpenQuestsMinPlayersOnlineConstraint) constraint).getCount();
 
         return new Line(Message.translation("openquests.page.constraint.min-players").param("count", count),
                         Message.raw(Universe.get().getPlayerCount() + "/" + count));

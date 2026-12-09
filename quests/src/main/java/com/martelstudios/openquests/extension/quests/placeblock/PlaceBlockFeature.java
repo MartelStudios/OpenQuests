@@ -15,7 +15,7 @@ public final class PlaceBlockFeature {
     private PlaceBlockFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, PlaceBlockQuestAsset.class, PlaceBlockQuestAsset.CODEC, PlaceBlockQuestProgression.class, PlaceBlockQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsPlaceBlockAsset.class, OpenQuestsPlaceBlockAsset.CODEC, PlaceBlockQuestProgression.class, PlaceBlockQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new PlaceBlockEventSystem(services.getQuestProgressionService()));
 

@@ -13,7 +13,7 @@ class QuestSpellFilterTest {
 
     @Test
     void aFilterNamingNothingCountsEverySpell() {
-        QuestSpellFilter filter = decode("{}");
+        OpenQuestsSpellFilter filter = decode("{}");
 
         assertTrue(filter.matches("Rune_Fireball", FIREBALL));
         assertTrue(filter.matches("Rune_Enrage", null));
@@ -21,7 +21,7 @@ class QuestSpellFilterTest {
 
     @Test
     void aKeywordCountsEverySpellCarryingIt() {
-        QuestSpellFilter filter = decode("{ \"AbilityKeywords\": [\"Fire\", \"Wind\"] }");
+        OpenQuestsSpellFilter filter = decode("{ \"AbilityKeywords\": [\"Fire\", \"Wind\"] }");
 
         assertTrue(filter.matches("Rune_Fireball", FIREBALL));
         assertFalse(filter.matches("Rune_GroundSlam", new String[] {"Damage", "Physical", "Melee"}));
@@ -30,13 +30,13 @@ class QuestSpellFilterTest {
 
     @Test
     void anEmptyListCountsEverySpell() {
-        QuestSpellFilter filter = decode("{ \"AbilityKeywords\": [] }");
+        OpenQuestsSpellFilter filter = decode("{ \"AbilityKeywords\": [] }");
 
         assertTrue(filter.matches("Rune_Enrage", null));
     }
 
-    private static QuestSpellFilter decode(String json) {
-        QuestSpellFilter filter = CodecJson.decode(QuestSpellFilter.CODEC, json, "filter");
+    private static OpenQuestsSpellFilter decode(String json) {
+        OpenQuestsSpellFilter filter = CodecJson.decode(OpenQuestsSpellFilter.CODEC, json, "filter");
         assertNotNull(filter);
         return filter;
     }

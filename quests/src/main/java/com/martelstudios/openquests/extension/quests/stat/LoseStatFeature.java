@@ -33,7 +33,7 @@ public final class LoseStatFeature {
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         QuestProgressionService service = services.getQuestProgressionService();
 
-        service.registerQuestType(TYPE_ID, LoseStatQuestAsset.class, LoseStatQuestAsset.CODEC, LoseStatQuestProgression.class, LoseStatQuestProgression.CODEC);
+        service.registerQuestType(TYPE_ID, OpenQuestsLoseStatAsset.class, OpenQuestsLoseStatAsset.CODEC, LoseStatQuestProgression.class, LoseStatQuestProgression.CODEC);
 
         // Without a codec, so it stays out of the player's file
         listenerType = plugin.getEntityStoreRegistry().registerComponent(LoseStatQuestListener.class, LoseStatQuestListener::new);

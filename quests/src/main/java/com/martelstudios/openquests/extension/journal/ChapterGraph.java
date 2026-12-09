@@ -1,12 +1,12 @@
 package com.martelstudios.openquests.extension.journal;
 
-import com.martelstudios.openquests.core.chapters.ChapterQuest;
+import com.martelstudios.openquests.core.chapters.OpenQuestsChapterQuest;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.rewards.QuestReward;
-import com.martelstudios.openquests.extension.rewards.grantquest.GrantQuestReward;
+import com.martelstudios.openquests.extension.rewards.grantquest.OpenQuestsGrantQuestReward;
 import org.joml.Vector2i;
 
 import javax.annotation.Nonnull;
@@ -39,7 +39,7 @@ final class ChapterGraph {
      * @return the chapter's icon for the quest, else the quest's own, else a book.
      */
     @Nonnull
-    private static String iconOf(@Nonnull ChapterQuest entry, @Nonnull OpenQuestAsset asset) {
+    private static String iconOf(@Nonnull OpenQuestsChapterQuest entry, @Nonnull OpenQuestAsset asset) {
         if (entry.getIcon() != null) return entry.getIcon();
         return asset.getIcon() != null ? asset.getIcon() : DEFAULT_ICON;
     }
@@ -85,10 +85,10 @@ final class ChapterGraph {
     @Nonnull
     static ChapterGraph of(@Nonnull OpenQuestChapter chapter, @Nonnull Function<String, AbstractQuestProgression<?>> runOf, @Nonnull UUID viewer, boolean everyQuest) {
         Map<String, OpenQuestAsset> shown = new LinkedHashMap<>();
-        Map<String, ChapterQuest> entries = new HashMap<>();
+        Map<String, OpenQuestsChapterQuest> entries = new HashMap<>();
         Map<String, QuestMark> marks = new HashMap<>();
 
-        for (ChapterQuest entry : chapter.getQuests()) {
+        for (OpenQuestsChapterQuest entry : chapter.getQuests()) {
             String assetId = entry.getQuest();
             AbstractQuestProgression<?> run = runOf.apply(assetId);
             OpenQuestAsset asset = OpenQuestAsset.getAsset(assetId);
@@ -125,7 +125,7 @@ final class ChapterGraph {
         shown.forEach((from, asset) -> {
             for (QuestState outcome : OUTCOMES) {
                 for (QuestReward reward : asset.getRewards(outcome)) {
-                    if (!(reward instanceof GrantQuestReward grant)) continue;
+                    if (!(reward instanceof OpenQuestsGrantQuestReward grant)) continue;
 
                     for (String to : grant.getQuestAssetIds()) {
                         if (to.equals(from) || !shown.containsKey(to)) continue;
@@ -147,7 +147,7 @@ final class ChapterGraph {
      * @return {column, row} by asset id.
      */
     @Nonnull
-    private static Map<String, int[]> place(@Nonnull Map<String, ChapterQuest> entries, @Nonnull Set<String> shown, @Nonnull Map<String, Map<String, Set<QuestState>>> grants) {
+    private static Map<String, int[]> place(@Nonnull Map<String, OpenQuestsChapterQuest> entries, @Nonnull Set<String> shown, @Nonnull Map<String, Map<String, Set<QuestState>>> grants) {
         Map<String, int[]> cells = new HashMap<>();
         Set<Long> taken = new HashSet<>();
 

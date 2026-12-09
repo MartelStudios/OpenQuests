@@ -16,7 +16,7 @@ public final class GrantQuestRewardFeature {
     private GrantQuestRewardFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        QuestReward.CODEC.register(TYPE_ID, GrantQuestReward.class, GrantQuestReward.CODEC);
+        QuestReward.CODEC.register(TYPE_ID, OpenQuestsGrantQuestReward.class, OpenQuestsGrantQuestReward.CODEC);
 
         QuestPageService.register(new GrantQuestRewardRenderer());
     }

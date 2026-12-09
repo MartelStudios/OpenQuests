@@ -4,7 +4,7 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.martelstudios.openquests.extension.quests.block.BlockAction;
 import com.martelstudios.openquests.extension.quests.block.BlockActionQuestProgression;
-import com.martelstudios.openquests.extension.quests.item.QuestItemFilter;
+import com.martelstudios.openquests.extension.quests.item.OpenQuestsItemFilter;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
 import javax.annotation.Nonnull;
@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 public class PlaceBlockQuestProgression extends BlockActionQuestProgression<PlaceBlockQuestProgression> {
 
     public static final BuilderCodec<PlaceBlockQuestProgression> CODEC = BuilderCodec.builder(PlaceBlockQuestProgression.class, PlaceBlockQuestProgression::new, BlockActionQuestProgression.BASE_CODEC)
-                                                                              .append(new KeyedCodec<>("BlockToPlace", QuestItemFilter.CODEC), (quest, block) -> quest.blockToPlace = block, quest -> quest.blockToPlace)
+                                                                              .append(new KeyedCodec<>("BlockToPlace", OpenQuestsItemFilter.CODEC), (quest, block) -> quest.blockToPlace = block, quest -> quest.blockToPlace)
                                                                               .documentation("Overrides the block filter for this instance, falling back to the asset when omitted.")
                                                                               .add()
                                                                               .documentation("Stores progress for a quest about placing blocks.")
@@ -23,18 +23,18 @@ public class PlaceBlockQuestProgression extends BlockActionQuestProgression<Plac
      * Overrides the asset's block for this instance alone.
      */
     @Nullable
-    private QuestItemFilter blockToPlace;
+    private OpenQuestsItemFilter blockToPlace;
 
     @Override
-    public PlaceBlockQuestAsset getAsset() {
-        return (PlaceBlockQuestAsset) super.getAsset();
+    public OpenQuestsPlaceBlockAsset getAsset() {
+        return (OpenQuestsPlaceBlockAsset) super.getAsset();
     }
 
     /**
      * @return this instance's block if one was set on it, the asset's otherwise.
      */
     @Nonnull
-    public QuestItemFilter getBlockToPlace() {
+    public OpenQuestsItemFilter getBlockToPlace() {
         return blockToPlace != null ? blockToPlace : getAsset().getBlockToPlace();
     }
 
@@ -44,14 +44,14 @@ public class PlaceBlockQuestProgression extends BlockActionQuestProgression<Plac
      * Sets up a place quest, whose block can be overridden for that quest alone.
      */
     public static final class Builder extends QuantityQuestProgression.Builder<PlaceBlockQuestProgression, Builder> {
-        Builder(@Nonnull PlaceBlockQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsPlaceBlockAsset asset) {
             super(new PlaceBlockQuestProgression(), asset.getId());
         }
 
         /**
          * Overrides the asset's block for this quest alone.
          */
-        public Builder blockToPlace(@Nullable QuestItemFilter blockToPlace) {
+        public Builder blockToPlace(@Nullable OpenQuestsItemFilter blockToPlace) {
             quest().blockToPlace = blockToPlace;
             return this;
         }
@@ -59,7 +59,7 @@ public class PlaceBlockQuestProgression extends BlockActionQuestProgression<Plac
 
     @Nonnull
     @Override
-    public QuestItemFilter getBlockFilter() {
+    public OpenQuestsItemFilter getBlockFilter() {
         return getBlockToPlace();
     }
 

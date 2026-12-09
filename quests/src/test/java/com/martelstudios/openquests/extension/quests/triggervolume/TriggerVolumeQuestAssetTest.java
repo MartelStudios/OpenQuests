@@ -32,7 +32,7 @@ class TriggerVolumeQuestAssetTest {
     }
 
     private static void assertMatches(String questId, String[] matching, String[] other) throws IOException {
-        TriggerVolumeQuestAsset asset = decodeShipped(questId);
+        OpenQuestsTriggerVolumeAsset asset = decodeShipped(questId);
 
         assertNull(asset.findError());
         assertEquals(TriggerEventType.ENTER, asset.getTriggerEventType());
@@ -42,7 +42,7 @@ class TriggerVolumeQuestAssetTest {
 
     @Test
     void aMalformedPatternIsRefused() {
-        TriggerVolumeQuestAsset asset = decode("\"VolumeNamePattern\": \"(\"");
+        OpenQuestsTriggerVolumeAsset asset = decode("\"VolumeNamePattern\": \"(\"");
 
         assertNotNull(asset.getVolumeNamePattern().getError());
         assertNotNull(asset.findError());
@@ -51,7 +51,7 @@ class TriggerVolumeQuestAssetTest {
 
     @Test
     void theEventTypeDefaultsToEnter() {
-        TriggerVolumeQuestAsset asset = decode("\"VolumeNamePattern\": \"top\"");
+        OpenQuestsTriggerVolumeAsset asset = decode("\"VolumeNamePattern\": \"top\"");
 
         assertEquals(TriggerEventType.ENTER, asset.getTriggerEventType());
         assertNull(asset.findError());
@@ -66,8 +66,8 @@ class TriggerVolumeQuestAssetTest {
         }
     }
 
-    private static TriggerVolumeQuestAsset decode(String fields) {
-        TriggerVolumeQuestAsset asset = CodecJson.decode(TriggerVolumeQuestAsset.CODEC, "{ \"TargetQuantity\": 1, " + fields + " }", "quest");
+    private static OpenQuestsTriggerVolumeAsset decode(String fields) {
+        OpenQuestsTriggerVolumeAsset asset = CodecJson.decode(OpenQuestsTriggerVolumeAsset.CODEC, "{ \"TargetQuantity\": 1, " + fields + " }", "quest");
         assertNotNull(asset, fields);
         return asset;
     }
@@ -76,7 +76,7 @@ class TriggerVolumeQuestAssetTest {
      * Decodes the shipped asset's own volume fields alone: the rest of it needs the asset stores. Read
      * off the Adventure Quests module sources, which ship the quests apart from this jar.
      */
-    private static TriggerVolumeQuestAsset decodeShipped(String id) throws IOException {
+    private static OpenQuestsTriggerVolumeAsset decodeShipped(String id) throws IOException {
         List<Path> found;
         try (Stream<Path> files = Files.walk(Path.of("../mods/adventurequests/src/main/resources/Server/OpenQuests/Quests"))) {
             found = files.filter(file -> file.getFileName().toString().equals(id + ".json")).toList();

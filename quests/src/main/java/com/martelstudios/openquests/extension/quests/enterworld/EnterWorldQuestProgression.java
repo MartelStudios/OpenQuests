@@ -28,8 +28,8 @@ public class EnterWorldQuestProgression extends AbstractQuestProgression<EnterWo
     private WorldNamePattern worldNamePattern;
 
     @Override
-    public EnterWorldQuestAsset getAsset() {
-        return (EnterWorldQuestAsset) super.getAsset();
+    public OpenQuestsEnterWorldAsset getAsset() {
+        return (OpenQuestsEnterWorldAsset) super.getAsset();
     }
 
     /**
@@ -46,7 +46,7 @@ public class EnterWorldQuestProgression extends AbstractQuestProgression<EnterWo
      * Sets up an enter world quest, whose pattern can be overridden for that quest alone.
      */
     public static final class Builder extends AbstractQuestProgression.Builder<EnterWorldQuestProgression, Builder> {
-        Builder(@Nonnull EnterWorldQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsEnterWorldAsset asset) {
             super(new EnterWorldQuestProgression(), asset.getId());
         }
 

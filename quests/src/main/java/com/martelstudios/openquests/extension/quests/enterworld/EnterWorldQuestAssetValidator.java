@@ -19,7 +19,7 @@ public final class EnterWorldQuestAssetValidator {
      */
     public static void handleLoadAsset(@Nonnull LoadAssetEvent event) {
         for (OpenQuestAsset asset : OpenQuestAsset.getAssetMap().getAssetMap().values()) {
-            if (!(asset instanceof EnterWorldQuestAsset enterWorldQuestAsset)) continue;
+            if (!(asset instanceof OpenQuestsEnterWorldAsset enterWorldQuestAsset)) continue;
 
             WorldNamePattern pattern = enterWorldQuestAsset.getWorldNamePattern();
             if (pattern == null) {

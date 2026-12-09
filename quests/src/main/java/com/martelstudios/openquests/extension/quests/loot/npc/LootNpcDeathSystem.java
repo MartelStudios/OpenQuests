@@ -18,7 +18,7 @@ import com.martelstudios.openquests.core.services.QuestProgressionService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
 import com.martelstudios.openquests.core.utils.EntityComponents;
 import com.martelstudios.openquests.extension.quests.kill.KillDeathSystem;
-import com.martelstudios.openquests.extension.rewards.item.ItemReward;
+import com.martelstudios.openquests.extension.rewards.item.OpenQuestsItemReward;
 import org.joml.Vector3d;
 
 import javax.annotation.Nonnull;
@@ -67,7 +67,7 @@ public class LootNpcDeathSystem extends KillDeathSystem {
         for (var entry : byItem.entrySet()) {
             List<LootRoll.Candidate> candidates = new ArrayList<>();
             for (var found : entry.getValue()) {
-                LootNpcDrop drop = found.quest().getAsset().getDrops()[found.entry()];
+                OpenQuestsLootNpcDrop drop = found.quest().getAsset().getDrops()[found.entry()];
                 candidates.add(new LootRoll.Candidate(found.quest().getRemaining(), drop.getChance(), drop.getMin(), drop.getMax(), found.quest().getMisses(found.entry()), drop.getGuaranteedAfter()));
             }
 
@@ -91,7 +91,7 @@ public class LootNpcDeathSystem extends KillDeathSystem {
      */
     private static boolean give(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> victimRef, @Nonnull NPCEntity victim, @Nonnull Ref<EntityStore> killerRef, @Nonnull String itemId, int quantity) {
         EntityComponents killer = EntityComponents.of(killerRef);
-        ItemContainer inventory = killer == null ? null : ItemReward.inventoryOf(killer);
+        ItemContainer inventory = killer == null ? null : OpenQuestsItemReward.inventoryOf(killer);
         if (inventory == null) return false;
 
         Item item = Item.getAssetMap().getAsset(itemId);

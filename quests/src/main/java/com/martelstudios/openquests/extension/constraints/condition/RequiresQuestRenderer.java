@@ -21,7 +21,7 @@ public final class RequiresQuestRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return RequiresQuestConstraint.class;
+        return OpenQuestsRequiresQuestConstraint.class;
     }
 
     @Nullable
@@ -29,7 +29,7 @@ public final class RequiresQuestRenderer implements QuestConstraintRenderer {
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
         if (QuestConstraintRenderer.isOver(quest)) return null;
 
-        QuestRequirement requirement = ((RequiresQuestConstraint) constraint).getRequirement();
+        QuestRequirement requirement = ((OpenQuestsRequiresQuestConstraint) constraint).getRequirement();
         List<Message> titles = new ArrayList<>();
         for (String assetId : requirement.getQuestAssetIds()) {
             if (!titles.isEmpty()) titles.add(Message.raw(", "));

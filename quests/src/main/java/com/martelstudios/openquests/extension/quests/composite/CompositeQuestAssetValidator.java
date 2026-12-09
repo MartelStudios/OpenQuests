@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Validates the {@link CompositeQuestAsset} graph at boot, since both problems it catches are
+ * Validates the {@link OpenQuestsCompositeAsset} graph at boot, since both problems it catches are
  * authoring mistakes that would otherwise only surface when a quest is created: an unknown child
  * id (NPE) or a reference cycle (endless recursion through {@code onRegistered}).
  */
@@ -24,7 +24,7 @@ public final class CompositeQuestAssetValidator {
 
         Set<String> validated = new HashSet<>();
         for (OpenQuestAsset asset : OpenQuestAsset.getAssetMap().getAssetMap().values()) {
-            if (!(asset instanceof CompositeQuestAsset generalQuestAsset)) continue;
+            if (!(asset instanceof OpenQuestsCompositeAsset generalQuestAsset)) continue;
 
             visit(generalQuestAsset, new LinkedHashSet<>(), validated, errors);
         }
@@ -41,7 +41,7 @@ public final class CompositeQuestAssetValidator {
      *
      * @param path ordered so it doubles as the cycle message, and a set so the lookup stays O(1)
      */
-    private static void visit(@Nonnull CompositeQuestAsset asset, @Nonnull LinkedHashSet<String> path, @Nonnull Set<String> validated, @Nonnull List<String> errors) {
+    private static void visit(@Nonnull OpenQuestsCompositeAsset asset, @Nonnull LinkedHashSet<String> path, @Nonnull Set<String> validated, @Nonnull List<String> errors) {
         String assetId = asset.getId();
 
         if (!path.add(assetId)) {
@@ -58,7 +58,7 @@ public final class CompositeQuestAssetValidator {
                     continue;
                 }
 
-                if (child instanceof CompositeQuestAsset generalChild) {
+                if (child instanceof OpenQuestsCompositeAsset generalChild) {
                     visit(generalChild, path, validated, errors);
                 }
             }

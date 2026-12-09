@@ -4,7 +4,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentDraw;
 import com.martelstudios.openquests.core.assignments.pick.AssignmentPick;
 import com.martelstudios.openquests.core.assignments.policy.AssignmentHistory;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.Decision;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.AssignmentRecord;
@@ -155,7 +155,7 @@ public final class AssignmentOffer {
         String occasion = handout.occasion();
         boolean lasting = handout.lasting();
         String assignmentId = assignment.getId();
-        AssignmentPolicy policy = assignment.getPolicy();
+        OpenQuestsAssignmentPolicy policy = assignment.getPolicy();
         AssignmentPick pick = assignment.getPick();
         AssignmentRecord drawn = holder.getRecord(assignmentId, DRAWN);
 

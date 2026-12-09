@@ -20,7 +20,7 @@ public final class NearCharacterRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return NearCharacterConstraint.class;
+        return OpenQuestsNearCharacterConstraint.class;
     }
 
     @Nullable
@@ -28,7 +28,7 @@ public final class NearCharacterRenderer implements QuestConstraintRenderer {
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
         if (QuestConstraintRenderer.isOver(quest)) return null;
 
-        NearCharacterConstraint nearCharacter = (NearCharacterConstraint) constraint;
+        OpenQuestsNearCharacterConstraint nearCharacter = (OpenQuestsNearCharacterConstraint) constraint;
         Message name = quest != null ? DialogueQuestProgression.targetName(quest, nearCharacter.getTargetMode(), nearCharacter.target(quest)) : assetName(nearCharacter);
         return Line.of(Message.translation("openquestsdialogues.page.constraint.near-character")
                               .param("radius", Math.round(nearCharacter.getRadius()))
@@ -39,7 +39,7 @@ public final class NearCharacterRenderer implements QuestConstraintRenderer {
      * Without a quest there is no giver yet: an asset aimed at one names no one.
      */
     @Nullable
-    private static Message assetName(@Nonnull NearCharacterConstraint nearCharacter) {
+    private static Message assetName(@Nonnull OpenQuestsNearCharacterConstraint nearCharacter) {
         if (nearCharacter.getTargetMode() != TargetMode.Character || nearCharacter.getCharacter() == null) return null;
         return DialogueQuestProgression.characterName(nearCharacter.getCharacter());
     }

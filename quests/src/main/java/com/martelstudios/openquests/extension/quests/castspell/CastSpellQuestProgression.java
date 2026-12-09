@@ -11,7 +11,7 @@ import javax.annotation.Nullable;
 public class CastSpellQuestProgression extends QuantityQuestProgression<CastSpellQuestProgression> {
 
     public static final BuilderCodec<CastSpellQuestProgression> CODEC = BuilderCodec.builder(CastSpellQuestProgression.class, CastSpellQuestProgression::new, QuantityQuestProgression.BASE_CODEC)
-                                                                                    .append(new KeyedCodec<>("SpellToCast", QuestSpellFilter.CODEC), (quest, spell) -> quest.spellToCast = spell, quest -> quest.spellToCast)
+                                                                                    .append(new KeyedCodec<>("SpellToCast", OpenQuestsSpellFilter.CODEC), (quest, spell) -> quest.spellToCast = spell, quest -> quest.spellToCast)
                                                                                     .documentation("Overrides the spell filter for this instance, falling back to the asset when omitted.")
                                                                                     .add()
                                                                                     .documentation("Stores progress for a quest about casting spells.")
@@ -21,11 +21,11 @@ public class CastSpellQuestProgression extends QuantityQuestProgression<CastSpel
      * Overrides the asset's spells for this instance alone.
      */
     @Nullable
-    private QuestSpellFilter spellToCast;
+    private OpenQuestsSpellFilter spellToCast;
 
     @Override
-    public CastSpellQuestAsset getAsset() {
-        return (CastSpellQuestAsset) super.getAsset();
+    public OpenQuestsCastSpellAsset getAsset() {
+        return (OpenQuestsCastSpellAsset) super.getAsset();
     }
 
     /**
@@ -33,7 +33,7 @@ public class CastSpellQuestProgression extends QuantityQuestProgression<CastSpel
      * spell counts.
      */
     @Nullable
-    public QuestSpellFilter getSpellToCast() {
+    public OpenQuestsSpellFilter getSpellToCast() {
         return spellToCast != null ? spellToCast : getAsset().getSpellToCast();
     }
 
@@ -41,7 +41,7 @@ public class CastSpellQuestProgression extends QuantityQuestProgression<CastSpel
      * @return whether a cast of that spell counts toward the quest.
      */
     public boolean counts(@Nonnull String spellId, @Nullable String[] keywords) {
-        QuestSpellFilter filter = getSpellToCast();
+        OpenQuestsSpellFilter filter = getSpellToCast();
         return filter == null || filter.matches(spellId, keywords);
     }
 
@@ -51,14 +51,14 @@ public class CastSpellQuestProgression extends QuantityQuestProgression<CastSpel
      * Sets up a cast spell quest, whose spells can be overridden for that quest alone.
      */
     public static final class Builder extends QuantityQuestProgression.Builder<CastSpellQuestProgression, Builder> {
-        Builder(@Nonnull CastSpellQuestAsset asset) {
+        Builder(@Nonnull OpenQuestsCastSpellAsset asset) {
             super(new CastSpellQuestProgression(), asset.getId());
         }
 
         /**
          * Overrides the asset's spells for this quest alone.
          */
-        public Builder spellToCast(@Nullable QuestSpellFilter spellToCast) {
+        public Builder spellToCast(@Nullable OpenQuestsSpellFilter spellToCast) {
             quest().spellToCast = spellToCast;
             return this;
         }
@@ -69,8 +69,8 @@ public class CastSpellQuestProgression extends QuantityQuestProgression<CastSpel
     public Message getDefaultTitle() {
         if (getAsset() == null) return super.getDefaultTitle();
 
-        QuestSpellFilter filter = getSpellToCast();
-        Message spell = filter != null ? filter.getName() : QuestSpellFilter.anySpell();
+        OpenQuestsSpellFilter filter = getSpellToCast();
+        Message spell = filter != null ? filter.getName() : OpenQuestsSpellFilter.anySpell();
 
         return Message.translation("openquests.quest.default.cast-spell")
                       .param("quantity", getTargetQuantity())

@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ReachPathQuestAssetTest {
 
-    private static final ReachPathQuestAsset PATH = decode(ReachPathQuestAsset.CODEC,
+    private static final OpenQuestsReachPathAsset PATH = decode(OpenQuestsReachPathAsset.CODEC,
         "{\"Locations\": [{\"Position\": {\"X\": 0.5, \"Y\": 10, \"Z\": 0.5}, \"Radius\": 1.2},"
             + " {\"Position\": {\"X\": 2.5, \"Y\": 11, \"Z\": 0.5}, \"Radius\": 1.2}],"
             + " \"ResetOn\": [\"Landing\"], \"TargetQuantity\": 5}");
@@ -29,7 +29,7 @@ class ReachPathQuestAssetTest {
     @Test
     void theOrderAndResetsComeFromTheAsset() {
         assertTrue(PATH.isOrdered());
-        assertTrue(PATH.resetsOn(ReachPathQuestAsset.Reset.Landing));
-        assertEquals(false, PATH.resetsOn(ReachPathQuestAsset.Reset.Skip));
+        assertTrue(PATH.resetsOn(OpenQuestsReachPathAsset.Reset.Landing));
+        assertEquals(false, PATH.resetsOn(OpenQuestsReachPathAsset.Reset.Skip));
     }
 }

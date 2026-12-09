@@ -25,13 +25,13 @@ public final class MaxQuestsRenderer implements QuestConstraintRenderer {
     @Nonnull
     @Override
     public Class<?> getConstraintType() {
-        return MaxQuestsConstraint.class;
+        return OpenQuestsMaxQuestsConstraint.class;
     }
 
     @Nullable
     @Override
     public Line describe(@Nonnull QuestPageContext context, @Nonnull QuestConstraint constraint, @Nonnull OpenQuestAsset asset, @Nullable AbstractQuestProgression<?> quest) {
-        MaxQuestsConstraint max = (MaxQuestsConstraint) constraint;
+        OpenQuestsMaxQuestsConstraint max = (OpenQuestsMaxQuestsConstraint) constraint;
         int used = max.getCount() - max.getRemaining(playerState.getTally(context.getViewer(), asset.getId()));
         String key = max.isAtOnce() ? "openquests.page.constraint.max-quests-at-once" : "openquests.page.constraint.max-quests";
         return new Line(Message.translation(key).param("count", max.getCount()), Message.raw(used + "/" + max.getCount()));

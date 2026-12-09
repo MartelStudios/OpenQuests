@@ -45,7 +45,7 @@ public final class TriggerVolumeQuestEvents {
      */
     public static void handleLoadAsset(@Nonnull LoadAssetEvent event) {
         for (OpenQuestAsset asset : OpenQuestAsset.getAssetMap().getAssetMap().values()) {
-            if (!(asset instanceof TriggerVolumeQuestAsset volumeAsset)) continue;
+            if (!(asset instanceof OpenQuestsTriggerVolumeAsset volumeAsset)) continue;
 
             String error = volumeAsset.findError();
             if (error != null) event.failed(true, "Quest asset '" + asset.getId() + "' " + error);

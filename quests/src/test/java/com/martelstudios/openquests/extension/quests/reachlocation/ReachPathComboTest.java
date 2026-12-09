@@ -53,10 +53,10 @@ class ReachPathComboTest {
      * An unordered path with a ten second combo, its asset standing in for the store.
      */
     private static final class ComboPath extends ReachPathQuestProgression {
-        private static final ReachPathQuestAsset ASSET = decode(ReachPathQuestAsset.CODEC, "{\"Ordered\": false, \"TargetQuantity\": 3}");
+        private static final OpenQuestsReachPathAsset ASSET = decode(OpenQuestsReachPathAsset.CODEC, "{\"Ordered\": false, \"TargetQuantity\": 3}");
 
         @Override
-        public ReachPathQuestAsset getAsset() {
+        public OpenQuestsReachPathAsset getAsset() {
             return ASSET;
         }
 

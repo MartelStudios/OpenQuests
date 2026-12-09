@@ -11,7 +11,7 @@ class LootNpcDropTest {
 
     @Test
     void defaultsApply() {
-        LootNpcDrop drop = new LootNpcDrop();
+        OpenQuestsLootNpcDrop drop = new OpenQuestsLootNpcDrop();
 
         assertEquals(1.0, drop.getChance());
         assertEquals(1, drop.getMin());
@@ -22,7 +22,7 @@ class LootNpcDropTest {
 
     @Test
     void rejectsChanceOutOfRange() {
-        LootNpcDrop drop = new LootNpcDrop();
+        OpenQuestsLootNpcDrop drop = new OpenQuestsLootNpcDrop();
         drop.chance = 0;
         assertNotNull(drop.problem());
 
@@ -32,7 +32,7 @@ class LootNpcDropTest {
 
     @Test
     void rejectsMinAboveMax() {
-        LootNpcDrop drop = new LootNpcDrop();
+        OpenQuestsLootNpcDrop drop = new OpenQuestsLootNpcDrop();
         drop.min = 3;
         drop.max = 2;
 
@@ -41,7 +41,7 @@ class LootNpcDropTest {
 
     @Test
     void rejectsMinBelowOne() {
-        LootNpcDrop drop = new LootNpcDrop();
+        OpenQuestsLootNpcDrop drop = new OpenQuestsLootNpcDrop();
         drop.min = 0;
 
         assertNotNull(drop.problem());
@@ -49,7 +49,7 @@ class LootNpcDropTest {
 
     @Test
     void rejectsGuaranteeBelowOne() {
-        LootNpcDrop drop = new LootNpcDrop();
+        OpenQuestsLootNpcDrop drop = new OpenQuestsLootNpcDrop();
         drop.guaranteedAfter = 0;
 
         assertNotNull(drop.problem());

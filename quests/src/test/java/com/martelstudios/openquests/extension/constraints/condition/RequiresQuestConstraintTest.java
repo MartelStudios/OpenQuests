@@ -50,15 +50,15 @@ class RequiresQuestConstraintTest {
 
     @Test
     void aRangeThatCannotBeMetOrIsAlwaysMetIsRefusedAtBoot() {
-        assertNotNull(decode(RequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\", \"Min\": 3, \"Max\": 1}").validate(asset()));
-        assertNotNull(decode(RequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\", \"Min\": 0}").validate(asset()));
-        assertNull(decode(RequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\"}").validate(asset()));
+        assertNotNull(decode(OpenQuestsRequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\", \"Min\": 3, \"Max\": 1}").validate(asset()));
+        assertNotNull(decode(OpenQuestsRequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\", \"Min\": 0}").validate(asset()));
+        assertNull(decode(OpenQuestsRequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\"}").validate(asset()));
     }
 
     @Test
     void aMissingQuestOrANegativeCountDoesNotDecode() {
-        assertNull(tryDecode(RequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\", \"Min\": -1}"));
-        assertNull(tryDecode(RequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\", \"States\": []}"));
+        assertNull(tryDecode(OpenQuestsRequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\", \"Min\": -1}"));
+        assertNull(tryDecode(OpenQuestsRequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"Intro\", \"States\": []}"));
     }
 
     @Test
@@ -72,12 +72,12 @@ class RequiresQuestConstraintTest {
 
     @Test
     void oneIdOrOneListIsRequired() {
-        assertNotNull(decode(RequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"A\", \"QuestAssetIds\": [\"B\"]}").validate(asset()));
-        assertNotNull(decode(RequiresQuestConstraint.CODEC, "{\"States\": [\"Successful\"]}").validate(asset()));
-        assertNull(decode(RequiresQuestConstraint.CODEC, "{\"QuestAssetIds\": [\"A\"]}").validate(asset()));
+        assertNotNull(decode(OpenQuestsRequiresQuestConstraint.CODEC, "{\"QuestAssetId\": \"A\", \"QuestAssetIds\": [\"B\"]}").validate(asset()));
+        assertNotNull(decode(OpenQuestsRequiresQuestConstraint.CODEC, "{\"States\": [\"Successful\"]}").validate(asset()));
+        assertNull(decode(OpenQuestsRequiresQuestConstraint.CODEC, "{\"QuestAssetIds\": [\"A\"]}").validate(asset()));
     }
 
     private static QuestRequirement requirement(String json) {
-        return decode(RequiresQuestConstraint.CODEC, json).getRequirement();
+        return decode(OpenQuestsRequiresQuestConstraint.CODEC, json).getRequirement();
     }
 }

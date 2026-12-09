@@ -26,14 +26,14 @@ public final class CompositeScene {
 
     final Group group;
 
-    CompositeScene(CompositeQuestAsset.Operator operator) {
+    CompositeScene(OpenQuestsCompositeAsset.Operator operator) {
         this(operator, QuestVisibility.ALWAYS);
     }
 
     /**
      * A running group with no step yet, itself found by {@link #quest}.
      */
-    public CompositeScene(@Nonnull CompositeQuestAsset.Operator operator, @Nonnull QuestVisibility visibility) {
+    public CompositeScene(@Nonnull OpenQuestsCompositeAsset.Operator operator, @Nonnull QuestVisibility visibility) {
         this.group = new Group(new TestAsset(operator, visibility, "group"));
         quests.put(group.getId(), group);
     }
@@ -105,7 +105,7 @@ public final class CompositeScene {
 
     private Group addStep(QuestVisibility visibility) {
         String id = "step" + group.asset.getAssetIds().length;
-        TestAsset asset = new TestAsset(CompositeQuestAsset.Operator.AND, visibility, id);
+        TestAsset asset = new TestAsset(OpenQuestsCompositeAsset.Operator.AND, visibility, id);
         assets.put(id, asset);
 
         Group step = new Group(asset);
@@ -123,7 +123,7 @@ public final class CompositeScene {
         }
 
         @Override
-        public CompositeQuestAsset getAsset() {
+        public OpenQuestsCompositeAsset getAsset() {
             return asset;
         }
     }
@@ -142,7 +142,7 @@ public final class CompositeScene {
         }
     }
 
-    static final class TestAsset extends CompositeQuestAsset {
+    static final class TestAsset extends OpenQuestsCompositeAsset {
         TestAsset(Operator operator, QuestVisibility visibility, String id) {
             this.operator = operator;
             this.visibility = visibility;

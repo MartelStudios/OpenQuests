@@ -16,15 +16,15 @@ public final class ChoiceRewardRenderer implements QuestRewardRenderer {
     @Nonnull
     @Override
     public Class<?> getRewardType() {
-        return ChoiceReward.class;
+        return OpenQuestsChoiceReward.class;
     }
 
     @Override
     public void renderPreview(@Nonnull QuestPageContext context, @Nonnull QuestReward reward) {
-        var choiceReward = (ChoiceReward) reward;
+        var choiceReward = (OpenQuestsChoiceReward) reward;
 
         QuestPageRows.appendLine(context, Message.translation("openquests.page.reward.choice").param("count", choiceReward.getChoices()));
-        for (ChoiceReward.Entry entry : choiceReward.getEntries()) {
+        for (OpenQuestsChoiceReward.OpenQuestsChoiceEntry entry : choiceReward.getEntries()) {
             QuestPageRows.renderReward(context, entry.getReward());
         }
     }

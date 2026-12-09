@@ -11,7 +11,7 @@ import com.hypixel.hytale.codec.util.RawJsonReader;
 import com.hypixel.hytale.event.EventBus;
 import com.hypixel.hytale.server.core.Options;
 import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
-import com.martelstudios.openquests.core.assignments.source.OnDemandSource;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsOnDemandSource;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -87,7 +87,7 @@ class InlineAssignmentTest {
         OpenQuestAssignment assignment = store.getAssetMap().getAsset(id);
         assertNotNull(assignment);
         assertTrue(assignment.isInline());
-        assertInstanceOf(OnDemandSource.class, assignment.getSource());
+        assertInstanceOf(OpenQuestsOnDemandSource.class, assignment.getSource());
         assertNull(assignment.findInconsistency());
     }
 

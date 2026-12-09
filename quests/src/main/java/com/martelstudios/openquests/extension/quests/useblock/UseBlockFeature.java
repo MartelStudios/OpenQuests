@@ -14,7 +14,7 @@ public final class UseBlockFeature {
     private UseBlockFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, UseBlockQuestAsset.class, UseBlockQuestAsset.CODEC, UseBlockQuestProgression.class, UseBlockQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsUseBlockAsset.class, OpenQuestsUseBlockAsset.CODEC, UseBlockQuestProgression.class, UseBlockQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new UseBlockEventSystem(services.getQuestProgressionService()));
     }

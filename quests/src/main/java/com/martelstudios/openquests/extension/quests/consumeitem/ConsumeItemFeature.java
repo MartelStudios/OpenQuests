@@ -14,7 +14,7 @@ public final class ConsumeItemFeature {
     private ConsumeItemFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, ConsumeItemQuestAsset.class, ConsumeItemQuestAsset.CODEC, ConsumeItemQuestProgression.class, ConsumeItemQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsConsumeItemAsset.class, OpenQuestsConsumeItemAsset.CODEC, ConsumeItemQuestProgression.class, ConsumeItemQuestProgression.CODEC);
 
         plugin.getEntityStoreRegistry().registerSystem(new ConsumeItemEventSystem(services.getQuestProgressionService()));
     }

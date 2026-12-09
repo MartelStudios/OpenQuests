@@ -20,7 +20,7 @@ class CompositeStepsTest {
 
     @Test
     void aHiddenBranchStaysOutOfTheTallyWhileItRuns() {
-        CompositeScene scene = new CompositeScene(CompositeQuestAsset.Operator.OR)
+        CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.OR)
             .running(QuestVisibility.ALWAYS)
             .running(QuestVisibility.WHEN_SUCCESSFUL);
 
@@ -29,7 +29,7 @@ class CompositeStepsTest {
 
     @Test
     void aBranchListedOnSuccessShowsOnceItWon() {
-        CompositeScene scene = new CompositeScene(CompositeQuestAsset.Operator.OR)
+        CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.OR)
             .gone(QuestVisibility.ALWAYS, QuestState.ABANDONED)
             .gone(QuestVisibility.WHEN_SUCCESSFUL, QuestState.SUCCESSFUL);
 
@@ -38,7 +38,7 @@ class CompositeStepsTest {
 
     @Test
     void aBranchListedOnSuccessStaysHiddenOnceItLost() {
-        CompositeScene scene = new CompositeScene(CompositeQuestAsset.Operator.OR)
+        CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.OR)
             .gone(QuestVisibility.ALWAYS, QuestState.SUCCESSFUL)
             .gone(QuestVisibility.WHEN_SUCCESSFUL, QuestState.ABANDONED);
 
@@ -47,7 +47,7 @@ class CompositeStepsTest {
 
     @Test
     void aNeverStepIsNotCountedEvenWhenItWins() {
-        CompositeScene scene = new CompositeScene(CompositeQuestAsset.Operator.OR)
+        CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.OR)
             .gone(QuestVisibility.ALWAYS, QuestState.ABANDONED)
             .gone(QuestVisibility.NEVER, QuestState.SUCCESSFUL);
 
@@ -56,7 +56,7 @@ class CompositeStepsTest {
 
     @Test
     void aStepNobodyCanSpeakForIsNotAssumedToHaveSucceeded() {
-        CompositeScene scene = new CompositeScene(CompositeQuestAsset.Operator.AND)
+        CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.AND)
             .gone(QuestVisibility.WHEN_COMPLETED, null)
             .gone(QuestVisibility.WHEN_SUCCESSFUL, null);
 
@@ -69,26 +69,26 @@ class CompositeStepsTest {
 
     @Test
     void aLockedGroupOnlyNamesWhatIsAlwaysListed() {
-        assertEquals(List.of("step0"), previewed(CompositeQuestAsset.Operator.AND, QuestMark.LOCKED));
-        assertEquals(List.of("step0"), previewed(CompositeQuestAsset.Operator.AND, null));
+        assertEquals(List.of("step0"), previewed(OpenQuestsCompositeAsset.Operator.AND, QuestMark.LOCKED));
+        assertEquals(List.of("step0"), previewed(OpenQuestsCompositeAsset.Operator.AND, null));
     }
 
     @Test
     void anAndThatSucceededNamesAllButTheNeverStep() {
-        assertEquals(List.of("step0", "step1", "step2"), previewed(CompositeQuestAsset.Operator.AND, QuestMark.SUCCESSFUL));
+        assertEquals(List.of("step0", "step1", "step2"), previewed(OpenQuestsCompositeAsset.Operator.AND, QuestMark.SUCCESSFUL));
     }
 
     @Test
     void anOrThatSucceededKeepsSuccessStepsHidden() {
-        assertEquals(List.of("step0", "step1"), previewed(CompositeQuestAsset.Operator.OR, QuestMark.SUCCESSFUL));
+        assertEquals(List.of("step0", "step1"), previewed(OpenQuestsCompositeAsset.Operator.OR, QuestMark.SUCCESSFUL));
     }
 
     @Test
     void aFailedGroupKeepsSuccessStepsHidden() {
-        assertEquals(List.of("step0", "step1"), previewed(CompositeQuestAsset.Operator.AND, QuestMark.FAILED));
+        assertEquals(List.of("step0", "step1"), previewed(OpenQuestsCompositeAsset.Operator.AND, QuestMark.FAILED));
     }
 
-    private static List<String> previewed(CompositeQuestAsset.Operator operator, QuestMark mark) {
+    private static List<String> previewed(OpenQuestsCompositeAsset.Operator operator, QuestMark mark) {
         CompositeScene scene = new CompositeScene(operator)
             .running(QuestVisibility.ALWAYS)
             .running(QuestVisibility.WHEN_COMPLETED)

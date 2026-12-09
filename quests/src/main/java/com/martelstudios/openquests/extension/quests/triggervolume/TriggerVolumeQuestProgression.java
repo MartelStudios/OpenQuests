@@ -19,8 +19,8 @@ public class TriggerVolumeQuestProgression extends QuantityQuestProgression<Trig
     protected TriggerVolumeQuestProgression() {}
 
     @Override
-    public TriggerVolumeQuestAsset getAsset() {
-        return (TriggerVolumeQuestAsset) super.getAsset();
+    public OpenQuestsTriggerVolumeAsset getAsset() {
+        return (OpenQuestsTriggerVolumeAsset) super.getAsset();
     }
 
     /**

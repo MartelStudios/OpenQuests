@@ -2,11 +2,11 @@ package com.martelstudios.openquests.core.assignments;
 
 import com.martelstudios.openquests.core.QuestHarness;
 import com.martelstudios.openquests.core.assignments.V5ReplayTest.ReadAsset;
-import com.martelstudios.openquests.core.assignments.policy.AssignmentPolicy;
+import com.martelstudios.openquests.core.assignments.policy.OpenQuestsAssignmentPolicy;
 import com.martelstudios.openquests.core.assignments.policy.PerOccasion;
 import com.martelstudios.openquests.core.assignments.policy.WhileRunning;
-import com.martelstudios.openquests.core.assignments.scope.ChainAssignmentScope;
-import com.martelstudios.openquests.core.assignments.source.ConnectSource;
+import com.martelstudios.openquests.core.assignments.scope.OpenQuestsChainAssignmentScope;
+import com.martelstudios.openquests.core.assignments.source.OpenQuestsConnectSource;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestGiver;
@@ -86,7 +86,7 @@ class LineTest {
     void theOpeningAssignmentWaitsForTheWholeChain() {
         try (QuestHarness harness = new QuestHarness()) {
             UUID alice = harness.players().connect();
-            OpenQuestAssignment opener = assignment("Story", OPENING, new AssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
+            OpenQuestAssignment opener = assignment("Story", OPENING, new OpenQuestsAssignmentPolicy(PerOccasion.EACH_TIME, WhileRunning.WAIT, 0));
             Service service = new Service(harness, opener, continuing());
             Occasion connect = Occasion.of(Occasion.CONNECT).concerning(alice, harness.players().of(alice));
             QuestProgressionService progression = harness.services().getQuestProgressionService();
@@ -173,7 +173,7 @@ class LineTest {
 
     private static OpenQuestAssignment chained() {
         OpenQuestAssignment assignment = continuing();
-        assignment.scope = new ChainAssignmentScope();
+        assignment.scope = new OpenQuestsChainAssignmentScope();
         return assignment;
     }
 
@@ -197,15 +197,15 @@ class LineTest {
     }
 
     private static OpenQuestAssignment continuing() {
-        OpenQuestAssignment assignment = assignment("Sequel", NEXT, new AssignmentPolicy());
+        OpenQuestAssignment assignment = assignment("Sequel", NEXT, new OpenQuestsAssignmentPolicy());
         assignment.line = Line.CONTINUE;
         return assignment;
     }
 
-    private static OpenQuestAssignment assignment(String id, String questAssetId, AssignmentPolicy policy) {
+    private static OpenQuestAssignment assignment(String id, String questAssetId, OpenQuestsAssignmentPolicy policy) {
         OpenQuestAssignment assignment = new OpenQuestAssignment();
         assignment.id = id;
-        assignment.source = new ConnectSource();
+        assignment.source = new OpenQuestsConnectSource();
         assignment.questAssetIds = new String[]{questAssetId};
         assignment.policy = policy;
         return assignment;

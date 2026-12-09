@@ -31,8 +31,8 @@ public class WaitQuestProgression extends PlayerTickQuestProgression<WaitQuestPr
     protected WaitQuestProgression() {}
 
     @Override
-    public WaitQuestAsset getAsset() {
-        return (WaitQuestAsset) super.getAsset();
+    public OpenQuestsWaitAsset getAsset() {
+        return (OpenQuestsWaitAsset) super.getAsset();
     }
 
     /**

@@ -18,7 +18,7 @@ public final class DropItemFeature {
      * Registers the type and the two systems a throw goes through, which share what was asked.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        services.getQuestProgressionService().registerQuestType(TYPE_ID, DropItemQuestAsset.class, DropItemQuestAsset.CODEC, DropItemQuestProgression.class, DropItemQuestProgression.CODEC);
+        services.getQuestProgressionService().registerQuestType(TYPE_ID, OpenQuestsDropItemAsset.class, OpenQuestsDropItemAsset.CODEC, DropItemQuestProgression.class, DropItemQuestProgression.CODEC);
 
         DropItemSystems systems = new DropItemSystems(services.getQuestProgressionService());
         plugin.getEntityStoreRegistry().registerSystem(systems.requestSystem());
