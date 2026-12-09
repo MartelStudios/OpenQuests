@@ -289,9 +289,12 @@ $C = "../../../Common.ui";
 @RowTitleLost = (...@RowTitleStyle, TextColor: @Dim);
 @RowTitleTracked = @RowTitleStyle;
 
-// A row's header, whatever its state: nothing of its own, not even under the mouse
+// A row's header, whatever its state: a faint band under the mouse says it folds, short of the
+// full band of an action so it never outshines the title or the status
 @RowHeaderStyle = ButtonStyle(
   Default: (Background: #000000(0)),
+  Hovered: (Background: @BandFaint),
+  Pressed: (Background: @BandHovered),
   Sounds: $C.@ButtonSounds
 );
 @RowHeaderInProgress = @RowHeaderStyle;
