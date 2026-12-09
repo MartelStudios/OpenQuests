@@ -8,7 +8,7 @@ Needs Pillow. Writes into mods/cinematic/src/main/resources/Common/UI/Custom/Cin
 """
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 CINEMATIC = ROOT / "mods/cinematic/src/main/resources/Common/UI/Custom/Cinematic"
@@ -40,13 +40,22 @@ KINDS = {
 STATUS_COLOUR = "#8e9aab"
 
 
+def smoothstep(value: float) -> float:
+    value = min(1.0, max(0.0, value))
+    return value * value * (3 - 2 * value)
+
+
 def plate() -> Image.Image:
     """Dark radial veil and the two pairs of centred rules, without the gems."""
     image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
 
+    # Radial falloff reaching zero on every edge, so the sprite has no visible border
     veil = Image.new("L", (WIDTH, HEIGHT), 0)
-    ImageDraw.Draw(veil).ellipse((WIDTH * 0.08, -HEIGHT * 0.1, WIDTH * 0.92, HEIGHT * 1.1), fill=int(255 * 0.72))
-    veil = veil.filter(ImageFilter.GaussianBlur(60))
+    cx, cy = (WIDTH - 1) / 2, (HEIGHT - 1) / 2
+    veil.putdata([
+        round(255 * 0.72 * smoothstep(1 - ((x - cx) / cx) ** 2 - ((y - cy) / cy) ** 2))
+        for y in range(HEIGHT) for x in range(WIDTH)
+    ])
     image.paste(Image.new("RGBA", (WIDTH, HEIGHT), INK + (255,)), (0, 0), veil)
 
     rule = Image.open(SHARED / "RuleCentered@2x.png").convert("RGBA")
