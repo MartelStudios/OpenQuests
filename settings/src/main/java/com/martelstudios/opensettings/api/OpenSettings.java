@@ -96,6 +96,14 @@ public final class OpenSettings {
     }
 
     /**
+     * @param player whose layer, {@code null} for the server layer.
+     * @return whether that layer holds a value of its own, as a migration asks before copying one.
+     */
+    public boolean isSet(@Nullable UUID player, @Nonnull Setting<?> setting) {
+        return values.isSet(setting, player);
+    }
+
+    /**
      * @param player whose values the draft edits, {@code null} for the server layer.
      * @return an empty draft, saved by {@link SettingsDraft#commit()}.
      */

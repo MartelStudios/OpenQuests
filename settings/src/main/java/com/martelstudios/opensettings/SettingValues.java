@@ -86,6 +86,15 @@ public final class SettingValues {
     }
 
     /**
+     * @param player whose layer, {@code null} for the server layer.
+     * @return whether that layer stores a value of {@code setting}, readable or not.
+     */
+    public boolean isSet(@Nonnull Setting<?> setting, @Nullable UUID player) {
+        Map<String, String> layer = player == null ? serverValues(setting.namespace()) : playerValues(player);
+        return layer.containsKey(setting.id());
+    }
+
+    /**
      * Reads a player's values ahead of their first read, off the world thread.
      */
     public void load(@Nonnull UUID player) {

@@ -214,3 +214,17 @@ commands.team.admin.team.desc = A team id, or the name of one of its members
 commands.team.admin.join.desc = Puts a player in a team
 commands.team.admin.leave.desc = Takes a player out of their team
 commands.team.admin.members.desc = Lists a team's members
+
+settings.group = Quests
+settings.page.hud = Quest tracker
+settings.page.hud-defaults = Default quest tracker
+settings.page.themes = Themes
+settings.hud-defaults.help = What every player who chose nothing sees.
+settings.hud.visible = Show the quest tracker
+settings.hud.side = Side of the screen
+settings.hud.side.left = Left
+settings.hud.side.right = Right
+settings.hud.top = Distance from the top
+settings.hud.offset = Distance from the side
+settings.theme.journal = Journal theme
+settings.theme.hud = Quest tracker theme

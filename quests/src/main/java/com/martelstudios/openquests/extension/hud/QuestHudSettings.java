@@ -3,13 +3,16 @@ package com.martelstudios.openquests.extension.hud;
 import com.martelstudios.openquests.core.models.HudSettings;
 import com.martelstudios.openquests.core.services.QuestPlayerStateService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
+import com.martelstudios.openquests.extension.settings.QuestSettings;
+import com.martelstudios.openquests.extension.settings.QuestSettingsMigration;
+import com.martelstudios.opensettings.api.OpenSettings;
 
 import javax.annotation.Nonnull;
 import java.util.UUID;
 
 /**
- * Whether each player's quest tracker shows and where it sits: what the player chose, kept in their
- * record, over the server's defaults. Every field falls through to the layer below.
+ * Whether each player's quest tracker shows and where it sits: what the player chose, kept in
+ * OpenSettings, over the server's defaults. Every field falls through to the layer below.
  */
 public final class QuestHudSettings {
 
@@ -35,23 +38,22 @@ public final class QuestHudSettings {
     @Nonnull
     public HudSettings resolve(@Nonnull UUID playerId) {
         QuestStoreComponent questStore = playerState.getQuestStore(playerId);
-        HudSettings chosen = questStore == null ? HudSettings.NONE : questStore.getHud();
+        // A record from OpenQuests 5 still holds the choice: moved on the tracker's first draw
+        if (questStore != null && QuestSettingsMigration.migratePlayer(playerId, questStore.getHud(), OpenSettings.get())) questStore.setHud(HudSettings.NONE);
 
-        return chosen.over(defaults.get());
+        return QuestSettings.hud(OpenSettings.get(), playerId);
     }
 
     /**
-     * Records the player's choice field by field, written with the rest of their record. What
-     * {@code choice} leaves out keeps what they chose before.
+     * Records the player's choice field by field. What {@code choice} leaves out keeps what they
+     * chose before.
      *
      * @return {@code false} for a player this server does not host.
      */
     public boolean choose(@Nonnull UUID playerId, @Nonnull HudSettings choice) {
-        QuestStoreComponent questStore = playerState.getQuestStore(playerId);
-        if (questStore == null) return false;
+        if (playerState.getQuestStore(playerId) == null) return false;
 
-        questStore.setHud(choice.over(questStore.getHud()));
-        QuestHudRefresh.mark(playerId);
+        QuestSettings.choose(OpenSettings.get(), playerId, choice);
         return true;
     }
 
@@ -61,11 +63,9 @@ public final class QuestHudSettings {
      * @return {@code false} for a player this server does not host.
      */
     public boolean reset(@Nonnull UUID playerId) {
-        QuestStoreComponent questStore = playerState.getQuestStore(playerId);
-        if (questStore == null) return false;
+        if (playerState.getQuestStore(playerId) == null) return false;
 
-        questStore.setHud(HudSettings.NONE);
-        QuestHudRefresh.mark(playerId);
+        QuestSettings.reset(OpenSettings.get(), playerId);
         return true;
     }
 }

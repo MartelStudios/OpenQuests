@@ -32,6 +32,8 @@ repositories {
 
 dependencies {
     vineImplementation("curse.maven:opennavigation-1692713:9260487")
+    compileOnly(project(":settings"))
+    testImplementation(project(":settings"))
 
     // The persistence backends and what a constraint decides from its own fields are exercised off a
     // running server. The server jar is compileOnly, so the tests ask for it explicitly.

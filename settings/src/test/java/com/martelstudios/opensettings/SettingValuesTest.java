@@ -10,7 +10,9 @@ import java.util.Map;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SettingValuesTest {
 
@@ -120,5 +122,15 @@ class SettingValuesTest {
         values.write(THEME, null, "Dark");
 
         assertEquals("40", storage.loadServer("openquests").get(TOP.id()));
+    }
+
+    @Test
+    void isSetOnlyForTheLayerWritten() {
+        values.write(TOP, null, 40);
+
+        assertTrue(values.isSet(TOP, null));
+        assertFalse(values.isSet(TOP, PLAYER));
+        values.clear(TOP, null);
+        assertFalse(values.isSet(TOP, null));
     }
 }
