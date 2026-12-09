@@ -1,0 +1,10 @@
+// A short label in muted caps, then a sample value in neon.
+$S = "Styles.ui";
+
+Group #Example {
+  LayoutMode: Left;
+  Anchor: (Height: 24, Bottom: 2);
+
+  Label #Text { Text: ""; Anchor: (Width: 110); Style: (...$S.@SectionStyle, FontSize: 11, TextColor: $S.@Muted); }
+  Label #Sample { Text: ""; FlexWeight: 1; Style: (...$S.@LabelStyle, FontSize: 14, RenderBold: true, TextColor: $S.@Neon); }
+}

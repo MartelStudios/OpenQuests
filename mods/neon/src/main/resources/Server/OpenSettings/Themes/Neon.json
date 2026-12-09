@@ -1,0 +1,19 @@
+{
+  "Contract": 1,
+  "Documents": {
+    "Frame": "Neon/Settings/Frame.ui",
+    "GroupEntry": "Neon/Settings/GroupEntry.ui",
+    "PageEntry": "Neon/Settings/PageEntry.ui",
+    "Title": "Neon/Settings/Title.ui",
+    "Help": "Neon/Settings/Help.ui",
+    "Example": "Neon/Settings/Example.ui",
+    "Toggle": "Neon/Settings/Toggle.ui",
+    "Dropdown": "Neon/Settings/Dropdown.ui",
+    "Slider": "Neon/Settings/Slider.ui",
+    "Text": "Neon/Settings/Text.ui",
+    "Button": "Neon/Settings/Button.ui",
+    "Entries": "Neon/Settings/Entries.ui",
+    "EntryRow": "Neon/Settings/EntryRow.ui",
+    "Choice": "Neon/Settings/Choice.ui"
+  }
+}

@@ -17,7 +17,7 @@ val withLivingWorldQuests = providers.gradleProperty("withLivingWorldQuests").is
 val withCozyFishingQuests = providers.gradleProperty("withCozyFishingQuests").isPresent
 
 hytaleWorkspace {
-    modProjects = listOf(":settings", ":quests", ":dialogues", ":mods:openquestsdialogues", ":mods:cinematic", ":mods:neonmist") +
+    modProjects = listOf(":settings", ":quests", ":dialogues", ":mods:openquestsdialogues", ":mods:cinematic", ":mods:neon") +
         listOfNotNull(":mods:mmoskilltree".takeIf { withMmoSkillTree }, ":mods:livingworldevents".takeIf { withLivingWorldQuests },
             ":mods:cozytalesfishing".takeIf { withCozyFishingQuests })
     hostProject = ":quests"

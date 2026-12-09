@@ -1,0 +1,30 @@
+{
+  "Display": "Classic",
+  "Contract": 1,
+  "Documents": {
+    "Page": "Neon/Quests/Pages/QuestPage.ui",
+    "Tab": "Neon/Quests/Pages/QuestPageTab.ui",
+    "TabOwed": "Neon/Quests/Pages/QuestPageTabOwed.ui",
+    "Crumb": "Neon/Quests/Pages/QuestPageCrumb.ui",
+    "CrumbMore": "Neon/Quests/Pages/QuestPageCrumbMore.ui",
+    "Category": "Neon/Quests/Pages/QuestPageCategory.ui",
+    "Row": "Neon/Quests/Pages/QuestPageRow.ui",
+    "LineRow": "Neon/Quests/Pages/QuestPageLineRow.ui",
+    "QuestLine": "Neon/Quests/Pages/QuestPageQuestLine.ui",
+    "ItemLine": "Neon/Quests/Pages/QuestPageItemLine.ui",
+    "ImageLine": "Neon/Quests/Pages/QuestPageImageLine.ui",
+    "ConditionLine": "Neon/Quests/Pages/QuestPageConditionLine.ui",
+    "RequirementLine": "Neon/Quests/Pages/QuestPageRequirementLine.ui",
+    "FilterEntry": "Neon/Quests/Pages/QuestPageFilterEntry.ui",
+    "Common": "Neon/Quests/Pages/QuestPageCommon.ui",
+    "Separator": "Neon/Quests/Pages/QuestPageSeparator.ui",
+    "ChapterGroup": "Neon/Quests/Pages/QuestPageChapterGroup.ui",
+    "Chapter": "Neon/Quests/Pages/QuestPageChapter.ui",
+    "GraphNode": "Neon/Quests/Pages/QuestPageGraphNode.ui",
+    "GraphLine": "Neon/Quests/Pages/QuestPageGraphLine.ui",
+    "GraphArrow": "Neon/Quests/Pages/QuestPageGraphArrow.ui",
+    "GraphCell": "Neon/Quests/Pages/QuestPageGraphCell.ui",
+    "ChoicePage": "Neon/Quests/Pages/ChoiceRewardPage.ui",
+    "ChoiceOption": "Neon/Quests/Pages/ChoiceRewardOption.ui"
+  }
+}

@@ -42,6 +42,10 @@ on:
         description: 'Version of the OpenSeries Cinematic Theme pack to publish, or empty to leave it out'
         required: false
         default: ''
+      neontheme_version:
+        description: 'Version of the OpenSeries Neon Theme pack to publish, or empty to leave it out'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -68,6 +72,7 @@ jobs:
           LIVINGWORLDQUESTS_VERSION: ${{ inputs.livingworldquests_version }}
           COZYFISHINGQUESTS_VERSION: ${{ inputs.cozyfishingquests_version }}
           CINEMATICTHEME_VERSION: ${{ inputs.cinematictheme_version }}
+          NEONTHEME_VERSION: ${{ inputs.neontheme_version }}
         run: |
           FILES=""
           TAGS=()
@@ -107,6 +112,10 @@ jobs:
           if [[ -n "$CINEMATICTHEME_VERSION" ]]; then
             TAGS+=("cinematictheme-v$CINEMATICTHEME_VERSION")
             FILES+=$'mods/cinematic/build/libs/*.jar\n'
+          fi
+          if [[ -n "$NEONTHEME_VERSION" ]]; then
+            TAGS+=("neontheme-v$NEONTHEME_VERSION")
+            FILES+=$'mods/neon/build/libs/*.jar\n'
           fi
           if [[ ${#TAGS[@]} -eq 0 ]]; then
             echo "::error::Give at least one version to release."
@@ -150,6 +159,7 @@ jobs:
           LIVINGWORLDQUESTS_VERSION: ${{ inputs.livingworldquests_version }}
           COZYFISHINGQUESTS_VERSION: ${{ inputs.cozyfishingquests_version }}
           CINEMATICTHEME_VERSION: ${{ inputs.cinematictheme_version }}
+          NEONTHEME_VERSION: ${{ inputs.neontheme_version }}
         run: |
           if [[ -n "$VERSION" ]]; then
             sed -i "s/^version = .*/version = $VERSION/" gradle.properties
@@ -177,6 +187,9 @@ jobs:
           fi
           if [[ -n "$CINEMATICTHEME_VERSION" ]]; then
             sed -i "s/^cinematic_version = .*/cinematic_version = $CINEMATICTHEME_VERSION/" mods/cinematic/gradle.properties
+          fi
+          if [[ -n "$NEONTHEME_VERSION" ]]; then
+            sed -i "s/^neon_version = .*/neon_version = $NEONTHEME_VERSION/" mods/neon/gradle.properties
           fi
 
       # Regenerates every manifest.json from the property, so the tag carries a coherent tree
@@ -278,6 +291,12 @@ jobs:
             changelog: cinematictheme
             file: mods/cinematic/build/libs/OpenSeriesCinematicTheme-*.jar
             version_input: cinematictheme_version
+          - name: OpenSeries Neon Theme
+            relations: openquests:optionalDependency,opendialogues:optionalDependency,opensettings:optionalDependency
+            project_id: ''
+            changelog: neontheme
+            file: mods/neon/build/libs/OpenSeriesNeonTheme-*.jar
+            version_input: neontheme_version
 
     steps:
       # At the tag, so the changelog published is the one reviewed with the release

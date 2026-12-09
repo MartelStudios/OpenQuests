@@ -178,8 +178,8 @@ steps the text copies. Each group therefore holds, for every level `n` from 1 to
 | `#Title{n}` | the quest's name |
 | `#Subtitle{n}` | an extra line, hidden while there is none |
 
-Everything else is free: pictures, layout, a colour per outcome. The Cinematic pack generates its
-banner with `tools/gen_quest_banner.py` in the OpenQuests repository.
+Everything else is free: pictures, layout, a colour per outcome. The Cinematic and Neon packs generate their
+banners with `tools/gen_quest_banner.py` in the OpenQuests repository.
 
 ### Known limits
 

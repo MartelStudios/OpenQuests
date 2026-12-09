@@ -1,0 +1,125 @@
+// Shared by the neon settings documents, the palette and bands of the neon journal. An
+// appended document is parsed on its own, so each one imports what it needs from here.
+$C = "../../Common.ui";
+
+@Neon = #5cd6ff;
+@Amber = #ffb83d;
+@Cream = #eef6f8;
+@Muted = #93b4be;
+@Dim = #557683;
+@Line = #cfdde2;
+@Warning = #ff5a68;
+
+@PageTitleStyle = (FontSize: 26, FontName: "Secondary", RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: @Neon, VerticalAlignment: Center);
+@SectionStyle = (FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 2.5, TextColor: @Amber, VerticalAlignment: Center);
+@HelpStyle = (FontSize: 14, TextColor: #a9c0c8, Wrap: true);
+@LabelStyle = (FontSize: 15, TextColor: @Line, VerticalAlignment: Center);
+
+@Rule = PatchStyle(TexturePath: "../Shared/Rule.png");
+
+@BandHovered = (TexturePath: "../Quests/Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #14506b(0.82));
+@BandPressed = (TexturePath: "../Quests/Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #14506b);
+@BandFaint = (TexturePath: "../Quests/Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #14506b(0.4));
+
+// A mod's group, as a chapter group of the journal's table of contents
+@GroupLabelStyle = (FontSize: 14, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: @Cream, HorizontalAlignment: Start, VerticalAlignment: Center);
+
+@GroupStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: @BandHovered),
+  Pressed: (Background: @BandPressed),
+  Sounds: $C.@ButtonSounds
+);
+
+// A page link, as a chapter: the open page is drawn disabled, which puts it on a faint band in neon
+@PageLabelStyle = (FontSize: 15, TextColor: #b4cad2, HorizontalAlignment: Start, VerticalAlignment: Center, Wrap: true, WrapMaxLines: 1);
+
+@PageStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @PageLabelStyle),
+  Hovered: (Background: @BandHovered, LabelStyle: @PageLabelStyle),
+  Pressed: (Background: @BandPressed, LabelStyle: @PageLabelStyle),
+  Disabled: (Background: @BandFaint, LabelStyle: (...@PageLabelStyle, RenderBold: true, TextColor: @Neon)),
+  Sounds: $C.@ButtonSounds
+);
+
+// Neon buttons: a caps label over a short rule, lit by a band under the mouse
+@ActionLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: @Cream, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+@ActionStyle = TextButtonStyle(
+  Default: (Background: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #eef6f8(0.35)), LabelStyle: @ActionLabelStyle),
+  Hovered: (Background: @BandHovered, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
+  Pressed: (Background: @BandPressed, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
+  Disabled: (Background: (Color: #000000(0)), LabelStyle: (...@ActionLabelStyle, TextColor: @Dim)),
+  Sounds: $C.@ButtonSounds
+);
+
+// Save in amber over an amber rule while there is something to save, as a reward owed in the journal
+@SaveLabelStyle = (...@ActionLabelStyle, TextColor: @Amber);
+
+@SaveStyle = TextButtonStyle(
+  Default: (Background: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #ffb83d(0.6)), LabelStyle: @SaveLabelStyle),
+  Hovered: (Background: @BandHovered, LabelStyle: (...@SaveLabelStyle, TextColor: @Neon)),
+  Pressed: (Background: @BandPressed, LabelStyle: (...@SaveLabelStyle, TextColor: @Neon)),
+  Disabled: (Background: (Color: #000000(0)), LabelStyle: (...@ActionLabelStyle, TextColor: @Dim)),
+  Sounds: $C.@ButtonSounds
+);
+
+// Adding and removing are square glyphs, too narrow for a band: neon under a soft glow once the
+// mouse finds it, or red over a flat tint, as the blue glow cannot be tinted red
+@SquareLabelStyle = (FontSize: 20, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+@AddStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: (...@SquareLabelStyle, TextColor: @Neon)),
+  Hovered: (Background: (TexturePath: "../Shared/Halo.png", Color: #ffffff(0.75)), LabelStyle: (...@SquareLabelStyle, TextColor: @Neon)),
+  Pressed: (Background: "../Shared/Halo.png", LabelStyle: (...@SquareLabelStyle, TextColor: @Amber)),
+  Sounds: $C.@ButtonSounds
+);
+
+@RemoveStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: (...@SquareLabelStyle, TextColor: @Warning)),
+  Hovered: (Background: (Color: #ff5a68(0.2)), LabelStyle: (...@SquareLabelStyle, TextColor: #ff9aa4)),
+  Pressed: (Background: (Color: #ff5a68(0.4)), LabelStyle: (...@SquareLabelStyle, TextColor: @Cream)),
+  Sounds: $C.@ButtonsCancel
+);
+
+// A square icon button: a soft neon glow under the mouse, too narrow for a band
+@IconButtonStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: (TexturePath: "../Shared/Halo.png", Color: #ffffff(0.75))),
+  Pressed: (Background: "../Shared/Halo.png"),
+  Disabled: (Background: #000000(0)),
+  Sounds: $C.@ButtonSounds
+);
+
+// The panel of an Entries list and its rows, darker than the fade, rows a faint cream apart
+@ListBackground = (Color: #08131b(0.75));
+@RowBackground = (Color: #eef6f8(0.04));
+
+// A picker as the journal's filter: a caps word centred over a faint neon rule, then a chevron, lit
+// like an action. Its options open under it on a dark panel, each led by a neon window, cream caps on a
+// faint band under the mouse, the chosen one neon
+@PickerLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: @Cream, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+@PickerStyle = ButtonStyle(
+  Default: (Background: (TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #5cd6ff(0.45))),
+  Hovered: (Background: @BandHovered),
+  Pressed: (Background: @BandPressed),
+  Sounds: $C.@ButtonSounds
+);
+
+@OptionsBackground = (Color: #08131b(0.96));
+
+@ChoiceLabelStyle = (...@PickerLabelStyle, HorizontalAlignment: Start);
+
+@ChoiceStyle = ButtonStyle(
+  Default: (Background: (Color: #000000(0))),
+  Hovered: (Background: @BandFaint),
+  Pressed: (Background: @BandHovered),
+  Disabled: (Background: (Color: #000000(0))),
+  Sounds: $C.@ButtonSounds
+);
+
+// A text field written on a faint neon rule, in cream
+@InputStyle = InputFieldStyle(TextColor: @Cream);
+@InputPlaceholderStyle = InputFieldStyle(TextColor: @Dim);
+@InputBackground = PatchStyle(TexturePath: "../Quests/Textures/UnderRule.png", HorizontalBorder: 40, Color: #5cd6ff(0.45));

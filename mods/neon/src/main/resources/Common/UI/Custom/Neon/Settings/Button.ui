@@ -1,0 +1,9 @@
+// An action run at once, outside the page's pending changes: a caps label over a short rule.
+$S = "Styles.ui";
+
+Group #ButtonRow {
+  LayoutMode: Left;
+  Anchor: (Height: 40, Bottom: 4);
+
+  TextButton #Button { Anchor: (MinWidth: 160, Height: 32, Top: 4); Padding: (Horizontal: 14); Style: $S.@ActionStyle; }
+}

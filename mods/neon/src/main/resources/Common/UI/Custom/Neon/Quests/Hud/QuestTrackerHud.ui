@@ -1,0 +1,36 @@
+// The neon tracker: no frame, the quests float on a soft dark fade that hugs them, so they
+// read on a day sky as well as at night. The veil fades out on every edge, whichever side the
+// tracker hangs from.
+// An anchor has no MaxHeight, so the limit comes from a scrolling viewport with no scrollbar: the
+// panel inside hugs its rows and whatever passes the viewport is cut.
+$Rows = "NeonTrackerCommon.ui";
+
+Group #QuestTrackerParent {
+  Group #QuestTrackerViewport {
+    Anchor: (Width: 350, Right: 24, Top: 120, Bottom: 280);
+    LayoutMode: TopScrolling;
+    ScrollbarStyle: (Spacing: 0, Size: 0);
+
+    Group #QuestTrackerPanel {
+      // Well inside the veil, whose outer 28 px only fade
+      Padding: (Horizontal: 40, Top: 38, Bottom: 42);
+      Background: $Rows.@PanelBackgroundRight;
+      LayoutMode: Top;
+      Visible: false;
+
+      // The epigraph above the list: a small neon window, the words, a rule fading out
+      Group #TrackerHead {
+        LayoutMode: Left;
+        Anchor: (Height: 16);
+
+        Group { Anchor: (Width: 8, Height: 8, Top: 4, Right: 8); Background: $Rows.@WindowFrame; Group { Background: $Rows.@CoreDefault; } }
+        Label { Text: %openquests.hud.title; Anchor: (Height: 16, Right: 10); Style: $Rows.@HeadStyle; }
+        Group { FlexWeight: 1; Anchor: (Top: 7, Height: 2); Background: $Rows.@HeadRule; }
+      }
+
+      Group #QuestList {
+        LayoutMode: Top;
+      }
+    }
+  }
+}
