@@ -46,6 +46,65 @@ final class SettingsScreenEvents {
     }
 
     /**
+     * Hands the key typed and the option chosen in an entries component to its mod.
+     *
+     * @param choice the dropdown's option index
+     * @return whether the mod stored them.
+     */
+    static boolean add(@Nonnull SettingsPage page, @Nonnull Predicate<String> hasPermission, int index, @Nullable String key, @Nullable String choice) {
+        Component.Entries entries = entriesAt(page, hasPermission, index);
+        if (entries == null || key == null || key.isBlank() || choice == null) return false;
+
+        List<String> values = entries.choices().values();
+        try {
+            int chosen = Integer.parseInt(choice);
+            return chosen >= 0 && chosen < values.size() && entries.add().test(key.strip(), values.get(chosen));
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    /**
+     * @return whether the mod removed the pair under {@code key}.
+     */
+    static boolean remove(@Nonnull SettingsPage page, @Nonnull Predicate<String> hasPermission, int index, @Nullable String key) {
+        Component.Entries entries = entriesAt(page, hasPermission, index);
+        return entries != null && key != null && entries.remove().test(key);
+    }
+
+    /**
+     * @param offset -1 to move up, 1 to move down
+     * @return whether the mod moved the pair under {@code key} one place.
+     */
+    static boolean move(@Nonnull SettingsPage page, @Nonnull Predicate<String> hasPermission, int index, @Nullable String key, int offset) {
+        Component.Entries entries = entriesAt(page, hasPermission, index);
+        return entries != null && key != null && entries.move().test(key, offset);
+    }
+
+    /**
+     * Stores at once the fallback chosen at the end of an entries component, like its pairs.
+     *
+     * @param choice the dropdown's option index
+     * @param layer  whose value, {@code null} for the server layer
+     * @return whether the value was stored.
+     */
+    static boolean fallback(@Nonnull SettingsPage page, @Nonnull Predicate<String> hasPermission, int index, @Nullable String choice,
+                            @Nonnull OpenSettings settings, @Nullable UUID layer) {
+        Component.Entries entries = entriesAt(page, hasPermission, index);
+        if (entries == null || entries.fallback() == null || choice == null) return false;
+
+        List<String> values = entries.choices().values();
+        try {
+            int chosen = Integer.parseInt(choice);
+            if (chosen < 0 || chosen >= values.size() || !entries.fallback().accepts(values.get(chosen))) return false;
+            settings.write(layer, entries.fallback(), values.get(chosen));
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    /**
      * @return whose values the page edits: the server layer for an admin page, else the player's.
      */
     @Nullable
@@ -71,8 +130,17 @@ final class SettingsScreenEvents {
             case Component.Slider slider -> slider.setting();
             case Component.Text text -> text.setting();
             case Component.Dropdown<?> dropdown -> dropdown.setting();
+            case Component.Entries entries -> entries.fallback();
             default -> null;
         };
+    }
+
+    @Nullable
+    private static Component.Entries entriesAt(@Nonnull SettingsPage page, @Nonnull Predicate<String> hasPermission, int index) {
+        if (!hasPermission.test(page.permission())) return null;
+
+        List<Component> components = page.components();
+        return index >= 0 && index < components.size() && components.get(index) instanceof Component.Entries entries ? entries : null;
     }
 
     private static <T> boolean choose(@Nonnull SettingsDraft draft, @Nonnull Component.Dropdown<T> dropdown, @Nonnull String text) {

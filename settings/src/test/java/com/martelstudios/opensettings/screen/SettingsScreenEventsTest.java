@@ -12,6 +12,9 @@ import com.martelstudios.opensettings.api.SettingsDraft;
 import com.martelstudios.opensettings.api.SettingsPage;
 import org.junit.jupiter.api.Test;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider.GROUP_ADVENTURER;
@@ -28,7 +31,8 @@ class SettingsScreenEventsTest {
     private static final UUID PLAYER = UUID.fromString("00000000-0000-0000-0000-000000000001");
     private static final Setting<Integer> TOP = Setting.player("openquests", "hud.top", Codec.INTEGER, 24);
     private static final Setting<Side> SIDE = Setting.player("openquests", "hud.side", new EnumCodec<>(Side.class), Side.RIGHT);
-    private static final Setting<Boolean> VISIBLE = Setting.player("openquests", "hud.visible", Codec.BOOLEAN, true);
+    private static final Setting<String> FALLBACK = Setting.server("opendialogues", "display.default", Codec.STRING, "page");
+    private static final Setting<Boolean> VISIBLE =Setting.player("openquests", "hud.visible", Codec.BOOLEAN, true);
 
     private final SettingsRegistry registry = new SettingsRegistry();
     private final OpenSettings settings = new OpenSettings(new SettingValues(new MemoryStorage()), registry, event -> {});
@@ -110,5 +114,69 @@ class SettingsScreenEventsTest {
 
         settings.write(PLAYER, SIDE, Side.LEFT);
         assertTrue(SettingsScreenEvents.resettable(hud, PLAYER, settings));
+    }
+
+    @Test
+    void entryAddedWithTheChosenOption() {
+        Map<String, String> pairs = new LinkedHashMap<>();
+        SettingsPage page = entriesPage(pairs);
+
+        assertTrue(SettingsScreenEvents.add(page, node -> true, 0, " tag:x ", "1"));
+        assertEquals(Map.of("tag:x", "chat"), pairs);
+    }
+
+    @Test
+    void entryAddRefusedWithoutKeyOrValidOption() {
+        Map<String, String> pairs = new LinkedHashMap<>();
+        SettingsPage page = entriesPage(pairs);
+
+        assertFalse(SettingsScreenEvents.add(page, node -> true, 0, " ", "0"));
+        assertFalse(SettingsScreenEvents.add(page, node -> true, 0, "tag:x", "2"));
+        assertFalse(SettingsScreenEvents.add(page, node -> true, 0, "tag:x", "page"));
+        assertFalse(SettingsScreenEvents.add(page, node -> false, 0, "tag:x", "0"));
+        assertTrue(pairs.isEmpty());
+    }
+
+    @Test
+    void entryRemovedOnlyWithPermission() {
+        Map<String, String> pairs = new LinkedHashMap<>(Map.of("tag:x", "page"));
+        SettingsPage page = entriesPage(pairs);
+
+        assertFalse(SettingsScreenEvents.remove(page, node -> false, 0, "tag:x"));
+        assertFalse(SettingsScreenEvents.remove(hud, node -> true, 0, "tag:x"));
+        assertTrue(SettingsScreenEvents.remove(page, node -> true, 0, "tag:x"));
+        assertTrue(pairs.isEmpty());
+    }
+
+    @Test
+    void entryMovedOnlyWhenTheModMovesIt() {
+        SettingsPage page = entriesPage(new LinkedHashMap<>(Map.of("tag:x", "page")));
+
+        assertTrue(SettingsScreenEvents.move(page, node -> true, 0, "tag:x", -1));
+        assertFalse(SettingsScreenEvents.move(page, node -> true, 0, "tag:y", 1));
+        assertFalse(SettingsScreenEvents.move(page, node -> false, 0, "tag:x", 1));
+    }
+
+    @Test
+    void fallbackStoredAtOnceAndResettable() {
+        SettingsPage page = entriesPage(new LinkedHashMap<>());
+
+        assertFalse(SettingsScreenEvents.fallback(page, node -> true, 0, "5", settings, null));
+        assertFalse(SettingsScreenEvents.fallback(page, node -> false, 0, "1", settings, null));
+        assertTrue(SettingsScreenEvents.fallback(page, node -> true, 0, "1", settings, null));
+        assertEquals("chat", settings.readServer(FALLBACK));
+        assertTrue(SettingsScreenEvents.resettable(page, PLAYER, settings));
+    }
+
+    private SettingsPage entriesPage(Map<String, String> pairs) {
+        return registry.group("opendialogues", "g", 0, null).page("rules", "k", 0, GROUP_WORLD_EDITOR)
+                       .entries(List::of, Options.of(() -> List.of("page", "chat"), id -> null),
+                                (key, choice) -> {
+                                    pairs.put(key, choice);
+                                    return true;
+                                },
+                                key -> pairs.remove(key) != null,
+                                (key, offset) -> pairs.containsKey(key),
+                                FALLBACK);
     }
 }

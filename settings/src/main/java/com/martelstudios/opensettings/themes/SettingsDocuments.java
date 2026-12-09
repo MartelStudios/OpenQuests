@@ -34,8 +34,16 @@ public final class SettingsDocuments {
     public static final String TEXT = "Text";
     /** {@code #Button}, a text button. */
     public static final String BUTTON = "Button";
+    /**
+     * {@code #Key} a text field, {@code #Choice} a dropdown box, {@code #Add} a button, {@code #Rows},
+     * and {@code #FallbackRow} holding the {@code #FallbackLabel} label and the {@code #Fallback} dropdown box.
+     * The screen sets its height for padding 16, an add row of 44, rows of 42 and a fallback row of 44.
+     */
+    public static final String ENTRIES = "Entries";
+    /** A pair appended into {@code #Rows}: {@code #Key}, {@code #Note} (hidden unless set) and {@code #Choice} labels, {@code #Raise}, {@code #Lower} and {@code #Remove} buttons. */
+    public static final String ENTRY_ROW = "EntryRow";
 
-    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON);
+    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, ENTRIES, ENTRY_ROW);
 
     /** The documents drawn when no theme replaces them. */
     public static final Map<String, String> CLASSIC = KEYS.stream().collect(Collectors.toUnmodifiableMap(Function.identity(), key -> "OpenSettings/Classic/" + key + ".ui"));

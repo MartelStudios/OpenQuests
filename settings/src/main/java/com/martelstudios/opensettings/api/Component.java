@@ -3,13 +3,18 @@ package com.martelstudios.opensettings.api;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.List;
+import java.util.function.BiPredicate;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /**
  * One element of a settings page. The set is closed: a theme styles each kind with one document,
  * so adding a kind is a new theme key and removing one breaks themes.
  */
-public sealed interface Component permits Component.Title, Component.Help, Component.Toggle, Component.Dropdown, Component.Slider, Component.Text, Component.Button {
+public sealed interface Component permits Component.Title, Component.Help, Component.Toggle, Component.Dropdown, Component.Slider, Component.Text, Component.Button, Component.Entries {
 
     /** A section heading. */
     record Title(@Nonnull String key) implements Component {}
@@ -44,4 +49,21 @@ public sealed interface Component permits Component.Title, Component.Help, Compo
 
     /** Runs {@code action} for the player who pressed it, outside the page's draft. */
     record Button(@Nonnull String labelKey, @Nonnull Consumer<PlayerRef> action) implements Component {}
+
+    /**
+     * Pairs a mod keeps itself, from a free key to one of {@code choices}, in priority order: a row
+     * adding one, a row each to move up, down or remove, and {@code fallback} closing the list when
+     * set. Every change runs at once, outside the page's draft, and the callbacks say whether they took.
+     */
+    record Entries(@Nonnull Supplier<List<Row>> rows, @Nonnull Options<String> choices,
+                   @Nonnull BiPredicate<String, String> add, @Nonnull Predicate<String> remove, @Nonnull BiPredicate<String, Integer> move,
+                   @Nullable Setting<String> fallback) implements Component {
+
+        /**
+         * One pair, as the list shows it.
+         *
+         * @param noteKey a remark shown on the row, such as why it never applies; {@code null} for none
+         */
+        public record Row(@Nonnull String key, @Nonnull String choice, @Nullable String noteKey) {}
+    }
 }

@@ -12,8 +12,10 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
+import com.hypixel.hytale.server.core.ui.Anchor;
 import com.hypixel.hytale.server.core.ui.DropdownEntryInfo;
 import com.hypixel.hytale.server.core.ui.LocalizableString;
+import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -130,6 +132,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
             }
             case ScreenEvent.RESET -> reset();
             case ScreenEvent.PRESS -> press(event.index);
+            case ScreenEvent.ADD, ScreenEvent.REMOVE, ScreenEvent.RAISE, ScreenEvent.LOWER, ScreenEvent.FALLBACK -> editEntries(event);
             default -> {}
         }
     }
@@ -184,6 +187,27 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         List<Component> components = page.components();
         int position = parse(index);
         if (position >= 0 && position < components.size() && components.get(position) instanceof Component.Button button) button.action().accept(playerRef);
+    }
+
+    private void editEntries(@Nonnull ScreenEvent event) {
+        if (page == null || event.index == null) return;
+
+        int index = parse(event.index);
+        boolean took;
+        try {
+            took = switch (event.action) {
+                case ScreenEvent.ADD -> SettingsScreenEvents.add(page, granted(), index, event.text, event.choice);
+                case ScreenEvent.REMOVE -> SettingsScreenEvents.remove(page, granted(), index, event.target);
+                case ScreenEvent.RAISE -> SettingsScreenEvents.move(page, granted(), index, event.target, -1);
+                case ScreenEvent.LOWER -> SettingsScreenEvents.move(page, granted(), index, event.target, 1);
+                default -> SettingsScreenEvents.fallback(page, granted(), index, event.choice, OpenSettings.get(), SettingsScreenEvents.layer(page, playerRef.getUuid()));
+            };
+        } catch (IllegalArgumentException | SettingsStorageException e) {
+            took = false;
+        }
+        if (!took) playerRef.sendMessage(Message.translation("opensettings.screen.refused"));
+        // A refused addition leaves the page as drawn, so the player corrects what they typed
+        if (took || !event.action.equals(ScreenEvent.ADD)) rebuild();
     }
 
     private void save(@Nonnull SettingsDraft changes) {
@@ -274,8 +298,72 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                     eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, selector + " #Button", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.PRESS)
                                                                                                                        .append(ScreenEvent.KEY_INDEX, position), false);
                 }
+                case Component.Entries entries -> renderEntries(entries, selector, position, commandBuilder, eventBuilder);
             }
         }
+    }
+
+    private void renderEntries(@Nonnull Component.Entries entries, @Nonnull String selector, @Nonnull String position,
+                               @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+        Options<String> choices = entries.choices();
+        List<DropdownEntryInfo> options = options(choices);
+        commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.ENTRIES))
+                      .set(selector + " #Choice.Entries", options)
+                      .set(selector + " #Choice.Value", options.isEmpty() ? "" : "0");
+        eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, selector + " #Add", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.ADD)
+                                                                                                    .append(ScreenEvent.KEY_INDEX, position)
+                                                                                                    .append(ScreenEvent.KEY_TEXT, selector + " #Key.Value")
+                                                                                                    .append(ScreenEvent.KEY_CHOICE, selector + " #Choice.Value"), false);
+
+        List<Component.Entries.Row> rows = entries.rows().get();
+        for (int index = 0; index < rows.size(); index++) {
+            Component.Entries.Row row = rows.get(index);
+            String rowSelector = selector + " #Rows[" + index + "]";
+            String labelKey = choices.labelKey(row.choice());
+            commandBuilder.append(selector + " #Rows", SettingsThemes.document(SettingsDocuments.ENTRY_ROW))
+                          .set(rowSelector + " #Key.TextSpans", Message.raw(row.key()))
+                          .set(rowSelector + " #Choice.TextSpans", labelKey == null ? Message.raw(row.choice()) : Message.translation(labelKey))
+                          .set(rowSelector + " #Raise.Disabled", index == 0)
+                          .set(rowSelector + " #Lower.Disabled", index == rows.size() - 1);
+            if (row.noteKey() != null) {
+                commandBuilder.set(rowSelector + " #Note.TextSpans", Message.translation(row.noteKey()))
+                              .set(rowSelector + " #Note.Visible", true);
+            }
+            bindRow(eventBuilder, rowSelector + " #Remove", ScreenEvent.REMOVE, position, row.key());
+            if (index > 0) bindRow(eventBuilder, rowSelector + " #Raise", ScreenEvent.RAISE, position, row.key());
+            if (index < rows.size() - 1) bindRow(eventBuilder, rowSelector + " #Lower", ScreenEvent.LOWER, position, row.key());
+        }
+
+        Setting<String> fallback = entries.fallback();
+        commandBuilder.setObject(selector + ".Anchor", entriesAnchor(rows.size(), fallback != null))
+                      .set(selector + " #FallbackRow.Visible", fallback != null);
+        if (fallback == null) return;
+
+        int chosen = choices.values().indexOf(shown(fallback));
+        commandBuilder.set(selector + " #FallbackLabel.TextSpans", label(fallback))
+                      .set(selector + " #Fallback.Entries", options)
+                      .set(selector + " #Fallback.Value", chosen < 0 ? "" : String.valueOf(chosen));
+        eventBuilder.addEventBinding(CustomUIEventBindingType.ValueChanged, selector + " #Fallback", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.FALLBACK)
+                                                                                                         .append(ScreenEvent.KEY_INDEX, position)
+                                                                                                         .append(ScreenEvent.KEY_CHOICE, selector + " #Fallback.Value"), false);
+    }
+
+    /**
+     * The list grows with its rows so the page scrolls, not a box inside it; the sizes are those of
+     * the Classic documents, which {@link SettingsDocuments#ENTRIES} asks themes to keep.
+     */
+    @Nonnull
+    private static Anchor entriesAnchor(int rows, boolean fallback) {
+        Anchor anchor = new Anchor();
+        anchor.setHeight(Value.of(16 + 44 + 42 * rows + (fallback ? 44 : 0)));
+        anchor.setBottom(Value.of(4));
+        return anchor;
+    }
+
+    private static void bindRow(@Nonnull UIEventBuilder eventBuilder, @Nonnull String button, @Nonnull String action, @Nonnull String position, @Nonnull String key) {
+        eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, button, EventData.of(ScreenEvent.KEY_ACTION, action)
+                                                                                         .append(ScreenEvent.KEY_INDEX, position)
+                                                                                         .append(ScreenEvent.KEY_TARGET, key), false);
     }
 
     /**
@@ -289,7 +377,13 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
     }
 
     private <T> void renderChoices(@Nonnull Component.Dropdown<T> dropdown, @Nonnull String input, @Nonnull UICommandBuilder commandBuilder) {
-        Options<T> options = dropdown.options();
+        int chosen = dropdown.options().values().indexOf(shown(dropdown.setting()));
+        commandBuilder.set(input + ".Entries", options(dropdown.options()))
+                      .set(input + ".Value", chosen < 0 ? "" : String.valueOf(chosen));
+    }
+
+    @Nonnull
+    private static <T> List<DropdownEntryInfo> options(@Nonnull Options<T> options) {
         List<T> values = options.values();
         List<DropdownEntryInfo> entries = new ArrayList<>();
         for (int index = 0; index < values.size(); index++) {
@@ -298,10 +392,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
             // The option's position is its value on the client, so any type round-trips as text
             entries.add(new DropdownEntryInfo(label, String.valueOf(index)));
         }
-
-        int chosen = values.indexOf(shown(dropdown.setting()));
-        commandBuilder.set(input + ".Entries", entries)
-                      .set(input + ".Value", chosen < 0 ? "" : String.valueOf(chosen));
+        return entries;
     }
 
     private static void bindChange(@Nonnull UIEventBuilder eventBuilder, @Nonnull String input, @Nonnull String position, @Nonnull String valueKey) {
@@ -355,6 +446,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         static final String KEY_FLAG = "@Flag";
         static final String KEY_NUMBER = "@Number";
         static final String KEY_TEXT = "@Text";
+        static final String KEY_CHOICE = "@Choice";
 
         static final String CLOSE = "close";
         static final String OPEN = "open";
@@ -364,6 +456,11 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         static final String CANCEL = "cancel";
         static final String RESET = "reset";
         static final String PRESS = "press";
+        static final String ADD = "add";
+        static final String REMOVE = "remove";
+        static final String RAISE = "raise";
+        static final String LOWER = "lower";
+        static final String FALLBACK = "fallback";
 
         public static final BuilderCodec<ScreenEvent> CODEC = BuilderCodec.builder(ScreenEvent.class, ScreenEvent::new)
                                                                           .append(new KeyedCodec<>(KEY_ACTION, Codec.STRING), (event, value) -> event.action = value, event -> event.action)
@@ -378,6 +475,8 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                                                                           .add()
                                                                           .append(new KeyedCodec<>(KEY_TEXT, Codec.STRING), (event, value) -> event.text = value, event -> event.text)
                                                                           .add()
+                                                                          .append(new KeyedCodec<>(KEY_CHOICE, Codec.STRING), (event, value) -> event.choice = value, event -> event.choice)
+                                                                          .add()
                                                                           .build();
 
         private String action;
@@ -386,5 +485,6 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         private Boolean flag;
         private Double number;
         private String text;
+        private String choice;
     }
 }

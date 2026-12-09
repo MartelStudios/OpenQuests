@@ -5,6 +5,7 @@ $C = "../../Common.ui";
 @ColorTitle = $C.@ColorDefault;
 @ColorMuted = $C.@ColorDefaultLabel;
 @ColorAccent = $C.@ColorGoldHighlight;
+@ColorWarning = #d9835b;
 
 @GroupLabelStyle = (FontSize: 13, RenderBold: true, TextColor: @ColorTitle, HorizontalAlignment: Start, VerticalAlignment: Center);
 
@@ -35,4 +36,32 @@ $C = "../../Common.ui";
   Pressed: (Background: @SaveBackground, LabelStyle: (...$C.@SmallSecondaryButtonLabelStyle, TextColor: @ColorAccent)),
   Disabled: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Disabled.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonDisabledLabelStyle),
   Sounds: $C.@ButtonSounds
+);
+
+// The panel of an Entries list and its rows, a shade apart from the page
+@ListBackground = (Color: #0b121b(0.85));
+@RowBackground = (Color: #ffffff(0.05));
+
+// A square button carrying an icon, framed like the small secondary text buttons
+@IconButtonStyle = ButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Secondary.png", Border: $C.@ButtonBorder)),
+  Hovered: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Secondary_Hovered.png", Border: $C.@ButtonBorder)),
+  Pressed: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Secondary_Pressed.png", Border: $C.@ButtonBorder)),
+  Disabled: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Disabled.png", Border: $C.@ButtonBorder)),
+  Sounds: $C.@ButtonSounds
+);
+
+// Adding and removing wear Hytale's confirm green and destructive red
+@AddButtonStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Primary_Square.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Hovered: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Primary_Square_Hovered.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Pressed: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Primary_Square_Pressed.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Sounds: $C.@ButtonSounds
+);
+
+@RemoveButtonStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Hovered: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive_Hovered.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Pressed: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive_Pressed.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Sounds: $C.@ButtonsCancel
 );

@@ -5,10 +5,14 @@ import com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProv
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiPredicate;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /**
  * One page of a settings group: its components, in declaration order, and who may open it.
@@ -89,6 +93,22 @@ public final class SettingsPage {
     @Nonnull
     public SettingsPage button(@Nonnull String labelKey, @Nonnull Consumer<PlayerRef> action) {
         return add(new Component.Button(labelKey, action));
+    }
+
+    /**
+     * Adds a priority list of pairs the mod keeps itself, which the player edits at once.
+     *
+     * @param rows     read on every draw, first one first
+     * @param add      takes a key and a choice, returns whether it stored them
+     * @param remove   takes a key, returns whether it removed its pair
+     * @param move     takes a key and -1 (up) or 1 (down), returns whether it moved its pair one place
+     * @param fallback the choice closing the list, applying when no pair does; {@code null} for none
+     */
+    @Nonnull
+    public SettingsPage entries(@Nonnull Supplier<List<Component.Entries.Row>> rows, @Nonnull Options<String> choices,
+                                @Nonnull BiPredicate<String, String> add, @Nonnull Predicate<String> remove, @Nonnull BiPredicate<String, Integer> move,
+                                @Nullable Setting<String> fallback) {
+        return add(new Component.Entries(rows, choices, add, remove, move, fallback));
     }
 
     /**
