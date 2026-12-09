@@ -263,7 +263,7 @@ public class OpenDialoguesPlugin extends JavaPlugin {
         registry.registerDisplay(ChatDisplay.ID, new ChatDisplay());
         registry.registerDisplay(PageDisplay.ID, new PageDisplay(dialogueService, DialogueCustomPage::new));
         if (DialogueSettingsMigration.migrate(displayRules.get(), OpenSettings.get()) | displayRules.get().orderByIndex()) displayRules.save();
-        DialogueSettings.declare(OpenSettings.get(), Options.of(() -> List.copyOf(registry.getDisplayIds()), id -> null));
+        DialogueSettings.declare(OpenSettings.get(), Options.of(() -> List.copyOf(registry.getDisplayIds()), id -> null), displayRules);
 
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueAsset.class, new DefaultAssetMap<>())
                                                     .setPath("OpenDialogues/Dialogues/")
