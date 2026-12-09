@@ -50,6 +50,20 @@ tasks.matching { it.name == "runAllMods" }.configureEach {
     }
 }
 
+// stageAllModAssets wipes the folder OpenSettings saves into: the choices step aside and come back.
+// Both spellings, as on Windows the saved "server" folder is the staged "Server" one.
+tasks.matching { it.name == "stageAllModAssets" }.configureEach {
+    val saved = layout.projectDirectory.dir("run/mods/MartelStudios_OpenSettings").asFile
+    val aside = layout.projectDirectory.dir("run/.saved-settings").asFile
+    val choices = listOf("server/*.json", "Server/*.json", "players/*.json")
+    doFirst { copy { from(saved) { include(choices) }; into(aside) } }
+    doLast {
+        copy { from(aside); into(saved) }
+        // Kept until here, so a staging that fails half way loses nothing
+        delete(aside)
+    }
+}
+
 // The Adventure Quests pack stays out of modProjects: the server loads every manifest on the
 // workspace classpath as a Java plugin, and the pack has no Main. AssetModule reads it from run/mods
 // through a junction to its sources, so hot reload and the Asset Editor work on the tracked files.
