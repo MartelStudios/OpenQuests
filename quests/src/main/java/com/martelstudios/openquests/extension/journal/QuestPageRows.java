@@ -7,6 +7,7 @@ import com.martelstudios.openquests.core.constraints.QuestConstraint;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.rewards.QuestReward;
+import com.martelstudios.openquests.core.rewards.models.UnknownQuestReward;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -298,7 +299,7 @@ public final class QuestPageRows {
         QuestRewardRenderer renderer = QuestPageService.resolve(reward);
 
         if (renderer == null) {
-            appendLine(context, Message.raw(reward.getClass().getSimpleName()));
+            appendLine(context, reward instanceof UnknownQuestReward ? Message.translation("openquests.page.reward.unavailable") : Message.raw(reward.getClass().getSimpleName()));
             return;
         }
         renderer.renderPreview(context, reward);
