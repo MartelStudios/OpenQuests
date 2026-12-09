@@ -7,6 +7,8 @@ import com.hypixel.hytale.codec.validation.Validators;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -74,19 +76,37 @@ public record QuestBannerLook(@Nonnull String in, @Nonnull String out, int textL
         Integer fadeOutMillis;
 
         /**
-         * @return the look, or {@code null} when a required field is missing or a value is out of range.
+         * @return the look, or {@code null} when {@link #problem()} names one.
          */
         @Nullable
         public QuestBannerLook toLook() {
-            if (in == null || out == null || textLevels == null) return null;
+            return problem() == null ? build() : null;
+        }
+
+        /**
+         * @return why this banner cannot be drawn, or {@code null} when it can.
+         */
+        @Nullable
+        public String problem() {
+            List<String> missing = new ArrayList<>();
+            if (in == null) missing.add("In");
+            if (out == null) missing.add("Out");
+            if (textLevels == null) missing.add("TextLevels");
+            if (!missing.isEmpty()) return String.join(missing.size() > 2 ? ", " : " and ", missing) + (missing.size() == 1 ? " is required" : " are required");
             try {
-                return new QuestBannerLook(in, out, textLevels,
-                                           Objects.requireNonNullElse(fadeInMillis, DEFAULT_FADE_IN_MILLIS),
-                                           Objects.requireNonNullElse(holdMillis, DEFAULT_HOLD_MILLIS),
-                                           Objects.requireNonNullElse(fadeOutMillis, DEFAULT_FADE_OUT_MILLIS));
-            } catch (IllegalArgumentException e) {
+                build();
                 return null;
+            } catch (IllegalArgumentException e) {
+                return e.getMessage();
             }
+        }
+
+        @Nonnull
+        private QuestBannerLook build() {
+            return new QuestBannerLook(in, out, textLevels,
+                                       Objects.requireNonNullElse(fadeInMillis, DEFAULT_FADE_IN_MILLIS),
+                                       Objects.requireNonNullElse(holdMillis, DEFAULT_HOLD_MILLIS),
+                                       Objects.requireNonNullElse(fadeOutMillis, DEFAULT_FADE_OUT_MILLIS));
         }
     }
 }

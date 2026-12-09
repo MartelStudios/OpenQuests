@@ -43,4 +43,32 @@ class QuestBannerLookTest {
 
         assertNull(declaration.toLook());
     }
+
+    @Test
+    void anIncompleteDeclarationSaysWhatIsMissing() {
+        QuestBannerLook.Declaration declaration = new QuestBannerLook.Declaration();
+        declaration.in = "a.ui";
+
+        assertEquals("Out and TextLevels are required", declaration.problem());
+    }
+
+    @Test
+    void anOutOfRangeDeclarationSaysWhy() {
+        QuestBannerLook.Declaration declaration = new QuestBannerLook.Declaration();
+        declaration.in = "a.ui";
+        declaration.out = "b.ui";
+        declaration.textLevels = 0;
+
+        assertEquals("A banner needs at least one text level", declaration.problem());
+    }
+
+    @Test
+    void aValidDeclarationHasNoProblem() {
+        QuestBannerLook.Declaration declaration = new QuestBannerLook.Declaration();
+        declaration.in = "a.ui";
+        declaration.out = "b.ui";
+        declaration.textLevels = 4;
+
+        assertNull(declaration.problem());
+    }
 }

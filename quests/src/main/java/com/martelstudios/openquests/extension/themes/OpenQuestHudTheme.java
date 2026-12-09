@@ -5,6 +5,7 @@ import com.hypixel.hytale.assetstore.AssetStore;
 import com.hypixel.hytale.assetstore.codec.AssetBuilderCodec;
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.codec.KeyedCodec;
+import com.hypixel.hytale.logger.HytaleLogger;
 import com.martelstudios.openquests.extension.feedback.QuestBannerLook;
 
 import javax.annotation.Nullable;
@@ -19,7 +20,12 @@ public class OpenQuestHudTheme extends OpenQuestTheme<OpenQuestHudTheme> {
                             .documentation("Banner shown when a quest ends; without it the native title is shown.")
                             .add());
 
+    private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
+
     private QuestBannerLook.Declaration banner;
+
+    // Asked on every quest end; a reloaded theme is a new object and warns again
+    private volatile boolean bannerWarned;
 
     protected OpenQuestHudTheme() {}
 
@@ -28,7 +34,14 @@ public class OpenQuestHudTheme extends OpenQuestTheme<OpenQuestHudTheme> {
      */
     @Nullable
     public QuestBannerLook getBanner() {
-        return banner == null ? null : banner.toLook();
+        if (banner == null) return null;
+
+        String problem = banner.problem();
+        if (problem != null && !bannerWarned) {
+            bannerWarned = true;
+            LOGGER.atWarning().log("HUD theme %s: its Banner shows the native title instead: %s", id, problem);
+        }
+        return banner.toLook();
     }
 
     /**

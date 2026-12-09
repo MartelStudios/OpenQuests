@@ -162,6 +162,9 @@ Hytale UI has no opacity, so a banner fades in two ways. Its pictures are `Sprit
 sheet holds the fade frame by frame (`RepeatCount: 1`, `KeepLastFrame: true`): the client plays
 them alone. Its text exists in `TextLevels` copies tinted from faint to opaque, and OpenQuests shows
 one copy after the other, up over `FadeInMillis` in `In`, then down over `FadeOutMillis` in `Out`.
+The sprites keep their own pace: make a sheet last as long as its phase (frames divided by
+`FramesPerSecond`), or the pictures and the text fade apart. A `Banner` entry that cannot be drawn
+leaves the native title, with one warning in the log naming what is wrong.
 
 Both documents hold `#QuestBanner` and one group per outcome, `#Successful`, `#Failed` and
 `#Abandoned`, hidden by default. OpenQuests shows the group of the outcome and, inside it, fills and
