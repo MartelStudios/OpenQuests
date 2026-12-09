@@ -1,0 +1,25 @@
+{
+    "Group": "MartelStudios",
+    "Name": "OpenSettings",
+    "Version": "1.0.0",
+    "Description": "Shared in-game settings screen for Hytale mods",
+    "Authors": [
+        {
+            "Name": "Hazard4U"
+        }
+    ],
+    "Website": "https://github.com/MartelStudios/OpenQuests",
+    "ServerVersion": "^0.7.0",
+    "Dependencies": {
+        "MartelStudios:OpenNavigation": "^2.0.0"
+    },
+    "OptionalDependencies": {
+        
+    },
+    "DisabledByDefault": false,
+    "Main": "com.martelstudios.opensettings.OpenSettingsPlugin",
+    "IncludesAssetPack": true,
+    "UpdateChecker": {
+        "CurseForge": "1863114"
+    }
+}

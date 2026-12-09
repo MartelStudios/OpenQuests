@@ -1,0 +1,16 @@
+// A mod's group in the side list: a click folds or unfolds its page links, appended after it.
+$S = "Styles.ui";
+
+Button #Group {
+  LayoutMode: Left;
+  Anchor: (Height: 28, Top: 4);
+  Padding: (Horizontal: 8);
+  Style: $S.@GroupStyle;
+
+  Label #Fold { Text: ""; Anchor: (Width: 14); Style: $S.@GroupLabelStyle; }
+
+  // Hidden by the screen for a group naming no icon
+  AssetImage #Icon { Anchor: (Width: 20, Height: 20, Right: 6); Visible: false; }
+
+  Label #Name { Text: ""; FlexWeight: 1; Style: $S.@GroupLabelStyle; }
+}

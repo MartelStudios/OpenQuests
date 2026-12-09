@@ -1,0 +1,8 @@
+// An action run at once, outside the page's pending changes.
+$C = "../../Common.ui";
+
+Group #ButtonRow {
+  Anchor: (Height: 40, Bottom: 4);
+
+  $C.@SmallSecondaryTextButton #Button { Anchor: (MinWidth: 160); }
+}

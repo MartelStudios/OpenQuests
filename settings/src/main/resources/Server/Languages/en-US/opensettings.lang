@@ -1,0 +1,10 @@
+commands.settings.desc = Opens the settings of the server's mods
+screen.save = Save
+screen.cancel = Cancel
+screen.reset = Reset
+screen.refused = A value was refused, nothing was saved.
+screen.failed = Some of your settings could not be stored. Tell an admin.
+screen.empty = There is no setting you can change here.
+settings.group = Settings screen
+settings.appearance = Appearance
+settings.theme = Theme of the settings screen

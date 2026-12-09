@@ -35,6 +35,12 @@ import com.martelstudios.openquests.core.chapters.OpenQuestChapterGroup;
 import com.martelstudios.openquests.core.commands.QuestCommand;
 import com.martelstudios.openquests.core.config.LegacyCore;
 import com.martelstudios.openquests.core.config.OpenQuestsConfig;
+import com.martelstudios.openquests.extension.settings.QuestSettings;
+import com.martelstudios.openquests.extension.settings.QuestSettingsMigration;
+import com.martelstudios.openquests.extension.themes.OpenQuestHudTheme;
+import com.martelstudios.openquests.extension.themes.OpenQuestJournalTheme;
+import com.martelstudios.opensettings.api.OpenSettings;
+import com.martelstudios.opensettings.api.Options;
 import com.martelstudios.openquests.core.constraints.QuestConstraintValidator;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.OpenQuestCategory;
@@ -304,7 +310,11 @@ public class OpenQuestsPlugin extends JavaPlugin {
             }
         });
 
+        // Before the features reading them: what OpenQuests 5 kept itself now lives in OpenSettings
+        QuestSettingsMigration.migrateServer(getDataDirectory(), OpenSettings.get());
         themes = ThemesFeature.register(this, services);
+        QuestSettings.declare(OpenSettings.get(), Options.of(() -> List.copyOf(OpenQuestJournalTheme.getAssetMap().getAssetMap().keySet()), id -> null),
+                              Options.of(() -> List.copyOf(OpenQuestHudTheme.getAssetMap().getAssetMap().keySet()), id -> null));
 
         // Shared machinery, before the types that declare themselves to it
         ListenerFeature.register(this, services);

@@ -4,9 +4,12 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.opendialogues.characters.ReleaseReason;
 import com.martelstudios.opendialogues.characters.events.CharacterEvent;
+import com.martelstudios.opendialogues.settings.DialogueSettings;
+import com.martelstudios.opensettings.api.OpenSettings;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.UUID;
 
 /**
  * Tells the players of a world that an NPC character in it died, so a quest aimed at it does not
@@ -27,7 +30,18 @@ public final class CharacterDeathAnnouncer {
 
         Message message = message(event);
         if (message == null) return;
-        for (PlayerRef player : event.getNpc().getStore().getExternalData().getWorld().getPlayerRefs()) player.sendMessage(message);
+        for (PlayerRef player : event.getNpc().getStore().getExternalData().getWorld().getPlayerRefs()) {
+            if (wantsDeathMessages(player.getUuid())) player.sendMessage(message);
+        }
+    }
+
+    /**
+     * Asked by every sender of the death line, here and in the mods telling players elsewhere.
+     *
+     * @return whether that player keeps death messages on in their settings.
+     */
+    public static boolean wantsDeathMessages(@Nonnull UUID player) {
+        return OpenSettings.get().read(player, DialogueSettings.DEATH_MESSAGES);
     }
 
     /**

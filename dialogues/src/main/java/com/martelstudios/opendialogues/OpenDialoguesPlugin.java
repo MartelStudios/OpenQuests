@@ -88,6 +88,10 @@ import com.martelstudios.opendialogues.displays.impl.chat.ChatDisplay;
 import com.martelstudios.opendialogues.displays.impl.page.DialogueCustomPage;
 import com.martelstudios.opendialogues.displays.impl.page.PageDisplay;
 import com.martelstudios.opendialogues.services.DialogueService;
+import com.martelstudios.opendialogues.settings.DialogueSettings;
+import com.martelstudios.opendialogues.settings.DialogueSettingsMigration;
+import com.martelstudios.opensettings.api.OpenSettings;
+import com.martelstudios.opensettings.api.Options;
 import com.martelstudios.opendialogues.triggers.BuilderActionOpenDialogue;
 import com.martelstudios.opendialogues.triggers.OpenDialoguesOpenInteraction;
 import com.hypixel.hytale.server.npc.NPCPlugin;
@@ -113,6 +117,7 @@ import javax.annotation.Nonnull;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
@@ -257,6 +262,8 @@ public class OpenDialoguesPlugin extends JavaPlugin {
         dialogueService = new DialogueService(registry, displayRules::get, ChatDisplay.ID, resolver, player -> ConditionContext.of(player, historyRecorder.history(player)), HytaleServer.get().getEventBus(), OpenDialogueCharacterAsset::getCharacter);
         registry.registerDisplay(ChatDisplay.ID, new ChatDisplay());
         registry.registerDisplay(PageDisplay.ID, new PageDisplay(dialogueService, DialogueCustomPage::new));
+        if (DialogueSettingsMigration.migrate(displayRules.get(), OpenSettings.get()) | displayRules.get().orderByIndex()) displayRules.save();
+        DialogueSettings.declare(OpenSettings.get(), Options.of(() -> List.copyOf(registry.getDisplayIds()), id -> null), displayRules);
 
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueAsset.class, new DefaultAssetMap<>())
                                                     .setPath("OpenDialogues/Dialogues/")

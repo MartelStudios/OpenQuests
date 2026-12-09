@@ -9,9 +9,11 @@ import com.martelstudios.openquests.core.events.QuestUpdatedEvent;
 import com.martelstudios.openquests.core.scopes.player.events.QuestAddedToPlayerStoreEvent;
 import com.martelstudios.openquests.core.scopes.player.events.QuestRemovedFromPlayerStoreEvent;
 import com.martelstudios.openquests.extension.hud.commands.HudCommand;
+import com.martelstudios.openquests.extension.settings.QuestSettings;
 import com.martelstudios.openquests.extension.track.QuestTrackService;
 import com.martelstudios.openquests.extension.track.events.QuestTrackedEvent;
 import com.martelstudios.openquests.extension.track.events.QuestUntrackedEvent;
+import com.martelstudios.opensettings.api.SettingsChangedEvent;
 
 import javax.annotation.Nonnull;
 
@@ -27,14 +29,13 @@ public final class HudFeature {
      * Registers the Classic display and draws the tracker through whichever display the server's theme dresses.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestTrackService tracks, @Nonnull QuestThemes themes) {
-        QuestHudDefaults defaults = new QuestHudDefaults(services.getPlatform().players());
-        defaults.load(plugin.getDataDirectory());
-        QuestHudSettings settings = new QuestHudSettings(defaults, services.getQuestPlayerStateService());
+        QuestHudSettings settings = new QuestHudSettings(new QuestHudDefaults(), services.getQuestPlayerStateService());
         themes.registerHudDisplay(new ClassicHudDisplay(tracks, settings));
 
         plugin.getEntityStoreRegistry().registerSystem(new QuestHudTickingSystem(services.getQuestProgressionService(), themes));
         plugin.getCommandRegistry().registerCommand(new HudCommand(settings));
 
+        plugin.getEventRegistry().register(SettingsChangedEvent.class, QuestSettings.NAMESPACE, event -> redraw(event, services));
         plugin.getEventRegistry().registerGlobal(PlayerConnectEvent.class, QuestHudRefresh::handlePlayerConnect);
         plugin.getEventRegistry().registerGlobal(QuestUpdatedEvent.class, QuestHudRefresh::handleQuestUpdated);
         plugin.getEventRegistry().registerGlobal(QuestStateChangedEvent.class, QuestHudRefresh::handleQuestStateChanged);
@@ -42,5 +43,16 @@ public final class HudFeature {
         plugin.getEventRegistry().registerGlobal(QuestUntrackedEvent.class, QuestHudRefresh::handleQuestUntracked);
         plugin.getEventRegistry().registerGlobal(QuestAddedToPlayerStoreEvent.class, QuestHudRefresh::handleQuestAddedToPlayerStore);
         plugin.getEventRegistry().registerGlobal(QuestRemovedFromPlayerStoreEvent.class, QuestHudRefresh::handleQuestRemovedFromPlayerStore);
+    }
+
+    /**
+     * Redraws the trackers a HUD or theme change reaches: one player's, or everyone's for a server one.
+     */
+    private static void redraw(@Nonnull SettingsChangedEvent event, @Nonnull OpenQuestsServices services) {
+        boolean drawn = event.getChanged().stream().anyMatch(setting -> QuestSettings.HUD.contains(setting) || setting.equals(QuestSettings.HUD_THEME));
+        if (!drawn) return;
+
+        if (event.getPlayer() != null) QuestHudRefresh.mark(event.getPlayer());
+        else services.getPlatform().players().online().forEach(QuestHudRefresh::mark);
     }
 }

@@ -5,12 +5,14 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.martelstudios.opendialogues.dialogues.OpenDialogueAsset;
-import com.martelstudios.opendialogues.displays.impl.page.PageDisplay;
+import com.martelstudios.opendialogues.settings.DialogueSettings;
+import com.martelstudios.opensettings.api.OpenSettings;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
@@ -21,11 +23,14 @@ import java.util.Set;
 public class DisplayRules {
 
     public static final BuilderCodec<DisplayRules> CODEC = BuilderCodec.builder(DisplayRules.class, DisplayRules::new)
-                                                                       .append(new KeyedCodec<>("Default", Codec.STRING), (rules, display) -> rules.defaultDisplay = display, rules -> rules.defaultDisplay)
-                                                                       .documentation("Registered display used when no earlier choice applies, initially Default.")
+                                                                       .append(new KeyedCodec<>("Default", Codec.STRING), (rules, display) -> rules.legacyDefault = display, rules -> rules.legacyDefault)
+                                                                       .documentation("Read from OpenDialogues 3 configs only: the default display now lives in OpenSettings.")
                                                                        .add()
                                                                        .append(new KeyedCodec<>("Rules", new ArrayCodec<>(DisplayRule.CODEC, DisplayRule[]::new)), (rules, list) -> rules.rules = list, rules -> rules.rules)
-                                                                       .documentation("Ordered display overrides, empty by default.")
+                                                                       .documentation("Ordered display overrides, the first one matching a dialogue winning; empty by default.")
+                                                                       .add()
+                                                                       .append(new KeyedCodec<>("Version", Codec.INTEGER), (rules, version) -> rules.version = version, rules -> rules.version)
+                                                                       .documentation("Format of the rule list; 2 since the first matching rule wins.")
                                                                        .add()
                                                                        .documentation("Configures the server's fallback display and per-dialogue overrides.")
                                                                        .build();
@@ -35,42 +40,48 @@ public class DisplayRules {
      */
     public record Choice(@Nonnull String source, @Nonnull String display) {}
 
-    private volatile String defaultDisplay = PageDisplay.ID;
+    // Only until DialogueSettingsMigration moves it into OpenSettings, then never written back
+    @Nullable
+    private volatile String legacyDefault;
+
+    /** The list format where the first matching rule wins, whatever its kind of target. */
+    static final int INDEX_ORDER = 2;
+
+    // Absent from configs written before INDEX_ORDER, which keep this value
+    private int version = 1;
 
     // Replaced whole on each change, so a dialogue opening on a world thread reads a consistent list.
     private volatile DisplayRule[] rules = new DisplayRule[0];
 
     /**
-     * @return the displays to try for that dialogue, the first one registered winning: rules on its
-     * id, rules on its tags or pack in list order, the {@code *} rule, its own {@code Display}, the default.
+     * @return the displays to try for that dialogue, the first one registered winning: the rules
+     * matching it in list order, its own {@code Display}, the default.
      */
     @Nonnull
     public List<Choice> choices(@Nonnull OpenDialogueAsset dialogue) {
-        DisplayRule[] rules = this.rules;
-        Set<String> tags = dialogue.getTags();
-        String pack = dialogue.getPack();
+        List<Choice> choices = matching(dialogue.getId(), dialogue.getTags(), dialogue.getPack());
+        if (dialogue.getDisplay() != null) {
+            choices.add(new Choice("Display field", dialogue.getDisplay()));
+        }
+        choices.add(new Choice("default", getDefault()));
+        return choices;
+    }
+
+    /**
+     * @return the rules matching a dialogue, in list order.
+     */
+    @Nonnull
+    List<Choice> matching(@Nullable String id, @Nonnull Set<String> tags, @Nullable String pack) {
         List<Choice> choices = new ArrayList<>();
         for (DisplayRule rule : rules) {
-            if (rule.getTarget().equals(DisplayRule.DIALOGUE + dialogue.getId())) {
-                choices.add(new Choice(rule.getTarget(), rule.getDisplay()));
-            }
-        }
-        for (DisplayRule rule : rules) {
             String target = rule.getTarget();
-            if (target.startsWith(DisplayRule.TAG) && tags.contains(target.substring(DisplayRule.TAG.length()))
+            if (target.equals(DisplayRule.ALL)
+                || target.equals(DisplayRule.DIALOGUE + id)
+                || target.startsWith(DisplayRule.TAG) && tags.contains(target.substring(DisplayRule.TAG.length()))
                 || pack != null && target.equals(DisplayRule.PACK + pack)) {
                 choices.add(new Choice(target, rule.getDisplay()));
             }
         }
-        for (DisplayRule rule : rules) {
-            if (rule.getTarget().equals(DisplayRule.ALL)) {
-                choices.add(new Choice(rule.getTarget(), rule.getDisplay()));
-            }
-        }
-        if (dialogue.getDisplay() != null) {
-            choices.add(new Choice("Display field", dialogue.getDisplay()));
-        }
-        choices.add(new Choice("default", defaultDisplay));
         return choices;
     }
 
@@ -79,15 +90,44 @@ public class DisplayRules {
      */
     @Nonnull
     public String getDefault() {
-        return defaultDisplay;
-    }
-
-    public void setDefault(@Nonnull String display) {
-        defaultDisplay = display;
+        return OpenSettings.get().readServer(DialogueSettings.DEFAULT_DISPLAY);
     }
 
     /**
-     * @return the rules, in the order tag and pack rules are tried.
+     * Saves the default display in OpenSettings, where the settings screen edits it too.
+     */
+    public void setDefault(@Nonnull String display) {
+        OpenSettings.get().write(null, DialogueSettings.DEFAULT_DISPLAY, display);
+    }
+
+    /**
+     * @return the {@code Default} an OpenDialogues 3 config held, {@code null} once taken.
+     */
+    @Nullable
+    public String takeLegacyDefault() {
+        String taken = legacyDefault;
+        legacyDefault = null;
+        return taken;
+    }
+
+    /**
+     * Sorts a list written before {@link #INDEX_ORDER} into the order its rules used to be tried in:
+     * dialogue rules, tag and pack rules as listed, then {@code *}. Dialogues keep their display.
+     *
+     * @return whether the list was of the old format, so the caller saves it.
+     */
+    public synchronized boolean orderByIndex() {
+        if (version >= INDEX_ORDER) return false;
+
+        List<DisplayRule> list = new ArrayList<>(Arrays.asList(rules));
+        list.sort(Comparator.comparingInt(rule -> rule.getTarget().startsWith(DisplayRule.DIALOGUE) ? 0 : rule.getTarget().equals(DisplayRule.ALL) ? 2 : 1));
+        rules = list.toArray(DisplayRule[]::new);
+        version = INDEX_ORDER;
+        return true;
+    }
+
+    /**
+     * @return the rules, in the order they are tried.
      */
     @Nonnull
     public List<DisplayRule> getRules() {
@@ -95,7 +135,7 @@ public class DisplayRules {
     }
 
     /**
-     * Sets the display for a target, replacing its rule in place, or adding one at the end.
+     * Sets the display for a target, replacing its rule in place, or adding one on top.
      *
      * @param position where to move the rule, from 1, or {@code null} to leave it where it is.
      */
@@ -105,7 +145,7 @@ public class DisplayRules {
         if (index >= 0) {
             list.remove(index);
         }
-        int at = position != null ? Math.clamp(position - 1, 0, list.size()) : index >= 0 ? index : list.size();
+        int at = position != null ? Math.clamp(position - 1, 0, list.size()) : Math.max(index, 0);
         list.add(at, new DisplayRule(target, display));
         rules = list.toArray(DisplayRule[]::new);
     }
@@ -120,6 +160,24 @@ public class DisplayRules {
             return false;
         }
         list.remove(index);
+        rules = list.toArray(DisplayRule[]::new);
+        return true;
+    }
+
+    /**
+     * Moves the rule on a target one place, swapping it with its neighbour.
+     *
+     * @param offset -1 to try it earlier, 1 to try it later
+     * @return whether it moved: {@code false} when no rule targets it or it already ends the list that way.
+     */
+    public synchronized boolean move(@Nonnull String target, int offset) {
+        List<DisplayRule> list = new ArrayList<>(Arrays.asList(rules));
+        int index = indexOf(list, target);
+        int to = index + Integer.signum(offset);
+        if (index < 0 || to < 0 || to >= list.size()) {
+            return false;
+        }
+        list.add(to, list.remove(index));
         rules = list.toArray(DisplayRule[]::new);
         return true;
     }

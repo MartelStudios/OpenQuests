@@ -214,3 +214,17 @@ commands.team.admin.team.desc = Un id d'équipe, ou le nom d'un de ses membres
 commands.team.admin.join.desc = Place un joueur dans une équipe
 commands.team.admin.leave.desc = Retire un joueur de son équipe
 commands.team.admin.members.desc = Liste les membres d'une équipe
+
+settings.group = Quêtes
+settings.page.hud = Suivi des quêtes
+settings.page.hud-defaults = Suivi des quêtes par défaut
+settings.page.themes = Thèmes
+settings.hud-defaults.help = Ce que voit chaque joueur qui n'a rien choisi.
+settings.hud.visible = Afficher le suivi des quêtes
+settings.hud.side = Côté de l'écran
+settings.hud.side.left = Gauche
+settings.hud.side.right = Droite
+settings.hud.top = Distance depuis le haut
+settings.hud.offset = Distance depuis le bord
+settings.theme.journal = Thème du journal
+settings.theme.hud = Thème du suivi des quêtes

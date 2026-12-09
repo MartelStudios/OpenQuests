@@ -1,0 +1,10 @@
+commands.settings.desc = Ouvre les paramètres des mods du serveur
+screen.save = Enregistrer
+screen.cancel = Annuler
+screen.reset = Réinitialiser
+screen.refused = Une valeur a été refusée, rien n'a été enregistré.
+screen.failed = Certains paramètres n'ont pas pu être enregistrés. Préviens un admin.
+screen.empty = Aucun paramètre ne peut être modifié ici.
+settings.group = Écran des paramètres
+settings.appearance = Apparence
+settings.theme = Thème de l'écran des paramètres

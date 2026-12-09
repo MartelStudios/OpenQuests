@@ -1,0 +1,4 @@
+// A line of explanation inside a page.
+$C = "../../Common.ui";
+
+Label #Help { Text: ""; Anchor: (Bottom: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 14, Wrap: true); }

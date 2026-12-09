@@ -25,6 +25,7 @@ public class HudCommand extends AbstractCommandCollection {
 
     public HudCommand(@Nonnull QuestHudSettings settings) {
         super("ohud", "openquests.commands.hud.desc");
+        addAliases("hud");
         this.settings = settings;
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADVENTURER);
 

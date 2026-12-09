@@ -33,9 +33,7 @@ public final class ThemesFeature {
                                                            .setKeyFunction(OpenQuestHudTheme::getId)
                                                            .build());
 
-        QuestThemeSettings settings = new QuestThemeSettings();
-        settings.load(plugin.getDataDirectory());
-        QuestThemes themes = new QuestThemes(settings);
+        QuestThemes themes = new QuestThemes(new QuestThemeSettings());
         Players players = services.getPlatform().players();
         plugin.getCommandRegistry().registerCommand(new ThemeCommand(themes, () -> players.online().forEach(QuestHudRefresh::mark)));
         return themes;

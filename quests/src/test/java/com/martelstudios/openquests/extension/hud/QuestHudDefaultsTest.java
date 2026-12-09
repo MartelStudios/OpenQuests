@@ -1,50 +1,50 @@
 package com.martelstudios.openquests.extension.hud;
 
 import com.martelstudios.openquests.core.models.HudSettings;
-import com.martelstudios.openquests.core.utils.EntityComponents;
-import com.martelstudios.openquests.core.utils.Players;
+import com.martelstudios.openquests.extension.settings.InstalledSettings;
+import com.martelstudios.openquests.extension.settings.QuestSettings;
+import com.martelstudios.opensettings.api.OpenSettings;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import javax.annotation.Nonnull;
-import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
-import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class QuestHudDefaultsTest {
 
-    @Test
-    void theDefaultsAreReadBackFromTheirFileAndCompletedByTheBuiltInOnes(@TempDir Path dataDirectory) throws IOException {
-        Files.writeString(dataDirectory.resolve("hud.json"), "{ \"Side\": \"Left\", \"Top\": 300 }");
-        QuestHudDefaults defaults = new QuestHudDefaults(new NobodyOnline());
-
-        defaults.load(dataDirectory);
-
-        assertEquals(new HudSettings(true, HudSettings.Side.LEFT, 24, 300), defaults.get());
+    @AfterEach
+    void uninstall() {
+        OpenSettings.install(null);
     }
 
-    /**
-     * A server nobody is on, so a change of defaults has no tracker to redraw.
-     */
-    private static final class NobodyOnline implements Players {
-        @Override
-        public boolean isOnline(@Nonnull UUID playerId) {
-            return false;
-        }
+    @Test
+    void theDefaultsAreTheBuiltInOnesUntilChanged(@TempDir Path directory) {
+        InstalledSettings.install(directory);
 
-        @Nonnull
-        @Override
-        public Collection<UUID> online() {
-            return List.of();
-        }
+        assertEquals(HudSettings.BUILT_IN, new QuestHudDefaults().get());
+    }
 
-        @Override
-        public void update(@Nonnull UUID playerId, @Nonnull Consumer<EntityComponents> action) {}
+    @Test
+    void anOverrideChangesOnlyTheFieldsItSets(@TempDir Path directory) {
+        OpenSettings settings = InstalledSettings.install(directory);
+        QuestHudDefaults defaults = new QuestHudDefaults();
+
+        defaults.override(new HudSettings(null, HudSettings.Side.LEFT, null, 300));
+
+        assertEquals(new HudSettings(true, HudSettings.Side.LEFT, 24, 300), defaults.get());
+        assertEquals(300, settings.readServer(QuestSettings.HUD_TOP));
+    }
+
+    @Test
+    void aResetPutsTheBuiltInOnesBack(@TempDir Path directory) {
+        InstalledSettings.install(directory);
+        QuestHudDefaults defaults = new QuestHudDefaults();
+        defaults.override(new HudSettings(false, null, null, null));
+
+        defaults.reset();
+
+        assertEquals(HudSettings.BUILT_IN, defaults.get());
     }
 }

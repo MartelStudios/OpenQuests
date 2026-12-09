@@ -1,0 +1,90 @@
+// Shared by the Classic documents. An appended document is parsed on its own, so each one imports
+// what it needs from here. The side list copies the OpenQuests journal's chapter list.
+$C = "../../Common.ui";
+
+@ColorTitle = $C.@ColorDefault;
+@ColorMuted = $C.@ColorDefaultLabel;
+@ColorAccent = $C.@ColorGoldHighlight;
+@ColorWarning = #d9835b;
+
+@GroupLabelStyle = (FontSize: 13, RenderBold: true, TextColor: @ColorTitle, HorizontalAlignment: Start, VerticalAlignment: Center);
+
+@GroupStyle = ButtonStyle(
+  Default: (Background: #1e2a38),
+  Hovered: (Background: #2a3a4e),
+  Pressed: (Background: #142030),
+  Sounds: $C.@ButtonSounds
+);
+
+@PageLabelStyle = (FontSize: 12, TextColor: @ColorMuted, HorizontalAlignment: Start, VerticalAlignment: Center, Wrap: true, WrapMaxLines: 1);
+
+// The open page is drawn disabled, which is what marks it
+@PageStyle = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @PageLabelStyle),
+  Hovered: (Background: (Color: #2a3a4e), LabelStyle: @PageLabelStyle),
+  Pressed: (Background: (Color: #142030), LabelStyle: @PageLabelStyle),
+  Disabled: (Background: (Color: #2c3a52), LabelStyle: (...@PageLabelStyle, RenderBold: true, TextColor: @ColorAccent)),
+  Sounds: $C.@ButtonSounds
+);
+
+// Save wears the journal's gold frame while there is something to save, and greys out otherwise
+@SaveBackground = PatchStyle(TexturePath: "../../Common/Buttons/Tertiary_Active.png", Border: $C.@ButtonBorder);
+
+@SaveStyle = TextButtonStyle(
+  Default: (Background: @SaveBackground, LabelStyle: $C.@SmallSecondaryButtonLabelStyle),
+  Hovered: (Background: @SaveBackground, LabelStyle: (...$C.@SmallSecondaryButtonLabelStyle, TextColor: @ColorAccent)),
+  Pressed: (Background: @SaveBackground, LabelStyle: (...$C.@SmallSecondaryButtonLabelStyle, TextColor: @ColorAccent)),
+  Disabled: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Disabled.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonDisabledLabelStyle),
+  Sounds: $C.@ButtonSounds
+);
+
+// The panel of an Entries list and its rows, a shade apart from the page
+@ListBackground = (Color: #0b121b(0.85));
+@RowBackground = (Color: #ffffff(0.05));
+
+// A square button carrying an icon, framed like the small secondary text buttons
+@IconButtonStyle = ButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Secondary.png", Border: $C.@ButtonBorder)),
+  Hovered: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Secondary_Hovered.png", Border: $C.@ButtonBorder)),
+  Pressed: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Secondary_Pressed.png", Border: $C.@ButtonBorder)),
+  Disabled: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Disabled.png", Border: $C.@ButtonBorder)),
+  Sounds: $C.@ButtonSounds
+);
+
+// Adding and removing wear Hytale's confirm green and destructive red
+@AddButtonStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Primary_Square.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Hovered: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Primary_Square_Hovered.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Pressed: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Primary_Square_Pressed.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Sounds: $C.@ButtonSounds
+);
+
+@RemoveButtonStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Hovered: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive_Hovered.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Pressed: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive_Pressed.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Sounds: $C.@ButtonsCancel
+);
+
+// A picker drawn like Hytale's dropdown box: its frame and caret, its value in caps, and the
+// options opening under it on the dropdown panel, the chosen one bold
+@PickerValueStyle = (FontSize: 13, RenderUppercase: true, TextColor: #96a9be, VerticalAlignment: Center);
+
+@PickerStyle = ButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../../Common/Dropdown.png", Border: 16)),
+  Hovered: (Background: PatchStyle(TexturePath: "../../Common/DropdownHovered.png", Border: 16)),
+  Pressed: (Background: PatchStyle(TexturePath: "../../Common/DropdownPressed.png", Border: 16)),
+  Sounds: $C.@ButtonSounds
+);
+
+@OptionsBackground = PatchStyle(TexturePath: "../../Common/DropdownBox.png", Border: 16);
+
+@ChoiceLabelStyle = (FontSize: 13, RenderUppercase: true, TextColor: #b7cedd, VerticalAlignment: Center, HorizontalAlignment: Start);
+
+@ChoiceStyle = ButtonStyle(
+  Default: (Background: (Color: #000000(0))),
+  Hovered: (Background: (Color: #0a0f17)),
+  Pressed: (Background: (Color: #0f1621)),
+  Disabled: (Background: (Color: #000000(0))),
+  Sounds: $C.@ButtonSounds
+);

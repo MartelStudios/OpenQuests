@@ -1,0 +1,13 @@
+// One option of an open picker; the screen shows #Chosen, in bold, on the chosen one and disables
+// it. 32 high with its margin.
+$S = "Styles.ui";
+
+Button #Choice {
+  LayoutMode: Left;
+  Anchor: (Height: 31, Bottom: 1);
+  Padding: (Horizontal: 7);
+  Style: $S.@ChoiceStyle;
+
+  Label #Label { Text: ""; FlexWeight: 1; Style: $S.@ChoiceLabelStyle; }
+  Label #Chosen { Text: ""; FlexWeight: 1; Visible: false; Style: (...$S.@ChoiceLabelStyle, RenderBold: true); }
+}
