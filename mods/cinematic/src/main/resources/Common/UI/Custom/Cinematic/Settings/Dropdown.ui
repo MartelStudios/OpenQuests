@@ -7,5 +7,5 @@ Group #Dropdown {
   Anchor: (Height: 40, Bottom: 4);
 
   Label #Label { Text: ""; FlexWeight: 1; Style: $S.@LabelStyle; }
-  $C.@DropdownBox #Input {}
+  $C.@DropdownBox #Input { Style: $S.@DropdownStyle; }
 }

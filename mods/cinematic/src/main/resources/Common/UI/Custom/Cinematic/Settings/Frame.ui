@@ -42,7 +42,7 @@ Group {
       Anchor: (Top: 28);
 
       Group #Groups {
-        Anchor: (Width: 260, Right: 24);
+        Anchor: (Width: 290, Right: 24);
         LayoutMode: TopScrolling;
         ScrollbarStyle: $C.@DefaultScrollbarStyle;
         Padding: (Right: 8);

@@ -7,5 +7,5 @@ Group #Text {
   Anchor: (Height: 40, Bottom: 4);
 
   Label #Label { Text: ""; FlexWeight: 1; Style: $S.@LabelStyle; }
-  $C.@TextField #Input { @Anchor = (Width: 330); }
+  $C.@TextField #Input { @Anchor = (Width: 330); Style: $S.@InputStyle; PlaceholderStyle: $S.@InputPlaceholderStyle; Background: $S.@InputBackground; }
 }
