@@ -1,7 +1,7 @@
 // Shared by the cinematic tracker documents, each importing what it needs since an appended
 // document is parsed on its own. Colours follow the cinematic dialogue: gold names, slate text.
 // QuestHudRows overwrites the title and progress colours at runtime, so those here are a fallback.
-@TitleStyle = (FontSize: 15, FontName: "Secondary", RenderBold: true, RenderUppercase: true, LetterSpacing: 0.6, TextColor: #f4d58a, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 13);
+@TitleStyle = (FontSize: 15, FontName: "Secondary", RenderBold: true, RenderUppercase: true, LetterSpacing: 0.6, TextColor: #f4d58a, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
 @DescriptionStyle = (FontSize: 13, TextColor: #a9b3c1, VerticalAlignment: Center, Wrap: true);
 @ProgressStyle = (FontSize: 14, RenderBold: true, TextColor: #ece2c8, HorizontalAlignment: End, VerticalAlignment: Center);
 @TimerStyle = (FontSize: 12, RenderBold: true, TextColor: #ece2c8, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9);
@@ -26,7 +26,7 @@
 @ColorQuestUrgent = #e5606a;
 @TimerBarUrgent = "../Textures/TimerFillUrgent.png";
 // A step under its quest: cream and in sentence case, so only quests wear the gold caps
-@ChildTitleStyle = (FontSize: 14, RenderBold: true, TextColor: #ece2c8, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
+@ChildTitleStyle = (FontSize: 14, RenderBold: true, TextColor: #ece2c8, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
 @ColorQuestChildTitle = #ece2c8;
 // A soft veil behind the list, even across and fading out on all four edges, so the words read
 // on a day sky without a dark slab. Both sides take the same one.
