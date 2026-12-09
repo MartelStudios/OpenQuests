@@ -105,8 +105,8 @@ $C = "../../Common.ui";
 @RowBackground = (Color: #ece2c8(0.04));
 
 // A picker as the journal's filter: a caps word centred over a faint amber rule, then a chevron, lit
-// like an action. Its options open under it on a dark panel, cream caps lit gold under the mouse on a
-// faint band, the chosen one gold
+// like an action. Its options open under it on a dark panel, each led by a gold gem, cream caps on a
+// faint band under the mouse, the chosen one gold
 @PickerLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: @Cream, HorizontalAlignment: Center, VerticalAlignment: Center);
 
 @PickerStyle = ButtonStyle(
@@ -120,11 +120,11 @@ $C = "../../Common.ui";
 
 @ChoiceLabelStyle = (...@PickerLabelStyle, HorizontalAlignment: Start);
 
-@ChoiceStyle = TextButtonStyle(
-  Default: (Background: (Color: #000000(0)), LabelStyle: @ChoiceLabelStyle),
-  Hovered: (Background: @BandFaint, LabelStyle: (...@ChoiceLabelStyle, TextColor: @Gold)),
-  Pressed: (Background: @BandFaint, LabelStyle: (...@ChoiceLabelStyle, TextColor: @Amber)),
-  Disabled: (Background: (Color: #000000(0)), LabelStyle: (...@ChoiceLabelStyle, TextColor: @Gold)),
+@ChoiceStyle = ButtonStyle(
+  Default: (Background: (Color: #000000(0))),
+  Hovered: (Background: @BandFaint),
+  Pressed: (Background: @BandHovered),
+  Disabled: (Background: (Color: #000000(0))),
   Sounds: $C.@ButtonSounds
 );
 
