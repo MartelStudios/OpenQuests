@@ -37,16 +37,16 @@ class QuestTimerTest {
     }
 
     @Test
-    void theClockShowsMinutesAndSecondsUnderAnHour() {
-        assertEquals("2:47", THREE_MINUTES.format(START.plusSeconds(13)).getRawText());
-        assertEquals("0:05", THREE_MINUTES.format(START.plusSeconds(175)).getRawText());
+    void theSecondsStayOnAWholeMinuteAndAloneUnderOne() {
+        assertEquals("openquests.page.duration.pair", THREE_MINUTES.format(START.plusSeconds(60)).getMessageId());
+        assertEquals("openquests.page.duration.seconds", THREE_MINUTES.format(START.plusSeconds(121)).getMessageId());
     }
 
     @Test
-    void theClockShowsHoursUnderADay() {
+    void anHourOrMoreReadsAsInTheJournal() {
         QuestTimer timer = new QuestTimer(START, START.plus(Duration.ofHours(20)));
 
-        assertEquals("19:59:30", timer.format(START.plusSeconds(30)).getRawText());
+        assertEquals("openquests.page.duration.hours", timer.format(START).getMessageId());
     }
 
     @Test

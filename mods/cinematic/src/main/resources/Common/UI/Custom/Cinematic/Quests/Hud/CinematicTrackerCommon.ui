@@ -4,7 +4,7 @@
 @TitleStyle = (FontSize: 15, FontName: "Secondary", RenderBold: true, RenderUppercase: true, LetterSpacing: 0.6, TextColor: #f4d58a, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 11);
 @DescriptionStyle = (FontSize: 13, TextColor: #a9b3c1, VerticalAlignment: Center, Wrap: true);
 @ProgressStyle = (FontSize: 14, RenderBold: true, TextColor: #ece2c8, HorizontalAlignment: End, VerticalAlignment: Center);
-@TimerStyle = (FontSize: 12, RenderBold: true, TextColor: #ece2c8, HorizontalAlignment: End, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9);
+@TimerStyle = (FontSize: 12, RenderBold: true, TextColor: #ece2c8, HorizontalAlignment: End, VerticalAlignment: Center);
 @OrStyle = (FontSize: 11, RenderBold: true, LetterSpacing: 2.5, TextColor: #a9b3c1, HorizontalAlignment: Center, VerticalAlignment: Center);
 // The gold gem of the heading: the frame and its tinted core
 @GemFrame = PatchStyle(TexturePath: "../../Shared/GemFrame.png");
