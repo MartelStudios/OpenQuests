@@ -1,0 +1,11 @@
+// One step of the trail back to the tab's list: muted links, the page it stands on in neon.
+$P = "QuestPageCommon.ui";
+
+Group #Crumb {
+  LayoutMode: Left;
+  Anchor: (Height: 22);
+
+  Label #Separator { Text: "/"; Padding: (Horizontal: 8); Style: (...$P.@CrumbLabelStyle, TextColor: #ffb83d, HorizontalAlignment: Center); }
+  TextButton #Link { Text: ""; Style: $P.@CrumbLinkStyle; Visible: false; }
+  Label #Here { Text: ""; Style: (...$P.@CrumbLabelStyle, RenderBold: true, TextColor: #5cd6ff); Visible: false; }
+}

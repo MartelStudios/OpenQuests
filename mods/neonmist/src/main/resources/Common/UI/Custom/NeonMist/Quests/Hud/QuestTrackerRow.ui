@@ -1,0 +1,50 @@
+// One quest. Appended into whatever container is being filled, addressed as "<container>[i] #Title".
+// A window marks its state, as the answers of a neon mist dialogue; QuestHudRows shows one of the three.
+$Rows = "NeonMistTrackerCommon.ui";
+
+Group #QuestRow {
+  Anchor: (Top: 8);
+  LayoutMode: Top;
+
+  Group #Header {
+    Anchor: (Height: 22);
+    LayoutMode: Left;
+
+    Group {
+      Anchor: (Width: 22, Height: 22);
+
+      Group #IconDefault { Anchor: (Width: 12, Height: 12, Top: 5, Left: 0); Background: $Rows.@IconDefault; }
+      Group #IconComplete { Anchor: (Width: 12, Height: 12, Top: 5, Left: 0); Background: $Rows.@IconComplete; Visible: false; }
+      Group #IconFailed { Anchor: (Width: 12, Height: 12, Top: 5, Left: 0); Background: $Rows.@IconFailed; Visible: false; }
+      Group #IconAbandoned { Anchor: (Width: 12, Height: 12, Top: 5, Left: 0); Background: $Rows.@IconAbandoned; Visible: false; }
+    }
+
+    Label #Title { Text: ""; FlexWeight: 1; Anchor: (Height: 22); Style: $Rows.@TitleStyle; }
+    Label #Progress { Text: ""; Anchor: (Width: 52, Height: 22); Style: $Rows.@ProgressStyle; }
+  }
+
+  // Shown only for a quest with a short description
+  Group {
+    LayoutMode: Top;
+    Padding: (Left: 22);
+    Label #Description { Text: ""; Anchor: (Top: 1); Style: $Rows.@DescriptionStyle; Visible: false; }
+  }
+
+  // Shown only for a quest running against the clock: a row of lit windows going dark, the time beside it
+  Group #Timer {
+    LayoutMode: Left;
+    Anchor: (Top: 6, Height: 16);
+    Padding: (Left: 22);
+    Visible: false;
+
+    Group #TimerTrack {
+      FlexWeight: 1;
+      Anchor: (Top: 5, Height: 7);
+      Background: "../Textures/TimerTrack.png";
+
+      ProgressBar #TimerBar { BarTexturePath: "../Textures/TimerFill.png"; Value: 1; }
+    }
+
+    Label #TimerText { Text: ""; Anchor: (Left: 8, Width: 100, Height: 14, Top: 1); Style: $Rows.@TimerStyle; }
+  }
+}

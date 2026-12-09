@@ -1,0 +1,10 @@
+// The steps left out of a long trail back to the tab's list.
+$P = "QuestPageCommon.ui";
+
+Group #CrumbMore {
+  LayoutMode: Left;
+  Anchor: (Height: 22);
+
+  Label #Separator { Text: "/"; Padding: (Horizontal: 8); Style: (...$P.@CrumbLabelStyle, TextColor: #ffb83d, HorizontalAlignment: Center); }
+  Label #Here { Text: "..."; Style: $P.@CrumbLabelStyle; }
+}
