@@ -144,6 +144,9 @@ For plugins built on OpenQuests:
 | `GrantQuestReward.isShared`, `createFrom` | the assignment's scope (`isCollective()` is true for `Chain`) |
 | `OpenDialoguesAssignQuestAction.getQuest` | `getAssignment()` |
 | `QuantityQuestProgression.Count` | `HeldQuantityQuestProgression.Count` on a held quantity quest |
+| `QuestHudRows.ROW_DOCUMENT` | `QuestHudContext.document(HudDocuments.ROW)` |
+| `QuestHudRows.COLOR_TITLE`, `COLOR_PROGRESS`, `COLOR_COMPLETE` | `ColorQuestTitle`, `ColorQuestProgress`, `ColorQuestComplete` of the theme's common document, `QuestHudContext.document(HudDocuments.COMMON)` |
+| `QuestPageRows.ROW_DOCUMENT`, `LINE_DOCUMENT`, `QUEST_LINE_DOCUMENT`, `ITEM_LINE_DOCUMENT`, `IMAGE_LINE_DOCUMENT`, `CONDITION_LINE_DOCUMENT` | `QuestPageContext.document(...)` with `ROW`, `LINE_ROW`, `QUEST_LINE`, `ITEM_LINE`, `IMAGE_LINE` or `CONDITION_LINE` of `JournalDocuments` |
 
 `OpenQuestsGrantQuestReward.getQuestAssetIds()` stays and now reads the quests of its loaded assignment (empty while it is not loaded). To hand quests out from code, call `QuestAssignmentService.assignOnDemand(assignment, occasion)`; `previewOnDemand` tells what the next call would do without doing it.
 
