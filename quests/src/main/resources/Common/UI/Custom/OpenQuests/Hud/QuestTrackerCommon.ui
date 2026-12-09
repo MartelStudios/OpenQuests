@@ -6,6 +6,9 @@ $Common = "../../Common.ui";
 @ColorQuestTitle = $Common.@ColorGoldHighlight;
 @ColorQuestProgress = $Common.@ColorButtonText;
 @ColorQuestComplete = $Common.@ColorDisabled;
+// A quest whose time is nearly out: its clock, and the bar that replaces the usual one
+@ColorQuestUrgent = #e5606a;
+@TimerBarUrgent = "TimerBarFillUrgent.png";
 
 @QuestTitleStyle = (FontSize: 15, RenderBold: true, LetterSpacing: 1, TextColor: @ColorQuestTitle, VerticalAlignment: Center, Wrap: true);
 

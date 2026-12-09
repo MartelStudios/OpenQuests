@@ -22,6 +22,9 @@
 @ColorQuestTitle = #f4d58a;
 @ColorQuestProgress = #ece2c8;
 @ColorQuestComplete = #8e9aab;
+// A quest whose time is nearly out: its clock, and the bar that replaces the usual one
+@ColorQuestUrgent = #e5606a;
+@TimerBarUrgent = "../Textures/TimerFillUrgent.png";
 // A step under its quest: cream and in sentence case, so only quests wear the gold caps
 @ChildTitleStyle = (FontSize: 14, RenderBold: true, TextColor: #ece2c8, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 12);
 @ColorQuestChildTitle = #ece2c8;

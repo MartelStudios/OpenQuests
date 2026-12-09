@@ -132,8 +132,9 @@ the themes shipped here against it, and a pack can run the same check.
 | `Separator` | `OpenQuests/Hud/QuestTrackerSeparator.ui` | #Label, #Separator |
 | `Common` | `OpenQuests/Hud/QuestTrackerCommon.ui` |  |
 
-The tracker's `Common` holds the colours a line takes: `ColorQuestTitle`, `ColorQuestProgress` and
-`ColorQuestComplete`, and for the steps under a group `ColorQuestChildTitle` and the label style
+The tracker's `Common` holds the colours a line takes: `ColorQuestTitle`, `ColorQuestProgress`,
+`ColorQuestComplete`, and for a timed quest in its last minute (its last quarter under four minutes) the
+clock's colour `ColorQuestUrgent` and the bar's texture `TimerBarUrgent`, and for the steps under a group `ColorQuestChildTitle` and the label style
 `ChildTitleStyle`. It also holds the panel's background for each side the tracker may hang from,
 `PanelBackgroundLeft` and `PanelBackgroundRight`, which the tracker sets on `#QuestTrackerPanel`.
 

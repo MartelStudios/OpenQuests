@@ -6,6 +6,8 @@ import java.time.Duration;
 import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class QuestTimerTest {
 
@@ -53,5 +55,19 @@ class QuestTimerTest {
 
         assertEquals(60_000, timer.refreshMillis(START));
         assertEquals(1_000, THREE_MINUTES.refreshMillis(START));
+    }
+
+    @Test
+    void aShortQuestIsUrgentInItsLastQuarter() {
+        assertFalse(THREE_MINUTES.isUrgent(START.plusSeconds(134)));
+        assertTrue(THREE_MINUTES.isUrgent(START.plusSeconds(135)));
+    }
+
+    @Test
+    void aLongQuestIsUrgentInItsLastMinute() {
+        QuestTimer timer = new QuestTimer(START, START.plus(Duration.ofHours(20)));
+
+        assertFalse(timer.isUrgent(START.plus(Duration.ofHours(20)).minusSeconds(60)));
+        assertTrue(timer.isUrgent(START.plus(Duration.ofHours(20)).minusSeconds(59)));
     }
 }
