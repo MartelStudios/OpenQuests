@@ -19,6 +19,7 @@ import java.time.Instant;
  */
 public record QuestTimer(@Nullable Instant start, @Nonnull Instant end) {
 
+    private static final float URGENT_FRACTION = 0.1f;
     private static final long MINUTE_SECONDS = 60;
     private static final long HOUR_SECONDS = 3_600;
     private static final long DAY_SECONDS = 86_400;
@@ -57,24 +58,28 @@ public record QuestTimer(@Nullable Instant start, @Nonnull Instant end) {
     }
 
     /**
-     * A clock while there is less than a day left, where every second counts. Beyond that, the
-     * journal's count of days and hours, since a clock of hundreds of hours reads as nothing.
+     * @return whether time is nearly out: the last tenth of it. Never so for a quest with no recorded start.
+     */
+    public boolean isUrgent(@Nonnull Instant now) {
+        return fractionLeft(now) <= URGENT_FRACTION;
+    }
+
+    /**
+     * The journal's wording. Between a minute and an hour the seconds stay even at zero, so the bar
+     * beside the text does not jump every minute.
      */
     @Nonnull
     public Message format(@Nonnull Instant now) {
         long seconds = secondsLeft(now);
-        if (seconds >= DAY_SECONDS) return QuestPageRows.formatDuration(Duration.ofSeconds(seconds));
+        if (seconds < MINUTE_SECONDS || seconds >= HOUR_SECONDS) return QuestPageRows.formatDuration(Duration.ofSeconds(seconds));
 
-        long hours = seconds / HOUR_SECONDS;
-        long minutes = seconds % HOUR_SECONDS / MINUTE_SECONDS;
-        long rest = seconds % MINUTE_SECONDS;
-
-        String clock = hours > 0 ? String.format("%d:%02d:%02d", hours, minutes, rest) : String.format("%d:%02d", minutes, rest);
-        return Message.raw(clock);
+        return Message.translation("openquests.page.duration.pair")
+                      .param("first", QuestPageRows.formatDuration(Duration.ofMinutes(seconds / MINUTE_SECONDS)))
+                      .param("second", QuestPageRows.formatDuration(Duration.ofSeconds(seconds % MINUTE_SECONDS)));
     }
 
     /**
-     * @return how long what was drawn stays true: a second while the clock shows seconds, a minute
+     * @return how long what was drawn stays true: a second under a day, a minute
      * for the bar alone once it counts in days.
      */
     public long refreshMillis(@Nonnull Instant now) {

@@ -19,16 +19,18 @@ public final class QuestHudRows {
     private static final String NAME_TITLE = "ColorQuestTitle";
     private static final String NAME_PROGRESS = "ColorQuestProgress";
     private static final String NAME_COMPLETE = "ColorQuestComplete";
+    private static final String NAME_URGENT = "ColorQuestUrgent";
+    private static final String NAME_URGENT_BAR = "TimerBarUrgent";
     private static final String NAME_CHILD_TITLE = "ColorQuestChildTitle";
     private static final String NAME_CHILD_STYLE = "ChildTitleStyle";
 
     /** The named values of the theme's common document a line reads. */
-    static final Set<String> COMMON_NAMES = Set.of(NAME_TITLE, NAME_PROGRESS, NAME_COMPLETE, NAME_CHILD_TITLE, NAME_CHILD_STYLE);
+    static final Set<String> COMMON_NAMES = Set.of(NAME_TITLE, NAME_PROGRESS, NAME_COMPLETE, NAME_URGENT, NAME_URGENT_BAR, NAME_CHILD_TITLE, NAME_CHILD_STYLE);
 
     private QuestHudRows() {}
 
     @Nonnull
-    private static Value<String> color(@Nonnull QuestHudContext context, @Nonnull String name) {
+    private static Value<String> named(@Nonnull QuestHudContext context, @Nonnull String name) {
         return Value.ref(context.document(HudDocuments.COMMON), name);
     }
 
@@ -60,15 +62,15 @@ public final class QuestHudRows {
         // Only the theme's own lines are known to hold a style for steps
         boolean themed = documentPath.equals(context.document(HudDocuments.ROW)) || documentPath.equals(context.document(HudDocuments.GROUP));
         boolean nested = context.isNested();
-        if (themed && nested) context.getBuilder().set(rowSelector + "#Title.Style", color(context, NAME_CHILD_STYLE));
+        if (themed && nested) context.getBuilder().set(rowSelector + "#Title.Style", named(context, NAME_CHILD_STYLE));
 
         // A label has no strike-through flag, its text spans do; the copy keeps the quest's own title clean
         Message shown = state == QuestState.SUCCESSFUL ? new Message(title.getFormattedMessage().clone()).strikethrough(true) : title;
 
         context.getBuilder()
                .set(rowSelector + "#Title.TextSpans", shown)
-               .set(rowSelector + "#Title.Style.TextColor", color(context, completed ? NAME_COMPLETE : nested ? NAME_CHILD_TITLE : NAME_TITLE))
-               .set(rowSelector + "#Progress.Style.TextColor", color(context, completed ? NAME_COMPLETE : NAME_PROGRESS))
+               .set(rowSelector + "#Title.Style.TextColor", named(context, completed ? NAME_COMPLETE : nested ? NAME_CHILD_TITLE : NAME_TITLE))
+               .set(rowSelector + "#Progress.Style.TextColor", named(context, completed ? NAME_COMPLETE : NAME_PROGRESS))
                .set(rowSelector + "#IconDefault.Visible", !completed)
                .set(rowSelector + "#IconComplete.Visible", state == QuestState.SUCCESSFUL)
                .set(rowSelector + "#IconFailed.Visible", state == QuestState.FAILED)
@@ -108,6 +110,12 @@ public final class QuestHudRows {
                .set(rowSelector + "#Timer.Visible", true)
                .set(rowSelector + "#TimerBar.Value", timer.fractionLeft(now))
                .set(rowSelector + "#TimerText.TextSpans", timer.format(now));
+
+        if (timer.isUrgent(now)) {
+            context.getBuilder()
+                   .set(rowSelector + "#TimerBar.BarTexturePath", named(context, NAME_URGENT_BAR))
+                   .set(rowSelector + "#TimerText.Style.TextColor", named(context, NAME_URGENT));
+        }
 
         context.refreshWithin(timer.refreshMillis(now));
     }

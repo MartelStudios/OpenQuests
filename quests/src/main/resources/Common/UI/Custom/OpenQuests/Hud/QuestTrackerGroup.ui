@@ -35,7 +35,7 @@ Group #QuestGroup {
       ProgressBar #TimerBar { BarTexturePath: "TimerBarFill.png"; Value: 1; }
     }
 
-    Label #TimerText { Text: ""; Anchor: (Left: 8, Width: 52); Style: $Rows.@QuestTimerStyle; }
+    Label #TimerText { Text: ""; Anchor: (Left: 8, MinWidth: 40); Style: $Rows.@QuestTimerStyle; }
   }
 
   Group #SubList {

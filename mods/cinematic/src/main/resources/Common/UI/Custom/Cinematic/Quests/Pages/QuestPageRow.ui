@@ -8,9 +8,10 @@ Group #QuestPageRow {
   Padding: (Left: 14, Right: 12, Vertical: 8);
   Anchor: (Bottom: 4);
 
-  // A gold bar down the whole row of a tracked quest, lit by the journal; its slot keeps its width so
+  // A gold bar down a tracked quest, lit by the journal. Only its last 28 px fade, whatever the row's
+  // height, so an open row never stretches the fade; its slot keeps its width so
   // nothing moves when it shows
-  Group { Anchor: (Width: 3); Group #TrackedBar { Background: #f4d58a(0.9); Visible: false; } }
+  Group { Anchor: (Width: 3); Group #TrackedBar { Background: (TexturePath: "../Textures/BarFade.png", HorizontalBorder: 1, VerticalBorder: 28, Color: #f4d58a); Visible: false; } }
 
   Group {
     LayoutMode: Top;
@@ -50,13 +51,13 @@ Group #QuestPageRow {
       Label #Summary { Text: ""; Anchor: (Top: 2, Bottom: 4, Left: 55, Right: 8); Style: $P.@RowSummaryStyle; Visible: false; }
     }
 
-    // The story, set apart as a quote: a plain amber rule down its left edge
+    // The story, set apart as a quote: an amber rule down its left edge, fading at its foot
     Group #Lore {
       LayoutMode: Left;
       Anchor: (Top: 12, Left: 55, Right: 8);
       Visible: false;
 
-      Group { Anchor: (Width: 2); Background: #e8a93b(0.85); }
+      Group { Anchor: (Width: 2); Background: (TexturePath: "../Textures/BarFade.png", HorizontalBorder: 1, VerticalBorder: 28, Color: #e8a93b(0.85)); }
 
       Label #Description { Text: ""; FlexWeight: 1; Padding: (Left: 14, Vertical: 4); Style: $P.@LoreStyle; }
     }
@@ -91,7 +92,7 @@ Group #QuestPageRow {
           Text: "";
           Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
           Padding: (Horizontal: 18);
-          Style: $P.@RowClaimStyle;
+          Style: $P.@OwedButtonStyle;
           Visible: false;
         }
 
@@ -99,7 +100,7 @@ Group #QuestPageRow {
           Text: "";
           Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
           Padding: (Horizontal: 18);
-          Style: $P.@RowAbandonStyle;
+          Style: $P.@DestructiveButtonStyle;
           Visible: false;
         }
 
@@ -107,7 +108,7 @@ Group #QuestPageRow {
           Text: "";
           Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
           Padding: (Horizontal: 18);
-          Style: $P.@RowTrackStyle;
+          Style: $P.@ActionStyle;
           Visible: false;
         }
       }

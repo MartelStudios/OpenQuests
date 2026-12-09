@@ -12,7 +12,8 @@ Group #QuestTrackerParent {
     ScrollbarStyle: (Spacing: 0, Size: 0);
 
     Group #QuestTrackerPanel {
-      Padding: (Horizontal: 28, Top: 26, Bottom: 30);
+      // Well inside the veil, whose outer 28 px only fade
+      Padding: (Horizontal: 40, Top: 38, Bottom: 42);
       Background: $Rows.@PanelBackgroundRight;
       LayoutMode: Top;
       Visible: false;
