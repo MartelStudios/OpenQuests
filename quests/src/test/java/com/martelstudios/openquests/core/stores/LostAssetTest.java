@@ -1,21 +1,31 @@
 package com.martelstudios.openquests.core.stores;
 
+import com.hypixel.hytale.assetstore.AssetExtraInfo;
 import com.hypixel.hytale.assetstore.AssetRegistry;
 import com.hypixel.hytale.assetstore.AssetStore;
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
+import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.ExtraInfo;
+import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.lookup.ACodecMapCodec;
+import com.hypixel.hytale.codec.util.RawJsonReader;
 import com.hypixel.hytale.event.EventBus;
 import com.hypixel.hytale.server.core.Options;
 import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
+import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.QuestHarness;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.persistence.QuestStorage;
+import com.martelstudios.openquests.core.persistence.TestQuestReward;
 import com.martelstudios.openquests.core.persistence.disk.DiskQuestStorage;
 import com.martelstudios.openquests.core.persistence.jdbc.JdbcQuestStorage;
 import com.martelstudios.openquests.core.persistence.jdbc.SqlDialect;
+import com.martelstudios.openquests.core.rewards.QuestReward;
+import com.martelstudios.openquests.core.rewards.models.PendingRewards;
+import com.martelstudios.openquests.core.utils.EntityComponents;
+import com.martelstudios.openquests.extension.quests.composite.OpenQuestsCompositeAsset;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,6 +41,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -160,6 +171,56 @@ class LostAssetTest {
         }
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"jdbc", "disk"})
+    void aRewardOwedWhoseTypeIsGoneStaysOwedAndCostsThePlayerNothingElse(String backend) {
+        Supplier<QuestStorage> storage = backend.equals("jdbc") ? this::jdbc : () -> new DiskQuestStorage(folder);
+        QuestReward.CODEC.register(TYPE, LostReward.class, LostReward.CODEC);
+        UUID quest;
+        try (var server = new QuestHarness(storage.get())) {
+            AbstractQuestProgression<?> assigned = assign(server);
+            quest = assigned.getId();
+            server.services().getQuestRewardService().deliver(player, new PendingRewards(assigned, new QuestReward[] {new LostReward(), new TestQuestReward("kept")}));
+            server.services().getQuestPlayerStateService().saveAllOnline(true);
+        }
+
+        QuestReward.CODEC.remove(LostReward.class);
+        try (var server = new QuestHarness(storage.get())) {
+            host(server);
+
+            assertEquals(Set.of(quest), server.questsOf(player));
+            var rewards = server.services().getQuestRewardService();
+            rewards.claim(quest, server.players().of(player));
+            assertEquals(2, rewards.getPending(server.players().of(player)).get(quest).getRewards().length);
+            server.services().getQuestPlayerStateService().saveAllOnline(true);
+        }
+
+        QuestReward.CODEC.register(TYPE, LostReward.class, LostReward.CODEC);
+        try (var server = new QuestHarness(storage.get())) {
+            host(server);
+
+            QuestReward[] owed = server.services().getQuestRewardService().getPending(server.players().of(player)).get(quest).getRewards();
+            assertEquals(7, ((LostReward) owed[0]).amount);
+            assertEquals("kept", ((TestQuestReward) owed[1]).getLabel());
+        } finally {
+            QuestReward.CODEC.remove(LostReward.class);
+        }
+    }
+
+    @Test
+    void aGroupMissingAStepIsNotHandedOut() throws IOException {
+        try (var server = new QuestHarness(); var reader = RawJsonReader.fromBuffer(("{ \"QuestAssetIds\": [\"" + ASSET_ID + "\"] }").toCharArray())) {
+            OpenQuestsCompositeAsset group = OpenQuestsCompositeAsset.CODEC.decodeJson(reader, new AssetExtraInfo<>(new AssetExtraInfo.Data(OpenQuestAsset.class, "Group", null)));
+            var progression = server.services().getQuestProgressionService();
+            assertTrue(progression.isEligible(group, player));
+
+            assets.removeAssets(Set.of(ASSET_ID));
+
+            assertFalse(progression.isEligible(group, player));
+            assertNull(progression.assignQuest(group, player));
+        }
+    }
+
     private QuestStorage jdbc() {
         return new JdbcQuestStorage(new JdbcQuestStorage.JdbcSettings(url, null, null, null, null, "oqtest_", 4, 10, true, SqlDialect.fromUrl(url)));
     }
@@ -185,6 +246,20 @@ class LostAssetTest {
 
     private static final class LostQuest extends AbstractQuestProgression<LostQuest> {
         static final BuilderCodec<LostQuest> CODEC = BuilderCodec.builder(LostQuest.class, LostQuest::new, BASE_CODEC).build();
+    }
+
+    private static final class LostReward extends QuestReward {
+        static final BuilderCodec<LostReward> CODEC = BuilderCodec.builder(LostReward.class, LostReward::new, BASE_CODEC)
+                                                                  .append(new KeyedCodec<>("Amount", Codec.INTEGER), (reward, amount) -> reward.amount = amount, reward -> Integer.valueOf(reward.amount))
+                                                                  .add()
+                                                                  .build();
+
+        private int amount = 7;
+
+        @Override
+        public boolean grant(OpenQuestsServices services, UUID sourceQuestId, EntityComponents player) {
+            return false;
+        }
     }
 
     private static final class LostAsset extends OpenQuestAsset {

@@ -329,6 +329,14 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
     }
 
     /**
+     * @return whether everything a quest made from this asset needs is loaded, a step removed
+     * while the server runs included. One that is not is never handed out.
+     */
+    public boolean isComplete() {
+        return true;
+    }
+
+    /**
      * @return a builder for one quest made from this asset, whose parameters it may override for
      * that quest alone.
      */

@@ -128,11 +128,11 @@ public class QuestProgressionService {
 
     /**
      * @return whether the constraints of the asset let that player be handed a new quest from it
-     * now. Free for an asset laying none; otherwise reads where the player stands with it, from the
+     * now, all of it being loaded. Free for an asset laying none; otherwise reads where the player stands with it, from the
      * storage if they are offline.
      */
     public boolean isEligible(@Nonnull OpenQuestAsset asset, @Nonnull UUID playerId) {
-        return isEligible(asset, playerId, null);
+        return asset.isComplete() && isEligible(asset, playerId, null);
     }
 
     /**

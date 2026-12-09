@@ -69,8 +69,8 @@ public class CompositeQuestProgression extends AbstractCompositeQuestProgression
     }
 
     /**
-     * Creates and registers one child quest per referenced asset. Unknown ids are left to fail
-     * loudly here, as {@link CompositeQuestAssetValidator} already rejects them at boot.
+     * Creates and registers one child quest per referenced asset. One removed while the
+     * server runs is skipped: {@link CompositeQuestAsset#isComplete} keeps most from getting here.
      *
      * <p>Each child is adopted before it is registered, so everything that hears of it already
      * knows whose step it is.
@@ -81,6 +81,10 @@ public class CompositeQuestProgression extends AbstractCompositeQuestProgression
 
         for (String assetId : getAsset().getAssetIds()) {
             OpenQuestAsset childAsset = OpenQuestAsset.getAsset(assetId);
+            if (childAsset == null) {
+                LOGGER.atWarning().log("Quest %s starts without its step '%s', no quest asset being named so", getId(), assetId);
+                continue;
+            }
 
             AbstractQuestProgression<?> child = childAsset.builder().persistHistory(getAsset().isPersistChildrenHistory() ? null : false).build();
             adopt(child);

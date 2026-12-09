@@ -355,9 +355,13 @@ public class QuestAssignmentService {
         return List.copyOf(OpenQuestAssignment.getAssetMap().getAssetMap().values());
     }
 
+    /**
+     * @return the asset to hand out under that id, {@code null} if it, or a step of it, is gone.
+     */
     @Nullable
     OpenQuestAsset asset(@Nonnull String questAssetId) {
-        return OpenQuestAsset.getAsset(questAssetId);
+        OpenQuestAsset asset = OpenQuestAsset.getAsset(questAssetId);
+        return asset != null && asset.isComplete() ? asset : null;
     }
 
     /**

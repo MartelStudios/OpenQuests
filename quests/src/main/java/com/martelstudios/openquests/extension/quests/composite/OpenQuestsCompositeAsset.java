@@ -49,6 +49,15 @@ public class OpenQuestsCompositeAsset extends OpenQuestAsset {
         return AbstractQuestProgression.Builder.of(new CompositeQuestProgression(), getId());
     }
 
+    @Override
+    public boolean isComplete() {
+        for (String assetId : assetIds) {
+            OpenQuestAsset step = OpenQuestAsset.getAsset(assetId);
+            if (step == null || !step.isComplete()) return false;
+        }
+        return true;
+    }
+
     public String[] getAssetIds() {
         return assetIds;
     }
