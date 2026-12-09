@@ -52,7 +52,7 @@ public class OpenSettingsPlugin extends JavaPlugin {
 
         storage = config.get().getStorage().create(getDataDirectory());
         values = new SettingValues(storage);
-        OpenSettings.install(new OpenSettings(values, event ->
+        OpenSettings.install(new OpenSettings(values, new SettingsRegistry(), event ->
             HytaleServer.get().getEventBus().dispatchFor(SettingsChangedEvent.class, event.getNamespace()).dispatch(event)));
 
         getEventRegistry().registerGlobal(PlayerConnectEvent.class, event -> values.load(event.getPlayerRef().getUuid()));

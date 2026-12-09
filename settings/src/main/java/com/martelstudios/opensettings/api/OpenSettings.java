@@ -1,10 +1,13 @@
 package com.martelstudios.opensettings.api;
 
+import com.hypixel.hytale.server.core.permissions.PermissionsModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.opensettings.SettingValues;
+import com.martelstudios.opensettings.SettingsRegistry;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -18,13 +21,15 @@ public final class OpenSettings {
     private static OpenSettings instance;
 
     private final SettingValues values;
+    private final SettingsRegistry registry;
     private final Consumer<SettingsChangedEvent> dispatcher;
 
     /**
      * Built by the plugin at setup; mods use {@link #get()}.
      */
-    public OpenSettings(@Nonnull SettingValues values, @Nonnull Consumer<SettingsChangedEvent> dispatcher) {
+    public OpenSettings(@Nonnull SettingValues values, @Nonnull SettingsRegistry registry, @Nonnull Consumer<SettingsChangedEvent> dispatcher) {
         this.values = values;
+        this.registry = registry;
         this.dispatcher = dispatcher;
     }
 
@@ -97,5 +102,24 @@ public final class OpenSettings {
     @Nonnull
     public SettingsDraft draft(@Nullable UUID player) {
         return new SettingsDraft(values, dispatcher, player);
+    }
+
+    /**
+     * Declares a mod's group in the settings screen, replacing an earlier declaration and its pages.
+     *
+     * @param icon a path under {@code Common/}, or {@code null}
+     */
+    @Nonnull
+    public SettingsGroup group(@Nonnull String namespace, @Nonnull String nameKey, int order, @Nullable String icon) {
+        return registry.group(namespace, nameKey, order, icon);
+    }
+
+    /**
+     * @return the groups with at least one page {@code player} may open, sorted.
+     */
+    @Nonnull
+    public List<SettingsGroup> visibleGroups(@Nonnull PlayerRef player) {
+        UUID id = player.getUuid();
+        return registry.visibleGroups(node -> PermissionsModule.get().hasPermission(id, node));
     }
 }

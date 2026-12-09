@@ -3,6 +3,7 @@ package com.martelstudios.opensettings.api;
 import com.hypixel.hytale.codec.Codec;
 import com.martelstudios.opensettings.MemoryStorage;
 import com.martelstudios.opensettings.SettingValues;
+import com.martelstudios.opensettings.SettingsRegistry;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ class SettingsDraftTest {
 
     private final MemoryStorage storage = new MemoryStorage();
     private final List<SettingsChangedEvent> events = new ArrayList<>();
-    private final OpenSettings settings = new OpenSettings(new SettingValues(storage), events::add);
+    private final OpenSettings settings = new OpenSettings(new SettingValues(storage), new SettingsRegistry(), events::add);
 
     @Test
     void commitDispatchesOneEventPerNamespace() {
