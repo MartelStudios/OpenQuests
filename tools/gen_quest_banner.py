@@ -1,28 +1,22 @@
-"""Generate the Cinematic quest outcome banner: fade sheets and both UI documents.
+"""Generate the quest outcome banner of each theme pack: fade sheets and both UI documents.
 
 Hytale UI has no opacity, so the banner fades with sprites whose sheets hold the fade frame by frame,
 and with text copies pre-tinted at rising alpha that OpenQuests shows one after the other.
 
 Usage: py -3 tools/gen_quest_banner.py
-Needs Pillow. Writes into mods/cinematic/src/main/resources/Common/UI/Custom/Cinematic/Quests/.
+Needs Pillow. Writes into the Quests folder of the Cinematic and Neon packs.
 """
+from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parent.parent
-CINEMATIC = ROOT / "mods/cinematic/src/main/resources/Common/UI/Custom/Cinematic"
-SHARED = CINEMATIC / "Shared"
-QUESTS = CINEMATIC / "Quests"
-OUT_TEXTURES = QUESTS / "Textures/Banner"
-OUT_HUD = QUESTS / "Hud"
-
-# Layout at the 1080 reference scale, from the prototype (index.html, .banner)
+# Layout at the 1080 reference scale, from the prototypes (index.html, .banner)
 WIDTH, HEIGHT = 900, 140
 TOP_LINE, BOTTOM_LINE = 14, 100
 TOP_RULE, BOTTOM_RULE = 340, 420
 TOP_GEM, BOTTOM_GEM = 12, 10
-INK = (5, 8, 12)
 
 # 15 frames a second: 5 frames for the 300 ms fade in, 9 for the 600 ms fade out
 FPS = 15
@@ -31,13 +25,51 @@ FADE_OUT_FRAMES = 9
 PER_ROW = 3
 
 TEXT_LEVELS = (0.25, 0.5, 0.75, 1.0)
-KINDS = {
-    # kind: (gem texture, title colour)
-    "Successful": ("GemComplete@2x.png", "#f4d58a"),
-    "Failed": ("GemFailed@2x.png", "#f1a7ac"),
-    "Abandoned": ("GemAbandoned@2x.png", "#f3c08a"),
-}
-STATUS_COLOUR = "#8e9aab"
+
+
+@dataclass(frozen=True)
+class Theme:
+    ui: Path
+    ink: str
+    # Opacity of the veil behind the texts, and how far it reaches above and below them
+    veil: float
+    bleed: int
+    status: str
+    subtitle: str
+    outlined: bool
+    # kind: (mark texture, tint of a white texture or None, title colour)
+    kinds: dict
+
+    @property
+    def quests(self) -> Path:
+        return self.ui / "Quests"
+
+    @property
+    def height(self) -> int:
+        return HEIGHT + 2 * self.bleed
+
+
+THEMES = (
+    Theme(
+        ui=ROOT / "mods/cinematic/src/main/resources/Common/UI/Custom/Cinematic",
+        ink="#05080c", veil=0.72, bleed=0, status="#8e9aab", subtitle="#ece2c8", outlined=True,
+        kinds={
+            "Successful": ("Quests/Textures/GemComplete@2x.png", None, "#f4d58a"),
+            "Failed": ("Quests/Textures/GemFailed@2x.png", None, "#f1a7ac"),
+            "Abandoned": ("Quests/Textures/GemAbandoned@2x.png", None, "#f3c08a"),
+        },
+    ),
+    # A taller and denser veil: the lit windows of a street are brighter than any forest
+    Theme(
+        ui=ROOT / "mods/neon/src/main/resources/Common/UI/Custom/Neon",
+        ink="#060b12", veil=0.9, bleed=50, status="#93b4be", subtitle="#eef6f8", outlined=False,
+        kinds={
+            "Successful": ("Shared/WindowCore@2x.png", "#5fe0a0", "#5cd6ff"),
+            "Failed": ("Shared/WindowCore@2x.png", "#ff5a68", "#f1a7ac"),
+            "Abandoned": ("Shared/WindowCore@2x.png", "#b98cff", "#d5bbff"),
+        },
+    ),
+)
 
 
 def smoothstep(value: float) -> float:
@@ -45,34 +77,36 @@ def smoothstep(value: float) -> float:
     return value * value * (3 - 2 * value)
 
 
-def plate() -> Image.Image:
-    """Dark radial veil and the two pairs of centred rules, without the gems."""
-    image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+def plate(theme: Theme) -> Image.Image:
+    """Dark radial veil and the two pairs of centred rules, without the marks."""
+    image = Image.new("RGBA", (WIDTH, theme.height), (0, 0, 0, 0))
 
     # Radial falloff reaching zero on every edge, so the sprite has no visible border
-    veil = Image.new("L", (WIDTH, HEIGHT), 0)
-    cx, cy = (WIDTH - 1) / 2, (HEIGHT - 1) / 2
+    veil = Image.new("L", (WIDTH, theme.height), 0)
+    cx, cy = (WIDTH - 1) / 2, (theme.height - 1) / 2
     veil.putdata([
-        round(255 * 0.72 * smoothstep(1 - ((x - cx) / cx) ** 2 - ((y - cy) / cy) ** 2))
-        for y in range(HEIGHT) for x in range(WIDTH)
+        round(255 * theme.veil * smoothstep(1 - ((x - cx) / cx) ** 2 - ((y - cy) / cy) ** 2))
+        for y in range(theme.height) for x in range(WIDTH)
     ])
-    image.paste(Image.new("RGBA", (WIDTH, HEIGHT), INK + (255,)), (0, 0), veil)
+    image.paste(Image.new("RGBA", (WIDTH, theme.height), theme.ink), (0, 0), veil)
 
-    rule = Image.open(SHARED / "RuleCentered@2x.png").convert("RGBA")
+    rule = Image.open(theme.ui / "Shared/RuleCentered@2x.png").convert("RGBA")
     for y, length, gem in ((TOP_LINE, TOP_RULE, TOP_GEM), (BOTTOM_LINE, BOTTOM_RULE, BOTTOM_GEM)):
         scaled = rule.resize((length, 2), Image.LANCZOS)
         centre = WIDTH // 2
-        image.alpha_composite(scaled, (centre - gem // 2 - length, y - 1))
-        image.alpha_composite(scaled, (centre + gem // 2 + (gem % 2), y - 1))
+        image.alpha_composite(scaled, (centre - gem // 2 - length, theme.bleed + y - 1))
+        image.alpha_composite(scaled, (centre + gem // 2 + (gem % 2), theme.bleed + y - 1))
     return image
 
 
-def gems(texture: str) -> Image.Image:
-    """The two gems of one outcome, where the rules leave room for them."""
-    image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    source = Image.open(QUESTS / "Textures" / texture).convert("RGBA")
+def marks(theme: Theme, texture: str, tint_colour: str | None) -> Image.Image:
+    """The two marks of one outcome, where the rules leave room for them."""
+    image = Image.new("RGBA", (WIDTH, theme.height), (0, 0, 0, 0))
+    source = Image.open(theme.ui / texture).convert("RGBA")
+    if tint_colour:
+        source = ImageChops.multiply(source, Image.new("RGBA", source.size, tint_colour))
     for y, size in ((TOP_LINE, TOP_GEM), (BOTTOM_LINE, BOTTOM_GEM)):
-        image.alpha_composite(source.resize((size, size), Image.LANCZOS), (WIDTH // 2 - size // 2, y - size // 2))
+        image.alpha_composite(source.resize((size, size), Image.LANCZOS), (WIDTH // 2 - size // 2, theme.bleed + y - size // 2))
     return image
 
 
@@ -83,10 +117,11 @@ def faded(image: Image.Image, alpha: float) -> Image.Image:
 
 
 def sheet(image: Image.Image, alphas: list) -> Image.Image:
+    width, height = image.size
     rows = (len(alphas) + PER_ROW - 1) // PER_ROW
-    result = Image.new("RGBA", (WIDTH * PER_ROW, HEIGHT * rows), (0, 0, 0, 0))
+    result = Image.new("RGBA", (width * PER_ROW, height * rows), (0, 0, 0, 0))
     for index, alpha in enumerate(alphas):
-        result.alpha_composite(faded(image, alpha), ((index % PER_ROW) * WIDTH, (index // PER_ROW) * HEIGHT))
+        result.alpha_composite(faded(image, alpha), ((index % PER_ROW) * width, (index // PER_ROW) * height))
     return result
 
 
@@ -102,11 +137,11 @@ def tint(colour: str, alpha: float) -> str:
     return colour if alpha >= 1 else f"{colour}({alpha:g})"
 
 
-def sprite(name: str, texture: str, count: int) -> str:
+def sprite(theme: Theme, name: str, texture: str, count: int) -> str:
     return f"""    Sprite #{name} {{
-      Anchor: (Top: 0, Width: {WIDTH}, Height: {HEIGHT});
+      Anchor: (Top: 0, Width: {WIDTH}, Height: {theme.height});
       TexturePath: "{texture}";
-      Frame: (Width: {WIDTH}, Height: {HEIGHT}, PerRow: {PER_ROW}, Count: {count});
+      Frame: (Width: {WIDTH}, Height: {theme.height}, PerRow: {PER_ROW}, Count: {count});
       FramesPerSecond: {FPS};
       RepeatCount: 1;
       KeepLastFrame: true;
@@ -114,28 +149,29 @@ def sprite(name: str, texture: str, count: int) -> str:
 """
 
 
-def text_levels(colour: str) -> str:
+def text_levels(theme: Theme, colour: str) -> str:
     blocks = []
     for level, alpha in enumerate(TEXT_LEVELS, start=1):
+        outline = f", OutlineColor: {tint(theme.ink, alpha * 0.8)}" if theme.outlined else ""
         blocks.append(f"""    Group #Text{level} {{
-      Anchor: (Top: 0, Width: {WIDTH}, Height: {HEIGHT});
+      Anchor: (Top: 0, Width: {WIDTH}, Height: {theme.height});
       Visible: false;
 
       Label #Status{level} {{
-        Anchor: (Top: 24, Left: 120, Right: 120, Height: 18);
-        Style: (FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 2.5, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: {tint(STATUS_COLOUR, alpha)});
+        Anchor: (Top: {theme.bleed + 24}, Left: 120, Right: 120, Height: 18);
+        Style: (FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 2.5, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: {tint(theme.status, alpha)});
         Text: "";
       }}
 
       Label #Title{level} {{
-        Anchor: (Top: 44, Left: 90, Right: 90, Height: 44);
-        Style: (FontName: "Secondary", FontSize: 34, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 20, TextColor: {tint(colour, alpha)}, OutlineColor: {tint("#05080c", alpha * 0.8)});
+        Anchor: (Top: {theme.bleed + 44}, Left: 90, Right: 90, Height: 44);
+        Style: (FontName: "Secondary", FontSize: 34, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 20, TextColor: {tint(colour, alpha)}{outline});
         Text: "";
       }}
 
       Label #Subtitle{level} {{
-        Anchor: (Top: 110, Left: 120, Right: 120, Height: 18);
-        Style: (FontSize: 13, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10, TextColor: {tint("#ece2c8", alpha)});
+        Anchor: (Top: {theme.bleed + 110}, Left: 120, Right: 120, Height: 18);
+        Style: (FontSize: 13, HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 10, TextColor: {tint(theme.subtitle, alpha)});
         Text: "";
       }}
     }}
@@ -143,38 +179,45 @@ def text_levels(colour: str) -> str:
     return "\n".join(blocks)
 
 
-def document(phase: str, frames: int, comment: str) -> str:
+def document(theme: Theme, phase: str, frames: int, comment: str) -> str:
     kinds = []
-    for kind, (_, colour) in KINDS.items():
+    for kind, (_, _, colour) in theme.kinds.items():
         kinds.append(f"""  Group #{kind} {{
-    Anchor: (Top: 0, Width: {WIDTH}, Height: {HEIGHT});
+    Anchor: (Top: 0, Width: {WIDTH}, Height: {theme.height});
     Visible: false;
 
-{sprite(kind + "Gems", f"../Textures/Banner/Gems{kind}_{phase}.png", frames)}
-{text_levels(colour)}  }}
+{sprite(theme, kind + "Gems", f"../Textures/Banner/Gems{kind}_{phase}.png", frames)}
+{text_levels(theme, colour)}  }}
 """)
     return f"""// Generated by tools/gen_quest_banner.py: {comment}
 // OpenQuests shows the group of the outcome and steps its #Text1..4 copies, tinted from faint to opaque.
 Group #QuestBanner {{
-  Anchor: (Top: 110, Width: {WIDTH}, Height: {HEIGHT});
+  Anchor: (Top: {110 - theme.bleed}, Width: {WIDTH}, Height: {theme.height});
 
-{sprite("Plate", f"../Textures/Banner/Plate_{phase}.png", frames)}
+{sprite(theme, "Plate", f"../Textures/Banner/Plate_{phase}.png", frames)}
 {chr(10).join(kinds)}}}
 """
 
 
-def main() -> None:
-    OUT_TEXTURES.mkdir(parents=True, exist_ok=True)
-    layers = {"Plate": plate()}
-    for kind, (texture, _) in KINDS.items():
-        layers["Gems" + kind] = gems(texture)
+def generate(theme: Theme) -> None:
+    textures = theme.quests / "Textures/Banner"
+    textures.mkdir(parents=True, exist_ok=True)
+    layers = {"Plate": plate(theme)}
+    for kind, (texture, tint_colour, _) in theme.kinds.items():
+        layers["Gems" + kind] = marks(theme, texture, tint_colour)
 
     for name, image in layers.items():
-        sheet(image, fade_in_alphas()).save(OUT_TEXTURES / f"{name}_FadeIn.png", optimize=True)
-        sheet(image, fade_out_alphas()).save(OUT_TEXTURES / f"{name}_FadeOut.png", optimize=True)
+        sheet(image, fade_in_alphas()).save(textures / f"{name}_FadeIn.png", optimize=True)
+        sheet(image, fade_out_alphas()).save(textures / f"{name}_FadeOut.png", optimize=True)
 
-    (OUT_HUD / "QuestBanner.ui").write_text(document("FadeIn", FADE_IN_FRAMES, "the quest outcome banner, fading in then held."), encoding="utf-8")
-    (OUT_HUD / "QuestBannerOut.ui").write_text(document("FadeOut", FADE_OUT_FRAMES, "the quest outcome banner, fading out."), encoding="utf-8")
+    hud = theme.quests / "Hud"
+    (hud / "QuestBanner.ui").write_text(document(theme, "FadeIn", FADE_IN_FRAMES, "the quest outcome banner, fading in then held."), encoding="utf-8")
+    (hud / "QuestBannerOut.ui").write_text(document(theme, "FadeOut", FADE_OUT_FRAMES, "the quest outcome banner, fading out."), encoding="utf-8")
+
+
+def main() -> None:
+    for theme in THEMES:
+        generate(theme)
 
 
 if __name__ == "__main__":
