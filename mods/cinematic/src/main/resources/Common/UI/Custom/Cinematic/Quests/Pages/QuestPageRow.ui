@@ -92,7 +92,7 @@ Group #QuestPageRow {
           Text: "";
           Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
           Padding: (Horizontal: 18);
-          Style: $P.@RowClaimStyle;
+          Style: $P.@OwedButtonStyle;
           Visible: false;
         }
 
@@ -100,7 +100,7 @@ Group #QuestPageRow {
           Text: "";
           Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
           Padding: (Horizontal: 18);
-          Style: $P.@RowAbandonStyle;
+          Style: $P.@DestructiveButtonStyle;
           Visible: false;
         }
 
@@ -108,7 +108,7 @@ Group #QuestPageRow {
           Text: "";
           Anchor: (MinWidth: 120, Height: 34, Top: 12, Left: 8);
           Padding: (Horizontal: 18);
-          Style: $P.@RowTrackStyle;
+          Style: $P.@ActionStyle;
           Visible: false;
         }
       }
