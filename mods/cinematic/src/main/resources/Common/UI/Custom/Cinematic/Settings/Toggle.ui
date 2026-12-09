@@ -1,0 +1,11 @@
+// An on or off setting.
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+Group #Toggle {
+  LayoutMode: Left;
+  Anchor: (Height: 36, Bottom: 4);
+
+  $C.@CheckBox #CheckBox {}
+  Label #Label { Text: ""; Anchor: (Left: 11); FlexWeight: 1; Style: $S.@LabelStyle; }
+}

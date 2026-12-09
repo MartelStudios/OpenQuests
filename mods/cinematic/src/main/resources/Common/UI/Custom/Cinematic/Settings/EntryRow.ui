@@ -1,0 +1,35 @@
+// One pair of an Entries list: #Raise and #Lower move it one place, #Remove drops it, all at once.
+$S = "Styles.ui";
+
+Group #EntryRow {
+  LayoutMode: Left;
+  Anchor: (Height: 38, Bottom: 4);
+  Padding: (Left: 10);
+  Background: $S.@RowBackground;
+
+  Label #Key { Text: ""; FlexWeight: 1; Style: (...$S.@LabelStyle, TextColor: $S.@Cream); }
+
+  // Shown by the screen on a row carrying a remark, such as a rule that never applies
+  Label #Note { Text: ""; FlexWeight: 1; Visible: false; Style: (...$S.@LabelStyle, FontSize: 13, RenderItalics: true, TextColor: $S.@Warning); }
+  Label #Choice { Text: ""; Anchor: (Width: 220, Left: 8); Padding: (Left: 10); Style: (...$S.@LabelStyle, TextColor: $S.@Gold); }
+
+  // Disabled on the first row, which has no place above it
+  Button #Raise {
+    LayoutMode: Center;
+    Anchor: (Width: 36, Height: 32, Left: 8);
+    Style: $S.@IconButtonStyle;
+
+    Group { Anchor: (Width: 16, Height: 16); Background: "../Quests/Textures/ArrowUp.png"; }
+  }
+
+  // Disabled on the last row, which only the fallback follows
+  Button #Lower {
+    LayoutMode: Center;
+    Anchor: (Width: 36, Height: 32, Left: 8);
+    Style: $S.@IconButtonStyle;
+
+    Group { Anchor: (Width: 16, Height: 16); Background: "../Quests/Textures/ArrowDown.png"; }
+  }
+
+  TextButton #Remove { Text: "-"; Anchor: (Width: 36, Height: 32, Left: 8); Style: $S.@RemoveStyle; }
+}

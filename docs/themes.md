@@ -198,7 +198,8 @@ it, and its clients never download those textures.
 - **Quest themes are assets only.** `Server/OpenQuests/JournalThemes/Cinematic.json` and
   `HudThemes/Cinematic.json` point at documents under `Common/UI/Custom/Cinematic/Quests/`. The
   server loads a `Server/` folder only for an asset store some mod registered, so without OpenQuests
-  these files are never read and log nothing.
+  these files are never read and log nothing. `Server/OpenSettings/Themes/Cinematic.json` does the
+  same for the OpenSettings screen, with documents under `Common/UI/Custom/Cinematic/Settings/`.
 - **The dialogue display is Java.** `CinematicThemePlugin` asks `PluginManager.get().getPlugin(...)`
   whether OpenDialogues is loaded and enabled, and only then calls `CinematicDialogues.register()`,
   which registers a `PageDisplay` drawing `CinematicDialoguePage`, a `DialogueCustomPage` over the
@@ -208,6 +209,7 @@ it, and its clients never download those textures.
   `Common/UI/Custom/Cinematic/Shared/`.
 - **Checks.** `ThemeCommonTest` runs the `Common` contract check above on the pack's themes, and
   `ThemeDocumentsTest` checks every document and texture path the pack names.
+  `SettingsThemeContractTest` checks the settings theme against `SettingsDocuments`.
 
 A dialogue naming `Cinematic` on a server without the pack opens in the default display, with a
 warning in the log. A saved `/otheme` choice of `Cinematic` falls back to `Classic` the same way.

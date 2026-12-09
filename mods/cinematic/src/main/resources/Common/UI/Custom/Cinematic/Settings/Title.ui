@@ -1,0 +1,4 @@
+// A section heading inside a page: amber caps, as the section headers of an opened quest.
+$S = "Styles.ui";
+
+Label #Title { Text: ""; Anchor: (Height: 30, Top: 14, Bottom: 2); Style: $S.@SectionStyle; }

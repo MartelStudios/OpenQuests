@@ -46,7 +46,7 @@ class ThemeDocumentsTest {
     @Test
     void everyThemeDocumentExists() throws IOException {
         List<String> missing = new ArrayList<>();
-        try (Stream<Path> themes = Files.walk(RESOURCES.resolve("Server/OpenQuests"))) {
+        try (Stream<Path> themes = Files.walk(RESOURCES.resolve("Server"))) {
             for (Path theme : themes.filter(path -> path.toString().endsWith(".json")).toList()) {
                 Matcher matcher = RELATIVE_FILE.matcher(Files.readString(theme));
                 while (matcher.find()) {
