@@ -3,6 +3,7 @@ package com.martelstudios.openquests.core.services;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestReplica;
+import com.martelstudios.openquests.core.models.UnknownQuestProgression;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -35,6 +36,7 @@ public final class QuestTypeRegistry {
     @Nullable
     public static String findAssetMismatch(@Nonnull AbstractQuestProgression<?> quest) {
         String assetId = quest.getAssetId();
+        if (quest instanceof UnknownQuestProgression) return "no mod registers its quest type (asset " + assetId + ")";
         // Straight from the asset store: the overrides of getAsset() cast, which is the very failure
         return assetId == null ? null : findAssetMismatch(quest.getClass(), assetId, OpenQuestAsset.getAsset(assetId));
     }
@@ -43,7 +45,7 @@ public final class QuestTypeRegistry {
      * The check itself, apart from the asset store.
      */
     @Nullable
-    static String findAssetMismatch(@Nonnull Class<?> questClass, @Nonnull String assetId, @Nullable OpenQuestAsset asset) {
+    public static String findAssetMismatch(@Nonnull Class<?> questClass, @Nonnull String assetId, @Nullable OpenQuestAsset asset) {
         if (asset == null) return "no quest asset is named " + assetId;
 
         Class<? extends OpenQuestAsset> expected = ASSET_CLASSES.get(questClass);

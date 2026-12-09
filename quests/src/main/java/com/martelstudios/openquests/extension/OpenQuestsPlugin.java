@@ -253,6 +253,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
         AssignmentPick.CODEC.register(OpenQuestsOnePick.TYPE, OpenQuestsOnePick.class, OpenQuestsOnePick.CODEC);
 
         services.listen(getEventRegistry());
+        services.listenToAssets(getEventRegistry());
 
         getCommandRegistry().registerCommand(new QuestCommand(services));
 

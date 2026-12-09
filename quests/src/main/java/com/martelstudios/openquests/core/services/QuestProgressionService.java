@@ -99,7 +99,7 @@ public class QuestProgressionService {
     }
 
     /**
-     * @return whether that quest was read back and set aside, its asset gone or changed type. An
+     * @return whether that quest was set aside, its asset or type gone or changed type. An
      * index naming it should keep it, so that it comes back with its asset.
      */
     public boolean isSetAside(@Nonnull UUID questId) {

@@ -15,8 +15,10 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -52,12 +54,12 @@ public class QuestProgressionStore {
     private final Map<String, Set<UUID>> liveIdsByAsset = new ConcurrentHashMap<>();
 
     /**
-     * Quests read back whose asset is gone or changed type, never let in: everything holding a
-     * quest reads its asset, and would throw on these. Remembered so they are read and reported
-     * once, and left as stored, so they come back with their asset.
+     * The asset ids of the quests whose asset or type is gone or changed type, kept out: everything
+     * holding a quest reads its asset, and would throw on these. Remembered so they are read and
+     * reported once, and left as stored, so they come back with their asset.
      */
     @Nonnull
-    private final Set<UUID> setAside = ConcurrentHashMap.newKeySet();
+    private final Map<UUID, String> setAside = new ConcurrentHashMap<>();
 
     /**
      * Shared quests unloaded with changes the storage thread has yet to write: read back before
@@ -96,7 +98,7 @@ public class QuestProgressionStore {
 
         String mismatch = QuestTypeRegistry.findAssetMismatch(quest);
         if (mismatch != null) {
-            if (setAside.add(quest.getId())) LOGGER.atWarning().log("Quest %s set aside, its asset no longer fits: %s", quest.getId(), mismatch);
+            setAside(quest, mismatch);
             return;
         }
 
@@ -117,6 +119,44 @@ public class QuestProgressionStore {
         }
 
         environment.events().dispatchFor(QuestLoadedEvent.class, quest.getId()).dispatch(new QuestLoadedEvent(quest));
+    }
+
+    private void setAside(@Nonnull AbstractQuestProgression<?> quest, @Nonnull String mismatch) {
+        String assetId = Objects.requireNonNullElse(quest.getAssetId(), "");
+        if (setAside.put(quest.getId(), assetId) == null) LOGGER.atWarning().log("Quest %s set aside, its asset no longer fits: %s", quest.getId(), mismatch);
+    }
+
+    /**
+     * Sets aside the quests in memory whose asset was removed or changed type since, written out
+     * first. One that fails to be written stays in memory, on the asset it was last seen with.
+     */
+    public void setAsideLost() {
+        for (AbstractQuestProgression<?> quest : getLoaded()) {
+            String mismatch = QuestTypeRegistry.findAssetMismatch(quest);
+            if (mismatch == null) continue;
+
+            try {
+                unload(quest.getId());
+                // One asking not to be kept was never written: nothing would come back
+                if (isPersisted(quest)) setAside(quest, mismatch);
+            } catch (RuntimeException e) {
+                LOGGER.atWarning().withCause(e).log("Failed to set aside quest %s, whose asset no longer fits: %s", quest.getId(), mismatch);
+            }
+        }
+    }
+
+    /**
+     * Lets the quests set aside whose asset is back be read again.
+     *
+     * @return their ids.
+     */
+    @Nonnull
+    public Set<UUID> releaseSetAside() {
+        Set<UUID> released = new HashSet<>();
+        setAside.forEach((questId, assetId) -> {
+            if (OpenQuestAsset.getAsset(assetId) != null && setAside.remove(questId, assetId)) released.add(questId);
+        });
+        return released;
     }
 
     /**
@@ -372,7 +412,7 @@ public class QuestProgressionStore {
     public void loadMissing(@Nonnull Collection<UUID> ids) {
         List<UUID> missing = new ArrayList<>();
         for (UUID id : ids) {
-            if (get(id) == null && !setAside.contains(id)) missing.add(id);
+            if (get(id) == null && !setAside.containsKey(id)) missing.add(id);
         }
         if (missing.isEmpty()) return;
 
@@ -421,7 +461,7 @@ public class QuestProgressionStore {
         if (quest == null) quest = archived.get(id);
         if (quest != null) return quest;
 
-        if (setAside.contains(id)) return null;
+        if (setAside.containsKey(id)) return null;
 
         AbstractQuestProgression<?> read = storage.loadProgression(id);
         if (read == null) return null;
@@ -433,11 +473,11 @@ public class QuestProgressionStore {
     }
 
     /**
-     * @return whether that quest was read back and set aside, its asset gone or changed type. An
+     * @return whether that quest was set aside, its asset or type gone or changed type. An
      * index naming it should keep it, so that it comes back with its asset.
      */
     public boolean isSetAside(@Nonnull UUID id) {
-        return setAside.contains(id);
+        return setAside.containsKey(id);
     }
 
     /**
