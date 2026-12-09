@@ -8,6 +8,14 @@ OpenSeries Cinematic Theme dresses the [OpenQuests](https://www.curseforge.com/h
 
 ***
 
+## 🎨 Want a different theme?
+
+Themes install side by side, and each screen can wear its own. Click a theme to open its page.
+
+[![Neon Theme: neon blue over dark mist](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/neon-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/openseries-neon-theme)
+
+***
+
 ## ✨ What is inside
 
 💬 **The Cinematic dialogue.** The character's portrait, large, over a band darkening the bottom of the screen, and the answers on the right, lit by a gold band on hover.
