@@ -323,7 +323,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
         HudFeature.register(this, services, tracks, themes);
         JournalFeature.register(this, services, tracks, themes);
         map = new MapFeature(this, services, tracks);
-        FeedbackFeature.register(this, services);
+        FeedbackFeature.register(this, services, themes);
         KillFeature.register(this, services);
         LootFeature.register(this, services);
         CraftFeature.register(this, services);
