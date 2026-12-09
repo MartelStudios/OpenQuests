@@ -14,6 +14,12 @@ Want to see it in action? Install a pack: in Adventure Quests, _The strange plus
 
 [![Adventure Quests: 200+ quests for vanilla Hytale](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/adventurequests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/adventure-quests) [![Living World Quests: quests for Living World Events](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/livingworldquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/living-world-events-quests) [![Cozy Fishing Quests: quests for Cozy Tales: Fishing](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/cozyfishingquests-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/cozy-fishing-quests)
 
+## 🎨 Want a different theme?
+
+Give your dialogues and the settings screen another look. Click a theme to open its page.
+
+[![Cinematic Theme: gold on black](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/cinematic-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/openseries-cinematic-theme) [![Neon Theme: neon blue over dark mist](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/neon-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/openseries-neon-theme)
+
 ***
 
 ## ✨ What you get

@@ -10,6 +10,14 @@ OpenSeries Neon Theme gives a science fiction look to the [OpenQuests](https://w
 
 ***
 
+## 🎨 Want a different theme?
+
+Themes install side by side, and each screen can wear its own. Click a theme to open its page.
+
+[![Cinematic Theme: gold on black](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/cinematic-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/openseries-cinematic-theme)
+
+***
+
 ## ✨ What is inside
 
 💬 **The Neon dialogue.** The character's portrait on a blue halo, the name in neon over a mist rising from the bottom of the screen, and the answers on the right, marked by small lit windows and lit by a blue band on hover.
