@@ -137,6 +137,46 @@ The tracker's `Common` holds the colours a line takes: `ColorQuestTitle`, `Color
 `ChildTitleStyle`. It also holds the panel's background for each side the tracker may hang from,
 `PanelBackgroundLeft` and `PanelBackgroundRight`, which the tracker sets on `#QuestTrackerPanel`.
 
+### Quest banner
+
+A tracker theme may also give the banner a quest ends on. Without one, the server shows the native
+title, as Classic does. Add a `Banner` entry beside `Documents`:
+
+```json
+"Banner": {
+  "In": "MyPack/Hud/QuestBanner.ui",
+  "Out": "MyPack/Hud/QuestBannerOut.ui",
+  "TextLevels": 4,
+  "FadeInMillis": 300,
+  "HoldMillis": 3000,
+  "FadeOutMillis": 600
+}
+```
+
+- `In` (required): the document drawn while the banner fades in and holds.
+- `Out` (required): the document drawn while it fades out, then the banner is removed.
+- `TextLevels` (required, at least 1): how many copies of the text each outcome holds.
+- `FadeInMillis`, `HoldMillis`, `FadeOutMillis`: the phases, 300, 3000 and 600 when left out.
+
+Hytale UI has no opacity, so a banner fades in two ways. Its pictures are `Sprite` elements whose
+sheet holds the fade frame by frame (`RepeatCount: 1`, `KeepLastFrame: true`): the client plays
+them alone. Its text exists in `TextLevels` copies tinted from faint to opaque, and OpenQuests shows
+one copy after the other, up over `FadeInMillis` in `In`, then down over `FadeOutMillis` in `Out`.
+
+Both documents hold `#QuestBanner` and one group per outcome, `#Successful`, `#Failed` and
+`#Abandoned`, hidden by default. OpenQuests shows the group of the outcome and, inside it, fills and
+steps the text copies. Each group therefore holds, for every level `n` from 1 to `TextLevels`:
+
+| Element | Role |
+|---|---|
+| `#Text{n}` | one copy of the text, hidden by default |
+| `#Status{n}` | the outcome, such as "Quest completed" |
+| `#Title{n}` | the quest's name |
+| `#Subtitle{n}` | an extra line, hidden while there is none |
+
+Everything else is free: pictures, layout, a colour per outcome. The Cinematic pack generates its
+banner with `tools/gen_quest_banner.py` in the OpenQuests repository.
+
 ### Known limits
 
 - A journal page already open keeps its theme until it closes.
