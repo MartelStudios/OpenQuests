@@ -1,4 +1,4 @@
-// One reward of a choice, as a row of the journal: a window, its preview as the journal draws it, how
+// One reward of a choice, as a row of the journal: its preview as the journal draws it, how
 // many times it can still be picked, and a caps action to take it. A faint rule under each row.
 $P = "QuestPageCommon.ui";
 
@@ -9,8 +9,6 @@ Group #ChoiceRewardOption {
   Group {
     LayoutMode: Left;
     Padding: (Left: 14, Right: 4, Vertical: 6);
-
-    Group { Anchor: (Width: 16, Height: 16, Top: 12, Right: 14); Background: (TexturePath: "../Textures/WindowDefault.png"); }
 
     Group #Preview {
       LayoutMode: Top;

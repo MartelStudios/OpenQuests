@@ -121,11 +121,11 @@ $C = "../../../Common.ui";
   Sounds: $C.@ButtonSounds
 );
 
-// NeonMist buttons: a caps label with no box, lit by a band under the mouse
+// NeonMist buttons: a caps label over a short rule, lit by a band under the mouse
 @ActionLabelStyle = (FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 2, TextColor: @Cream, HorizontalAlignment: Center, VerticalAlignment: Center);
 
 @ActionStyle = TextButtonStyle(
-  Default: (Background: (Color: #000000(0)), LabelStyle: @ActionLabelStyle),
+  Default: (Background: (TexturePath: "../Textures/UnderRule.png", HorizontalBorder: 40, Color: #eef6f8(0.35)), LabelStyle: @ActionLabelStyle),
   Hovered: (Background: @BandHovered, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
   Pressed: (Background: @BandPressed, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
   Disabled: (Background: (Color: #000000(0)), LabelStyle: (...@ActionLabelStyle, TextColor: @Dim)),
@@ -170,7 +170,7 @@ $C = "../../../Common.ui";
 @DestructiveLabelStyle = (...@ActionLabelStyle, TextColor: #ff5a68);
 
 @DestructiveButtonStyle = TextButtonStyle(
-  Default: (Background: (Color: #000000(0)), LabelStyle: @DestructiveLabelStyle),
+  Default: (Background: (TexturePath: "../Textures/UnderRule.png", HorizontalBorder: 40, Color: #ff5a68(0.6)), LabelStyle: @DestructiveLabelStyle),
   Hovered: (Background: (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #d8324a(0.7)), LabelStyle: (...@DestructiveLabelStyle, TextColor: @Cream)),
   Pressed: (Background: (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #d8324a), LabelStyle: (...@DestructiveLabelStyle, TextColor: @Cream)),
   Sounds: $C.@ButtonsCancel
@@ -303,25 +303,3 @@ $C = "../../../Common.ui";
 @RowHeaderAbandoned = @RowHeaderStyle;
 @RowHeaderLocked = @RowHeaderStyle;
 @RowHeaderLost = @RowHeaderStyle;
-
-// The actions of an open row wear a faint band at rest, so they read as buttons before the mouse
-// finds them; the mouse lights them as the other actions
-@RowClaimStyle = TextButtonStyle(
-  Default: (Background: (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #ffb83d(0.4)), LabelStyle: @OwedLabelStyle),
-  Hovered: (Background: @BandHovered, LabelStyle: @OwedLabelStyle),
-  Pressed: (Background: @BandPressed, LabelStyle: @OwedLabelStyle),
-  Sounds: $C.@ButtonSounds
-);
-@RowTrackStyle = TextButtonStyle(
-  Default: (Background: @BandFaint, LabelStyle: @ActionLabelStyle),
-  Hovered: (Background: @BandHovered, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
-  Pressed: (Background: @BandPressed, LabelStyle: (...@ActionLabelStyle, TextColor: @Neon)),
-  Disabled: (Background: (Color: #000000(0)), LabelStyle: (...@ActionLabelStyle, TextColor: @Dim)),
-  Sounds: $C.@ButtonSounds
-);
-@RowAbandonStyle = TextButtonStyle(
-  Default: (Background: (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #d8324a(0.3)), LabelStyle: @DestructiveLabelStyle),
-  Hovered: (Background: (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #d8324a(0.7)), LabelStyle: (...@DestructiveLabelStyle, TextColor: @Cream)),
-  Pressed: (Background: (TexturePath: "../Textures/Band.png", HorizontalBorder: 40, VerticalBorder: 8, Color: #d8324a), LabelStyle: (...@DestructiveLabelStyle, TextColor: @Cream)),
-  Sounds: $C.@ButtonsCancel
-);
