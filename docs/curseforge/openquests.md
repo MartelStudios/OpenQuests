@@ -163,6 +163,7 @@ The same quest asset can be played five ways:
 ### Installing
 
 *   ⚔️ **OpenQuests**: this project, the quest types, rewards, journal and HUD
+*   ⚙️ **[OpenSettings](https://www.curseforge.com/hytale/mods/opensettings)** (required): the `/settings` screen where players place their quest tracker and admins pick the themes
 *   📦 **A content pack** (optional): the ready-made quest lines, listed above
 
 Installing by hand? Drop OpenQuests in `mods/`. Nothing else to configure, and a missing reference or a loop between quests stops the server at boot with a clear reason, not in front of a player hours later.
@@ -210,7 +211,7 @@ Rather describe it in plain words? The **openquests-author** skill writes the qu
 | <code>/ohud show</code>, <code>/ohud hide</code>                                                                     | Shows or hides your quest tracker                                            | <code>hytale:Adventurer</code>  |
 | <code>/ohud move --side=&lt;side&gt; --top=&lt;n&gt;</code>                                                          | Moves it, also <code>--offset=&lt;n&gt;</code> from the side                 | <code>hytale:Adventurer</code>  |
 | <code>/ohud reset</code>                                                                                             | Puts it back where the server wants it                                       | <code>hytale:Adventurer</code>  |
-| <code>/ohud default show</code> and so on                                                                            | The same for everyone who chose nothing, kept in <code>hud.json</code>       | <code>hytale:WorldEditor</code> |
+| <code>/ohud default show</code> and so on                                                                            | The same for everyone who chose nothing, kept in OpenSettings                | <code>hytale:WorldEditor</code> |
 
 `<quest>` is a quest id or an asset id, and asset ids are suggested as you type. `/oquest` also answers to `/quest` and `/q`.
 

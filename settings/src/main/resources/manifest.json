@@ -20,6 +20,6 @@
     "Main": "com.martelstudios.opensettings.OpenSettingsPlugin",
     "IncludesAssetPack": true,
     "UpdateChecker": {
-        "CurseForge": "0"
+        "CurseForge": "1863114"
     }
 }

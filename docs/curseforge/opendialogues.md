@@ -128,7 +128,7 @@ Install the **[OpenQuests Dialogues](https://www.curseforge.com/hytale/mods/open
 
 ### Installing
 
-Drop **OpenDialogues** in `mods/`. It needs nothing else.
+Drop **OpenDialogues** and [OpenSettings](https://www.curseforge.com/hytale/mods/opensettings) in `mods/`. In the `/settings` screen, players turn NPC death messages on or off, and admins pick the default display.
 
 ### Writing a dialogue
 

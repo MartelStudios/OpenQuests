@@ -10,6 +10,10 @@ on:
         description: 'Version to release, without the leading v, as in 1.0.0, or empty to release one mod below alone'
         required: false
         default: ''
+      settings_version:
+        description: 'Version of OpenSettings to publish, or empty to leave it out'
+        required: false
+        default: ''
       dialogues_version:
         description: 'Version of OpenDialogues to publish, or empty to leave it out'
         required: false
@@ -56,6 +60,7 @@ jobs:
         id: pick
         env:
           VERSION: ${{ inputs.version }}
+          SETTINGS_VERSION: ${{ inputs.settings_version }}
           DIALOGUES_VERSION: ${{ inputs.dialogues_version }}
           BRIDGE_VERSION: ${{ inputs.openquestsdialogues_version }}
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
@@ -69,6 +74,10 @@ jobs:
           if [[ -n "$VERSION" ]]; then
             TAGS+=("v$VERSION")
             FILES+=$'quests/build/libs/*.jar\n'
+          fi
+          if [[ -n "$SETTINGS_VERSION" ]]; then
+            TAGS+=("settings-v$SETTINGS_VERSION")
+            FILES+=$'settings/build/libs/*.jar\n'
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             TAGS+=("dialogues-v$DIALOGUES_VERSION")
@@ -133,6 +142,7 @@ jobs:
       - name: Write the version down
         env:
           VERSION: ${{ inputs.version }}
+          SETTINGS_VERSION: ${{ inputs.settings_version }}
           DIALOGUES_VERSION: ${{ inputs.dialogues_version }}
           BRIDGE_VERSION: ${{ inputs.openquestsdialogues_version }}
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
@@ -143,6 +153,9 @@ jobs:
         run: |
           if [[ -n "$VERSION" ]]; then
             sed -i "s/^version = .*/version = $VERSION/" gradle.properties
+          fi
+          if [[ -n "$SETTINGS_VERSION" ]]; then
+            sed -i "s/^settings_version = .*/settings_version = $SETTINGS_VERSION/" settings/gradle.properties
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             sed -i "s/^dialogues_version = .*/dialogues_version = $DIALOGUES_VERSION/" dialogues/gradle.properties
@@ -212,10 +225,16 @@ jobs:
       matrix:
         include:
           - name: OpenQuests
-            relations: opennavigation:requiredDependency
+            relations: opennavigation:requiredDependency,opensettings:requiredDependency
             project_id: '1678106'
             changelog: openquests
             file: quests/build/libs/OpenQuests-*.jar
+          - name: OpenSettings
+            relations: opennavigation:requiredDependency
+            project_id: '1863114'
+            changelog: opensettings
+            file: settings/build/libs/OpenSettings-*.jar
+            version_input: settings_version
           - name: Adventure Quests
             relations: openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
             project_id: '1680200'
@@ -223,7 +242,7 @@ jobs:
             file: mods/adventurequests/build/distributions/AdventureQuests-*.zip
             version_input: adventurequests_version
           - name: OpenDialogues
-            relations: ''
+            relations: opensettings:requiredDependency
             project_id: '1775215'
             changelog: opendialogues
             file: dialogues/build/libs/OpenDialogues-*.jar
