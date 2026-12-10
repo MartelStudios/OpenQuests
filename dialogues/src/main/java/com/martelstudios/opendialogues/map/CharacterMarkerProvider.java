@@ -365,9 +365,12 @@ public final class CharacterMarkerProvider implements WorldMapManager.MarkerProv
     @Nonnull
     private static MapMarker marker(@Nonnull CharacterPositions.Spot spot, @Nonnull Look look, @Nullable String name) {
         CharacterMarkerRule.Shown shown = look.shown();
-        MapMarkerBuilder builder = new MapMarkerBuilder("OpenDialogues:" + spot.npc(), shown.image(), new Transform(spot.position()));
+        // The server does not send a marker again when its menu alone changed, so the menu is part of its id
+        String id = "OpenDialogues:" + spot.npc() + (shown.menu().isEmpty() ? "" : ":" + Integer.toHexString(shown.menu().hashCode()));
+        MapMarkerBuilder builder = new MapMarkerBuilder(id, shown.image(), new Transform(spot.position()));
         if (name != null) builder.withName(Message.translation(name));
         if (shown.onCompass() || look.compassRange() > 0) builder.withCompassImage(shown.image());
+        shown.menu().forEach(builder::withContextMenuItem);
         return builder.build();
     }
 }

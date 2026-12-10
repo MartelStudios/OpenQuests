@@ -1,5 +1,6 @@
 package com.martelstudios.opendialogues.map;
 
+import com.hypixel.hytale.protocol.packets.worldmap.ContextMenuItem;
 import com.hypixel.hytale.protocol.packets.worldmap.MapMarker;
 import com.martelstudios.opendialogues.characters.OpenDialogueCharacterAsset;
 import com.martelstudios.opendialogues.characters.runtime.CharacterPositions;
@@ -14,6 +15,7 @@ import java.util.UUID;
 import static com.martelstudios.opendialogues.characters.CharacterFixtures.character;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 class CharacterMarkerBuildingTest {
@@ -66,6 +68,20 @@ class CharacterMarkerBuildingTest {
         assertEquals(List.of("OpenDialogues:" + MAGE), built.compass().stream().map(marker -> marker.id).toList());
         assertNull(marker(built, SORREL).compassImage);
         assertEquals("TurnIn.png", marker(built, MAGE).compassImage);
+    }
+
+    @Test
+    void aMenuChangeGivesTheMarkerAnotherId() {
+        positions.record("mage", MAGE, new Vector3d(), null);
+        ContextMenuItem wolf = new ContextMenuItem("Wolf", "open wolf");
+        ContextMenuItem furs = new ContextMenuItem("Furs", "open furs");
+
+        MapMarker one = build("farmer", Map.of("mage", List.of(new CharacterMapStatus("TurnIn.png", 1, true, List.of(wolf))))).all().getFirst();
+        MapMarker two = build("farmer", Map.of("mage", List.of(new CharacterMapStatus("TurnIn.png", 1, true, List.of(wolf, furs)), new CharacterMapStatus("Other.png", 0, false, List.of(wolf))))).all().getFirst();
+
+        assertEquals(List.of(wolf), List.of(one.contextMenuItems));
+        assertEquals(List.of(wolf, furs), List.of(two.contextMenuItems));
+        assertNotEquals(one.id, two.id);
     }
 
     @Test
