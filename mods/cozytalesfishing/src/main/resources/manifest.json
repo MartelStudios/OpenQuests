@@ -12,7 +12,7 @@
     "ServerVersion": "^0.8.0",
     "Dependencies": {
         "MartelStudios:OpenQuests": "^6.1.0",
-        "Hexvane:CozyTalesFishing": "^1.5.3"
+        "Hexvane:CozyTalesFishing": "^1.6.0"
     },
     "OptionalDependencies": {
         
