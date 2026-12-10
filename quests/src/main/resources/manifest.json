@@ -11,6 +11,7 @@
     "Website": "https://github.com/MartelStudios/OpenQuests",
     "ServerVersion": "^0.8.0",
     "Dependencies": {
+        "Hytale:AnchorActionModule": "*",
         "Hytale:AssetModule": "*",
         "Hytale:GameFlags": "*",
         "Hytale:Memories": "*",
