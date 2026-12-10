@@ -8,6 +8,14 @@ Type `/settings` and every mod that uses OpenSettings shows its pages in one scr
 
 ***
 
+## 🎨 Want a different theme?
+
+Give the settings screen another look. Click a theme to open its page.
+
+[![Cinematic Theme: gold on black](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/cinematic-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/openseries-cinematic-theme) [![Neon Theme: neon blue over dark mist](https://github.com/MartelStudios/OpenQuests/blob/main/docs/branding/neon-medal.png?raw=true)](https://www.curseforge.com/hytale/mods/openseries-neon-theme)
+
+***
+
 ## ✨ What you get
 
 🧭 **One command, every mod.** Each mod is a group on the left, its pages under it. [OpenQuests](https://www.curseforge.com/hytale/mods/openquests) brings its quest tracker and its themes, [OpenDialogues](https://www.curseforge.com/hytale/mods/opendialogues) its default display and its NPC death messages.
