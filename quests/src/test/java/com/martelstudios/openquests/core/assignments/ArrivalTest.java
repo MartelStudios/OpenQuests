@@ -229,7 +229,7 @@ class ArrivalTest {
         private RecordingAssignments(QuestHarness harness, Clock clock, List<OpenQuestAssignment> assignments) {
             super(harness.storage(), harness.services().getQuestProgressionService(), harness.services().getScopeServices(),
                 harness.players(), harness.players().types(), harness.services().getQuestPlayerStateService(),
-                clock, harness.scheduler());
+                clock, harness.tasks());
             this.assignments = assignments;
         }
 
@@ -258,7 +258,7 @@ class ArrivalTest {
         private AssetAssignments(QuestHarness harness, List<OpenQuestAssignment> assignments) {
             super(harness.storage(), harness.services().getQuestProgressionService(), harness.services().getScopeServices(),
                 harness.players(), harness.players().types(), harness.services().getQuestPlayerStateService(),
-                SECOND_DAY, harness.scheduler());
+                SECOND_DAY, harness.tasks());
             this.assignments = assignments;
         }
 

@@ -57,10 +57,10 @@ public class TranslatedNameplateRemoval extends RefChangeSystem<EntityStore, Tra
     public void onComponentRemoved(@Nonnull Ref<EntityStore> ref, @Nonnull TranslatedNameplate component, @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer) {
         EntityTrackerSystems.Visible visible = store.getComponent(ref, visibleType);
         if (visible == null) return;
-        // A vanilla plate left on the entity must stay on screen: resend its text rather than clear.
+        // A vanilla plate left on the entity must stay on screen: resend it rather than clear.
         Nameplate vanilla = store.getComponent(ref, Nameplate.getComponentType());
         for (EntityTrackerSystems.EntityViewer viewer : visible.visibleTo.values()) {
-            if (vanilla != null) viewer.queueUpdate(ref, new NameplateUpdate(vanilla.getText()));
+            if (vanilla != null) viewer.queueUpdate(ref, new NameplateUpdate(vanilla.getText(), vanilla.getColor()));
             else viewer.queueRemove(ref, ComponentUpdateType.Nameplate);
         }
     }

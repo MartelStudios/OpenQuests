@@ -235,7 +235,7 @@ class OnDemandTest {
         Service(QuestHarness harness) {
             super(harness.storage(), harness.services().getQuestProgressionService(), harness.services().getScopeServices(),
                 harness.players(), harness.players().types(), harness.services().getQuestPlayerStateService(),
-                Clock.systemUTC(), harness.scheduler());
+                Clock.systemUTC(), harness.tasks());
         }
 
         @Override

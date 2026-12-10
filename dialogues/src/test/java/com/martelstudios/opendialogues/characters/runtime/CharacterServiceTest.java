@@ -3,6 +3,7 @@ package com.martelstudios.opendialogues.characters.runtime;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.event.EventBus;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.martelstudios.opendialogues.TestPlayers;
 import com.martelstudios.opendialogues.characters.CharacterFixtures;
 import com.martelstudios.opendialogues.characters.OpenDialogueCharacterAsset;
 import com.martelstudios.opendialogues.characters.OpenDialogueCharacterDistributionAsset;
@@ -713,7 +714,7 @@ class CharacterServiceTest {
 
     @Nonnull
     private static PlayerRef player() {
-        return new PlayerRef(null, UUID.randomUUID(), "Tester", "en-US", null, null);
+        return TestPlayers.player(UUID.randomUUID());
     }
 
     private void character(@Nonnull String id, @Nonnull String uniqueness, @Nonnull String traits) {

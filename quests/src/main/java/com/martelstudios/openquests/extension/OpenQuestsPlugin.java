@@ -218,7 +218,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
             getEntityStoreRegistry().registerComponent(QuestStoreComponent.class, QuestStoreComponent::new),
             getEntityStoreRegistry().registerComponent(PendingRewardStoreComponent.class, PendingRewardStoreComponent::new));
 
-        Platform platform = new Platform(HytaleServer.get().getEventBus(), Clock.systemUTC(), HytaleServer.SCHEDULED_EXECUTOR, new ServerPlayers(), components, new TeamTypes() {
+        Platform platform = new Platform(HytaleServer.get().getEventBus(), Clock.systemUTC(), getTaskRegistry(), new ServerPlayers(), components, new TeamTypes() {
             @Override
             public OpenQuestTeamType get(@Nonnull String id) {
                 return OpenQuestTeamType.getAsset(id);
@@ -332,8 +332,8 @@ public class OpenQuestsPlugin extends JavaPlugin {
         TriggerVolumeFeature.register(this, services);
         CompositeFeature.register(this, services);
         HudFeature.register(this, services, tracks, themes);
-        JournalFeature.register(this, services, tracks, themes);
-        map = new MapFeature(this, services, tracks);
+        JournalFeature.register(this, services, tracks, themes, player -> map.isMapOpen(player));
+        map = new MapFeature(this, services, tracks, themes);
         FeedbackFeature.register(this, services, themes);
         KillFeature.register(this, services);
         LootFeature.register(this, services);
@@ -385,7 +385,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
 
         long interval = settings.getSaveIntervalMinutes();
 
-        HytaleServer.SCHEDULED_EXECUTOR.scheduleWithFixedDelay(() -> saveEverything(false), interval, interval, TimeUnit.MINUTES);
+        getTaskRegistry().scheduleWithFixedDelay(() -> saveEverything(false), interval, interval, TimeUnit.MINUTES);
 
         services.getQuestSyncService().start();
     }

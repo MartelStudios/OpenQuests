@@ -90,6 +90,12 @@ its own for abandoned quests gives `#IconAbandoned` the same image as `#IconFail
 | `GraphCell` | `OpenQuests/Pages/QuestPageGraphCell.ui` | #Cell, #Coordinates |
 | `ChoicePage` | `OpenQuests/Pages/ChoiceRewardPage.ui` | #ChoicesLeft, #Content, #HeaderRow, #Options, #PageTitle |
 | `ChoiceOption` | `OpenQuests/Pages/ChoiceRewardOption.ui` | #ChoiceRewardOption, #Choose, #Count, #Options, #Preview |
+| `MapButton` | `OpenQuests/Pages/MapButton.ui` | #JournalButton |
+
+`MapButton` is the button opening the journal from the world map. Hytale gives it 300 x 44 pixels; nothing outside
+them can be clicked. An admin turns the button off on the Map page of `/settings`, and it steps aside for Hytale's own
+buttons there (leaving a portal) and for other mods'. Draw it with plain colours or the game's own
+textures: a pack's textures show as red crosses there (seen on 0.8.0-pre.8).
 
 The list filter is a `Button #QuestFilter` holding `#FilterLabel`. It opens `#FilterMenu`, which the journal fills
 with one `FilterEntry` per filter in `#FilterEntries`. The client has no anchoring to another element, so the

@@ -5,7 +5,7 @@ import com.hypixel.hytale.builtin.tagset.config.NPCGroup;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
 import javax.annotation.Nonnull;
@@ -68,7 +68,7 @@ public class KillNpcQuestProgression extends QuantityQuestProgression<KillNpcQue
     /**
      * @return {@code true} when the victim's type belongs to this quest's group.
      */
-    public boolean matchesVictim(@Nonnull NPCEntity victim) {
+    public boolean matchesVictim(@Nonnull NPCComponent victim) {
         int groupIndex = NPCGroup.getAssetMap().getIndex(getNpcGroupId());
         if (groupIndex < 0) return false;
 

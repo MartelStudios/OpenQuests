@@ -1,0 +1,23 @@
+// The button opening the journal from the world map: a caps word on a dark plate that reads over any terrain.
+// Plain colours only: the theme's textures come out as missing ones in the map's slot.
+$C = "../../../Common.ui";
+$P = "QuestPageCommon.ui";
+
+@LabelStyle = (...$P.@ActionLabelStyle, TextColor: #f4d58a);
+
+Group {
+  Anchor: (Width: 300, Height: 44);
+
+  TextButton #JournalButton {
+    Text: %openquests.map.journal;
+    Anchor: (Width: 300, Height: 44, Top: 0);
+    Style: TextButtonStyle(
+      Default: (Background: #0b0f16(0.85), LabelStyle: @LabelStyle),
+      Hovered: (Background: #8a5a14(0.95), LabelStyle: @LabelStyle),
+      Pressed: (Background: #8a5a14, LabelStyle: @LabelStyle),
+      Sounds: $C.@ButtonSounds
+    );
+  }
+
+  Group { Anchor: (Width: 300, Height: 2, Bottom: 0); Background: #f4d58a; }
+}

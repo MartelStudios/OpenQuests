@@ -12,6 +12,7 @@
     "Slider": "Neon/Settings/Slider.ui",
     "Text": "Neon/Settings/Text.ui",
     "Button": "Neon/Settings/Button.ui",
+    "Binding": "Neon/Settings/Binding.ui",
     "Entries": "Neon/Settings/Entries.ui",
     "EntryRow": "Neon/Settings/EntryRow.ui",
     "Choice": "Neon/Settings/Choice.ui"

@@ -31,6 +31,8 @@ public final class QuestSettings {
     public static final Setting<String> JOURNAL_THEME = Setting.server(NAMESPACE, "theme.journal", Codec.STRING, ThemeCatalog.DEFAULT);
     public static final Setting<String> HUD_THEME = Setting.server(NAMESPACE, "theme.hud", Codec.STRING, ThemeCatalog.DEFAULT);
 
+    public static final Setting<Boolean> MAP_BUTTON = Setting.server(NAMESPACE, "map.button", Codec.BOOLEAN, true);
+
     /** Every HUD setting, which a change to redraws the tracker. */
     public static final List<Setting<?>> HUD = List.of(HUD_VISIBLE, HUD_SIDE, HUD_OFFSET, HUD_TOP);
 
@@ -40,7 +42,7 @@ public final class QuestSettings {
     private QuestSettings() {}
 
     /**
-     * Shows OpenQuests in the settings screen: the player's HUD, the server's HUD defaults and themes.
+     * Shows OpenQuests in the settings screen: the player's HUD, the server's HUD defaults, themes and map.
      */
     public static void declare(@Nonnull OpenSettings settings, @Nonnull Options<String> journalThemes, @Nonnull Options<String> hudThemes) {
         Options<HudSettings.Side> sides = Options.of(HudSettings.Side.class, side -> "openquests.settings.hud.side." + side.name().toLowerCase(Locale.ROOT));
@@ -62,6 +64,10 @@ public final class QuestSettings {
         group.page("themes", "openquests.settings.page.themes", 2, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
              .dropdown(JOURNAL_THEME, journalThemes)
              .dropdown(HUD_THEME, hudThemes);
+
+        group.page("map", "openquests.settings.page.map", 3, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
+             .help("openquests.settings.map.help")
+             .toggle(MAP_BUTTON);
     }
 
     /**

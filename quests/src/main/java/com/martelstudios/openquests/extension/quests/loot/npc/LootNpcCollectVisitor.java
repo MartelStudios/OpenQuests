@@ -1,6 +1,6 @@
 package com.martelstudios.openquests.extension.quests.loot.npc;
 
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.core.visitors.QuestVisitor;
 
 import javax.annotation.Nonnull;
@@ -20,10 +20,10 @@ public class LootNpcCollectVisitor implements QuestVisitor<LootNpcQuestProgressi
     public record Found(@Nonnull LootNpcQuestProgression quest, int entry) {}
 
     private final UUID killerId;
-    private final NPCEntity victim;
+    private final NPCComponent victim;
     private final List<Found> found = new ArrayList<>();
 
-    public LootNpcCollectVisitor(@Nonnull UUID killerId, @Nonnull NPCEntity victim) {
+    public LootNpcCollectVisitor(@Nonnull UUID killerId, @Nonnull NPCComponent victim) {
         this.killerId = killerId;
         this.victim = victim;
     }

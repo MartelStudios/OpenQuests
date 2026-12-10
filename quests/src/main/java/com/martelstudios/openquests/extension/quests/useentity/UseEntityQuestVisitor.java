@@ -1,6 +1,6 @@
 package com.martelstudios.openquests.extension.quests.useentity;
 
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.core.visitors.QuestVisitor;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
@@ -13,9 +13,9 @@ import java.util.UUID;
 public class UseEntityQuestVisitor implements QuestVisitor<UseEntityQuestProgression> {
 
     private final UUID playerId;
-    private final NPCEntity target;
+    private final NPCComponent target;
 
-    public UseEntityQuestVisitor(@Nonnull UUID playerId, @Nonnull NPCEntity target) {
+    public UseEntityQuestVisitor(@Nonnull UUID playerId, @Nonnull NPCComponent target) {
         this.playerId = playerId;
         this.target = target;
     }

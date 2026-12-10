@@ -20,7 +20,7 @@ import java.time.Duration;
 public class OpenQuestsWithinConstraint extends QuestConstraint {
 
     public static final BuilderCodec<OpenQuestsWithinConstraint> CODEC = BuilderCodec.builder(OpenQuestsWithinConstraint.class, OpenQuestsWithinConstraint::new, QuestConstraint.BASE_CODEC)
-                                                                           .append(new KeyedCodec<>("Seconds", Codec.DURATION_SECONDS, true), (constraint, window) -> constraint.window = window, constraint -> constraint.window)
+                                                                           .append(new KeyedCodec<>("Seconds", Codec.Units.DURATION_SECONDS, true), (constraint, window) -> constraint.window = window, constraint -> constraint.window)
                                                                            .addValidator(Validators.nonNull())
                                                                            .addValidator(Validators.greaterThan(Duration.ZERO))
                                                                            .documentation("Seconds from the first counted action before an unfinished combo resets.")

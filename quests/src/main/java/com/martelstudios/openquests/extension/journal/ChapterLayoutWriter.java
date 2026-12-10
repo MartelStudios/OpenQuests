@@ -28,11 +28,11 @@ final class ChapterLayoutWriter {
 
     /**
      * Indented rather than written the way the asset editor does, on one line: a chapter is a file
-     * people also edit by hand.
+     * people also edit by hand. One save at a time, so the last one to finish writes the latest layout.
      *
      * @throws IOException for a chapter shipped inside an archive, or any file that cannot be written.
      */
-    static void save(@Nonnull OpenQuestChapter chapter) throws IOException {
+    static synchronized void save(@Nonnull OpenQuestChapter chapter) throws IOException {
         var store = OpenQuestChapter.getAssetStore();
         var assetMap = store.getAssetMap();
 

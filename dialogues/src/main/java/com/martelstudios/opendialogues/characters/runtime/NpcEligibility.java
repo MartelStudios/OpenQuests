@@ -5,7 +5,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.modules.interaction.Interactions;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.instructions.Instruction;
 import com.hypixel.hytale.server.npc.interactions.UseNPCInteraction;
 import com.hypixel.hytale.server.npc.role.Role;
@@ -34,7 +34,7 @@ public enum NpcEligibility {
     @Nonnull
     public static NpcEligibility of(@Nullable ComponentAccessor<EntityStore> accessor, @Nonnull Ref<EntityStore> ref) {
         if (accessor == null) return None;
-        NPCEntity entity = accessor.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent entity = accessor.getComponent(ref, NPCComponent.getComponentType());
         if (entity == null) return None;
         Interactions interactions = accessor.getComponent(ref, Interactions.getComponentType());
         if (interactions == null || !UseNPCInteraction.DEFAULT_ID.equals(interactions.getInteractionId(InteractionType.Use))) return ModInteraction;

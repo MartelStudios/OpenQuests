@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.core.models.QuestOperation;
 import com.martelstudios.openquests.core.services.QuestProgressionService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
@@ -48,12 +48,12 @@ public class LootNpcDeathSystem extends KillDeathSystem {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(NPCEntity.getComponentType());
+        return Query.and(NPCComponent.getComponentType());
     }
 
     @Override
     protected void onKill(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> victimRef, @Nonnull Ref<EntityStore> killerRef, @Nonnull UUID killerId, @Nonnull QuestStoreComponent killerQuests) {
-        var victim = store.getComponent(victimRef, NPCEntity.getComponentType());
+        var victim = store.getComponent(victimRef, NPCComponent.getComponentType());
         if (victim == null) return;
 
         var collect = new LootNpcCollectVisitor(killerId, victim);
@@ -89,7 +89,7 @@ public class LootNpcDeathSystem extends KillDeathSystem {
      *
      * @return whether the killer got the items.
      */
-    private static boolean give(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> victimRef, @Nonnull NPCEntity victim, @Nonnull Ref<EntityStore> killerRef, @Nonnull String itemId, int quantity) {
+    private static boolean give(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> victimRef, @Nonnull NPCComponent victim, @Nonnull Ref<EntityStore> killerRef, @Nonnull String itemId, int quantity) {
         EntityComponents killer = EntityComponents.of(killerRef);
         ItemContainer inventory = killer == null ? null : OpenQuestsItemReward.inventoryOf(killer);
         if (inventory == null) return false;

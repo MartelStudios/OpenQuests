@@ -14,7 +14,7 @@ import java.util.function.Supplier;
  * One element of a settings page. The set is closed: a theme styles each kind with one document,
  * so adding a kind is a new theme key and removing one breaks themes.
  */
-public sealed interface Component permits Component.Title, Component.Help, Component.Example, Component.Toggle, Component.Dropdown, Component.Slider, Component.Text, Component.Button, Component.Entries {
+public sealed interface Component permits Component.Title, Component.Help, Component.Example, Component.Toggle, Component.Dropdown, Component.Slider, Component.Text, Component.Button, Component.Binding, Component.Entries {
 
     /** A section heading. */
     record Title(@Nonnull String key) implements Component {}
@@ -52,6 +52,9 @@ public sealed interface Component permits Component.Title, Component.Help, Compo
 
     /** Runs {@code action} for the player who pressed it, outside the page's draft. */
     record Button(@Nonnull String labelKey, @Nonnull Consumer<PlayerRef> action) implements Component {}
+
+    /** The default key of the input action {@code actionId}, shown only: the player rebinds it in the game's own settings. */
+    record Binding(@Nonnull String actionId) implements Component {}
 
     /**
      * Pairs a mod keeps itself, from a free key to one of {@code choices}, in priority order: a row

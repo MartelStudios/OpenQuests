@@ -1,6 +1,7 @@
 package com.martelstudios.opendialogues.conditions.impl.permission;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.martelstudios.opendialogues.TestPlayers;
 import com.martelstudios.opendialogues.CodecJson;
 import com.martelstudios.opendialogues.conditions.ConditionContext;
 import com.martelstudios.opendialogues.conditions.ConditionFixtures;
@@ -50,12 +51,22 @@ class OpenDialoguesHasPermissionConditionTest {
 
     @Nonnull
     private static ConditionContext contextOf(@Nonnull Set<String> granted) {
-        PlayerRef player = new PlayerRef(null, UUID.randomUUID(), "Tester", "en-US", null, null) {
-            @Override
-            public boolean hasPermission(@Nonnull String permission) {
-                return granted.contains(permission);
-            }
-        };
+        Granted player = TestPlayers.fill(Granted.class, UUID.randomUUID());
+        player.granted = granted;
         return new ConditionContext(player, null, null, new DialogueHistory(), null);
+    }
+
+    /** A player holding chosen permissions. */
+    private static class Granted extends PlayerRef {
+        private Set<String> granted;
+
+        private Granted() {
+            super(null, null, null, null, null, null);
+        }
+
+        @Override
+        public boolean hasPermission(@Nonnull String permission) {
+            return granted.contains(permission);
+        }
     }
 }

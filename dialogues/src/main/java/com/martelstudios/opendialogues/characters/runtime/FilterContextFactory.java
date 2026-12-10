@@ -6,10 +6,10 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
-import com.hypixel.hytale.server.worldgen.chunk.ChunkGenerator;
-import com.hypixel.hytale.server.worldgen.chunk.ZoneBiomeResult;
+import com.hypixel.hytale.builtin.worldgen.chunk.ChunkGenerator;
+import com.hypixel.hytale.builtin.worldgen.chunk.ZoneBiomeResult;
 import com.martelstudios.opendialogues.characters.filters.FilterContext;
 
 import javax.annotation.Nonnull;
@@ -25,7 +25,7 @@ public final class FilterContextFactory {
      * @return what the filters read of the NPC; on its world thread.
      */
     @Nonnull
-    public static FilterContext of(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull World world, @Nonnull NPCEntity npc) {
+    public static FilterContext of(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull World world, @Nonnull NPCComponent npc) {
         ZoneBiomeResult place = place(world, store.getComponent(ref, TransformComponent.getComponentType()));
         String zone = place == null || place.getZoneResult() == null ? null : place.getZoneResult().getZone().name();
         String biome = place == null || place.getBiome() == null ? null : place.getBiome().getName();

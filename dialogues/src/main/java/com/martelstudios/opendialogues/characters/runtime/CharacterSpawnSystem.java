@@ -10,7 +10,7 @@ import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.opendialogues.characters.CharacterAssets;
 
 import javax.annotation.Nonnull;
@@ -47,7 +47,7 @@ public class CharacterSpawnSystem extends RefSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     /**
@@ -70,7 +70,7 @@ public class CharacterSpawnSystem extends RefSystem<EntityStore> {
     }
 
     private void visit(@Nonnull World world, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {
-        NPCEntity entity = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent entity = store.getComponent(ref, NPCComponent.getComponentType());
         if (entity == null) return;
         service.edit(store, ref, npc -> {
             if (npc.identity().getCharacter() != null) {

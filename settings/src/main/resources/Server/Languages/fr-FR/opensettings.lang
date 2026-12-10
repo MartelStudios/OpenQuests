@@ -8,3 +8,7 @@ screen.empty = Aucun paramètre ne peut être modifié ici.
 settings.group = Écran des paramètres
 settings.appearance = Apparence
 settings.theme = Thème de l'écran des paramètres
+screen.unbound = Aucune
+settings.controls = Contrôles
+settings.controls.keys = Touches
+settings.controls.help = Les touches par défaut des mods du serveur. Elles se changent dans les paramètres du jeu, rubrique Contrôles.

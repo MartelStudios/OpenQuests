@@ -9,12 +9,12 @@
         }
     ],
     "Website": "https://github.com/MartelStudios/OpenQuests",
-    "ServerVersion": "^0.7.0",
+    "ServerVersion": "^0.8.0",
     "Dependencies": {
         "Hytale:AssetModule": "*",
         "Hytale:NPC": "*",
         "Hytale:Shop": "*",
-        "MartelStudios:OpenSettings": "^1.0.0"
+        "MartelStudios:OpenSettings": "^1.1.0"
     },
     "OptionalDependencies": {
         

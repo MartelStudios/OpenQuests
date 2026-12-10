@@ -2,6 +2,7 @@ package com.martelstudios.openquests.extension.map;
 
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.vector.Transform;
+import com.hypixel.hytale.protocol.packets.worldmap.ContextMenuItem;
 import com.hypixel.hytale.protocol.packets.worldmap.MapMarker;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -9,6 +10,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.worldmap.WorldMapManager;
 import com.hypixel.hytale.server.core.universe.world.worldmap.markers.MapMarkerBuilder;
 import com.hypixel.hytale.server.core.universe.world.worldmap.markers.MarkersCollector;
+import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
 import com.martelstudios.openquests.core.targets.QuestTarget;
 
@@ -113,7 +115,7 @@ public final class QuestTargetMarkerProvider implements WorldMapManager.MarkerPr
             if (!playerRef.isValid() || stores.apply(playerId) == null) return;
             markers = players.computeIfAbsent(playerId, id -> new PlayerMarkers());
         }
-        Built current = follow(markers, world.getWorldConfig().getUuid(), () -> build(playerId, world));
+        Built current = follow(markers, world.getWorldConfig().getUuid(), () -> build(playerRef, world));
         for (MapMarker marker : markers.mapOpen ? current.all : current.compass) collector.addIgnoreViewDistance(marker);
     }
 
@@ -137,11 +139,12 @@ public final class QuestTargetMarkerProvider implements WorldMapManager.MarkerPr
      * A failure leaves an empty list, not retried ten times a second until something changes.
      */
     @Nonnull
-    private Built build(@Nonnull UUID playerId, @Nonnull World in) {
+    private Built build(@Nonnull PlayerRef player, @Nonnull World in) {
+        UUID playerId = player.getUuid();
         UUID world = in.getWorldConfig().getUuid();
         try {
             QuestStoreComponent store = stores.apply(playerId);
-            return store == null ? new Built(world, List.of(), List.of()) : build(world, in.getName(), targets.runningFor(playerId, store.getQuestIds()));
+            return store == null ? new Built(world, List.of(), List.of()) : build(world, in.getName(), targets.runningFor(playerId, store.getQuestIds()), quest -> QuestMapMenu.entry(quest, player.getLanguage()));
         } catch (RuntimeException e) {
             LOGGER.atWarning().withCause(e).log("Could not compute the quest markers of player %s.", playerId);
             return new Built(world, List.of(), List.of());
@@ -149,16 +152,18 @@ public final class QuestTargetMarkerProvider implements WorldMapManager.MarkerPr
     }
 
     /**
+     * @param menu the right-click entry of a quest, asked for its outermost group.
      * @return one marker per running quest leading to a location shown in that world, on the
      * compass while the quest is tracked.
      */
     @Nonnull
-    Built build(@Nonnull UUID world, @Nonnull String worldName, @Nonnull List<QuestTargets.Running> running) {
+    Built build(@Nonnull UUID world, @Nonnull String worldName, @Nonnull List<QuestTargets.Running> running, @Nonnull Function<AbstractQuestProgression<?>, ContextMenuItem> menu) {
         List<MapMarker> all = new ArrayList<>();
         List<MapMarker> compass = new ArrayList<>();
         for (QuestTargets.Running quest : running) {
             if (!(quest.target() instanceof QuestTarget.Location location) || !targets.shownIn(quest.quest(), worldName)) continue;
-            MapMarkerBuilder builder = new MapMarkerBuilder("OpenQuests:" + quest.quest().getId(), IMAGE, new Transform(location.position())).withName(quest.quest().getTitle());
+            MapMarkerBuilder builder = new MapMarkerBuilder("OpenQuests:" + quest.quest().getId(), IMAGE, new Transform(location.position())).withName(quest.quest().getTitle())
+                .withContextMenuItem(menu.apply(targets.headOf(quest.quest())));
             if (quest.tracked()) builder.withCompassImage(IMAGE);
             MapMarker marker = builder.build();
             all.add(marker);

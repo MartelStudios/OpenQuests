@@ -25,6 +25,7 @@
     "GraphArrow": "Cinematic/Quests/Pages/QuestPageGraphArrow.ui",
     "GraphCell": "Cinematic/Quests/Pages/QuestPageGraphCell.ui",
     "ChoicePage": "Cinematic/Quests/Pages/ChoiceRewardPage.ui",
-    "ChoiceOption": "Cinematic/Quests/Pages/ChoiceRewardOption.ui"
+    "ChoiceOption": "Cinematic/Quests/Pages/ChoiceRewardOption.ui",
+    "MapButton": "Cinematic/Quests/Pages/MapButton.ui"
   }
 }

@@ -2,6 +2,7 @@ package com.martelstudios.openquests.core.services;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.event.IEventRegistry;
+import com.hypixel.hytale.server.core.task.TaskRegistry;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -29,7 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.UUID;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -75,12 +75,12 @@ public class QuestDeadlineService {
     private final Clock clock;
 
     @Nonnull
-    private final ScheduledExecutorService scheduler;
+    private final TaskRegistry scheduler;
 
     /**
-     * @param scheduler where the timer runs, shared with the rest of the server
+     * @param scheduler where the timer runs, stopped with the plugin
      */
-    public QuestDeadlineService(@Nonnull QuestProgressionService progression, @Nonnull Clock clock, @Nonnull ScheduledExecutorService scheduler) {
+    public QuestDeadlineService(@Nonnull QuestProgressionService progression, @Nonnull Clock clock, @Nonnull TaskRegistry scheduler) {
         this.progression = progression;
         this.clock = clock;
         this.scheduler = scheduler;
@@ -172,7 +172,7 @@ public class QuestDeadlineService {
     }
 
     /**
-     * Runs on the server's shared scheduler, so it only hands each quest over to where it ends.
+     * Runs on the plugin's scheduler, so it only hands each quest over to where it ends.
      */
     private void expireDue() {
         List<UUID> due = new ArrayList<>();

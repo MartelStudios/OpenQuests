@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.extension.map;
 
+import com.hypixel.hytale.protocol.packets.worldmap.ContextMenuItem;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.QuestVisibility;
 import com.martelstudios.openquests.core.targets.QuestTarget;
@@ -104,8 +105,20 @@ class QuestTargetsTest {
         assertEquals(QuestTargetMarkerProvider.IMAGE, tracked.compass().getFirst().compassImage);
     }
 
+    @Test
+    void markerMenuOpensTheOutermostGroup() {
+        CompositeScene scene = scene(QuestVisibility.ALWAYS);
+        scene.step(spot("Always"));
+
+        ContextMenuItem[] menu = markers(targets(scene, Set.of()), scene).all().getFirst().contextMenuItems;
+
+        assertEquals(1, menu.length);
+        assertEquals(scene.group().getId().toString(), menu[0].command);
+    }
+
     private static QuestTargetMarkerProvider.Built markers(QuestTargets targets, CompositeScene scene) {
-        return new QuestTargetMarkerProvider(targets, player -> null).build(UUID.randomUUID(), "default", targets.runningFor(PLAYER, List.of(scene.group().getId())));
+        return new QuestTargetMarkerProvider(targets, player -> null).build(UUID.randomUUID(), "default", targets.runningFor(PLAYER, List.of(scene.group().getId())),
+            quest -> new ContextMenuItem("open", quest.getId().toString()));
     }
 
     private static void abandon(AbstractQuestProgression<?> quest) {

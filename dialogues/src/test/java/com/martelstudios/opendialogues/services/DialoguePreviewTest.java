@@ -1,6 +1,7 @@
 package com.martelstudios.opendialogues.services;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.martelstudios.opendialogues.TestPlayers;
 import com.martelstudios.opendialogues.CodecJson;
 import com.martelstudios.opendialogues.actions.DialogueAction;
 import com.martelstudios.opendialogues.actions.impl.command.OpenDialoguesCommandAction;
@@ -68,7 +69,7 @@ class DialoguePreviewTest {
     }
 
     private ConditionContext talkingToElder(UUID playerId) {
-        PlayerRef player = new PlayerRef(null, playerId, "Tester", "en-US", null, null);
+        PlayerRef player = TestPlayers.player(playerId);
         return new ConditionContext(player, null, null, history, new DialogueSource(UUID.randomUUID(), "Elder", null, null));
     }
 

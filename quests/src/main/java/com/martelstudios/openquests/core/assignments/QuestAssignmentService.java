@@ -5,6 +5,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.event.events.player.AddPlayerToWorldEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
+import com.hypixel.hytale.server.core.task.TaskRegistry;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
@@ -42,7 +43,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
@@ -81,7 +81,7 @@ public class QuestAssignmentService {
     private final Clock clock;
 
     @Nonnull
-    private final ScheduledExecutorService scheduler;
+    private final TaskRegistry scheduler;
 
     @Nonnull
     private final ScopeServices scopes;
@@ -99,10 +99,10 @@ public class QuestAssignmentService {
     private final Map<Class<?>, List<ArrivalHandler<?>>> arrivalHandlers = new ConcurrentHashMap<>();
 
     /**
-     * @param scheduler where the schedule is checked, shared with the rest of the server
+     * @param scheduler where the schedule is checked, stopped with the plugin
      */
     public QuestAssignmentService(@Nonnull QuestStorage storage, @Nonnull QuestProgressionService progression, @Nonnull ScopeServices scopes,
-                                  @Nonnull Players players, @Nonnull PlayerComponentTypes components, @Nonnull QuestPlayerStateService playerState, @Nonnull Clock clock, @Nonnull ScheduledExecutorService scheduler) {
+                                  @Nonnull Players players, @Nonnull PlayerComponentTypes components, @Nonnull QuestPlayerStateService playerState, @Nonnull Clock clock, @Nonnull TaskRegistry scheduler) {
         this.records = new SharedAssignmentRecords(storage);
         this.holders = new AssignmentHolders(records, progression, scopes, components);
         this.progression = progression;

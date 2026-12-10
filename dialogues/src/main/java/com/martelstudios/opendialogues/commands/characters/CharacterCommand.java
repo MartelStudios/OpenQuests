@@ -8,7 +8,7 @@ import com.hypixel.hytale.server.core.command.system.basecommands.AbstractComman
 import com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.Config;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.opendialogues.characters.runtime.CharacterService;
 import com.martelstudios.opendialogues.characters.runtime.CharacterSettings;
 
@@ -52,7 +52,7 @@ public class CharacterCommand extends AbstractCommandCollection {
      * @return whether the entity is an NPC.
      */
     static boolean isNpc(@Nonnull CommandContext context, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {
-        if (ref.isValid() && store.getComponent(ref, NPCEntity.getComponentType()) != null) return true;
+        if (ref.isValid() && store.getComponent(ref, NPCComponent.getComponentType()) != null) return true;
         context.sendMessage(text("notNpc"));
         return false;
     }

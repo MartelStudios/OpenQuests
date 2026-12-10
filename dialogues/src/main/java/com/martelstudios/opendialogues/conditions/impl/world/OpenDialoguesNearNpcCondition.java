@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
 import com.martelstudios.opendialogues.conditions.ConditionContext;
 import com.martelstudios.opendialogues.conditions.CountBounds;
@@ -85,7 +85,7 @@ public class OpenDialoguesNearNpcCondition extends DialogueCondition {
 
     private boolean counts(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull Vector3d centre, double squared, int groupIndex) {
         if (!ref.isValid() || store.getComponent(ref, DeathComponent.getComponentType()) != null) return false;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         TransformComponent transform = store.getComponent(ref, TransformComponent.getComponentType());
         if (npc == null || transform == null || transform.getPosition().distanceSquared(centre) > squared) return false;
         return role != null ? role.equals(npc.getRoleName()) : groupIndex >= 0 && WorldSupport.hasTagInGroup(groupIndex, npc.getRoleIndex());

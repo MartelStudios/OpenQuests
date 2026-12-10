@@ -39,6 +39,8 @@ public final class SettingsDocuments {
     public static final String TEXT = "Text";
     /** {@code #Button}, a text button. */
     public static final String BUTTON = "Button";
+    /** {@code #Name} and {@code #Key} labels: an input action and its default key. */
+    public static final String BINDING = "Binding";
     /**
      * {@code #Key} a text field, {@code #Choice} a picker button holding {@code #Value}, {@code #Add} a button,
      * {@code #ChoiceOptions} under the add row, {@code #Rows}, and {@code #FallbackRow} holding the
@@ -58,7 +60,7 @@ public final class SettingsDocuments {
     /** Height of a {@link #CHOICE} document, margins included, which an Entries list grows by. */
     public static final int CHOICE_HEIGHT = 32;
 
-    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, EXAMPLE, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, ENTRIES, ENTRY_ROW, CHOICE);
+    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, EXAMPLE, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, BINDING, ENTRIES, ENTRY_ROW, CHOICE);
 
     /** The documents drawn when no theme replaces them. */
     public static final Map<String, String> CLASSIC = KEYS.stream().collect(Collectors.toUnmodifiableMap(Function.identity(), key -> "OpenSettings/Classic/" + key + ".ui"));

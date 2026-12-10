@@ -18,6 +18,7 @@ import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.scopes.player.events.QuestAddedToPlayerStoreEvent;
 import com.martelstudios.openquests.extension.map.events.PlayerQuestTargetsChangedEvent;
 import com.martelstudios.openquests.extension.quests.composite.CompositeSteps;
+import com.martelstudios.openquests.extension.themes.QuestThemes;
 import com.martelstudios.openquests.extension.track.QuestTrackService;
 import com.martelstudios.openquests.extension.track.events.QuestTrackedEvent;
 import com.martelstudios.openquests.extension.track.events.QuestUntrackedEvent;
@@ -33,12 +34,13 @@ public final class MapFeature {
     private final QuestTargets targets;
     private final QuestTargetMarkerProvider provider;
     private final PacketFilter watcher;
+    private final MapJournalButton button;
 
     /**
-     * Registers the location markers in every world, and fires {@link PlayerQuestTargetsChangedEvent}
+     * Registers the location markers in every world and the map's journal button, and fires {@link PlayerQuestTargetsChangedEvent}
      * for whatever else shows quest targets.
      */
-    public MapFeature(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestTrackService tracks) {
+    public MapFeature(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestTrackService tracks, @Nonnull QuestThemes themes) {
         CompositeSteps steps = new CompositeSteps(services.getQuestProgressionService()::getQuest, OpenQuestAsset::getAsset);
         targets = new QuestTargets(services.getQuestProgressionService()::getQuest, steps, tracks::isTracked);
         provider = new QuestTargetMarkerProvider(targets, services.getQuestPlayerStateService()::getQuestStore);
@@ -50,6 +52,7 @@ public final class MapFeature {
         watcher = PacketAdapters.registerInbound((PlayerPacketWatcher) (player, packet) -> {
             if (packet instanceof UpdateWorldMapVisible visible) provider.setMapOpen(player.getUuid(), visible.visible);
         });
+        button = new MapJournalButton(plugin, themes);
     }
 
     /**
@@ -61,10 +64,19 @@ public final class MapFeature {
     }
 
     /**
+     * @return whether the player has the map on screen.
+     */
+    public boolean isMapOpen(@Nonnull UUID playerId) {
+        PlayerMarkers markers = provider.entry(playerId);
+        return markers != null && markers.mapOpen;
+    }
+
+    /**
      * Stops following players' maps and leaves every world's map, as both outlive the plugin otherwise.
      */
     public void shutdown() {
         PacketAdapters.deregisterInbound(watcher);
+        button.shutdown();
         if (Universe.get() != null) Universe.get().getWorlds().values().forEach(world -> world.getWorldMapManager().getMarkerProviders().remove(QuestTargetMarkerProvider.ID, provider));
     }
 

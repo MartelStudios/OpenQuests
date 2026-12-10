@@ -41,7 +41,7 @@ public class OpenDialoguesCooldownCondition extends DialogueCondition {
                                                                             .append(new KeyedCodec<>("Character", Codec.STRING), (condition, character) -> condition.character = character, condition -> condition.character)
                                                                             .documentation("Character ID the dialogue must have been had with, any character when unset.")
                                                                             .add()
-                                                                            .append(new KeyedCodec<>("Seconds", Codec.DURATION_SECONDS, true), (condition, duration) -> condition.duration = duration, condition -> condition.duration)
+                                                                            .append(new KeyedCodec<>("Seconds", Codec.Units.DURATION_SECONDS, true), (condition, duration) -> condition.duration = duration, condition -> condition.duration)
                                                                             .addValidator(Validators.nonNull())
                                                                             .addValidator(Validators.greaterThan(Duration.ZERO))
                                                                             .documentation("Real-time delay in seconds, offline time included.")

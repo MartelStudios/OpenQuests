@@ -9,9 +9,9 @@
         }
     ],
     "Website": "https://github.com/MartelStudios/OpenQuests",
-    "ServerVersion": "^0.7.0",
+    "ServerVersion": "^0.8.0",
     "Dependencies": {
-        "MartelStudios:OpenQuests": "^6.0.0",
+        "MartelStudios:OpenQuests": "^6.1.0",
         "Hexvane:CozyTalesFishing": "^1.5.3"
     },
     "OptionalDependencies": {

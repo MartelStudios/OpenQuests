@@ -1,6 +1,7 @@
 package com.martelstudios.opensettings.api;
 
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
+import com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.opensettings.SettingValues;
 import com.martelstudios.opensettings.SettingsRegistry;
@@ -17,6 +18,10 @@ import java.util.function.Consumer;
  * to the declared default; every change fires a {@link SettingsChangedEvent} keyed on the namespace.
  */
 public final class OpenSettings {
+
+    /** The group holding the keys of every mod. */
+    private static final String CONTROLS = "opensettings-controls";
+    private static final String CONTROLS_PAGE = "keys";
 
     private static OpenSettings instance;
 
@@ -120,6 +125,22 @@ public final class OpenSettings {
     @Nonnull
     public SettingsGroup group(@Nonnull String namespace, @Nonnull String nameKey, int order, @Nullable String icon) {
         return registry.group(namespace, nameKey, order, icon);
+    }
+
+    /**
+     * Lists an input action on the Controls page every mod shares, declaring the page with the first one.
+     *
+     * @param actionId the file name of a {@code Server/InputActions} asset
+     */
+    public synchronized void control(@Nonnull String actionId) {
+        SettingsPage page = registry.find(CONTROLS, CONTROLS_PAGE);
+        if (page == null) {
+            page = registry.group(CONTROLS, "opensettings.settings.controls", 90, null)
+                           .page(CONTROLS_PAGE, "opensettings.settings.controls.keys", 0, HytalePermissionsProvider.GROUP_ADVENTURER)
+                           .help("opensettings.settings.controls.help");
+        }
+        // A reloaded mod lists its actions again
+        if (!page.components().contains(new Component.Binding(actionId))) page.binding(actionId);
     }
 
     /**

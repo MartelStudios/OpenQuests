@@ -1,0 +1,13 @@
+// An input action and its default key, shown only.
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+Group #Binding {
+  LayoutMode: Left;
+  Anchor: (Height: 38, Bottom: 4);
+  Padding: (Horizontal: 10);
+  Background: $S.@RowBackground;
+
+  Label #Name { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, VerticalAlignment: Center); }
+  Label #Key { Text: ""; Anchor: (Width: 180, Left: 8); Style: (...$C.@DefaultLabelStyle, RenderBold: true, HorizontalAlignment: End, VerticalAlignment: Center, TextColor: $S.@ColorAccent); }
+}

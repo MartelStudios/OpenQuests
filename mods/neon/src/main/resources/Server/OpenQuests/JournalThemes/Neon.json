@@ -25,6 +25,7 @@
     "GraphArrow": "Neon/Quests/Pages/QuestPageGraphArrow.ui",
     "GraphCell": "Neon/Quests/Pages/QuestPageGraphCell.ui",
     "ChoicePage": "Neon/Quests/Pages/ChoiceRewardPage.ui",
-    "ChoiceOption": "Neon/Quests/Pages/ChoiceRewardOption.ui"
+    "ChoiceOption": "Neon/Quests/Pages/ChoiceRewardOption.ui",
+    "MapButton": "Neon/Quests/Pages/MapButton.ui"
   }
 }

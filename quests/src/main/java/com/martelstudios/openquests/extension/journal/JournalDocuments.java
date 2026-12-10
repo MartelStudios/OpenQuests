@@ -33,6 +33,7 @@ public final class JournalDocuments {
     public static final String GRAPH_CELL = "GraphCell";
     public static final String CHOICE_PAGE = "ChoicePage";
     public static final String CHOICE_OPTION = "ChoiceOption";
+    public static final String MAP_BUTTON = "MapButton";
 
     /**
      * Today's documents, which a server choosing no theme keeps drawing.
@@ -61,7 +62,8 @@ public final class JournalDocuments {
             Map.entry(GRAPH_ARROW, "OpenQuests/Pages/QuestPageGraphArrow.ui"),
             Map.entry(GRAPH_CELL, "OpenQuests/Pages/QuestPageGraphCell.ui"),
             Map.entry(CHOICE_PAGE, "OpenQuests/Pages/ChoiceRewardPage.ui"),
-            Map.entry(CHOICE_OPTION, "OpenQuests/Pages/ChoiceRewardOption.ui"));
+            Map.entry(CHOICE_OPTION, "OpenQuests/Pages/ChoiceRewardOption.ui"),
+            Map.entry(MAP_BUTTON, "OpenQuests/Pages/MapButton.ui"));
 
     /**
      * @return every named value the Classic journal reads from the {@link #COMMON} document. A theme
