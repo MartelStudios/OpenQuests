@@ -96,6 +96,7 @@ Group your quests into **chapters**, and chapters into groups, each with its ico
 | <code>ReachLocation</code>                               | Entering a radius around a position, shown on the map and compass  |
 | <code>ReachPath</code>                                   | Reaching a series of spots, in order or not: a parkour, a course   |
 | <code>EnterWorld</code>                                  | Entering a world whose name matches a pattern                      |
+| <code>OpenPage</code>                                    | Opening an interface, such as the quest journal                    |
 | <code>ReachValue</code>                                  | A game flag or a count of memories reaching a value                |
 | <code>TriggerVolume</code>                               | Entering trigger volumes, even in generated worlds                 |
 | <code>Walk</code>, <code>Run</code>, <code>Sprint</code> | Covering a distance, or a time, at that pace                       |

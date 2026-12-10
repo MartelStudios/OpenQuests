@@ -1,0 +1,11 @@
+{
+  "Source": {
+    "Type": "EnterWorld"
+  },
+  "Policy": {
+    "Max": 1
+  },
+  "QuestAssetIds": [
+    "AdventureQuests_OpenJournal"
+  ]
+}

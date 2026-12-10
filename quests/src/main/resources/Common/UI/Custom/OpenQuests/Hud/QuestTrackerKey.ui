@@ -1,0 +1,15 @@
+// The key of an input action, at the end of a quest line's #Header whatever theme drew it.
+// The client writes the key itself, as the player bound it.
+Group #Key {
+  Anchor: (Height: 22);
+  LayoutMode: Right;
+
+  Group {
+    LayoutMode: MiddleCenter;
+    Padding: (Horizontal: 6);
+    Anchor: (MinWidth: 26);
+    Background: (TexturePath: "../../Common/InputBinding.png", Border: 6);
+
+    HotkeyLabel #KeyLabel { InputBindingKey: ""; }
+  }
+}

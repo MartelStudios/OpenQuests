@@ -4,6 +4,7 @@
   "Order": 0,
   "Icon": "Icons/ItemsGenerated/Tool_Hatchet_Crude.png",
   "Quests": [
+    { "Quest": "AdventureQuests_OpenJournal" },
     { "Quest": "AdventureQuests_Intro" },
     { "Quest": "AdventureQuests_CraftTools" },
     { "Quest": "AdventureQuests_CraftWorkbench" },

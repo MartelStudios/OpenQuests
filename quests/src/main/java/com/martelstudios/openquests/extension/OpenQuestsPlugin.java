@@ -92,6 +92,7 @@ import com.martelstudios.openquests.extension.quests.wait.WaitFeature;
 import com.martelstudios.openquests.extension.quests.stat.LoseStatFeature;
 import com.martelstudios.openquests.extension.quests.noop.NoOpFeature;
 import com.martelstudios.openquests.extension.quests.pickupitem.PickupItemFeature;
+import com.martelstudios.openquests.extension.quests.openpage.OpenPageFeature;
 import com.martelstudios.openquests.extension.quests.placeblock.PlaceBlockFeature;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityFeature;
 import com.martelstudios.openquests.extension.quests.queststate.QuestStateFeature;
@@ -328,6 +329,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
         PickupItemFeature.register(this, services);
         ReachLocationFeature.register(this, services);
         EnterWorldFeature.register(this, services);
+        OpenPageFeature.register(this, services);
         ReachValueFeature.register(this, services);
         TriggerVolumeFeature.register(this, services);
         CompositeFeature.register(this, services);

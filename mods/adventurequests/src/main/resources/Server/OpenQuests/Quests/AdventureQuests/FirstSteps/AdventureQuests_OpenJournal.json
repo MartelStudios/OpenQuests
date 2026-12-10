@@ -1,0 +1,11 @@
+{
+  "Type": "OpenPage",
+  "Icon": "Icons/ItemsGenerated/Deco_Scroll.png",
+  "Categories": ["AdventureQuests_Tutorial"],
+  "TitleKey": "adventurequests.firststeps.quest.open-journal.title",
+  "DescriptionKey": "adventurequests.firststeps.quest.open-journal.description",
+  "ShortDescriptionKey": "adventurequests.firststeps.quest.open-journal.short",
+  "RouterPattern": "openquests:journal",
+  "InputAction": "OpenQuests_OpenJournal",
+  "AutoTrack": true
+}

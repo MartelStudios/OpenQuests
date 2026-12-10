@@ -53,6 +53,8 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
 
     private static final String GROUPS = "#Groups";
     private static final String COMPONENTS = "#Components";
+    // Its own document: a theme's Binding lacking the element would disconnect whoever is sent it
+    private static final String BINDING_KEY = "OpenSettings/BindingKey.ui";
     // The pickers a component may hold: a dropdown's, and an Entries list's add row and fallback
     private static final String INPUT = "input";
     private static final String CHOICE = "choice";
@@ -317,10 +319,15 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                 case Component.Binding binding -> {
                     InputActionDefinition action = InputActionDefinition.getAssetMap().getAsset(binding.actionId());
                     boolean known = action != null && action.getName() != null;
-                    String key = known ? DefaultKeys.label(action.isCtrl(), action.isAlt(), action.isShift(), action.getScancode(), action.getKeycode()) : null;
                     commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.BINDING))
                                   .set(selector + " #Name.TextSpans", known ? Message.translation(action.getName()) : Message.raw(binding.actionId()))
-                                  .set(selector + " #Key.TextSpans", key == null ? Message.translation("opensettings.screen.unbound") : Message.raw(key));
+                                  .set(selector + " #Key.TextSpans", Message.translation("opensettings.screen.unbound"))
+                                  .set(selector + " #Key.Visible", !known);
+                    if (known) {
+                        // Written inline: set by selector on an open page, the key was seen left blank
+                        commandBuilder.append(selector, BINDING_KEY)
+                                      .appendInline(selector + " #Badge", "HotkeyLabel { InputBindingKey: \"" + binding.actionId() + "\"; }");
+                    }
                 }
                 case Component.Entries entries -> renderEntries(entries, index, commandBuilder, eventBuilder);
             }

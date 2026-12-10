@@ -11,4 +11,4 @@ settings.theme = Theme of the settings screen
 screen.unbound = Unbound
 settings.controls = Controls
 settings.controls.keys = Keys
-settings.controls.help = The default keys of the server's mods. Change them in the game's own settings, under Controls.
+settings.controls.help = The keys of the server's mods. Change them in the game's own settings, under Controls.

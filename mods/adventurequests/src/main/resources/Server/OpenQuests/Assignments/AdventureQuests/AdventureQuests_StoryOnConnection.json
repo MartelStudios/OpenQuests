@@ -7,7 +7,7 @@
     "TeamType": "party"
   },
   "QuestAssetIds": [
-    "AdventureQuests_Intro",
-    "AdventureQuests_SkipIntro"
+    "AdventureQuests_SkipIntro",
+    "AdventureQuests_Intro"
   ]
 }

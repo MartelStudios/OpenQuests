@@ -104,7 +104,7 @@ public final class SettingsPage {
     }
 
     /**
-     * Adds the name and default key of an input action, the file name of a {@code Server/InputActions} asset.
+     * Adds the name and key of an input action, the file name of a {@code Server/InputActions} asset.
      */
     @Nonnull
     public SettingsPage binding(@Nonnull String actionId) {

@@ -1,0 +1,13 @@
+// The key of an input action, at the end of a Binding row whatever theme drew it.
+// The screen puts a HotkeyLabel in #Badge: the client writes the key itself, as the player bound it.
+Group #BindingKey {
+  Anchor: (Height: 26, Left: 8);
+  LayoutMode: Right;
+
+  Group #Badge {
+    LayoutMode: MiddleCenter;
+    Padding: (Horizontal: 6);
+    Anchor: (MinWidth: 26);
+    Background: (TexturePath: "../Common/InputBinding.png", Border: 6);
+  }
+}

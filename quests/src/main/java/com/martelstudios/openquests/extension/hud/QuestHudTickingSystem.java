@@ -24,7 +24,7 @@ import java.util.UUID;
  * changed is not worked out here: {@link QuestHudRefresh} is told by the events that know, and a
  * player nothing happened to costs one lookup and nothing else.
  *
- * <p>Hands the panel every quest the player holds: which ones earn a line is the panel's to decide.
+ * <p>Hands the panel every quest the player holds, the last received first: which ones earn a line is the panel's to decide.
  *
  * <p>A timer running down changes nothing any event reports, so a panel drawing one is also redrawn
  * when it said it would go stale.
@@ -66,6 +66,7 @@ public class QuestHudTickingSystem extends EntityTickingSystem<EntityStore> {
                 var quest = progression.getQuest(questId);
                 if (quest != null) quests.add(quest);
             }
+            quests.sort(AbstractQuestProgression.MOST_RECENT_FIRST);
             return quests;
         }, themes.hudTheme());
         if (!drawn) QuestHudRefresh.mark(playerRef.getUuid());
