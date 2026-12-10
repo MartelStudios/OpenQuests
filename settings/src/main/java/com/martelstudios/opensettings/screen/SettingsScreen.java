@@ -9,6 +9,7 @@ import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.protocol.packets.interface_.Page;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.inputaction.InputActionDefinition;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
@@ -312,6 +313,14 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                                   .set(selector + " #Button.Text", Message.translation(button.labelKey()));
                     eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, selector + " #Button", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.PRESS)
                                                                                                                        .append(ScreenEvent.KEY_INDEX, position), false);
+                }
+                case Component.Binding binding -> {
+                    InputActionDefinition action = InputActionDefinition.getAssetMap().getAsset(binding.actionId());
+                    boolean known = action != null && action.getName() != null;
+                    String key = known ? DefaultKeys.label(action.isCtrl(), action.isAlt(), action.isShift(), action.getScancode(), action.getKeycode()) : null;
+                    commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.BINDING))
+                                  .set(selector + " #Name.TextSpans", known ? Message.translation(action.getName()) : Message.raw(binding.actionId()))
+                                  .set(selector + " #Key.TextSpans", key == null ? Message.translation("opensettings.screen.unbound") : Message.raw(key));
                 }
                 case Component.Entries entries -> renderEntries(entries, index, commandBuilder, eventBuilder);
             }

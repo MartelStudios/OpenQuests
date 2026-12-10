@@ -12,6 +12,7 @@
     "Slider": "Cinematic/Settings/Slider.ui",
     "Text": "Cinematic/Settings/Text.ui",
     "Button": "Cinematic/Settings/Button.ui",
+    "Binding": "Cinematic/Settings/Binding.ui",
     "Entries": "Cinematic/Settings/Entries.ui",
     "EntryRow": "Cinematic/Settings/EntryRow.ui",
     "Choice": "Cinematic/Settings/Choice.ui"

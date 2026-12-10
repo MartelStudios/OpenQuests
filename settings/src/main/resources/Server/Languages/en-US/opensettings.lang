@@ -8,3 +8,7 @@ screen.empty = There is no setting you can change here.
 settings.group = Settings screen
 settings.appearance = Appearance
 settings.theme = Theme of the settings screen
+screen.unbound = Unbound
+settings.controls = Controls
+settings.controls.keys = Keys
+settings.controls.help = The default keys of the server's mods. Change them in the game's own settings, under Controls.

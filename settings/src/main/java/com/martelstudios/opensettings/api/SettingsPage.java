@@ -104,6 +104,14 @@ public final class SettingsPage {
     }
 
     /**
+     * Adds the name and default key of an input action, the file name of a {@code Server/InputActions} asset.
+     */
+    @Nonnull
+    public SettingsPage binding(@Nonnull String actionId) {
+        return add(new Component.Binding(actionId));
+    }
+
+    /**
      * Adds a priority list of pairs the mod keeps itself, which the player edits at once.
      *
      * @param rows     read on every draw, first one first
