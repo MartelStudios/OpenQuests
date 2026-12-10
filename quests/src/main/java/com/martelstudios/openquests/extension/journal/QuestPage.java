@@ -912,7 +912,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     private Comparator<AbstractQuestProgression<?>> byTrackedThenRecent(@Nonnull UUID viewer) {
         return Comparator.comparing((AbstractQuestProgression<?> quest) -> tracks.isTracked(quest, viewer), Comparator.reverseOrder())
-                         .thenComparing(AbstractQuestProgression::getStartedAt, Comparator.nullsLast(Comparator.reverseOrder()));
+                         .thenComparing(AbstractQuestProgression.MOST_RECENT_FIRST);
     }
 
     /**

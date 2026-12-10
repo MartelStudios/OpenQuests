@@ -28,6 +28,7 @@ import javax.annotation.Nullable;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -65,6 +66,10 @@ public abstract class AbstractQuestProgression<Q extends AbstractQuestProgressio
     private static final KeyedCodec<Map<String, String[]>> TAGS_CODEC = new KeyedCodec<>("Tags", new MapCodec<>(new ArrayCodec<>(Codec.STRING, String[]::new), HashMap<String, String[]>::new));
     private static final BiConsumer<AbstractQuestProgression, Map<String, String[]>> TAGS_SETTER = (quest, tags) -> ((AbstractQuestProgression<?>) quest).tags.putAll(tags);
     private static final Function<AbstractQuestProgression, Map<String, String[]>> TAGS_GETTER = (quest) -> ((AbstractQuestProgression<?>) quest).tags;
+
+    /** The last quest received first; one with no start recorded last, an unknown date being no claim to being recent. */
+    public static final Comparator<AbstractQuestProgression<?>> MOST_RECENT_FIRST =
+        Comparator.comparing(AbstractQuestProgression::getStartedAt, Comparator.nullsLast(Comparator.reverseOrder()));
 
     public static final String[] NO_TAG_VALUES = new String[0];
 
