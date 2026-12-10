@@ -1,6 +1,7 @@
 package com.martelstudios.opendialogues.conditions;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.martelstudios.opendialogues.TestPlayers;
 import com.martelstudios.opendialogues.history.DialogueHistory;
 import com.martelstudios.opendialogues.sessions.DialogueSource;
 import org.junit.jupiter.api.Test;
@@ -14,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 class ConditionContextTest {
 
-    private final PlayerRef player = new PlayerRef(null, UUID.randomUUID(), "Tester", "en-US", null, null);
+    private final PlayerRef player = TestPlayers.player(UUID.randomUUID());
 
     @Test
     void aPlayerKeepsTheHistoryRead() {

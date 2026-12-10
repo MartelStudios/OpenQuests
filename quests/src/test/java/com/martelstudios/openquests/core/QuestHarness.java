@@ -3,6 +3,8 @@ package com.martelstudios.openquests.core;
 import com.hypixel.hytale.event.EventBus;
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.IEvent;
+import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.server.core.task.TaskRegistry;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestScope;
@@ -45,6 +47,7 @@ public final class QuestHarness implements AutoCloseable {
     private final EventBus events = new EventBus(false);
     private final TestClock clock = new TestClock();
     private final ManualScheduler scheduler = new ManualScheduler(clock);
+    private final TaskRegistry tasks = new TaskRegistry(new ArrayList<>(), () -> true, null, HytaleLogger.forEnclosingClass(), () -> scheduler);
     private final TestPlayers players = new TestPlayers();
     private final List<OpenQuestTeamType> teamTypes = new CopyOnWriteArrayList<>();
     private final OpenQuestsServices services;
@@ -59,7 +62,7 @@ public final class QuestHarness implements AutoCloseable {
         this.storage = storage;
         storage.start();
 
-        services = new OpenQuestsServices(storage, 5, Duration.ofHours(24), new Platform(events, clock, scheduler, players, players.types(), TeamTypes.of(teamTypes)));
+        services = new OpenQuestsServices(storage, 5, Duration.ofHours(24), new Platform(events, clock, tasks, players, players.types(), TeamTypes.of(teamTypes)));
         services.listen(events);
         services.install();
     }
@@ -87,6 +90,14 @@ public final class QuestHarness implements AutoCloseable {
     @Nonnull
     public ManualScheduler scheduler() {
         return scheduler;
+    }
+
+    /**
+     * @return the registry the services schedule on, whose tasks wait in {@link #scheduler()}.
+     */
+    @Nonnull
+    public TaskRegistry tasks() {
+        return tasks;
     }
 
     @Nonnull

@@ -1,6 +1,6 @@
 package com.martelstudios.openquests.extension.quests.kill.npc;
 
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.core.visitors.QuestVisitor;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
@@ -13,9 +13,9 @@ import java.util.UUID;
 public class KillNpcQuestVisitor implements QuestVisitor<KillNpcQuestProgression> {
 
     private final UUID killerId;
-    private final NPCEntity victim;
+    private final NPCComponent victim;
 
-    public KillNpcQuestVisitor(@Nonnull UUID killerId, @Nonnull NPCEntity victim) {
+    public KillNpcQuestVisitor(@Nonnull UUID killerId, @Nonnull NPCComponent victim) {
         this.killerId = killerId;
         this.victim = victim;
     }

@@ -18,7 +18,7 @@ import java.time.Instant;
 public class OpenQuestsTimeLimitConstraint extends ExpiringConstraint {
 
     public static final BuilderCodec<OpenQuestsTimeLimitConstraint> CODEC = BuilderCodec.builder(OpenQuestsTimeLimitConstraint.class, OpenQuestsTimeLimitConstraint::new, ExpiringConstraint.BASE_CODEC)
-                                                                              .append(new KeyedCodec<>("Seconds", Codec.DURATION_SECONDS, true), (constraint, duration) -> constraint.duration = duration, constraint -> constraint.duration)
+                                                                              .append(new KeyedCodec<>("Seconds", Codec.Units.DURATION_SECONDS, true), (constraint, duration) -> constraint.duration = duration, constraint -> constraint.duration)
                                                                               .addValidator(Validators.nonNull())
                                                                               .addValidator(Validators.greaterThan(Duration.ZERO))
                                                                               .documentation("Time allowed after the quest starts, in seconds.")

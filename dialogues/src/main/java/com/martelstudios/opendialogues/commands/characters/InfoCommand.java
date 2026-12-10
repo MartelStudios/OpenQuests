@@ -8,7 +8,7 @@ import com.hypixel.hytale.server.core.command.system.basecommands.AbstractTarget
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.opendialogues.characters.CharacterScope;
 import com.martelstudios.opendialogues.characters.OpenDialogueCharacterAsset;
 import com.martelstudios.opendialogues.characters.runtime.CharacterService;
@@ -39,7 +39,7 @@ class InfoCommand extends AbstractTargetEntityCommand {
             if (!isNpc(context, store, ref)) continue;
             characters.settle(store, ref);
             UUIDComponent uuid = store.getComponent(ref, UUIDComponent.getComponentType());
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             context.sendMessage(text("info.header").param("uuid", uuid == null ? "?" : uuid.getUuid().toString()).param("role", npc.getRoleName()));
 
             OpenDialoguesNPCIdentity identity = characters.identity(store, ref);

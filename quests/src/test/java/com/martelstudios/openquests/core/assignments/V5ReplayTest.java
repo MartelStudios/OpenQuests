@@ -231,7 +231,7 @@ class V5ReplayTest {
         private Replay(QuestHarness harness, List<OpenQuestAssignment> assignments) {
             super(harness.storage(), harness.services().getQuestProgressionService(), harness.services().getScopeServices(),
                 harness.players(), harness.players().types(), harness.services().getQuestPlayerStateService(),
-                DURING_PERIOD, harness.scheduler());
+                DURING_PERIOD, harness.tasks());
             this.assignments = assignments;
         }
 

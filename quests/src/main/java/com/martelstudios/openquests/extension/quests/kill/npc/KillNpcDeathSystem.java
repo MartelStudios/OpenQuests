@@ -4,7 +4,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.core.services.QuestProgressionService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
 import com.martelstudios.openquests.extension.quests.kill.KillDeathSystem;
@@ -26,12 +26,12 @@ public class KillNpcDeathSystem extends KillDeathSystem {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(NPCEntity.getComponentType());
+        return Query.and(NPCComponent.getComponentType());
     }
 
     @Override
     protected void onKill(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> victimRef, @Nonnull Ref<EntityStore> killerRef, @Nonnull UUID killerId, @Nonnull QuestStoreComponent killerQuests) {
-        var victim = store.getComponent(victimRef, NPCEntity.getComponentType());
+        var victim = store.getComponent(victimRef, NPCComponent.getComponentType());
         if (victim == null) return;
 
         progression.progress(new KillNpcQuestVisitor(killerId, victim), killerQuests.getQuestIds());

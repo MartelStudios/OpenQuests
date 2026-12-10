@@ -8,7 +8,7 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.core.models.QuestOperation;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
@@ -57,7 +57,7 @@ public class LootNpcQuestProgression extends QuantityQuestProgression<LootNpcQue
      * @return the source that applies to the victim: the highest chance among those whose group
      * holds it, the first on a tie, {@code -1} when none does.
      */
-    public int matchingEntry(@Nonnull NPCEntity victim) {
+    public int matchingEntry(@Nonnull NPCComponent victim) {
         OpenQuestsLootNpcDrop[] drops = getAsset().getDrops();
         int best = -1;
 

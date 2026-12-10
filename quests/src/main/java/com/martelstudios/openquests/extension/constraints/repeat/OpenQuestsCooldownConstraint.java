@@ -24,7 +24,7 @@ import java.util.UUID;
 public class OpenQuestsCooldownConstraint extends QuestConstraint {
 
     public static final BuilderCodec<OpenQuestsCooldownConstraint> CODEC = BuilderCodec.builder(OpenQuestsCooldownConstraint.class, OpenQuestsCooldownConstraint::new, QuestConstraint.BASE_CODEC)
-                                                                             .append(new KeyedCodec<>("Seconds", Codec.DURATION_SECONDS, true), (constraint, duration) -> constraint.duration = duration, constraint -> constraint.duration)
+                                                                             .append(new KeyedCodec<>("Seconds", Codec.Units.DURATION_SECONDS, true), (constraint, duration) -> constraint.duration = duration, constraint -> constraint.duration)
                                                                              .addValidator(Validators.nonNull())
                                                                              .addValidator(Validators.greaterThan(Duration.ZERO))
                                                                              .documentation("Time the player must wait before receiving another quest from the asset, in seconds.")

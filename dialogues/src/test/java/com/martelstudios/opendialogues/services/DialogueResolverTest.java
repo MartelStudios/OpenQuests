@@ -1,6 +1,7 @@
 package com.martelstudios.opendialogues.services;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.martelstudios.opendialogues.TestPlayers;
 import com.martelstudios.opendialogues.CodecJson;
 import com.martelstudios.opendialogues.api.DialogueRegistry;
 import com.martelstudios.opendialogues.conditions.ConditionContext;
@@ -238,7 +239,7 @@ class DialogueResolverTest {
     }
 
     private ConditionContext fromNpc() {
-        PlayerRef player = new PlayerRef(null, UUID.randomUUID(), "Tester", "en-US", null, null);
+        PlayerRef player = TestPlayers.player(UUID.randomUUID());
         return new ConditionContext(player, null, null, history, new DialogueSource(UUID.randomUUID(), "Elder", null, null));
     }
 }

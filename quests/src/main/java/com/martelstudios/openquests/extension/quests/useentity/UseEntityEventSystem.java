@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.system.EntityEventSystem;
 import com.hypixel.hytale.server.core.event.events.ecs.UseEntityEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.core.services.QuestProgressionService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
 
@@ -38,7 +38,7 @@ public class UseEntityEventSystem extends EntityEventSystem<EntityStore, UseEnti
         var targetRef = event.getTargetEntity();
         if (!targetRef.isValid()) return;
 
-        var target = store.getComponent(targetRef, NPCEntity.getComponentType());
+        var target = store.getComponent(targetRef, NPCComponent.getComponentType());
         if (target == null) return;
 
         progression.progress(new UseEntityQuestVisitor(playerRef.getUuid(), target), questStoreComponent.getQuestIds());

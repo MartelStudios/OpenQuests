@@ -1,7 +1,6 @@
 package com.martelstudios.openquests.extension.feedback;
 
 import com.hypixel.hytale.event.EventPriority;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.martelstudios.openquests.core.OpenQuestsServices;
@@ -23,7 +22,7 @@ public final class FeedbackFeature {
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestThemes themes) {
         var stage = new QuestBannerStage(new HudBannerScreen(), (task, delayMillis) -> {
-            ScheduledFuture<?> future = HytaleServer.SCHEDULED_EXECUTOR.schedule(task, delayMillis, TimeUnit.MILLISECONDS);
+            ScheduledFuture<?> future = plugin.getTaskRegistry().schedule(task, delayMillis, TimeUnit.MILLISECONDS);
             return () -> future.cancel(false);
         });
         var service = new QuestFeedbackService(themes, stage);

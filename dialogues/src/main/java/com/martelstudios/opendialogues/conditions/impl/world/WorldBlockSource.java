@@ -30,7 +30,7 @@ public final class WorldBlockSource implements BlockSource {
     @Override
     public SectionView section(int sx, int sy, int sz) {
         int x = sx * BlockScan.SECTION_SIZE, y = sy * BlockScan.SECTION_SIZE, z = sz * BlockScan.SECTION_SIZE;
-        if (!reader.canHoldY(y) || !reader.hasStorageInMemory(x, y, z)) return null;
+        if (!reader.hasStorageInMemory(x, y, z)) return null;
         Ref<ChunkStore> ref = reader.sectionAt(x, y, z);
         BlockSection section = ref == null || !ref.isValid() ? null : chunks.getStore().getComponent(ref, BlockSection.getComponentType());
         if (section == null) return null;

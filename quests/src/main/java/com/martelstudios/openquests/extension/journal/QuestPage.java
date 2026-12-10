@@ -12,7 +12,6 @@ import com.hypixel.hytale.protocol.FormattedMessage;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.protocol.packets.interface_.Page;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
@@ -56,6 +55,7 @@ import javax.annotation.Nullable;
 import java.text.Normalizer;
 import java.time.Instant;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 
 /**
@@ -337,7 +337,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
 
         chapter.place(positions);
 
-        HytaleServer.SCHEDULED_EXECUTOR.execute(() -> {
+        CompletableFuture.runAsync(() -> {
             try {
                 ChapterLayoutWriter.save(chapter);
             } catch (Exception e) {

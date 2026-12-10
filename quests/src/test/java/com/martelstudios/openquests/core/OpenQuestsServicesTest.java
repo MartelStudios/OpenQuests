@@ -4,6 +4,8 @@ import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.event.IEventBus;
 import com.hypixel.hytale.event.IEventRegistry;
+import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.server.core.task.TaskRegistry;
 import com.martelstudios.openquests.core.events.QuestCompletedEvent;
 import com.martelstudios.openquests.core.persistence.QuestStorage;
 import com.martelstudios.openquests.core.stores.PlayerComponentTypes;
@@ -32,7 +34,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class OpenQuestsServicesTest {
 
-    private final Platform platform = new Platform(Untouched.of(IEventBus.class), Clock.systemUTC(), Untouched.of(ScheduledExecutorService.class), Untouched.of(Players.class),
+    private static final TaskRegistry SCHEDULER = new TaskRegistry(new ArrayList<>(), () -> true, null, HytaleLogger.forEnclosingClass(), () -> Untouched.of(ScheduledExecutorService.class));
+
+    private final Platform platform = new Platform(Untouched.of(IEventBus.class), Clock.systemUTC(), SCHEDULER, Untouched.of(Players.class),
                                                    new PlayerComponentTypes(new ComponentType<>(), new ComponentType<>()), TeamTypes.of(List.of()));
     private final OpenQuestsServices services = new OpenQuestsServices(Untouched.of(QuestStorage.class), 5, Duration.ofHours(24), platform);
 

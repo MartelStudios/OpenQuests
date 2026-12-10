@@ -2,6 +2,7 @@ package com.martelstudios.opendialogues.services;
 
 import com.hypixel.hytale.event.EventBus;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.martelstudios.opendialogues.TestPlayers;
 import com.martelstudios.opendialogues.actions.impl.close.OpenDialoguesCloseAction;
 import com.martelstudios.opendialogues.actions.impl.open.OpenDialoguesOpenAction;
 import com.martelstudios.opendialogues.api.DialogueRegistry;
@@ -73,7 +74,7 @@ class DialogueServiceTest {
         }
     }
 
-    private final PlayerRef player = new PlayerRef(null, UUID.randomUUID(), "Tester", "en-US", null, null);
+    private final PlayerRef player = TestPlayers.player(UUID.randomUUID());
     private final DialogueHistory history = new DialogueHistory();
     // Built before any dialogue is read, which needs the conditions the fixtures register
     private final ConditionContext context = ConditionFixtures.context(history);

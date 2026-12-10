@@ -37,7 +37,7 @@ public class OpenDialoguesQuestCooldownCondition extends DialogueCondition {
                                                                                 .append(new KeyedCodec<>("Since", new EnumCodec<>(Since.class)), (condition, since) -> condition.since = since, condition -> condition.since)
                                                                                 .documentation("Whether the delay counts from the last start or the last end, success or failure, defaulting to End.")
                                                                                 .add()
-                                                                                .append(new KeyedCodec<>("Seconds", Codec.DURATION_SECONDS, true), (condition, duration) -> condition.duration = duration, condition -> condition.duration)
+                                                                                .append(new KeyedCodec<>("Seconds", Codec.Units.DURATION_SECONDS, true), (condition, duration) -> condition.duration = duration, condition -> condition.duration)
                                                                                 .addValidator(Validators.nonNull())
                                                                                 .addValidator(Validators.greaterThan(Duration.ZERO))
                                                                                 .documentation("Real-time delay in seconds, offline time included.")

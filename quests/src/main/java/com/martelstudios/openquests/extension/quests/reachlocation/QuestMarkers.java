@@ -72,7 +72,7 @@ public final class QuestMarkers {
 
     private static void spawn(@Nonnull PlayerRef player, @Nonnull Marker marker) {
         Vector3d at = marker.position();
-        player.getPacketHandler().write(new SpawnParticleSystem(marker.particle(), new Position(at.x, at.y, at.z), new Direction(0, 0, 0), 1, null, 0));
+        player.getPacketHandler().write(new SpawnParticleSystem(marker.particle(), null, new Position(at.x, at.y, at.z), new Direction(0, 0, 0), 1, null, 0));
     }
 
     private static void cancel(@Nonnull PlayerRef player, @Nonnull Marker marker) {

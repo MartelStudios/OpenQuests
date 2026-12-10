@@ -3,7 +3,7 @@ package com.martelstudios.opendialogues.characters.runtime;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.opendialogues.characters.CharacterAssets;
 
 import javax.annotation.Nonnull;
@@ -58,7 +58,7 @@ public final class WorldRedraws implements VacancyPort<Waiter> {
     @Override
     public Redraw redraw(@Nonnull Waiter waiter) {
         Store<EntityStore> store = waiter.ref().getStore();
-        NPCEntity entity = store.getComponent(waiter.ref(), NPCEntity.getComponentType());
+        NPCComponent entity = store.getComponent(waiter.ref(), NPCComponent.getComponentType());
         if (entity == null) return NOTHING;
         World world = waiter.world();
         Redraw redraw = service.edit(store, waiter.ref(), npc -> {

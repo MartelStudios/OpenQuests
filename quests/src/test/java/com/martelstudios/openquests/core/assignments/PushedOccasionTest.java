@@ -80,7 +80,7 @@ class PushedOccasionTest {
         private RecordingAssignments(QuestHarness harness, List<OpenQuestAssignment> assignments) {
             super(harness.storage(), harness.services().getQuestProgressionService(), harness.services().getScopeServices(),
                 harness.players(), harness.players().types(), harness.services().getQuestPlayerStateService(),
-                harness.clock(), harness.scheduler());
+                harness.clock(), harness.tasks());
             this.assignments = assignments;
         }
 

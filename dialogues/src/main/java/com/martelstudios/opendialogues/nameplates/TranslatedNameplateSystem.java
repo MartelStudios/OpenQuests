@@ -69,7 +69,7 @@ public class TranslatedNameplateSystem extends EntityTickingSystem<EntityStore> 
             if (player == null) continue;
             String language = player.getLanguage();
             if (!plate.needsSend(entry.getKey(), language, visible.newlyVisibleTo.containsKey(entry.getKey()))) continue;
-            entry.getValue().queueUpdate(ref, new NameplateUpdate(NameplateTexts.text(i18n::getMessage, language, I18nModule.DEFAULT_LANGUAGE, plate.getKey())));
+            entry.getValue().queueUpdate(ref, new NameplateUpdate(NameplateTexts.text(i18n::getMessage, language, I18nModule.DEFAULT_LANGUAGE, plate.getKey()), null));
         }
         plate.retainViewers(visible.visibleTo.keySet());
     }

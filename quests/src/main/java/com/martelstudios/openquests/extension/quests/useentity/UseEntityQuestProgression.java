@@ -5,7 +5,7 @@ import com.hypixel.hytale.builtin.tagset.config.NPCGroup;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestProgression;
 
 import javax.annotation.Nonnull;
@@ -68,7 +68,7 @@ public class UseEntityQuestProgression extends QuantityQuestProgression<UseEntit
     /**
      * @return {@code true} when the used entity's type belongs to this quest's group.
      */
-    public boolean matchesTarget(@Nonnull NPCEntity target) {
+    public boolean matchesTarget(@Nonnull NPCComponent target) {
         int groupIndex = NPCGroup.getAssetMap().getIndex(getNpcGroupId());
         if (groupIndex < 0) return false;
 
