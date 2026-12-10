@@ -22,8 +22,11 @@ import javax.annotation.Nonnull;
  */
 public class JournalCommand extends AbstractPlayerCommand {
 
+    /** The command's full name, which other mods cannot take over as they can an alias. */
+    public static final String NAME = "ojournal";
+
     public JournalCommand() {
-        super("ojournal", "openquests.commands.journal.desc");
+        super(NAME, "openquests.commands.journal.desc");
         this.addAliases("journal", "quests");
         setPermissionGroups(HytalePermissionsProvider.GROUP_ADVENTURER);
     }

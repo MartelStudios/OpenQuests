@@ -229,3 +229,5 @@ settings.hud.top = Distance depuis le haut
 settings.hud.offset = Distance depuis le bord
 settings.theme.journal = Thème du journal
 settings.theme.hud = Thème du suivi des quêtes
+input.journal.name = Ouvrir le journal de quêtes
+input.journal.desc = Ouvre votre journal de quêtes là où vous l'aviez laissé.

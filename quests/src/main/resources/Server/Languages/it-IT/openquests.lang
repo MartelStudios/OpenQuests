@@ -214,3 +214,5 @@ commands.team.admin.team.desc = Un ID di squadra, o il nome di uno dei suoi memb
 commands.team.admin.join.desc = Inserisce un giocatore in una squadra
 commands.team.admin.leave.desc = Rimuove un giocatore dalla sua squadra
 commands.team.admin.members.desc = Elenca i membri di una squadra
+input.journal.name = Apri il diario delle missioni
+input.journal.desc = Apre il tuo diario delle missioni dove lo avevi lasciato.

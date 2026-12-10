@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.journal;
 
+import com.hypixel.hytale.server.core.command.system.CommandManager;
+import com.hypixel.hytale.server.core.event.events.player.PlayerInputActionEvent;
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
 import com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
@@ -9,6 +11,7 @@ import com.martelstudios.openquests.extension.journal.commands.JournalCommand;
 import com.martelstudios.openquests.extension.journal.navigation.JournalRoutes;
 import com.martelstudios.openquests.extension.themes.QuestThemes;
 import com.martelstudios.openquests.extension.track.QuestTrackService;
+import com.martelstudios.opensettings.api.OpenSettings;
 
 import javax.annotation.Nonnull;
 
@@ -24,6 +27,9 @@ public final class JournalFeature {
      */
     public static final String EDIT_PERMISSION = "martelstudios.openquests.journal.edit";
 
+    /** The key opening the journal, an asset of {@code Server/InputActions}. */
+    private static final String OPEN_ACTION = "OpenQuests_OpenJournal";
+
     private JournalFeature() {}
 
     /**
@@ -37,8 +43,20 @@ public final class JournalFeature {
         PermissionsModule.get().refreshVirtualGroups();
 
         plugin.getCommandRegistry().registerCommand(new JournalCommand());
+        plugin.registerInputAction(PlayerInputActionEvent.Started.class, OPEN_ACTION, JournalFeature::openByKey);
+        OpenSettings.get().control(OPEN_ACTION);
         plugin.getEntityStoreRegistry().registerSystem(new QuestPageTickingSystem());
         plugin.getEventRegistry()
               .register(RouteChangedEvent.class, JournalRoutes.NAMESPACE, event -> themes.journalDisplay().show(event, themes.journalTheme()));
+    }
+
+    /**
+     * Runs the command, so the key answers to the same permission. An open page keeps the screen: the
+     * key may be a letter typed in the journal's search field.
+     */
+    private static void openByKey(@Nonnull PlayerInputActionEvent.Started event) {
+        if (event.getPlayer().getPageManager().getCustomPage() != null) return;
+
+        CommandManager.get().handleCommand(event.getPlayerRefComponent(), JournalCommand.NAME);
     }
 }
