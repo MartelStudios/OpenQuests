@@ -11,4 +11,4 @@ settings.theme = Thème de l'écran des paramètres
 screen.unbound = Aucune
 settings.controls = Contrôles
 settings.controls.keys = Touches
-settings.controls.help = Les touches par défaut des mods du serveur. Elles se changent dans les paramètres du jeu, rubrique Contrôles.
+settings.controls.help = Les touches des mods du serveur. Elles se changent dans les paramètres du jeu, rubrique Contrôles.

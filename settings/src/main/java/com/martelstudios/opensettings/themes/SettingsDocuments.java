@@ -39,7 +39,7 @@ public final class SettingsDocuments {
     public static final String TEXT = "Text";
     /** {@code #Button}, a text button. */
     public static final String BUTTON = "Button";
-    /** {@code #Name} and {@code #Key} labels: an input action and its default key. */
+    /** {@code #Name} and {@code #Key} labels: an input action, and what to read when it is unknown. A known one hides {@code #Key} and gets the badge of its key appended. */
     public static final String BINDING = "Binding";
     /**
      * {@code #Key} a text field, {@code #Choice} a picker button holding {@code #Value}, {@code #Add} a button,

@@ -1,4 +1,4 @@
-// An input action and its default key, shown only.
+// An input action and its key, shown only. The badge of the key is appended, #Key then hidden.
 $S = "Styles.ui";
 
 Group #Binding {
