@@ -19,7 +19,7 @@
         "Hytale:TagSet": "*",
         "Hytale:TriggerVolumes": "*",
         "MartelStudios:OpenNavigation": "^2.0.0",
-        "MartelStudios:OpenSettings": "^1.0.0"
+        "MartelStudios:OpenSettings": "^1.1.0"
     },
     "OptionalDependencies": {
         
