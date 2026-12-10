@@ -61,6 +61,14 @@ public final class MapFeature {
     }
 
     /**
+     * @return whether the player has the map on screen.
+     */
+    public boolean isMapOpen(@Nonnull UUID playerId) {
+        PlayerMarkers markers = provider.entry(playerId);
+        return markers != null && markers.mapOpen;
+    }
+
+    /**
      * Stops following players' maps and leaves every world's map, as both outlive the plugin otherwise.
      */
     public void shutdown() {

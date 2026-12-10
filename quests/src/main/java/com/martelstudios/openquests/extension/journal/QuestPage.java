@@ -8,14 +8,13 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.protocol.FormattedMessage;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.protocol.packets.interface_.Page;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
-import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
+import com.hypixel.hytale.server.core.entity.entities.player.pages.PageManager;
 import com.hypixel.hytale.server.core.ui.PatchStyle;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
@@ -23,7 +22,6 @@ import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.core.util.MessageUtil;
 import com.martelstudios.opennavigation.routers.RouterId;
 import com.martelstudios.opennavigation.routes.Route;
 import com.martelstudios.opennavigation.routes.TabRoute;
@@ -139,6 +137,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     @Nonnull
     private Route route;
 
+    private boolean returnsToMap;
+
     /**
      * The figures on screen that keep running, as the last draw left them.
      */
@@ -177,6 +177,31 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         filterMenuOpen = false;
         this.theme = theme;
         this.dressing = new QuestRowDressing(theme);
+    }
+
+    /**
+     * Gives the player back the map once this page closes, as it was opened over it.
+     */
+    void returnToMap() {
+        returnsToMap = true;
+    }
+
+    /**
+     * Deferred, as only then is it known whether another page took the screen.
+     */
+    @Override
+    public void onDismiss(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        super.onDismiss(ref, store);
+        if (!returnsToMap) return;
+
+        returnsToMap = false;
+        store.getExternalData().getWorld().execute(() -> {
+            Player player = ref.isValid() ? store.getComponent(ref, Player.getComponentType()) : null;
+            if (player == null) return;
+
+            PageManager pages = player.getPageManager();
+            if (pages.getCustomPage() == null && pages.getActiveServersidePage() == null) pages.setPage(ref, store, Page.Map);
+        });
     }
 
     /**
@@ -813,7 +838,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         if (query.isEmpty()) return entries;
 
         String language = playerRef.getLanguage();
-        return entries.stream().filter(entry -> normalise(plainText(entry.title(), language)).contains(query)).toList();
+        return entries.stream().filter(entry -> normalise(PlainTexts.of(entry.title(), language)).contains(query)).toList();
     }
 
     /**
@@ -822,21 +847,6 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     @Nonnull
     private static String normalise(@Nonnull String text) {
         return Normalizer.normalize(text.trim(), Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
-    }
-
-    /**
-     * @return the message as the player reads it, translated into their language where it can be.
-     */
-    @Nonnull
-    private static String plainText(@Nonnull Message message, @Nullable String language) {
-        String messageId = message.getMessageId();
-        if (messageId == null || language == null) return message.getAnsiMessage();
-
-        String translated = I18nModule.get().getMessage(language, messageId);
-        if (translated == null) return message.getAnsiMessage();
-
-        FormattedMessage formatted = message.getFormattedMessage();
-        return MessageUtil.formatText(translated, formatted.params, formatted.messageParams);
     }
 
     private static void setIcon(@Nonnull UICommandBuilder commandBuilder, @Nonnull String selector, @Nullable String icon) {

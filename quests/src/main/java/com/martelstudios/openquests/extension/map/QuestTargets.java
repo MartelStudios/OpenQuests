@@ -74,6 +74,20 @@ public final class QuestTargets {
     }
 
     /**
+     * @return the outermost group the quest is a step of, or the quest itself.
+     */
+    @Nonnull
+    public AbstractQuestProgression<?> headOf(@Nonnull AbstractQuestProgression<?> quest) {
+        AbstractQuestProgression<?> head = quest;
+        while (head.getParentId() != null) {
+            AbstractQuestProgression<?> parent = quests.apply(head.getParentId());
+            if (parent == null) break;
+            head = parent;
+        }
+        return head;
+    }
+
+    /**
      * Reads only {@link OpenQuestsInWorldConstraint}: the other constraints would hide a target until the
      * player is already there.
      *

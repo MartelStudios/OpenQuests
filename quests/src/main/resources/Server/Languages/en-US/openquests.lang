@@ -231,3 +231,4 @@ settings.theme.journal = Journal theme
 settings.theme.hud = Quest tracker theme
 input.journal.name = Open the quest journal
 input.journal.desc = Opens your quest journal where you left it.
+commands.journal.quest.desc = The quest to open, when you hold it
