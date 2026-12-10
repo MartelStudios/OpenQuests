@@ -25,6 +25,7 @@ loot.received = Vous avez récupéré {quantity, number} {item}
 quest.default.reach-location = Rendez-vous en {x, number}, {y, number}, {z, number}
 quest.default.reach-path = Atteignez {quantity, plural, one {un point} other {{quantity, number} points}} dans l'ordre
 quest.default.enter-world = Entrez dans un monde correspondant à {world}
+quest.default.open-page = Ouvrez une interface
 quest.default.reach-value.game-flag = Atteignez le niveau {quantity, number} de {flag}
 quest.default.reach-value.bench-tier = Améliorez {bench} au niveau {quantity, number}
 quest.default.reach-value.memories.unlocked = Débloquez les souvenirs à la statue des souvenirs

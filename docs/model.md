@@ -481,6 +481,11 @@ classDiagram
         class EnterWorldQuestProgression {
             WorldNamePattern worldNamePattern
         }
+        class OpenQuestsOpenPageAsset {
+            WorldNamePattern routerPattern
+            WorldNamePattern routePattern
+        }
+        class OpenPageQuestProgression
         class OpenQuestsReachLocationAsset {
             Vector3d position
             double radius
@@ -557,6 +562,8 @@ classDiagram
     AbstractCompositeQuestProgression <|-- CompositeQuestProgression
     OpenQuestAsset <|-- OpenQuestsEnterWorldAsset
     AbstractQuestProgression <|-- EnterWorldQuestProgression
+    OpenQuestAsset <|-- OpenQuestsOpenPageAsset
+    AbstractQuestProgression <|-- OpenPageQuestProgression
     OpenQuestAsset <|-- OpenQuestsReachLocationAsset
     AbstractQuestProgression <|-- ReachLocationQuestProgression
     OpenQuestAsset <|-- OpenQuestsQuestStateAsset
