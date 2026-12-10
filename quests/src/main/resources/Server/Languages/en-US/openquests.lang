@@ -232,3 +232,7 @@ settings.theme.hud = Quest tracker theme
 input.journal.name = Open the quest journal
 input.journal.desc = Opens your quest journal where you left it.
 commands.journal.quest.desc = The quest to open, when you hold it
+map.journal = Journal
+settings.page.map = Map
+settings.map.help = A button at the bottom of the world map opens the journal. Hytale gives mods a single place there: another mod's button takes over.
+settings.map.button = Journal button on the map

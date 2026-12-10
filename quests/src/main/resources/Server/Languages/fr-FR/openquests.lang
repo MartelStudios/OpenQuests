@@ -232,3 +232,7 @@ settings.theme.hud = Thème du suivi des quêtes
 input.journal.name = Ouvrir le journal de quêtes
 input.journal.desc = Ouvre votre journal de quêtes là où vous l'aviez laissé.
 commands.journal.quest.desc = La quête à ouvrir, si vous la possédez
+map.journal = Journal
+settings.page.map = Carte
+settings.map.help = Un bouton en bas de la carte du monde ouvre le journal. Hytale n'y laisse qu'une place aux mods : le bouton d'un autre mod passe devant.
+settings.map.button = Bouton du journal sur la carte

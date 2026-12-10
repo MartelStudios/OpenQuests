@@ -217,3 +217,7 @@ commands.team.admin.members.desc = Elenca i membri di una squadra
 input.journal.name = Apri il diario delle missioni
 input.journal.desc = Apre il tuo diario delle missioni dove lo avevi lasciato.
 commands.journal.quest.desc = La missione da aprire, se è tua
+map.journal = Diario
+settings.page.map = Mappa
+settings.map.help = Un pulsante in fondo alla mappa del mondo apre il diario. Hytale lascia un solo posto ai mod: il pulsante di un altro mod ha la precedenza.
+settings.map.button = Pulsante del diario sulla mappa

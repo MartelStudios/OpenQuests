@@ -1,0 +1,14 @@
+// The button opening the journal from the world map, in the 300 x 44 slot Hytale gives mods there.
+$C = "../../Common.ui";
+
+Button #JournalButton {
+  Anchor: (Width: 300, Height: 44);
+  Style: $C.@SecondaryButtonStyle;
+  LayoutMode: CenterMiddle;
+  Padding: (Horizontal: 12);
+
+  Label {
+    Text: %openquests.map.journal;
+    Style: $C.@SecondaryButtonLabelStyle;
+  }
+}
