@@ -20,7 +20,7 @@ Themes install side by side, and each screen can wear its own. Click a theme to 
 
 💬 **The Cinematic dialogue.** The character's portrait, large, over a band darkening the bottom of the screen, and the answers on the right, lit by a gold band on hover.
 
-📜 **The Cinematic journal.** A full-screen column over a strong fade, quests as band rows marked by state gems, a gold bar down the tracked quest, chapters and quest graphs framed in amber, and reward choices as a page of their own.
+📜 **The Cinematic journal.** A full-screen column over a strong fade, quests as band rows marked by state gems, a gold bar down the tracked quest, chapters and quest graphs framed in amber, secret quests as a question mark over runes, and reward choices as a page of their own.
 
 🧭 **The Cinematic tracker.** Gold titles and state gems on a soft veil that still reads under a day sky.
 

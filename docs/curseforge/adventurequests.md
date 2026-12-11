@@ -146,9 +146,11 @@ Five quests told entirely through dialogues, with no NPC at all: the chapter tha
 
 ## 🏆 Achievements
 
-🏃 **Athletics:** four quiet chains of three, **run**, **sprint**, **jump** and **row**, each a secret until you cover the first distance. Then the next rung waits in the journal, ten times further. **Silent step** does the same at a walk.
+🏃 **Athletics:** four quiet chains of three, **run**, **sprint**, **jump** and **row**, each a question mark in the journal until you cover the first distance. Then the next rung shows, ten times further. **Silent step** does the same at a walk.
 
 🗡️ **Combat:** **First blood** waits for your first duel.
+
+🔮 These achievements sit in their chapter from the start, as a question mark over runes you cannot read, until you get there.
 
 ***
 
