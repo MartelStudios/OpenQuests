@@ -36,19 +36,27 @@ public final class CompositeSteps {
      */
     @Nonnull
     public List<CompositeStep> listedIn(@Nonnull CompositeQuestProgression composite) {
+        List<CompositeStep> listed = allIn(composite);
+        listed.removeIf(step -> !step.isListed());
+        return listed;
+    }
+
+    /**
+     * @return every step of this run, in the order the group wrote them, hidden ones included.
+     */
+    @Nonnull
+    public List<CompositeStep> allIn(@Nonnull CompositeQuestProgression composite) {
         OpenQuestsCompositeAsset asset = composite.getAsset();
         String[] assetIds = asset == null ? new String[0] : asset.getAssetIds();
         UUID[] questIds = composite.getChildIds();
 
-        List<CompositeStep> listed = new ArrayList<>(questIds.length);
+        List<CompositeStep> all = new ArrayList<>(questIds.length);
 
         for (int i = 0; i < questIds.length; i++) {
             OpenQuestAsset stepAsset = i < assetIds.length ? assets.apply(assetIds[i]) : null;
-            CompositeStep step = new CompositeStep(quests.apply(questIds[i]), stepAsset, composite.outcomeOf(questIds[i]));
-
-            if (step.isListed()) listed.add(step);
+            all.add(new CompositeStep(quests.apply(questIds[i]), stepAsset, composite.outcomeOf(questIds[i])));
         }
-        return listed;
+        return all;
     }
 
     /**

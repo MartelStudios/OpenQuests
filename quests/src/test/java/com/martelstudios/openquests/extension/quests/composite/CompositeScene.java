@@ -95,8 +95,23 @@ public final class CompositeScene {
         return this;
     }
 
+    /** Adds a step gone from the store, secret until then, of which the group recorded that outcome. */
+    public CompositeScene goneSecret(QuestVisibility until, QuestState recorded) {
+        gone(QuestVisibility.ALWAYS, recorded);
+        ((TestAsset) assets.get("step" + (group.asset.getAssetIds().length - 1))).keepSecret(until);
+        return this;
+    }
+
+    /**
+     * @return the asset of a step, {@code null} for another.
+     */
+    @Nullable
+    public OpenQuestAsset asset(@Nonnull String assetId) {
+        return assets.get(assetId);
+    }
+
     /** Adds a step gone from the store, of which the group recorded that outcome, or nothing. */
-    CompositeScene gone(QuestVisibility visibility, @Nullable QuestState recorded) {
+    public CompositeScene gone(QuestVisibility visibility, @Nullable QuestState recorded) {
         Group step = addStep(visibility);
         if (recorded != null) {
             new CompositeQuestProgression.Hear(List.of(new CompositeQuestProgression.Heard(step.getId(), new QuestStateVersion(recorded, 1)))).applyTo(group);

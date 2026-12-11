@@ -61,6 +61,15 @@ public final class TestQuestAsset extends OpenQuestAsset {
     }
 
     /**
+     * Goes by that id.
+     */
+    @Nonnull
+    public TestQuestAsset named(@Nonnull String id) {
+        this.id = id;
+        return this;
+    }
+
+    /**
      * Seen from that moment.
      */
     @Nonnull

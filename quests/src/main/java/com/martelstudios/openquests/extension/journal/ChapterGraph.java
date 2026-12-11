@@ -5,8 +5,7 @@ import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestState;
-import com.martelstudios.openquests.core.rewards.QuestReward;
-import com.martelstudios.openquests.extension.rewards.grantquest.OpenQuestsGrantQuestReward;
+import com.martelstudios.openquests.extension.rewards.grantquest.GrantedQuests;
 import org.joml.Vector2i;
 
 import javax.annotation.Nonnull;
@@ -19,11 +18,6 @@ import java.util.function.Function;
  * out another. Built per draw, since every node says where this player stands.
  */
 final class ChapterGraph {
-
-    /**
-     * The outcomes whose rewards can hand a quest on, each drawn in its own colour once taken.
-     */
-    private static final QuestState[] OUTCOMES = {QuestState.SUCCESSFUL, QuestState.FAILED, QuestState.ABANDONED};
 
     /**
      * What a quest wearing no icon of its own, in a chapter giving it none, is drawn as.
@@ -123,19 +117,11 @@ final class ChapterGraph {
         Map<String, Map<String, Set<QuestState>>> grants = new LinkedHashMap<>();
 
         shown.forEach((from, asset) -> {
-            for (QuestState outcome : OUTCOMES) {
-                for (QuestReward reward : asset.getRewards(outcome)) {
-                    if (!(reward instanceof OpenQuestsGrantQuestReward grant)) continue;
+            GrantedQuests.of(asset).forEach((to, outcomes) -> {
+                if (to.equals(from) || !shown.containsKey(to)) return;
 
-                    for (String to : grant.getQuestAssetIds()) {
-                        if (to.equals(from) || !shown.containsKey(to)) continue;
-
-                        grants.computeIfAbsent(from, key -> new LinkedHashMap<>())
-                              .computeIfAbsent(to, key -> EnumSet.noneOf(QuestState.class))
-                              .add(outcome);
-                    }
-                }
-            }
+                grants.computeIfAbsent(from, key -> new LinkedHashMap<>()).put(to, outcomes);
+            });
         });
         return grants;
     }
