@@ -7,6 +7,7 @@ Project rules for coding agents working in this repo. Generic Hytale platform le
 - Two CurseForge projects, all plural: OpenQuests (`quests`) and OpenQuests Examples. OpenQuests Core (1678101) was merged into OpenQuests in v6; its project is kept as a pointer, to become OpenSeries if a shared library ever has three real users. A dependency targets a project and pulls its main file, so a pack like Undercover can depend on the plugin without the shipped quest line. Version floors go in the pack's generated `manifest.json`, hardcoded.
 - Integration packs for other mods are Gradle subprojects `mods/<mod>`, each its own plugin and CurseForge project, `compileOnly` against `:quests`, using public API only. Release wiring waits until the pack has a type. The MMOSkillTree pack is planned to leave the repo after its first release, since building it on every unrelated OpenQuests release feels wrong.
 - OpenDialogues lives in `dialogues/` (own `dialogues_version`, tag `dialogues-v<x>`). Bridges to OpenQuests are `mods/` plugins holding bridge code only.
+- OpenSeries is the umbrella brand of OpenQuests, OpenDialogues and any future mod compatible with them. A pack serving several of them is named `OpenSeries <Thing>` (OpenSeries Cinematic Theme). The OpenQuests Core project may still take the name.
 
 ## Design rules
 
@@ -24,18 +25,16 @@ Project rules for coding agents working in this repo. Generic Hytale platform le
 
 ## Versioning
 
-- v5 is released: any breaking change (saved progressions, asset JSON, lang keys) means a v6. Say so before proposing one, and batch them.
+- Any breaking change (saved progressions, asset JSON, lang keys) means the next major version. Say so before proposing one, and batch them.
 - Changing an existing asset's `Type` breaks in-progress saves: nothing drops a saved quest whose asset changed class.
 
 ## Merging
 
 - `main` requires the `build` check and a branch up to date with it; auto merge is off and merged branches are deleted.
-- For each branch: rebase onto `origin/main`, `./gradlew build`, push with a lease, `gh pr create --base main`, and once `build` passes, `gh pr merge N --merge --subject "Merge pull request #N from MartelStudios/<branch>" --body ""`.
-- A stack is rebased from its top with `git rebase --update-refs origin/main`, every branch pushed with a lease.
+- Rebase, build, push and stacks follow the Agents repo's `git-workflow` skill. Then `gh pr create --base main`, and once `build` passes, `gh pr merge N --merge --subject "Merge pull request #N from MartelStudios/<branch>" --body ""`.
 
 ## Test runs
 
-- Deleting `run/universe` for a fresh save is allowed; back it up first.
 - Never delete or rename a quest asset while the user's server runs: hot reload crashes every world holding that quest.
 - When the main checkout runs the user's server, work in a separate worktree.
 - An OpenDialogues character's NPC uuid is in `universe/resources/OpenDialoguesUniqueCharacters.json`; locate it with `/entity dump --entity=<uuid>`.
