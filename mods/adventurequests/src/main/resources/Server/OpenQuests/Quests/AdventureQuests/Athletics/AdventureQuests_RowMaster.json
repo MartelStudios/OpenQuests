@@ -1,0 +1,10 @@
+{
+  "Type": "Row",
+  "Icon": "Icons/ItemsGenerated/Fish_Whale_Humpback_Item.png",
+  "Categories": ["AdventureQuests_Achievement"],
+  "Visibility": "WhenStarted",
+  "TitleKey": "adventurequests.athletics.quest.row-master.title",
+  "DescriptionKey": "adventurequests.athletics.quest.row-master.description",
+  "ShortDescriptionKey": "adventurequests.athletics.quest.row-master.short",
+  "TargetQuantity": 10000
+}

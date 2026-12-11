@@ -1,0 +1,25 @@
+{
+  "Type": "Row",
+  "Icon": "Icons/ItemsGenerated/Vehicle_Wood_Raft.png",
+  "Categories": ["AdventureQuests_Achievement"],
+  "TitleKey": "adventurequests.athletics.quest.row-novice.title",
+  "DescriptionKey": "adventurequests.athletics.quest.row-novice.description",
+  "ShortDescriptionKey": "adventurequests.athletics.quest.row-novice.short",
+  "TargetQuantity": 100,
+  "Visibility": "WhenCompleted",
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_RowAdept"
+        ]
+      }
+    }
+  ]
+}
