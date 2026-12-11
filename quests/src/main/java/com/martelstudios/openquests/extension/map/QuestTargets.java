@@ -62,7 +62,7 @@ public final class QuestTargets {
     }
 
     private void collect(@Nonnull AbstractQuestProgression<?> quest, boolean headTracked, @Nonnull UUID playerId, @Nonnull List<Running> running) {
-        if (quest.getStateFor(playerId) != QuestState.IN_PROGRESS || !quest.isVisible()) return;
+        if (quest.getStateFor(playerId) != QuestState.IN_PROGRESS || !quest.isListed()) return;
         if (quest instanceof CompositeQuestProgression composite) {
             for (CompositeStep step : steps.listedIn(composite)) {
                 if (step.run() != null) collect(step.run(), headTracked, playerId, running);

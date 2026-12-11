@@ -52,6 +52,14 @@ public final class CompositeSteps {
     }
 
     /**
+     * @return the steps listed in this run that are no secret, the only ones a tracker may draw.
+     */
+    @Nonnull
+    public List<CompositeStep> revealedIn(@Nonnull CompositeQuestProgression composite) {
+        return listedIn(composite).stream().filter(step -> !step.isSecret()).toList();
+    }
+
+    /**
      * @param mark what became of the group, the only thing left to judge its steps by.
      * @return the steps a preview of this group may name, with no run to ask.
      */

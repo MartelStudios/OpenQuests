@@ -116,7 +116,7 @@ public final class QuestTrackService {
     }
 
     private boolean isTracked(@Nonnull AbstractQuestProgression<?> quest, @Nonnull UUID playerId, @Nullable QuestStoreComponent questStore) {
-        return quest.getStateFor(playerId) == QuestState.IN_PROGRESS && quest.isVisible() && wants(quest, questStore);
+        return quest.getStateFor(playerId) == QuestState.IN_PROGRESS && quest.isListed() && wants(quest, questStore);
     }
 
     /**

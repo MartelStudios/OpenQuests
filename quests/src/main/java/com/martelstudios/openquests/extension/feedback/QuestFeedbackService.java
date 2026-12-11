@@ -153,6 +153,6 @@ public class QuestFeedbackService {
      * and being worth a fanfare are not the same question.
      */
     private static boolean isAnnounced(@Nonnull AbstractQuestProgression<?> quest) {
-        return quest.isAnnounceOutcome();
+        return quest.isAnnounceOutcome() && !quest.isSecret();
     }
 }

@@ -3,6 +3,7 @@ package com.martelstudios.openquests.extension.quests.composite;
 import com.martelstudios.openquests.core.constraints.QuestConstraint;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
+import com.martelstudios.openquests.core.models.QuestSecret;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.models.QuestStateVersion;
 import com.martelstudios.openquests.core.models.QuestVisibility;
@@ -86,6 +87,14 @@ public final class CompositeScene {
         return this;
     }
 
+    /** Adds a step still in the store, secret until then. */
+    CompositeScene secret(QuestVisibility until) {
+        Group step = addStep(QuestVisibility.ALWAYS);
+        step.asset.keepSecret(until);
+        quests.put(step.getId(), step);
+        return this;
+    }
+
     /** Adds a step gone from the store, of which the group recorded that outcome, or nothing. */
     CompositeScene gone(QuestVisibility visibility, @Nullable QuestState recorded) {
         Group step = addStep(visibility);
@@ -152,6 +161,10 @@ public final class CompositeScene {
         void addStep(String stepId) {
             assetIds = Arrays.copyOf(assetIds, assetIds.length + 1);
             assetIds[assetIds.length - 1] = stepId;
+        }
+
+        void keepSecret(QuestVisibility until) {
+            secret = new QuestSecret(until, null);
         }
 
         void constrain(QuestConstraint constraint) {
