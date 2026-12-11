@@ -4,10 +4,10 @@
   "Order": 0,
   "Icon": "Icons/ItemsGenerated/Tool_Hatchet_Crude.png",
   "Quests": [
-    { "Quest": "AdventureQuests_OpenJournal" },
-    { "Quest": "AdventureQuests_Intro" },
-    { "Quest": "AdventureQuests_CraftTools" },
-    { "Quest": "AdventureQuests_CraftWorkbench" },
-    { "Quest": "AdventureQuests_ChooseYourWeapon" }
+    { "Quest": "AdventureQuests_OpenJournal", "Position": { "X": 0, "Y": 1 } },
+    { "Quest": "AdventureQuests_Intro", "Position": { "X": 0, "Y": 0 } },
+    { "Quest": "AdventureQuests_CraftTools", "Position": { "X": 1, "Y": 0 } },
+    { "Quest": "AdventureQuests_CraftWorkbench", "Position": { "X": 2, "Y": 0 } },
+    { "Quest": "AdventureQuests_ChooseYourWeapon", "Position": { "X": 3, "Y": 0 } }
   ]
 }
