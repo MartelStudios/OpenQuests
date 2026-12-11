@@ -1,7 +1,7 @@
 {
     "Group": "MartelStudios",
     "Name": "OpenQuests",
-    "Version": "6.3.0",
+    "Version": "6.4.0",
     "Description": "An extensible quest system for Hytale: quest types, rewards, constraints, HUD and journal",
     "Authors": [
         {
