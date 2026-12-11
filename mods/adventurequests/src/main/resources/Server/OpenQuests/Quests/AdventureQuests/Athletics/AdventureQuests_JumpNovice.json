@@ -6,7 +6,8 @@
   "DescriptionKey": "adventurequests.athletics.quest.jump-novice.description",
   "ShortDescriptionKey": "adventurequests.athletics.quest.jump-novice.short",
   "TargetQuantity": 25,
-  "Visibility": "WhenCompleted",
+  "Visibility": "Always",
+  "Secret": { "Until": "WhenCompleted" },
   "SuccessfulRewards": [
     {
       "Type": "GrantQuest",
