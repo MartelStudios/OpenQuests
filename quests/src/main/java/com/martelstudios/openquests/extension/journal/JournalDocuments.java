@@ -28,6 +28,8 @@ public final class JournalDocuments {
     public static final String COMMON = "Common";
     public static final String SEPARATOR = "Separator";
     public static final String GRAPH_NODE = "GraphNode";
+    public static final String GRAPH_NODE_SECRET = "GraphNodeSecret";
+    public static final String SECRET_LINES = "SecretLines";
     public static final String GRAPH_LINE = "GraphLine";
     public static final String GRAPH_ARROW = "GraphArrow";
     public static final String GRAPH_CELL = "GraphCell";
@@ -58,6 +60,8 @@ public final class JournalDocuments {
             Map.entry(COMMON, "OpenQuests/Pages/QuestPageCommon.ui"),
             Map.entry(SEPARATOR, "OpenQuests/Pages/QuestPageSeparator.ui"),
             Map.entry(GRAPH_NODE, "OpenQuests/Pages/QuestPageGraphNode.ui"),
+            Map.entry(GRAPH_NODE_SECRET, "OpenQuests/Pages/QuestPageGraphNodeSecret.ui"),
+            Map.entry(SECRET_LINES, "OpenQuests/Pages/QuestPageSecretLines.ui"),
             Map.entry(GRAPH_LINE, "OpenQuests/Pages/QuestPageGraphLine.ui"),
             Map.entry(GRAPH_ARROW, "OpenQuests/Pages/QuestPageGraphArrow.ui"),
             Map.entry(GRAPH_CELL, "OpenQuests/Pages/QuestPageGraphCell.ui"),

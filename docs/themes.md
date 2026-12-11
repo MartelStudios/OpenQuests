@@ -85,6 +85,8 @@ its own for abandoned quests gives `#IconAbandoned` the same image as `#IconFail
 | `Common` | `OpenQuests/Pages/QuestPageCommon.ui` |  |
 | `Separator` | `OpenQuests/Pages/QuestPageSeparator.ui` | #Label, #Separator |
 | `GraphNode` | `OpenQuests/Pages/QuestPageGraphNode.ui` | #Graph, #Halo, #Icon, #Mark, #Name, #Node, #Tint |
+| `GraphNodeSecret` | `OpenQuests/Pages/QuestPageGraphNodeSecret.ui` | #Halo, #Mark, #Name, #Node, #Tint |
+| `SecretLines` | `OpenQuests/Pages/QuestPageSecretLines.ui` | #SecretLines |
 | `GraphLine` | `OpenQuests/Pages/QuestPageGraphLine.ui` | #Line |
 | `GraphArrow` | `OpenQuests/Pages/QuestPageGraphArrow.ui` | #Arrow |
 | `GraphCell` | `OpenQuests/Pages/QuestPageGraphCell.ui` | #Cell, #Coordinates |
@@ -100,6 +102,9 @@ textures: a pack's textures show as red crosses there (seen on 0.8.0-pre.8).
 The list filter is a `Button #QuestFilter` holding `#FilterLabel`. It opens `#FilterMenu`, which the journal fills
 with one `FilterEntry` per filter in `#FilterEntries`. The client has no anchoring to another element, so the
 `Page` document places `#FilterMenu` itself, right under `#QuestFilter`: a theme that moves the header moves the menu too.
+
+`GraphNodeSecret` is the tile of a quest still a secret, drawn with its own question mark. `SecretLines` stands in for
+each section such a quest hides; `tools/gen_secret_runes.py` draws its animated runes.
 
 A row shows its fold both ways: `#Toggle` gets `+` or `-`, `#ToggleBox` gets `ToggleOpen` or `ToggleClosed`. A theme
 hides the one it does not draw.

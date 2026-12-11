@@ -24,6 +24,14 @@ class QuestThemesTest {
         assertTrue(QuestThemes.classicHudTheme().document(HudDocuments.ROW).equals(HudDocuments.CLASSIC.get(HudDocuments.ROW)));
     }
 
+    @Test
+    void aThemeFromBeforeSecretsFallsBackToClassic() {
+        Theme theme = new Theme("Old", Map.of(JournalDocuments.ROW, "Old/Row.ui"), JournalDocuments.CLASSIC);
+
+        assertTrue(theme.document("GraphNodeSecret").endsWith("QuestPageGraphNodeSecret.ui"));
+        assertTrue(theme.document("SecretLines").endsWith("QuestPageSecretLines.ui"));
+    }
+
     private static void assertCovers(Class<?> documents, Map<String, String> classic) throws IllegalAccessException {
         for (Field field : documents.getFields()) {
             if (field.getType() != String.class || !Modifier.isStatic(field.getModifiers())) continue;

@@ -1002,7 +1002,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         boolean open = state().unfolded.contains(entry.id());
 
         boolean summarised = !isBlank(entry.summary());
-        boolean described = !isBlank(entry.description());
+        boolean untold = !entry.shows(QuestSecret.Part.DESCRIPTION) && entry.asset().getDescriptionKey() != null;
+        boolean described = untold || !isBlank(entry.description());
 
         context.getBuilder()
                .set(rowSelector + "#Title.TextSpans", entry.title())
@@ -1032,7 +1033,12 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
 
         if (!open) return;
 
-        if (described) context.getBuilder().set(rowSelector + "#Description.TextSpans", withMarkup(entry.description()));
+        if (untold) {
+            context.getBuilder().set(rowSelector + "#Description.Visible", false);
+            renderRunes(context, rowSelector + "#Lore");
+        } else if (described) {
+            context.getBuilder().set(rowSelector + "#Description.TextSpans", withMarkup(entry.description()));
+        }
 
         int lines = objectives + renderConditions(context, rowSelector, entry) + renderRewards(context, rowSelector, entry);
         boolean acted = renderActions(context, rowSelector, entry);
@@ -1076,7 +1082,10 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * locked all the way down. A type that can tell better says so itself.
      */
     private int renderObjectives(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry, @Nonnull QuestShape shape) {
-        if (!entry.shows(QuestSecret.Part.OBJECTIVES)) return 0;
+        if (!entry.shows(QuestSecret.Part.OBJECTIVES)) {
+            context.getBuilder().set(rowSelector + "#ObjectivesHeader.Visible", true);
+            return renderRunes(context, rowSelector + "#Objectives");
+        }
 
         int lines = context.into(rowSelector + "#Objectives", () -> {
             AbstractQuestProgression<?> quest = entry.quest();
@@ -1096,6 +1105,13 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     }
 
     /**
+     * Draws what a secret hides in that section, always as much whatever is hidden.
+     */
+    private static int renderRunes(@Nonnull QuestPageContext context, @Nonnull String container) {
+        return context.into(container, () -> context.appendRow(context.document(JournalDocuments.SECRET_LINES)));
+    }
+
+    /**
      * The rules the asset lays on the quest, one line each: its time, its world, how often it can
      * be taken. A rule with nothing left to say (the time left on a quest that is over) draws
      * nothing, and no heading is left behind when none has anything to say.
@@ -1103,7 +1119,10 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     private int renderConditions(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry) {
         OpenQuestAsset asset = entry.asset();
         if (asset == null || asset.getConstraints().length == 0) return 0;
-        if (!entry.shows(QuestSecret.Part.CONDITIONS)) return 0;
+        if (!entry.shows(QuestSecret.Part.CONDITIONS)) {
+            context.getBuilder().set(rowSelector + "#ConditionsSection.Visible", true);
+            return renderRunes(context, rowSelector + "#Conditions");
+        }
 
         int lines = context.into(rowSelector + "#Conditions", () -> {
             for (QuestConstraint constraint : asset.getConstraints()) {
@@ -1126,7 +1145,10 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     private int renderRewards(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry) {
         QuestReward[] rewards = entry.rewards();
         if (rewards == null || rewards.length == 0) return 0;
-        if (!entry.shows(QuestSecret.Part.REWARDS)) return 0;
+        if (!entry.shows(QuestSecret.Part.REWARDS)) {
+            context.getBuilder().set(rowSelector + "#RewardsHeader.Visible", true);
+            return renderRunes(context, rowSelector + "#Rewards");
+        }
 
         AbstractQuestProgression<?> paying = entry.quest();
 
