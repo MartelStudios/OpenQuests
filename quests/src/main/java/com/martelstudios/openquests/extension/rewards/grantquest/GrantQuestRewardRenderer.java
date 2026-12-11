@@ -26,7 +26,7 @@ public final class GrantQuestRewardRenderer implements QuestRewardRenderer {
     public void renderPreview(@Nonnull QuestPageContext context, @Nonnull QuestReward reward) {
         for (String questAssetId : ((OpenQuestsGrantQuestReward) reward).getQuestAssetIds()) {
             OpenQuestAsset asset = OpenQuestAsset.getAsset(questAssetId);
-            if (asset == null || context.isAbsent(questAssetId)) continue;
+            if (asset == null || context.leavesOut(questAssetId)) continue;
 
             // Named as what it hands over, not just by its title: a reward list is read for what
             // it pays, and a bare quest name there reads as a requirement rather than a gift.

@@ -3,6 +3,8 @@ package com.martelstudios.openquests.core.models;
 import com.martelstudios.openquests.core.TestQuestAsset;
 import com.martelstudios.openquests.core.persistence.CodecJson;
 import com.martelstudios.openquests.core.persistence.TestQuestProgression;
+import com.martelstudios.openquests.extension.quests.composite.CompositeScene;
+import com.martelstudios.openquests.extension.quests.composite.OpenQuestsCompositeAsset;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -56,6 +58,21 @@ class QuestSecretTest {
     void aQuestWithoutASecretIsListedAsBefore() {
         assertFalse(new TestQuestProgression().withAsset(new TestQuestAsset()).isSecret());
         assertFalse(new TestQuestProgression().isSecret());
+    }
+
+    @Test
+    void aStepOfASecretChainIsKeptSecretWithIt() {
+        CompositeScene chain = new CompositeScene(OpenQuestsCompositeAsset.Operator.AND, QuestVisibility.ALWAYS).groupSecret(QuestVisibility.WHEN_COMPLETED);
+        TestQuestProgression step = new TestQuestProgression() {
+            @Override
+            public AbstractCompositeQuestProgression<?> getParent() {
+                return chain.group();
+            }
+        }.withAsset(new TestQuestAsset());
+
+        assertFalse(step.isSecret());
+        assertTrue(step.isKeptSecret());
+        assertFalse(step.isListed());
     }
 
     private static QuestSecret decode(String json) {

@@ -1093,7 +1093,9 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
             if (quest != null) {
                 QuestPageRows.render(context, shape, rowSelector, quest, entry.asset());
             } else if (entry.asset() != null) {
-                context.marking(entry.mark(), () -> QuestPageRows.render(context, shape, rowSelector, null, entry.asset()));
+                Runnable body = () -> context.marking(entry.mark(), () -> QuestPageRows.render(context, shape, rowSelector, null, entry.asset()));
+                if (entry.secret() != null) context.lockingMarks(body);
+                else body.run();
             }
         });
         if (lines == 0) return 0;
@@ -1346,7 +1348,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         Entry entry = resolve(EntityComponents.of(ref), target, inherited);
         if (entry == null) return;
 
-        NavigationService.get().push(playerRef, router, new QuestRoute(target, entry.title(), inherited));
+        // A secret wears the locked mark, which would outlive its reveal on the route
+        NavigationService.get().push(playerRef, router, new QuestRoute(target, entry.title(), entry.secret() != null ? null : inherited));
     }
 
     private void toggle(String target) {

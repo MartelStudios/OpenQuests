@@ -94,7 +94,7 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
             String optionSelector = OPTIONS_CONTAINER + "[" + index + "] ";
             commandBuilder.append(OPTIONS_CONTAINER, theme.document(JournalDocuments.CHOICE_OPTION));
 
-            context.into(optionSelector + "#Preview", () -> QuestPageRows.renderReward(context, entry.getReward()));
+            context.into(optionSelector + "#Preview", () -> context.offering(() -> QuestPageRows.renderReward(context, entry.getReward())));
 
             if (entry.getCount() > 1) commandBuilder.set(optionSelector + "#Count.TextSpans", Message.translation("openquests.choice.count").param("count", entry.getCount()));
 

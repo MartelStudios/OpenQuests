@@ -342,7 +342,18 @@ public abstract class AbstractQuestProgression<Q extends AbstractQuestProgressio
      * @return whether a list of the player's own quests may name it: visible, and no longer a secret.
      */
     public boolean isListed() {
-        return isVisible() && !isSecret();
+        return isVisible() && !isKeptSecret();
+    }
+
+    /**
+     * @return whether this run or a chain it is a step of is a secret: a step told of outside its
+     * chain would give the chain away.
+     */
+    public boolean isKeptSecret() {
+        if (isSecret()) return true;
+
+        AbstractCompositeQuestProgression<?> parent = getParent();
+        return parent != null && parent.isKeptSecret();
     }
 
     /**

@@ -73,6 +73,15 @@ public final class CompositeScene {
     }
 
     /**
+     * Keeps the group itself secret until then.
+     */
+    @Nonnull
+    public CompositeScene groupSecret(@Nonnull QuestVisibility until) {
+        group.asset.keepSecret(until);
+        return this;
+    }
+
+    /**
      * @return a run of the scene, the group or a step still in the store, {@code null} for another.
      */
     @Nullable

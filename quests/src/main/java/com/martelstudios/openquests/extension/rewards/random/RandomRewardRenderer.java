@@ -28,7 +28,7 @@ public final class RandomRewardRenderer implements QuestRewardRenderer {
         QuestPageRows.appendLine(context, Message.translation("openquests.page.reward.random"));
         for (OpenQuestsRandomReward.OpenQuestsRandomEntry entry : randomReward.getEntries()) {
             QuestPageRows.appendLine(context, Message.translation("openquests.page.reward.random.chance").param("chance", (int) Math.round(entry.getWeight() * 100 / total)));
-            QuestPageRows.renderReward(context, entry.getReward());
+            context.offering(() -> QuestPageRows.renderReward(context, entry.getReward()));
         }
     }
 }

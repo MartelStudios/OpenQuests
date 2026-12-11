@@ -68,6 +68,10 @@ public final class QuestPageContext {
     @Nullable
     private QuestMark mark;
 
+    private boolean marksLocked;
+
+    private boolean offering;
+
     /**
      * The figures drawn so far that keep running, for the page to redraw while it stays open.
      */
@@ -266,10 +270,53 @@ public final class QuestPageContext {
     }
 
     /**
-     * @return whether the player may know nothing of that quest, so that no line should name it.
+     * Marks every quest the body lists as locked, for the steps of a secret that shows them: how
+     * far along they are would say it is running.
      */
-    public boolean isAbsent(@Nonnull String target) {
-        return lookup.disclosureOf(target) == QuestDisclosure.ABSENT;
+    void lockingMarks(@Nonnull Runnable body) {
+        boolean previous = marksLocked;
+
+        marksLocked = true;
+        try {
+            body.run();
+        } finally {
+            marksLocked = previous;
+        }
+    }
+
+    /**
+     * Says the body draws one of several rewards, which is told apart from the others even when
+     * the player may not know what it is.
+     */
+    public void offering(@Nonnull Runnable body) {
+        boolean previous = offering;
+
+        offering = true;
+        try {
+            body.run();
+        } finally {
+            offering = previous;
+        }
+    }
+
+    /**
+     * @return whether a reward handing that quest out goes unsaid: the player may not know of it,
+     * and nothing is being chosen.
+     */
+    public boolean leavesOut(@Nonnull String target) {
+        return !offering && lookup.disclosureOf(target) == QuestDisclosure.ABSENT;
+    }
+
+    /**
+     * Makes whatever the body draws lead to a quest something waits on, as {@link #listing} does.
+     * Of one the player may not know of, neither a link nor how it stands.
+     */
+    public void requiring(@Nonnull String target, @Nonnull Runnable body) {
+        if (lookup.disclosureOf(target) == QuestDisclosure.ABSENT) {
+            marking(null, body);
+            return;
+        }
+        listing(target, body);
     }
 
     /**
@@ -302,7 +349,7 @@ public final class QuestPageContext {
 
         linkTarget = target;
         // A mark in progress would say a secret is running
-        mark = isMasked(target) ? QuestMark.LOCKED : outcome;
+        mark = marksLocked || isMasked(target) ? QuestMark.LOCKED : outcome;
         try {
             body.run();
         } finally {

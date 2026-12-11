@@ -55,6 +55,6 @@ public final class QuestStateQuestPageRenderer implements QuestPageRenderer {
 
         // Marked with what became of the watched quest rather than of the one waiting on it: the
         // line names that quest, and how far along it is is the whole of what is being said here
-        context.listing(watchedId, () -> QuestPageRows.appendRequirementLine(context, title, label));
+        context.requiring(watchedId, () -> QuestPageRows.appendRequirementLine(context, title, label));
     }
 }

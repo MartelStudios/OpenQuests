@@ -25,7 +25,7 @@ public final class ChoiceRewardRenderer implements QuestRewardRenderer {
 
         QuestPageRows.appendLine(context, Message.translation("openquests.page.reward.choice").param("count", choiceReward.getChoices()));
         for (OpenQuestsChoiceReward.OpenQuestsChoiceEntry entry : choiceReward.getEntries()) {
-            QuestPageRows.renderReward(context, entry.getReward());
+            context.offering(() -> QuestPageRows.renderReward(context, entry.getReward()));
         }
     }
 }

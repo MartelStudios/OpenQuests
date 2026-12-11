@@ -328,7 +328,7 @@ public final class QuestPageRows {
         if (line.requirement() && descriptionKey == null) {
             Message state = line.value() == null ? Message.raw("") : line.value();
             if (line.link() == null) appendRequirementLine(context, label, state);
-            else context.listing(line.link(), () -> appendRequirementLine(context, label, state));
+            else context.requiring(line.link(), () -> appendRequirementLine(context, label, state));
             return;
         }
 
