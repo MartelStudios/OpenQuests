@@ -67,6 +67,7 @@ Group your quests into **chapters**, and chapters into groups, each with its ico
 ![From the quest list, a reward link opens Bomb throwers, then Boom powder, Bangsticks and The Voidtaken Grizzly, the trail folding its oldest steps; a click on the trail goes back one step](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/journal-quest-links.gif?raw=true)
 
 *   **Chains you can walk through:** a reward or an objective naming another quest is a link, and the trail at the top takes you back.
+*   **Secret quests:** show a quest as a "?" with unreadable runes until the player earns it, so nobody spoils your story.
 *   **It remembers:** close the journal, open it again, and you are back on the same tab, chapter and quest.
 
 ![In edit mode, the Rune of fire tile is picked up and dropped one cell further right, then the edit is closed](https://github.com/MartelStudios/OpenQuests/blob/main/docs/images/journal-graph-edit.gif?raw=true)
