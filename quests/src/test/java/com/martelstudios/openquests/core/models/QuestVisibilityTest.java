@@ -16,6 +16,12 @@ class QuestVisibilityTest {
     }
 
     @Test
+    void whenNextIsReachedOnceHeld() {
+        assertFalse(QuestVisibility.WHEN_NEXT.isReachedBy(null));
+        assertTrue(QuestVisibility.WHEN_NEXT.isReachedBy(new TestQuestProgression()));
+    }
+
+    @Test
     void aRunningQuestIsStartedButNotYetCompleted() {
         TestQuestProgression running = new TestQuestProgression();
 

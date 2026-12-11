@@ -15,6 +15,12 @@ public enum QuestVisibility {
     ALWAYS,
 
     /**
+     * Listed once the player holds a quest that hands this one out. Only the journal's chapters and
+     * links know that; anywhere else it is the same as {@link #WHEN_STARTED}.
+     */
+    WHEN_NEXT,
+
+    /**
      * Listed from the moment it is handed out. The same as {@link #ALWAYS} for the quests a player
      * holds; it hides a quest from its chapter until then, and a chapter until one of its quests is.
      */
@@ -52,7 +58,7 @@ public enum QuestVisibility {
         if (quest == null) return false;
 
         return switch (this) {
-            case ALWAYS, WHEN_STARTED -> true;
+            case ALWAYS, WHEN_NEXT, WHEN_STARTED -> true;
             case WHEN_PROGRESSED -> quest.hasProgressed();
             case WHEN_COMPLETED -> quest.isCompleted();
             case WHEN_SUCCESSFUL -> quest.isSuccessful();
@@ -66,7 +72,7 @@ public enum QuestVisibility {
      */
     public boolean isReachedByOutcome(@Nullable QuestState outcome) {
         return switch (this) {
-            case ALWAYS, WHEN_STARTED -> true;
+            case ALWAYS, WHEN_NEXT, WHEN_STARTED -> true;
             case WHEN_PROGRESSED, WHEN_COMPLETED -> outcome != QuestState.IN_PROGRESS;
             case WHEN_SUCCESSFUL -> outcome == QuestState.SUCCESSFUL;
             case NEVER -> false;

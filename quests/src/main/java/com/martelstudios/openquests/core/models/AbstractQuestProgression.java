@@ -331,6 +331,21 @@ public abstract class AbstractQuestProgression<Q extends AbstractQuestProgressio
     }
 
     /**
+     * @return whether its asset still keeps this run a secret, whatever its visibility says.
+     */
+    public boolean isSecret() {
+        OpenQuestAsset asset = getAsset();
+        return asset != null && asset.getSecret() != null && !asset.getSecret().getUntil().isReachedBy(this);
+    }
+
+    /**
+     * @return whether a list of the player's own quests may name it: visible, and no longer a secret.
+     */
+    public boolean isListed() {
+        return isVisible() && !isSecret();
+    }
+
+    /**
      * @return whether this quest says how it ended. Nothing to do with where the quest is listed:
      * one is the moment it ends, the other the lists it belongs on.
      */
