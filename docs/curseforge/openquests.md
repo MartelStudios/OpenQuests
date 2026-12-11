@@ -100,6 +100,7 @@ Group your quests into **chapters**, and chapters into groups, each with its ico
 | <code>ReachValue</code>                                  | A game flag or a count of memories reaching a value                |
 | <code>TriggerVolume</code>                               | Entering trigger volumes, even in generated worlds                 |
 | <code>Walk</code>, <code>Run</code>, <code>Sprint</code> | Covering a distance, or a time, at that pace                       |
+| <code>Row</code>, <code>Sail</code>                      | Travelling by boat: at the oars only, or in either seat            |
 | <code>Jump</code>                                        | Jumping a number of times                                          |
 | <code>Wait</code>                                        | Spending a time in game, standing still included                   |
 | <code>LoseStat</code>                                    | Spending points of a stat: health, stamina, mana, oxygen           |

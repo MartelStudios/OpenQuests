@@ -13,6 +13,9 @@
     { "Quest": "AdventureQuests_JumpNovice" },
     { "Quest": "AdventureQuests_JumpAdept" },
     { "Quest": "AdventureQuests_JumpMaster" },
+    { "Quest": "AdventureQuests_RowNovice" },
+    { "Quest": "AdventureQuests_RowAdept" },
+    { "Quest": "AdventureQuests_RowMaster" },
     { "Quest": "AdventureQuests_SilentStep" }
   ]
 }

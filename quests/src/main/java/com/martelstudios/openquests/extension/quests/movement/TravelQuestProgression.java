@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.extension.quests.movement;
 
+import com.martelstudios.openquests.extension.quests.playertick.BoatSeat;
 import com.martelstudios.openquests.extension.quests.playertick.PlayerTickQuestProgression;
 import com.hypixel.hytale.protocol.MovementStates;
 import com.hypixel.hytale.server.core.Message;
@@ -36,6 +37,14 @@ public abstract class TravelQuestProgression<Q extends TravelQuestProgression<Q>
     @Override
     protected double advance(@Nonnull MovementStates states, double metres, double seconds) {
         return isAtPace(states) ? getAsset().getMeasure().of(metres, seconds) : 0;
+    }
+
+    /**
+     * A boat carries whoever sits in it, so nothing walked or run counts aboard.
+     */
+    @Override
+    protected double advance(@Nonnull MovementStates states, double metres, double seconds, @Nonnull BoatSeat seat) {
+        return seat == BoatSeat.NONE ? advance(states, metres, seconds) : 0;
     }
 
     @Nonnull

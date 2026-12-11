@@ -424,6 +424,13 @@ classDiagram
         class RunQuestProgression
         class OpenQuestsSprintAsset
         class SprintQuestProgression
+        class BoatQuestProgression~Q~ {
+            <<abstract>>
+        }
+        class OpenQuestsRowAsset
+        class RowQuestProgression
+        class OpenQuestsSailAsset
+        class SailQuestProgression
         class OpenQuestsJumpAsset
         class JumpQuestProgression {
             boolean wasJumping
@@ -544,6 +551,11 @@ classDiagram
     TravelQuestProgression <|-- RunQuestProgression
     TravelQuestAsset <|-- OpenQuestsSprintAsset
     TravelQuestProgression <|-- SprintQuestProgression
+    TravelQuestProgression <|-- BoatQuestProgression
+    TravelQuestAsset <|-- OpenQuestsRowAsset
+    BoatQuestProgression <|-- RowQuestProgression
+    TravelQuestAsset <|-- OpenQuestsSailAsset
+    BoatQuestProgression <|-- SailQuestProgression
     QuantityQuestAsset <|-- OpenQuestsJumpAsset
     PlayerTickQuestProgression <|-- JumpQuestProgression
     QuantityQuestAsset <|-- OpenQuestsWaitAsset

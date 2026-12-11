@@ -28,13 +28,29 @@ public abstract class PlayerTickQuestProgression<Q extends PlayerTickQuestProgre
     protected abstract double advance(@Nonnull MovementStates states, double metres, double seconds);
 
     /**
+     * @param seat where the player sits in a boat, for the quests it matters to.
+     * @return what this sample is worth, by default the same in a boat as on foot.
+     */
+    protected double advance(@Nonnull MovementStates states, double metres, double seconds, @Nonnull BoatSeat seat) {
+        return advance(states, metres, seconds);
+    }
+
+    /**
      * Adds a sample to what the samples are worth, keeping what is left of a unit for the next one:
      * a counter moving by whole steps is what the panel and the journal are able to draw.
      *
      * @return the whole units the sample completes, for the caller to count.
      */
     public int accumulate(@Nonnull MovementStates states, double metres, double seconds) {
-        double advance = advance(states, metres, seconds);
+        return accumulate(states, metres, seconds, BoatSeat.NONE);
+    }
+
+    /**
+     * @param seat where the player sits in a boat.
+     * @return the whole units the sample completes, for the caller to count.
+     */
+    public int accumulate(@Nonnull MovementStates states, double metres, double seconds, @Nonnull BoatSeat seat) {
+        double advance = advance(states, metres, seconds, seat);
         if (advance <= 0) return 0;
 
         pending += advance;

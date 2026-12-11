@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.extension.quests.playertick;
 
+import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Store;
@@ -15,7 +16,7 @@ import com.martelstudios.openquests.core.services.QuestProgressionService;
 import javax.annotation.Nonnull;
 
 /**
- * Collects the tick duration, movement state and distance travelled once per player tick.
+ * Collects the tick duration, movement state, distance travelled and boat seat once per player tick.
  * Players enter the query when they have a quest listening for these samples.
  */
 public class PlayerTickSystem extends EntityTickingSystem<EntityStore> {
@@ -50,6 +51,8 @@ public class PlayerTickSystem extends EntityTickingSystem<EntityStore> {
         // where they were rather than from wherever they last happened to be counted
         double metres = listener.sampleTravel(position.x(), position.z());
 
-        progression.progress(new PlayerTickQuestVisitor(playerRef.getUuid(), states, metres, dt), listener.getQuestIds());
+        BoatSeat seat = BoatSeat.of(archetypeChunk.getComponent(index, MountedComponent.getComponentType()), commandBuffer);
+
+        progression.progress(new PlayerTickQuestVisitor(playerRef.getUuid(), states, metres, dt, seat), listener.getQuestIds());
     }
 }

@@ -576,6 +576,8 @@ comes from.
 | `Run` | Covering a distance at the default pace. |
 | `Sprint` | Covering a distance at the fast pace. |
 | `Jump` | Jumping a number of times. |
+| `Row` | Covering a distance as the driver of a boat. |
+| `Sail` | Covering a distance aboard a boat, as its driver or its passenger. |
 | `Wait` | Spending `TargetQuantity` seconds in game, including while standing still. Constraints such as `InWorld` can limit where time counts. A shared quest counts overlapping time once. |
 | `LoseStat` | Spending a number of points of the stat named by `Stat`: `Health`, `Stamina`, `Mana`, `Oxygen`, or one another mod adds. |
 | `Composite` | Its children, combined with `AND` or `OR`. `OR` children are separated in the tracker by an `OR` rule. |
@@ -603,8 +605,9 @@ the `TimeLimit` constraint, a combo ("5 spells within 10 seconds") the `Within` 
 { "Type": "CastSpell", "TargetQuantity": 5, "SpellToCast": { "AbilityKeywords": ["Fire"] } }
 ```
 
-`Walk`, `Run` and `Sprint` count metres. With `"Measure": "Seconds"` they count the seconds spent moving at
-their pace instead, added up across every stretch: `TargetQuantity` is then a duration.
+`Walk`, `Run`, `Sprint`, `Row` and `Sail` count metres. With `"Measure": "Seconds"` they count the
+seconds spent moving that way instead, added up across every stretch: `TargetQuantity` is then a duration.
+`Walk`, `Run` and `Sprint` count nothing aboard a boat.
 
 `LoseStat` counts in the stat's own points, and each stat has its own scale: `Health` and `Mana` go
 from 0 to 100, `Stamina` from 0 to 10. A sprint costs about 0.8 stamina a second and a staff spell at
