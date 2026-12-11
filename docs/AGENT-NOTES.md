@@ -15,7 +15,7 @@ Project rules for coding agents working in this repo. Generic Hytale platform le
 - Exercise features through real example quest lines a player would enjoy, never a dev-only test pack; pure logic stays in unit tests.
 - The OpenQuests and OpenDialogues jars ship no content: examples go only in the OpenQuestsExamples zip.
 - Codec type ids of the core are bare (`Open`, `Chat`); extensions and bridges prefix theirs. Classes the asset editor schema names carry the mod name (`OpenQuestsDialogueAsset`).
-- Never add Endgame & QoL to git or to the build: examine its jar from a download only.
+- Never add Endgame & QoL to git or to the build: examine its jar from a download only. Keep third-party mod analyses and inventories (decompiled code, drop tables, internal classes) outside this public repo. Keep references to a third-party mod within its own integration pack.
 - Design specs and plans go under `docs/superpowers/` (git-ignored), never committed.
 
 ## Quest texts
