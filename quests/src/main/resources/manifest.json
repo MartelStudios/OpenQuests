@@ -15,6 +15,7 @@
         "Hytale:AssetModule": "*",
         "Hytale:GameFlags": "*",
         "Hytale:Memories": "*",
+        "Hytale:Mounts": "*",
         "Hytale:NPC": "*",
         "Hytale:TagSet": "*",
         "Hytale:TriggerVolumes": "*",
