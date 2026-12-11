@@ -278,7 +278,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         // The frame's button is only reported, never acted on, so it is bound like any other
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#CloseButton", EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_CLOSE), false);
 
-        renderBreadcrumb(commandBuilder, eventBuilder);
+        renderBreadcrumb(commandBuilder, eventBuilder, playerComponents);
         renderTabs(commandBuilder, eventBuilder, tab, owedCount(playerComponents));
         renderSearch(commandBuilder, eventBuilder, alone ? null : tab);
         renderFilter(commandBuilder, eventBuilder, alone || graphShown || tab == Tab.PENDING ? null : filterOf(tab));
@@ -670,7 +670,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * named; anything before them becomes a single mark, which says the trail goes on without
      * offering a jump nobody could aim.
      */
-    private void renderBreadcrumb(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+    private void renderBreadcrumb(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull EntityComponents playerComponents) {
         commandBuilder.clear(BREADCRUMB_CONTAINER);
 
         List<Route> trail = trail();
@@ -683,7 +683,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         int from = Math.max(1, trail.size() - CRUMBS);
         int index = 0;
 
-        index = appendStep(commandBuilder, eventBuilder, index, trail.get(0));
+        index = appendStep(commandBuilder, eventBuilder, playerComponents, index, trail.get(0));
 
         // Its own document, and narrow: the mark stands for names rather than carrying one
         if (from > 1) {
@@ -692,7 +692,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         }
 
         for (Route step : trail.subList(from, trail.size())) {
-            index = appendStep(commandBuilder, eventBuilder, index, step);
+            index = appendStep(commandBuilder, eventBuilder, playerComponents, index, step);
         }
 
         commandBuilder.set(BREADCRUMB_CONTAINER + ".Visible", true);
@@ -702,14 +702,26 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * One named step. The page the player is already on is named too, but leads nowhere: it is
      * where the trail ends rather than somewhere to go.
      */
-    private int appendStep(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, int index, @Nonnull Route step) {
-        Message label = step instanceof LabelledRoute labelled ? labelled.getLabel() : Message.raw(step.getName());
+    private int appendStep(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull EntityComponents playerComponents, int index, @Nonnull Route step) {
+        Message label = labelOf(playerComponents, step);
         boolean here = step == route;
 
         appendCrumb(commandBuilder, index, label, here ? null : step);
         if (!here) bindCrumb(eventBuilder, index, step);
 
         return index + 1;
+    }
+
+    /**
+     * A quest goes by the title the player may read now, since a secret may have been revealed, or
+     * kept again, after the step was taken. One no longer readable keeps the title it had.
+     */
+    @Nonnull
+    private Message labelOf(@Nonnull EntityComponents playerComponents, @Nonnull Route step) {
+        Entry entry = step instanceof QuestRoute quest ? resolve(playerComponents, quest.getTarget(), quest.getMark()) : null;
+        if (entry != null) return entry.title();
+
+        return step instanceof LabelledRoute labelled ? labelled.getLabel() : Message.raw(step.getName());
     }
 
     private void appendCrumb(@Nonnull UICommandBuilder commandBuilder, int index, @Nonnull Message label, @Nullable Route target) {
