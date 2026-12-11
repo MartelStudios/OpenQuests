@@ -50,7 +50,7 @@ public final class QuestStateQuestPageRenderer implements QuestPageRenderer {
                                       @Nonnull QuestRequirement requirement) {
         OpenQuestAsset watched = OpenQuestAsset.getAsset(watchedId);
 
-        Message title = watched == null ? Message.raw(watchedId) : AbstractQuestProgression.titleOf(watched);
+        Message title = watched == null ? Message.raw(watchedId) : context.nameOf(watchedId, AbstractQuestProgression.titleOf(watched));
         Message label = requirement.describe();
 
         // Marked with what became of the watched quest rather than of the one waiting on it: the

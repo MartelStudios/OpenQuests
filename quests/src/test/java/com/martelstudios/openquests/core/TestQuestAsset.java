@@ -61,6 +61,16 @@ public final class TestQuestAsset extends OpenQuestAsset {
     }
 
     /**
+     * Names these description keys.
+     */
+    @Nonnull
+    public TestQuestAsset described(@Nonnull String descriptionKey, @Nonnull String shortDescriptionKey) {
+        this.descriptionKey = descriptionKey;
+        this.shortDescriptionKey = shortDescriptionKey;
+        return this;
+    }
+
+    /**
      * Goes by that id.
      */
     @Nonnull

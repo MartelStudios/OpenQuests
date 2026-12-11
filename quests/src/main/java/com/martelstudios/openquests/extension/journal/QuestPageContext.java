@@ -6,7 +6,9 @@ import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
+import com.hypixel.hytale.server.core.Message;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
+import com.martelstudios.openquests.core.models.QuestSecret;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -263,12 +265,44 @@ public final class QuestPageContext {
         listing(target, known != null ? known : mark, body);
     }
 
+    /**
+     * @return whether the player may know nothing of that quest, so that no line should name it.
+     */
+    public boolean isAbsent(@Nonnull String target) {
+        return lookup.disclosureOf(target) == QuestDisclosure.ABSENT;
+    }
+
+    /**
+     * @return whether that quest is a question mark to the player.
+     */
+    public boolean isMasked(@Nonnull String target) {
+        return lookup.disclosureOf(target) == QuestDisclosure.MASKED;
+    }
+
+    /**
+     * @param target a quest id or an asset id
+     * @param title  the quest's own title
+     * @return that title where the player may read it, and question marks otherwise.
+     */
+    @Nonnull
+    public Message nameOf(@Nonnull String target, @Nonnull Message title) {
+        return switch (lookup.disclosureOf(target)) {
+            case REVEALED -> title;
+            case ABSENT -> SecretTexts.unknown();
+            case MASKED -> {
+                QuestSecret secret = lookup.secretOf(target);
+                yield secret != null && secret.shows(QuestSecret.Part.TITLE) ? title : SecretTexts.unknown();
+            }
+        };
+    }
+
     private void listing(@Nonnull String target, @Nullable QuestMark outcome, @Nonnull Runnable body) {
         String previousTarget = linkTarget;
         QuestMark previousMark = mark;
 
         linkTarget = target;
-        mark = outcome;
+        // A mark in progress would say a secret is running
+        mark = isMasked(target) ? QuestMark.LOCKED : outcome;
         try {
             body.run();
         } finally {

@@ -33,15 +33,15 @@ public final class RequiresQuestRenderer implements QuestConstraintRenderer {
         List<Message> titles = new ArrayList<>();
         for (String assetId : requirement.getQuestAssetIds()) {
             if (!titles.isEmpty()) titles.add(Message.raw(", "));
-            titles.add(titleOf(assetId));
+            titles.add(titleOf(context, assetId));
         }
         List<String> ids = requirement.getQuestAssetIds();
         return Line.requiring(Message.join(titles.toArray(Message[]::new)), ids.size() == 1 ? ids.get(0) : null, requirement.describe());
     }
 
     @Nonnull
-    private static Message titleOf(@Nonnull String assetId) {
+    private static Message titleOf(@Nonnull QuestPageContext context, @Nonnull String assetId) {
         OpenQuestAsset watched = OpenQuestAsset.getAsset(assetId);
-        return watched == null ? Message.raw(assetId) : AbstractQuestProgression.titleOf(watched);
+        return watched == null ? Message.raw(assetId) : context.nameOf(assetId, AbstractQuestProgression.titleOf(watched));
     }
 }

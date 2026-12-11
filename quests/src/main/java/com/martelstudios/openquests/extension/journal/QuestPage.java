@@ -33,6 +33,7 @@ import com.martelstudios.openquests.core.constraints.QuestConstraint;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.OpenQuestCategory;
+import com.martelstudios.openquests.core.models.QuestSecret;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.rewards.QuestReward;
 import com.martelstudios.openquests.core.rewards.models.PendingRewards;
@@ -344,7 +345,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
             return 0;
         }
 
-        ChapterGraph chapterGraph = ChapterGraph.of(chapter, assetId -> held(playerComponents, assetId), playerRef.getUuid(), editMode);
+        ChapterGraph chapterGraph = ChapterGraph.of(chapter, disclosures(playerComponents), playerRef.getUuid(), editMode);
         graph.render(commandBuilder, eventBuilder, chapterGraph, editMode, theme);
         return chapterGraph.nodes().size();
     }
@@ -441,9 +442,9 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * from. Read live wherever it still can be, so a page reopened from the trail says where the
      * quest stands now rather than where it stood when the link was drawn.
      *
-     * <p>Every quest is answerable, whether the player holds it or not: the point of a link is
-     * that following it teaches something, and an asset alone already says what a quest asks for
-     * and what it pays.
+     * <p>A quest need not be held: the point of a link is that following it teaches something, and
+     * an asset alone already says what a quest asks for and what it pays. One the player may not
+     * know of answers nothing, however it was named, and a secret one only what it lets through.
      *
      * @param inherited what the line that led here said became of the quest, used only once nothing
      *                  else can say: a step that ended and kept no record of its own is known to no one else, and
@@ -451,7 +452,15 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Nullable
     private Entry resolve(@Nonnull EntityComponents playerComponents, @Nonnull String target, @Nullable QuestMark inherited) {
-        AbstractQuestProgression<?> quest = inherited == QuestMark.LOCKED ? null : held(playerComponents, target);
+        QuestDisclosures disclosures = disclosures(playerComponents);
+        QuestDisclosure disclosure = disclosures.of(target);
+        if (disclosure == QuestDisclosure.ABSENT) return null;
+
+        AbstractQuestProgression<?> run = disclosures.run(target);
+        QuestSecret secret = disclosures.secretOf(target);
+        if (secret != null) return Entry.masked(run != null ? run.getAsset() : OpenQuestAsset.getAsset(target), secret);
+
+        AbstractQuestProgression<?> quest = inherited == QuestMark.LOCKED ? null : run;
         if (quest != null) return Entry.held(quest, playerRef.getUuid(), isOwed(playerComponents, quest.getId()));
 
         // Only an asset id gets this far: a quest id the player never held names nothing at all
@@ -465,6 +474,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Nonnull
     private QuestLookup lookup(@Nonnull EntityComponents playerComponents) {
+        QuestDisclosures disclosures = disclosures(playerComponents);
+
         return new QuestLookup() {
 
             @Override
@@ -486,6 +497,17 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
                 AbstractQuestProgression<?> quest = QuestPage.this.grantedFrom(playerComponents, sourceQuestId, assetId);
 
                 return quest == null ? null : quest.getId().toString();
+            }
+
+            @Nonnull
+            @Override
+            public QuestDisclosure disclosureOf(@Nonnull String target) {
+                return disclosures.of(target);
+            }
+
+            @Override
+            public QuestSecret secretOf(@Nonnull String target) {
+                return disclosures.secretOf(target);
             }
         };
     }
@@ -518,8 +540,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
             Entry entry = resolve(playerComponents, assetId, null);
             if (entry == null) continue;
 
-            boolean listed = OpenQuestChapter.isShown(assetId, entry.quest());
-            if (listed && state().chaptersFilter.accepts(entry.mark())) entries.add(entry);
+            if (state().chaptersFilter.accepts(entry.mark())) entries.add(entry);
         }
         return entries;
     }
@@ -530,10 +551,29 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Nonnull
     private List<OpenQuestChapter> visibleChapters(@Nonnull EntityComponents playerComponents, @Nonnull OpenQuestChapterGroup group) {
+        QuestDisclosures disclosures = disclosures(playerComponents);
         return OpenQuestChapter.getChaptersOf(group.getId())
                                .stream()
-                               .filter(chapter -> chapter.isVisible(assetId -> held(playerComponents, assetId)))
+                               .filter(chapter -> isShown(chapter, disclosures))
                                .toList();
+    }
+
+    /**
+     * @return whether that chapter shows: once one of its quests does, be it as a secret.
+     */
+    private static boolean isShown(@Nonnull OpenQuestChapter chapter, @Nonnull QuestDisclosures disclosures) {
+        for (OpenQuestsChapterQuest chapterQuest : chapter.getQuests()) {
+            if (disclosures.of(chapterQuest.getQuest()) != QuestDisclosure.ABSENT) return true;
+        }
+        return false;
+    }
+
+    /**
+     * @return what this player may read of any quest, as of now.
+     */
+    @Nonnull
+    private QuestDisclosures disclosures(@Nonnull EntityComponents playerComponents) {
+        return QuestDisclosures.of(progression, playerComponents.getComponent(QuestStoreComponent.getComponentType()));
     }
 
     /**
@@ -543,7 +583,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     @Nullable
     private OpenQuestChapter openChapter(@Nonnull EntityComponents playerComponents) {
         OpenQuestChapter chapter = state().openChapter == null ? null : OpenQuestChapter.getChapter(state().openChapter);
-        if (chapter != null && chapter.isVisible(assetId -> held(playerComponents, assetId))) return chapter;
+        if (chapter != null && isShown(chapter, disclosures(playerComponents))) return chapter;
 
         for (OpenQuestChapterGroup group : OpenQuestChapterGroup.getSorted()) {
             List<OpenQuestChapter> chapters = visibleChapters(playerComponents, group);
@@ -582,23 +622,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Nullable
     private AbstractQuestProgression<?> held(@Nonnull EntityComponents playerComponents, @Nonnull String target) {
-        var questStore = playerComponents.getComponent(QuestStoreComponent.getComponentType());
-        if (questStore == null) return null;
-
-        AbstractQuestProgression<?> best = null;
-
-        for (UUID questId : questStore.getQuestIds()) {
-            AbstractQuestProgression<?> quest = progression.getQuest(questId);
-            if (quest == null) continue;
-
-            // A quest id names one run, and there is nothing to choose between
-            if (target.equals(questId.toString())) return quest;
-
-            if (!target.equals(quest.getAssetId())) continue;
-
-            if (best == null || isLater(quest, best)) best = quest;
-        }
-        return best;
+        return disclosures(playerComponents).run(target);
     }
 
     /**
@@ -639,20 +663,6 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     private int owedCount(@Nonnull EntityComponents playerComponents) {
         return rewards.getPending(playerComponents).getAll().size();
-    }
-
-    /**
-     * A run still going beats one that is over, whenever it ended. Between two that are over the
-     * later one wins, and one left without a date is the oldest there is.
-     */
-    private static boolean isLater(@Nonnull AbstractQuestProgression<?> quest, @Nonnull AbstractQuestProgression<?> than) {
-        if (!quest.isCompleted()) return true;
-        if (!than.isCompleted()) return false;
-
-        Instant at = quest.getCompletedAt();
-        Instant other = than.getCompletedAt();
-
-        return at != null && (other == null || at.isAfter(other));
     }
 
     /**
@@ -985,7 +995,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     }
 
     private void renderEntry(@Nonnull QuestPageContext context, @Nonnull Entry entry, @Nonnull QuestShape shape) {
-        String document = QuestPageRows.documentFor(shape, entry.quest(), entry.asset(), theme.document(JournalDocuments.ROW));
+        QuestSecret secret = entry.secret();
+        String document = secret != null ? theme.document(JournalDocuments.ROW) : QuestPageRows.documentFor(shape, entry.quest(), entry.asset(), theme.document(JournalDocuments.ROW));
 
         String rowSelector = context.appendRow(document);
         boolean open = state().unfolded.contains(entry.id());
@@ -1006,7 +1017,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         boolean tracked = entry.quest() != null && tracks.isTracked(entry.quest(), playerRef.getUuid());
 
         QuestPageRows.setIcon(context, rowSelector + "#Icon", entry.mark());
-        renderCategories(context, rowSelector, entry.asset());
+        if (secret == null) renderCategories(context, rowSelector, entry.asset());
 
         if (tracked) QuestPageRows.setTracked(context, rowSelector);
         dressing.dress(context.getBuilder(), rowSelector, document, entry.mark(), open, tracked);
@@ -1065,6 +1076,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * locked all the way down. A type that can tell better says so itself.
      */
     private int renderObjectives(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry, @Nonnull QuestShape shape) {
+        if (!entry.shows(QuestSecret.Part.OBJECTIVES)) return 0;
+
         int lines = context.into(rowSelector + "#Objectives", () -> {
             AbstractQuestProgression<?> quest = entry.quest();
 
@@ -1090,6 +1103,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     private int renderConditions(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry) {
         OpenQuestAsset asset = entry.asset();
         if (asset == null || asset.getConstraints().length == 0) return 0;
+        if (!entry.shows(QuestSecret.Part.CONDITIONS)) return 0;
 
         int lines = context.into(rowSelector + "#Conditions", () -> {
             for (QuestConstraint constraint : asset.getConstraints()) {
@@ -1112,6 +1126,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     private int renderRewards(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry) {
         QuestReward[] rewards = entry.rewards();
         if (rewards == null || rewards.length == 0) return 0;
+        if (!entry.shows(QuestSecret.Part.REWARDS)) return 0;
 
         AbstractQuestProgression<?> paying = entry.quest();
 
@@ -1398,7 +1413,24 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     private record Entry(@Nonnull String id, String assetId, OpenQuestAsset asset, @Nonnull Message title,
                          @Nonnull Message summary, @Nonnull Message description, @Nonnull Message status, @Nonnull QuestMark mark,
-                         AbstractQuestProgression<?> quest, QuestReward[] rewards, boolean claimable) {
+                         AbstractQuestProgression<?> quest, QuestReward[] rewards, boolean claimable, @Nullable QuestSecret secret) {
+
+        /**
+         * @return whether that part may be read, as all may of a quest that is no secret.
+         */
+        boolean shows(@Nonnull QuestSecret.Part part) {
+            return secret == null || secret.shows(part);
+        }
+
+        /**
+         * A quest still a secret, read from its asset alone even when held: a counter or a button
+         * would say it is running.
+         */
+        @Nonnull
+        static Entry masked(@Nonnull OpenQuestAsset asset, @Nonnull QuestSecret secret) {
+            return new Entry(asset.getId(), asset.getId(), asset, SecretTexts.title(asset, secret), SecretTexts.summary(asset, secret), SecretTexts.description(asset, secret),
+                Message.translation(SecretTexts.STATUS_KEY), QuestMark.LOCKED, null, rewardsOf(asset, QuestMark.LOCKED), false, secret);
+        }
 
         /**
          * A quest the player holds, running or finished. One shape for both: a quest that ends is
@@ -1426,6 +1458,11 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         static Entry owed(@Nonnull PendingRewards owed, @Nullable AbstractQuestProgression<?> quest, @Nonnull UUID viewer) {
             if (quest == null) {
                 return of(owed.getQuestId().toString(), null, null, Message.translation("openquests.page.reward.unknown"), Message.raw(""), Message.raw(""), QuestMark.LOST, null, owed.getRewards(), true);
+            }
+
+            // Over, yet still a secret: one failed that only success reveals, say
+            if (quest.isSecret()) {
+                return new Entry(owed.getQuestId().toString(), null, null, SecretTexts.unknown(), Message.raw(""), Message.raw(""), Message.translation(SecretTexts.STATUS_KEY), QuestMark.LOCKED, null, owed.getRewards(), true, null);
             }
 
             return of(quest.getId().toString(), quest.getAssetId(), quest.getAsset(), quest.getTitle(), quest.getShortDescription(), quest.getDescription(), QuestMark.of(quest.getStateFor(viewer)), quest, owed.getRewards(), true);
@@ -1471,7 +1508,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
          */
         @Nonnull
         private static Entry of(@Nonnull String id, String assetId, OpenQuestAsset asset, @Nonnull Message title, @Nonnull Message summary, @Nonnull Message description, @Nonnull QuestMark mark, AbstractQuestProgression<?> quest, QuestReward[] rewards, boolean claimable) {
-            return new Entry(id, assetId, asset, title, summary, description, Message.translation(mark.getStatusKey()), mark, quest, rewards, claimable);
+            return new Entry(id, assetId, asset, title, summary, description, Message.translation(mark.getStatusKey()), mark, quest, rewards, claimable, null);
         }
     }
 
