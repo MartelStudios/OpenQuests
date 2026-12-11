@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-    vineImplementation("curse.maven:opennavigation-1692713:9260487")
+    vineImplementation("curse.maven:opennavigation-1692713:10196913")
     compileOnly(project(":settings"))
     testImplementation(project(":settings"))
 
