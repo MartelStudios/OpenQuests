@@ -80,6 +80,12 @@ final class ChapterGraph {
      */
     @Nonnull
     static ChapterGraph of(@Nonnull OpenQuestChapter chapter, @Nonnull QuestDisclosures disclosures, @Nonnull UUID viewer, boolean everyQuest) {
+        return of(chapter, disclosures, viewer, everyQuest, OpenQuestAsset::getAsset);
+    }
+
+    @Nonnull
+    static ChapterGraph of(@Nonnull OpenQuestChapter chapter, @Nonnull QuestDisclosures disclosures, @Nonnull UUID viewer, boolean everyQuest, @Nonnull Function<String, OpenQuestAsset> assets) {
+        Map<String, OpenQuestAsset> all = new LinkedHashMap<>();
         Map<String, OpenQuestAsset> shown = new LinkedHashMap<>();
         Map<String, OpenQuestsChapterQuest> entries = new HashMap<>();
         Map<String, QuestMark> marks = new HashMap<>();
@@ -88,18 +94,21 @@ final class ChapterGraph {
         for (OpenQuestsChapterQuest entry : chapter.getQuests()) {
             String assetId = entry.getQuest();
             AbstractQuestProgression<?> run = disclosures.run(assetId);
-            OpenQuestAsset asset = OpenQuestAsset.getAsset(assetId);
-            if (asset == null || shown.containsKey(assetId) || (!everyQuest && disclosures.of(assetId) == QuestDisclosure.ABSENT)) continue;
+            OpenQuestAsset asset = assets.apply(assetId);
+            if (asset == null || all.containsKey(assetId)) continue;
+
+            all.put(assetId, asset);
+            entries.put(assetId, entry);
+            if (!everyQuest && disclosures.of(assetId) == QuestDisclosure.ABSENT) continue;
 
             shown.put(assetId, asset);
-            entries.put(assetId, entry);
             QuestSecret secret = everyQuest ? null : disclosures.secretOf(assetId);
             if (secret != null) secrets.put(assetId, secret);
             marks.put(assetId, run == null || secret != null ? QuestMark.LOCKED : QuestMark.of(run.getStateFor(viewer)));
         }
 
-        Map<String, Map<String, Set<QuestState>>> grants = grants(shown);
-        Map<String, int[]> cells = place(entries, shown.keySet(), grants);
+        // Placed with the hidden ones, so the others never move nor borrow a cell when they appear
+        Map<String, int[]> cells = place(entries, all.keySet(), grants(all));
 
         Map<String, Node> nodes = new LinkedHashMap<>();
         shown.forEach((assetId, asset) -> {
@@ -108,13 +117,13 @@ final class ChapterGraph {
         });
 
         List<Edge> edges = new ArrayList<>();
-        grants.forEach((from, targets) -> targets.forEach((to, outcomes) -> edges.add(new Edge(nodes.get(from), nodes.get(to), outcomes))));
+        grants(shown).forEach((from, targets) -> targets.forEach((to, outcomes) -> edges.add(new Edge(nodes.get(from), nodes.get(to), outcomes))));
 
         return new ChapterGraph(List.copyOf(nodes.values()), edges);
     }
 
     /**
-     * @return for each shown quest, the shown quests it hands out and on which outcomes. A quest
+     * @return for each of these quests, those among them it hands out and on which outcomes. A quest
      * handing itself out again (a retry) draws no edge: there is nowhere for it to go.
      */
     @Nonnull
@@ -132,7 +141,7 @@ final class ChapterGraph {
     }
 
     /**
-     * Cells for every shown quest: the positions the chapter gives first, then the rest in chapter order, each
+     * Cells for every quest, hidden ones included: the positions the chapter gives first, then the rest in chapter order, each
      * one column right of the furthest quest handing it out and in the first free row there.
      *
      * @return {column, row} by asset id.

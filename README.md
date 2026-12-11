@@ -768,10 +768,11 @@ chapter of quests set to `WhenStarted` or later stays hidden until the player re
 ```
 
 Each entry of `Quests` names a quest and may give it a `Position` in the chapter's graph, `X` the
-column and `Y` the row of an invisible grid counted from the top left. A quest given none is put one
-column right of the quest handing it out, in the first free row. Its `Icon` overrides the quest's
-own `Icon` in this chapter; a quest with neither is drawn as a book. Links between quests come from
-the assignment's `QuestAssetIds` in each `GrantQuest` reward.
+column and `Y` the row of an invisible grid counted from the top left. A quest given none is put
+one column right of the quest handing it out, in the first free row, where a hidden quest keeps its
+cell. Its `Icon` overrides the quest's own `Icon` in this chapter; a quest with neither is drawn as
+a book. Links between quests come from the assignment's `QuestAssetIds` in each `GrantQuest`
+reward.
 
 A player holding `martelstudios.openquests.journal.edit`, granted to `hytale:WorldEditor`, gets an
 Edit button over the graph. Edit mode draws the grid with each cell's coordinates and every quest of
