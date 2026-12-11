@@ -38,6 +38,14 @@ class QuestTargetsTest {
     }
 
     @Test
+    void secretStepGivesNoTarget() {
+        CompositeScene scene = scene(QuestVisibility.ALWAYS);
+        scene.step(decode(OpenQuestsReachLocationAsset.CODEC, "{\"Position\": {\"X\": 1, \"Y\": 2, \"Z\": 3}, \"Radius\": 2, \"Secret\": {\"Until\": \"WhenCompleted\"}}"));
+
+        assertTrue(targets(scene, Set.of()).runningFor(PLAYER, List.of(scene.group().getId())).isEmpty());
+    }
+
+    @Test
     void hiddenGroupHidesItsSteps() {
         CompositeScene scene = scene(QuestVisibility.NEVER);
         scene.step(spot("Always"));

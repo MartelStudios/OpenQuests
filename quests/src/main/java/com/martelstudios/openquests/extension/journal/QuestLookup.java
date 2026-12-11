@@ -1,5 +1,7 @@
 package com.martelstudios.openquests.extension.journal;
 
+import com.martelstudios.openquests.core.models.QuestSecret;
+
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -34,4 +36,21 @@ public interface QuestLookup {
      */
     @Nullable
     String grantedFrom(@Nonnull String sourceQuestId, @Nonnull String assetId);
+
+    /**
+     * @param target a quest id or an asset id
+     * @return how much of that quest the player may know, everything where nobody can say.
+     */
+    @Nonnull
+    default QuestDisclosure disclosureOf(@Nonnull String target) {
+        return QuestDisclosure.REVEALED;
+    }
+
+    /**
+     * @return the secret masking that quest, or {@code null} when nothing masks it.
+     */
+    @Nullable
+    default QuestSecret secretOf(@Nonnull String target) {
+        return null;
+    }
 }

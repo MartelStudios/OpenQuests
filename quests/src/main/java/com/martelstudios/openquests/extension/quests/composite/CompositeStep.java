@@ -26,6 +26,15 @@ public record CompositeStep(@Nullable AbstractQuestProgression<?> run, @Nullable
     }
 
     /**
+     * @return whether this step is still a secret, judged as {@link #isListed} is.
+     */
+    public boolean isSecret() {
+        if (run != null) return run.isSecret();
+
+        return asset != null && asset.getSecret() != null && !asset.getSecret().getUntil().isReachedByOutcome(recorded);
+    }
+
+    /**
      * @return what became of this step for that player, {@link QuestMark#LOST} when nothing can say:
      * a journal saying in green something it does not know is worse than one admitting it.
      */

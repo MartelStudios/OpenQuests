@@ -3,6 +3,7 @@ package com.martelstudios.openquests.extension.quests.composite;
 import com.martelstudios.openquests.core.constraints.QuestConstraint;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
+import com.martelstudios.openquests.core.models.QuestSecret;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.models.QuestStateVersion;
 import com.martelstudios.openquests.core.models.QuestVisibility;
@@ -72,6 +73,15 @@ public final class CompositeScene {
     }
 
     /**
+     * Keeps the group itself secret until then.
+     */
+    @Nonnull
+    public CompositeScene groupSecret(@Nonnull QuestVisibility until) {
+        group.asset.keepSecret(until);
+        return this;
+    }
+
+    /**
      * @return a run of the scene, the group or a step still in the store, {@code null} for another.
      */
     @Nullable
@@ -86,8 +96,31 @@ public final class CompositeScene {
         return this;
     }
 
+    /** Adds a step still in the store, secret until then. */
+    CompositeScene secret(QuestVisibility until) {
+        Group step = addStep(QuestVisibility.ALWAYS);
+        step.asset.keepSecret(until);
+        quests.put(step.getId(), step);
+        return this;
+    }
+
+    /** Adds a step gone from the store, secret until then, of which the group recorded that outcome. */
+    public CompositeScene goneSecret(QuestVisibility until, QuestState recorded) {
+        gone(QuestVisibility.ALWAYS, recorded);
+        ((TestAsset) assets.get("step" + (group.asset.getAssetIds().length - 1))).keepSecret(until);
+        return this;
+    }
+
+    /**
+     * @return the asset of a step, {@code null} for another.
+     */
+    @Nullable
+    public OpenQuestAsset asset(@Nonnull String assetId) {
+        return assets.get(assetId);
+    }
+
     /** Adds a step gone from the store, of which the group recorded that outcome, or nothing. */
-    CompositeScene gone(QuestVisibility visibility, @Nullable QuestState recorded) {
+    public CompositeScene gone(QuestVisibility visibility, @Nullable QuestState recorded) {
         Group step = addStep(visibility);
         if (recorded != null) {
             new CompositeQuestProgression.Hear(List.of(new CompositeQuestProgression.Heard(step.getId(), new QuestStateVersion(recorded, 1)))).applyTo(group);
@@ -152,6 +185,10 @@ public final class CompositeScene {
         void addStep(String stepId) {
             assetIds = Arrays.copyOf(assetIds, assetIds.length + 1);
             assetIds[assetIds.length - 1] = stepId;
+        }
+
+        void keepSecret(QuestVisibility until) {
+            secret = new QuestSecret(until, null);
         }
 
         void constrain(QuestConstraint constraint) {

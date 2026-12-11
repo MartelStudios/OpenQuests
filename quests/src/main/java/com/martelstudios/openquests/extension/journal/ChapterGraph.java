@@ -4,9 +4,9 @@ import com.martelstudios.openquests.core.chapters.OpenQuestsChapterQuest;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
+import com.martelstudios.openquests.core.models.QuestSecret;
 import com.martelstudios.openquests.core.models.QuestState;
-import com.martelstudios.openquests.core.rewards.QuestReward;
-import com.martelstudios.openquests.extension.rewards.grantquest.OpenQuestsGrantQuestReward;
+import com.martelstudios.openquests.extension.rewards.grantquest.GrantedQuests;
 import org.joml.Vector2i;
 
 import javax.annotation.Nonnull;
@@ -21,19 +21,15 @@ import java.util.function.Function;
 final class ChapterGraph {
 
     /**
-     * The outcomes whose rewards can hand a quest on, each drawn in its own colour once taken.
-     */
-    private static final QuestState[] OUTCOMES = {QuestState.SUCCESSFUL, QuestState.FAILED, QuestState.ABANDONED};
-
-    /**
      * What a quest wearing no icon of its own, in a chapter giving it none, is drawn as.
      */
     private static final String DEFAULT_ICON = "Icons/ResourceTypes/Books.png";
 
     /**
-     * @param icon the path under {@code Common/} the tile draws, always set.
+     * @param icon   the path under {@code Common/} the tile draws, always set.
+     * @param secret what masks the quest, or {@code null} when the player may read it.
      */
-    record Node(@Nonnull String assetId, @Nonnull OpenQuestAsset asset, @Nonnull String icon, int column, int row, @Nonnull QuestMark mark) {}
+    record Node(@Nonnull String assetId, @Nonnull OpenQuestAsset asset, @Nonnull String icon, int column, int row, @Nonnull QuestMark mark, @Nullable QuestSecret secret) {}
 
     /**
      * @return the chapter's icon for the quest, else the quest's own, else a book.
@@ -78,44 +74,56 @@ final class ChapterGraph {
     }
 
     /**
-     * @param runOf the player's run of a quest asset, or {@code null} for one they were never handed.
+     * @param disclosures what the player may read, which also finds their runs.
      * @param everyQuest whether to draw the quests the player is not shown too, for an editor
      *                   laying the chapter out.
      */
     @Nonnull
-    static ChapterGraph of(@Nonnull OpenQuestChapter chapter, @Nonnull Function<String, AbstractQuestProgression<?>> runOf, @Nonnull UUID viewer, boolean everyQuest) {
+    static ChapterGraph of(@Nonnull OpenQuestChapter chapter, @Nonnull QuestDisclosures disclosures, @Nonnull UUID viewer, boolean everyQuest) {
+        return of(chapter, disclosures, viewer, everyQuest, OpenQuestAsset::getAsset);
+    }
+
+    @Nonnull
+    static ChapterGraph of(@Nonnull OpenQuestChapter chapter, @Nonnull QuestDisclosures disclosures, @Nonnull UUID viewer, boolean everyQuest, @Nonnull Function<String, OpenQuestAsset> assets) {
+        Map<String, OpenQuestAsset> all = new LinkedHashMap<>();
         Map<String, OpenQuestAsset> shown = new LinkedHashMap<>();
         Map<String, OpenQuestsChapterQuest> entries = new HashMap<>();
         Map<String, QuestMark> marks = new HashMap<>();
+        Map<String, QuestSecret> secrets = new HashMap<>();
 
         for (OpenQuestsChapterQuest entry : chapter.getQuests()) {
             String assetId = entry.getQuest();
-            AbstractQuestProgression<?> run = runOf.apply(assetId);
-            OpenQuestAsset asset = OpenQuestAsset.getAsset(assetId);
-            if (asset == null || shown.containsKey(assetId) || (!everyQuest && !OpenQuestChapter.isShown(assetId, run))) continue;
+            AbstractQuestProgression<?> run = disclosures.run(assetId);
+            OpenQuestAsset asset = assets.apply(assetId);
+            if (asset == null || all.containsKey(assetId)) continue;
+
+            all.put(assetId, asset);
+            entries.put(assetId, entry);
+            if (!everyQuest && disclosures.of(assetId) == QuestDisclosure.ABSENT) continue;
 
             shown.put(assetId, asset);
-            entries.put(assetId, entry);
-            marks.put(assetId, run == null ? QuestMark.LOCKED : QuestMark.of(run.getStateFor(viewer)));
+            QuestSecret secret = everyQuest ? null : disclosures.secretOf(assetId);
+            if (secret != null) secrets.put(assetId, secret);
+            marks.put(assetId, run == null || secret != null ? QuestMark.LOCKED : QuestMark.of(run.getStateFor(viewer)));
         }
 
-        Map<String, Map<String, Set<QuestState>>> grants = grants(shown);
-        Map<String, int[]> cells = place(entries, shown.keySet(), grants);
+        // Placed with the hidden ones, so the others never move nor borrow a cell when they appear
+        Map<String, int[]> cells = place(entries, all.keySet(), grants(all));
 
         Map<String, Node> nodes = new LinkedHashMap<>();
         shown.forEach((assetId, asset) -> {
             int[] cell = cells.get(assetId);
-            nodes.put(assetId, new Node(assetId, asset, iconOf(entries.get(assetId), asset), cell[0], cell[1], marks.get(assetId)));
+            nodes.put(assetId, new Node(assetId, asset, iconOf(entries.get(assetId), asset), cell[0], cell[1], marks.get(assetId), secrets.get(assetId)));
         });
 
         List<Edge> edges = new ArrayList<>();
-        grants.forEach((from, targets) -> targets.forEach((to, outcomes) -> edges.add(new Edge(nodes.get(from), nodes.get(to), outcomes))));
+        grants(shown).forEach((from, targets) -> targets.forEach((to, outcomes) -> edges.add(new Edge(nodes.get(from), nodes.get(to), outcomes))));
 
         return new ChapterGraph(List.copyOf(nodes.values()), edges);
     }
 
     /**
-     * @return for each shown quest, the shown quests it hands out and on which outcomes. A quest
+     * @return for each of these quests, those among them it hands out and on which outcomes. A quest
      * handing itself out again (a retry) draws no edge: there is nowhere for it to go.
      */
     @Nonnull
@@ -123,25 +131,17 @@ final class ChapterGraph {
         Map<String, Map<String, Set<QuestState>>> grants = new LinkedHashMap<>();
 
         shown.forEach((from, asset) -> {
-            for (QuestState outcome : OUTCOMES) {
-                for (QuestReward reward : asset.getRewards(outcome)) {
-                    if (!(reward instanceof OpenQuestsGrantQuestReward grant)) continue;
+            GrantedQuests.of(asset).forEach((to, outcomes) -> {
+                if (to.equals(from) || !shown.containsKey(to)) return;
 
-                    for (String to : grant.getQuestAssetIds()) {
-                        if (to.equals(from) || !shown.containsKey(to)) continue;
-
-                        grants.computeIfAbsent(from, key -> new LinkedHashMap<>())
-                              .computeIfAbsent(to, key -> EnumSet.noneOf(QuestState.class))
-                              .add(outcome);
-                    }
-                }
-            }
+                grants.computeIfAbsent(from, key -> new LinkedHashMap<>()).put(to, outcomes);
+            });
         });
         return grants;
     }
 
     /**
-     * Cells for every shown quest: the positions the chapter gives first, then the rest in chapter order, each
+     * Cells for every quest, hidden ones included: the positions the chapter gives first, then the rest in chapter order, each
      * one column right of the furthest quest handing it out and in the first free row there.
      *
      * @return {column, row} by asset id.

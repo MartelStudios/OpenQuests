@@ -22,7 +22,7 @@ Themes install side by side, and each screen can wear its own. Click a theme to 
 
 💬 **The Neon dialogue.** The character's portrait on a blue halo, the name in neon over a mist rising from the bottom of the screen, and the answers on the right, marked by small lit windows and lit by a blue band on hover.
 
-📜 **The Neon journal.** A full-screen column over a dark fade, a neon bar down the tracked quest, quest graphs framed in blue, and reward choices as a page of their own. The mark of a quest is a window of three bars: its shape and its colour tell you whether the quest is running, done, failed or abandoned.
+📜 **The Neon journal.** A full-screen column over a dark fade, a neon bar down the tracked quest, quest graphs framed in blue, secret quests as a question mark over runes, and reward choices as a page of their own. The mark of a quest is a window of three bars: its shape and its colour tell you whether the quest is running, done, failed or abandoned.
 
 🧭 **The Neon tracker.** Neon titles and lit windows on a soft veil that still reads under a day sky. The time left is a row of amber windows, and it turns red when the quest is about to run out of time. A finished quest ends on a banner: its name in neon between two glowing lines, fading in and out near the top of the screen.
 

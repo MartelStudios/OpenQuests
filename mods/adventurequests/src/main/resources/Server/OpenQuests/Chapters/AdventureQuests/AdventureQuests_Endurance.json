@@ -4,14 +4,14 @@
   "Order": 2,
   "Icon": "Icons/ItemsGenerated/Potion_Stamina.png",
   "Quests": [
-    { "Quest": "AdventureQuests_StaminaNovice" },
-    { "Quest": "AdventureQuests_StaminaAdept" },
-    { "Quest": "AdventureQuests_StaminaMaster" },
-    { "Quest": "AdventureQuests_ManaNovice" },
-    { "Quest": "AdventureQuests_ManaAdept" },
-    { "Quest": "AdventureQuests_ManaMaster" },
-    { "Quest": "AdventureQuests_HealthNovice" },
-    { "Quest": "AdventureQuests_HealthAdept" },
-    { "Quest": "AdventureQuests_HealthMaster" }
+    { "Quest": "AdventureQuests_StaminaNovice", "Position": { "X": 0, "Y": 0 } },
+    { "Quest": "AdventureQuests_StaminaAdept", "Position": { "X": 1, "Y": 0 } },
+    { "Quest": "AdventureQuests_StaminaMaster", "Position": { "X": 2, "Y": 0 } },
+    { "Quest": "AdventureQuests_ManaNovice", "Position": { "X": 0, "Y": 1 } },
+    { "Quest": "AdventureQuests_ManaAdept", "Position": { "X": 1, "Y": 1 } },
+    { "Quest": "AdventureQuests_ManaMaster", "Position": { "X": 2, "Y": 1 } },
+    { "Quest": "AdventureQuests_HealthNovice", "Position": { "X": 0, "Y": 2 } },
+    { "Quest": "AdventureQuests_HealthAdept", "Position": { "X": 1, "Y": 2 } },
+    { "Quest": "AdventureQuests_HealthMaster", "Position": { "X": 2, "Y": 2 } }
   ]
 }

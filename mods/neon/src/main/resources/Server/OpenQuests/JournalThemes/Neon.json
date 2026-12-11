@@ -21,6 +21,8 @@
     "ChapterGroup": "Neon/Quests/Pages/QuestPageChapterGroup.ui",
     "Chapter": "Neon/Quests/Pages/QuestPageChapter.ui",
     "GraphNode": "Neon/Quests/Pages/QuestPageGraphNode.ui",
+    "GraphNodeSecret": "Neon/Quests/Pages/QuestPageGraphNodeSecret.ui",
+    "SecretLines": "Neon/Quests/Pages/QuestPageSecretLines.ui",
     "GraphLine": "Neon/Quests/Pages/QuestPageGraphLine.ui",
     "GraphArrow": "Neon/Quests/Pages/QuestPageGraphArrow.ui",
     "GraphCell": "Neon/Quests/Pages/QuestPageGraphCell.ui",

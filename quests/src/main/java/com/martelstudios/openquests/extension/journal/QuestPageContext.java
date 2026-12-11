@@ -6,7 +6,9 @@ import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
+import com.hypixel.hytale.server.core.Message;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
+import com.martelstudios.openquests.core.models.QuestSecret;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -65,6 +67,10 @@ public final class QuestPageContext {
      */
     @Nullable
     private QuestMark mark;
+
+    private boolean marksLocked;
+
+    private boolean offering;
 
     /**
      * The figures drawn so far that keep running, for the page to redraw while it stays open.
@@ -263,12 +269,87 @@ public final class QuestPageContext {
         listing(target, known != null ? known : mark, body);
     }
 
+    /**
+     * Marks every quest the body lists as locked, for the steps of a secret that shows them: how
+     * far along they are would say it is running.
+     */
+    void lockingMarks(@Nonnull Runnable body) {
+        boolean previous = marksLocked;
+
+        marksLocked = true;
+        try {
+            body.run();
+        } finally {
+            marksLocked = previous;
+        }
+    }
+
+    /**
+     * Says the body draws one of several rewards, which is told apart from the others even when
+     * the player may not know what it is.
+     */
+    public void offering(@Nonnull Runnable body) {
+        boolean previous = offering;
+
+        offering = true;
+        try {
+            body.run();
+        } finally {
+            offering = previous;
+        }
+    }
+
+    /**
+     * @return whether a reward handing that quest out goes unsaid: the player may not know of it,
+     * and nothing is being chosen.
+     */
+    public boolean leavesOut(@Nonnull String target) {
+        return !offering && lookup.disclosureOf(target) == QuestDisclosure.ABSENT;
+    }
+
+    /**
+     * Makes whatever the body draws lead to a quest something waits on, as {@link #listing} does.
+     * Of one the player may not know of, neither a link nor how it stands.
+     */
+    public void requiring(@Nonnull String target, @Nonnull Runnable body) {
+        if (lookup.disclosureOf(target) == QuestDisclosure.ABSENT) {
+            marking(null, body);
+            return;
+        }
+        listing(target, body);
+    }
+
+    /**
+     * @return whether that quest is a question mark to the player.
+     */
+    public boolean isMasked(@Nonnull String target) {
+        return lookup.disclosureOf(target) == QuestDisclosure.MASKED;
+    }
+
+    /**
+     * @param target a quest id or an asset id
+     * @param title  the quest's own title
+     * @return that title where the player may read it, and question marks otherwise.
+     */
+    @Nonnull
+    public Message nameOf(@Nonnull String target, @Nonnull Message title) {
+        return switch (lookup.disclosureOf(target)) {
+            case REVEALED -> title;
+            case ABSENT -> SecretTexts.unknown();
+            case MASKED -> {
+                QuestSecret secret = lookup.secretOf(target);
+                yield secret != null && secret.shows(QuestSecret.Part.TITLE) ? title : SecretTexts.unknown();
+            }
+        };
+    }
+
     private void listing(@Nonnull String target, @Nullable QuestMark outcome, @Nonnull Runnable body) {
         String previousTarget = linkTarget;
         QuestMark previousMark = mark;
 
         linkTarget = target;
-        mark = outcome;
+        // A mark in progress would say a secret is running
+        mark = marksLocked || isMasked(target) ? QuestMark.LOCKED : outcome;
         try {
             body.run();
         } finally {

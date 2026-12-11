@@ -77,6 +77,9 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
                                                                           .append(new KeyedCodec<>("Visibility", new EnumCodec<>(QuestVisibility.class)), (asset, visibility) -> asset.visibility = visibility, asset -> asset.visibility)
                                                                           .documentation("Controls when the quest appears in the journal and tracker, defaulting to Always.")
                                                                           .add()
+                                                                          .append(new KeyedCodec<>("Secret", QuestSecret.CODEC), (asset, secret) -> asset.secret = secret, asset -> asset.secret)
+                                                                          .documentation("Shows the quest as a question mark until a given moment, omitted by default.")
+                                                                          .add()
                                                                           .append(new KeyedCodec<>("AnnounceOutcome", Codec.BOOLEAN), (asset, value) -> asset.announceOutcome = value, asset -> Boolean.valueOf(asset.announceOutcome))
                                                                           .documentation("Shows and sounds the outcome when the quest ends, true by default.")
                                                                           .add()
@@ -125,6 +128,9 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
     protected QuestReward[] abandonedRewards = NO_REWARDS;
 
     protected QuestVisibility visibility = QuestVisibility.ALWAYS;
+
+    @Nullable
+    protected QuestSecret secret;
 
     @Nullable
     protected String icon;
@@ -276,6 +282,14 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
     @Nonnull
     public QuestVisibility getVisibility() {
         return visibility;
+    }
+
+    /**
+     * @return what keeps this quest a question mark once listed, or {@code null} for one read as it is.
+     */
+    @Nullable
+    public QuestSecret getSecret() {
+        return secret;
     }
 
     /**

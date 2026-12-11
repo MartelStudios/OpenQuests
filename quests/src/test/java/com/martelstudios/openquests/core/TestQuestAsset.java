@@ -3,6 +3,8 @@ package com.martelstudios.openquests.core;
 import com.martelstudios.openquests.core.constraints.QuestConstraint;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
+import com.martelstudios.openquests.core.models.QuestSecret;
+import com.martelstudios.openquests.core.models.QuestVisibility;
 import com.martelstudios.openquests.core.persistence.TestQuestProgression;
 import com.martelstudios.openquests.core.rewards.QuestReward;
 
@@ -55,6 +57,43 @@ public final class TestQuestAsset extends OpenQuestAsset {
     @Nonnull
     public TestQuestAsset titled(@Nonnull String titleKey) {
         this.titleKey = titleKey;
+        return this;
+    }
+
+    /**
+     * Names these description keys.
+     */
+    @Nonnull
+    public TestQuestAsset described(@Nonnull String descriptionKey, @Nonnull String shortDescriptionKey) {
+        this.descriptionKey = descriptionKey;
+        this.shortDescriptionKey = shortDescriptionKey;
+        return this;
+    }
+
+    /**
+     * Goes by that id.
+     */
+    @Nonnull
+    public TestQuestAsset named(@Nonnull String id) {
+        this.id = id;
+        return this;
+    }
+
+    /**
+     * Seen from that moment.
+     */
+    @Nonnull
+    public TestQuestAsset seen(@Nonnull QuestVisibility visibility) {
+        this.visibility = visibility;
+        return this;
+    }
+
+    /**
+     * Kept secret that way.
+     */
+    @Nonnull
+    public TestQuestAsset secret(@Nonnull QuestSecret secret) {
+        this.secret = secret;
         return this;
     }
 

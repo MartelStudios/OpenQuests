@@ -6,5 +6,6 @@
   "DescriptionKey": "adventurequests.combat.quest.first-blood.description",
   "ShortDescriptionKey": "adventurequests.combat.quest.first-blood.short",
   "TargetQuantity": 1,
-  "Visibility": "WhenCompleted"
+  "Visibility": "Always",
+  "Secret": { "Until": "WhenCompleted" }
 }

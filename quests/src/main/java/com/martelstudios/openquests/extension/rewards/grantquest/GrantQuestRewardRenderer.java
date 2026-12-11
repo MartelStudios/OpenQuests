@@ -26,12 +26,12 @@ public final class GrantQuestRewardRenderer implements QuestRewardRenderer {
     public void renderPreview(@Nonnull QuestPageContext context, @Nonnull QuestReward reward) {
         for (String questAssetId : ((OpenQuestsGrantQuestReward) reward).getQuestAssetIds()) {
             OpenQuestAsset asset = OpenQuestAsset.getAsset(questAssetId);
-            if (asset == null) continue;
+            if (asset == null || context.leavesOut(questAssetId)) continue;
 
             // Named as what it hands over, not just by its title: a reward list is read for what
             // it pays, and a bare quest name there reads as a requirement rather than a gift.
             Message label = Message.translation("openquests.page.reward.grant")
-                                   .param("quest", AbstractQuestProgression.titleOf(asset));
+                                   .param("quest", context.nameOf(questAssetId, AbstractQuestProgression.titleOf(asset)));
 
             // The quest this very completion handed over where there is one, so a chain walked
             // twice leads back to the run being read rather than to the latest of its twins

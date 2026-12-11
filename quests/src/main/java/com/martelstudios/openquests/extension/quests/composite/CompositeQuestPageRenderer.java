@@ -1,5 +1,6 @@
 package com.martelstudios.openquests.extension.quests.composite;
 
+import com.hypixel.hytale.server.core.Message;
 import com.martelstudios.openquests.extension.journal.JournalDocuments;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
@@ -86,6 +87,11 @@ public final class CompositeQuestPageRenderer implements QuestPageRenderer {
             CompositeStep step = ordered.get(i);
             AbstractQuestProgression<?> child = step.run();
 
+            if (step.isSecret() && step.asset() != null) {
+                context.marking(QuestMark.LOCKED, () -> renderChild(context, step.asset(), composite));
+                continue;
+            }
+
             // The group is what knows how a child it can no longer reach went, so it says so
             // before the line asks the journal, which cannot place that child at all
             if (child == null) {
@@ -127,7 +133,11 @@ public final class CompositeQuestPageRenderer implements QuestPageRenderer {
     private void renderChild(@Nonnull QuestPageContext context, @Nullable OpenQuestAsset childAsset, @Nullable CompositeQuestProgression composite) {
         if (childAsset == null) return;
 
-        context.listing(childAsset.getId(), () -> QuestPageRows.appendLine(context, composite == null ? AbstractQuestProgression.titleOf(childAsset) : AbstractQuestProgression.titleOf(childAsset, composite)));
+        Message title = composite == null ? AbstractQuestProgression.titleOf(childAsset) : AbstractQuestProgression.titleOf(childAsset, composite);
+        // Being listed is the group's to judge, so only a secret changes the name
+        Message name = childAsset.getSecret() == null ? title : context.nameOf(childAsset.getId(), title);
+
+        context.listing(childAsset.getId(), () -> QuestPageRows.appendLine(context, name));
     }
 
     private void renderPreview(@Nonnull QuestPageContext context, @Nonnull OpenQuestsCompositeAsset composite) {

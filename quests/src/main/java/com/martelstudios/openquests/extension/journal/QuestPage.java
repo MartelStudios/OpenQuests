@@ -33,6 +33,7 @@ import com.martelstudios.openquests.core.constraints.QuestConstraint;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.OpenQuestCategory;
+import com.martelstudios.openquests.core.models.QuestSecret;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.core.rewards.QuestReward;
 import com.martelstudios.openquests.core.rewards.models.PendingRewards;
@@ -277,7 +278,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         // The frame's button is only reported, never acted on, so it is bound like any other
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#CloseButton", EventData.of(QuestPageEventData.KEY_ACTION, QuestPageEventData.ACTION_CLOSE), false);
 
-        renderBreadcrumb(commandBuilder, eventBuilder);
+        renderBreadcrumb(commandBuilder, eventBuilder, playerComponents);
         renderTabs(commandBuilder, eventBuilder, tab, owedCount(playerComponents));
         renderSearch(commandBuilder, eventBuilder, alone ? null : tab);
         renderFilter(commandBuilder, eventBuilder, alone || graphShown || tab == Tab.PENDING ? null : filterOf(tab));
@@ -344,7 +345,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
             return 0;
         }
 
-        ChapterGraph chapterGraph = ChapterGraph.of(chapter, assetId -> held(playerComponents, assetId), playerRef.getUuid(), editMode);
+        ChapterGraph chapterGraph = ChapterGraph.of(chapter, disclosures(playerComponents), playerRef.getUuid(), editMode);
         graph.render(commandBuilder, eventBuilder, chapterGraph, editMode, theme);
         return chapterGraph.nodes().size();
     }
@@ -441,9 +442,9 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * from. Read live wherever it still can be, so a page reopened from the trail says where the
      * quest stands now rather than where it stood when the link was drawn.
      *
-     * <p>Every quest is answerable, whether the player holds it or not: the point of a link is
-     * that following it teaches something, and an asset alone already says what a quest asks for
-     * and what it pays.
+     * <p>A quest need not be held: the point of a link is that following it teaches something, and
+     * an asset alone already says what a quest asks for and what it pays. One the player may not
+     * know of answers nothing, however it was named, and a secret one only what it lets through.
      *
      * @param inherited what the line that led here said became of the quest, used only once nothing
      *                  else can say: a step that ended and kept no record of its own is known to no one else, and
@@ -451,7 +452,15 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Nullable
     private Entry resolve(@Nonnull EntityComponents playerComponents, @Nonnull String target, @Nullable QuestMark inherited) {
-        AbstractQuestProgression<?> quest = inherited == QuestMark.LOCKED ? null : held(playerComponents, target);
+        QuestDisclosures disclosures = disclosures(playerComponents);
+        QuestDisclosure disclosure = disclosures.of(target);
+        if (disclosure == QuestDisclosure.ABSENT) return null;
+
+        AbstractQuestProgression<?> run = disclosures.run(target);
+        QuestSecret secret = disclosures.secretOf(target);
+        if (secret != null) return Entry.masked(run != null ? run.getAsset() : OpenQuestAsset.getAsset(target), secret);
+
+        AbstractQuestProgression<?> quest = inherited == QuestMark.LOCKED ? null : run;
         if (quest != null) return Entry.held(quest, playerRef.getUuid(), isOwed(playerComponents, quest.getId()));
 
         // Only an asset id gets this far: a quest id the player never held names nothing at all
@@ -465,6 +474,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Nonnull
     private QuestLookup lookup(@Nonnull EntityComponents playerComponents) {
+        QuestDisclosures disclosures = disclosures(playerComponents);
+
         return new QuestLookup() {
 
             @Override
@@ -486,6 +497,17 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
                 AbstractQuestProgression<?> quest = QuestPage.this.grantedFrom(playerComponents, sourceQuestId, assetId);
 
                 return quest == null ? null : quest.getId().toString();
+            }
+
+            @Nonnull
+            @Override
+            public QuestDisclosure disclosureOf(@Nonnull String target) {
+                return disclosures.of(target);
+            }
+
+            @Override
+            public QuestSecret secretOf(@Nonnull String target) {
+                return disclosures.secretOf(target);
             }
         };
     }
@@ -518,8 +540,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
             Entry entry = resolve(playerComponents, assetId, null);
             if (entry == null) continue;
 
-            boolean listed = OpenQuestChapter.isShown(assetId, entry.quest());
-            if (listed && state().chaptersFilter.accepts(entry.mark())) entries.add(entry);
+            if (state().chaptersFilter.accepts(entry.mark())) entries.add(entry);
         }
         return entries;
     }
@@ -530,10 +551,29 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Nonnull
     private List<OpenQuestChapter> visibleChapters(@Nonnull EntityComponents playerComponents, @Nonnull OpenQuestChapterGroup group) {
+        QuestDisclosures disclosures = disclosures(playerComponents);
         return OpenQuestChapter.getChaptersOf(group.getId())
                                .stream()
-                               .filter(chapter -> chapter.isVisible(assetId -> held(playerComponents, assetId)))
+                               .filter(chapter -> isShown(chapter, disclosures))
                                .toList();
+    }
+
+    /**
+     * @return whether that chapter shows: once one of its quests does, be it as a secret.
+     */
+    private static boolean isShown(@Nonnull OpenQuestChapter chapter, @Nonnull QuestDisclosures disclosures) {
+        for (OpenQuestsChapterQuest chapterQuest : chapter.getQuests()) {
+            if (disclosures.of(chapterQuest.getQuest()) != QuestDisclosure.ABSENT) return true;
+        }
+        return false;
+    }
+
+    /**
+     * @return what this player may read of any quest, as of now.
+     */
+    @Nonnull
+    private QuestDisclosures disclosures(@Nonnull EntityComponents playerComponents) {
+        return QuestDisclosures.of(progression, playerComponents.getComponent(QuestStoreComponent.getComponentType()));
     }
 
     /**
@@ -543,7 +583,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     @Nullable
     private OpenQuestChapter openChapter(@Nonnull EntityComponents playerComponents) {
         OpenQuestChapter chapter = state().openChapter == null ? null : OpenQuestChapter.getChapter(state().openChapter);
-        if (chapter != null && chapter.isVisible(assetId -> held(playerComponents, assetId))) return chapter;
+        if (chapter != null && isShown(chapter, disclosures(playerComponents))) return chapter;
 
         for (OpenQuestChapterGroup group : OpenQuestChapterGroup.getSorted()) {
             List<OpenQuestChapter> chapters = visibleChapters(playerComponents, group);
@@ -582,23 +622,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Nullable
     private AbstractQuestProgression<?> held(@Nonnull EntityComponents playerComponents, @Nonnull String target) {
-        var questStore = playerComponents.getComponent(QuestStoreComponent.getComponentType());
-        if (questStore == null) return null;
-
-        AbstractQuestProgression<?> best = null;
-
-        for (UUID questId : questStore.getQuestIds()) {
-            AbstractQuestProgression<?> quest = progression.getQuest(questId);
-            if (quest == null) continue;
-
-            // A quest id names one run, and there is nothing to choose between
-            if (target.equals(questId.toString())) return quest;
-
-            if (!target.equals(quest.getAssetId())) continue;
-
-            if (best == null || isLater(quest, best)) best = quest;
-        }
-        return best;
+        return disclosures(playerComponents).run(target);
     }
 
     /**
@@ -642,25 +666,11 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     }
 
     /**
-     * A run still going beats one that is over, whenever it ended. Between two that are over the
-     * later one wins, and one left without a date is the oldest there is.
-     */
-    private static boolean isLater(@Nonnull AbstractQuestProgression<?> quest, @Nonnull AbstractQuestProgression<?> than) {
-        if (!quest.isCompleted()) return true;
-        if (!than.isCompleted()) return false;
-
-        Instant at = quest.getCompletedAt();
-        Instant other = than.getCompletedAt();
-
-        return at != null && (other == null || at.isAfter(other));
-    }
-
-    /**
      * The way back, the journal first and the open page last. Only the last {@link #CRUMBS} are
      * named; anything before them becomes a single mark, which says the trail goes on without
      * offering a jump nobody could aim.
      */
-    private void renderBreadcrumb(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+    private void renderBreadcrumb(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull EntityComponents playerComponents) {
         commandBuilder.clear(BREADCRUMB_CONTAINER);
 
         List<Route> trail = trail();
@@ -673,7 +683,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         int from = Math.max(1, trail.size() - CRUMBS);
         int index = 0;
 
-        index = appendStep(commandBuilder, eventBuilder, index, trail.get(0));
+        index = appendStep(commandBuilder, eventBuilder, playerComponents, index, trail.get(0));
 
         // Its own document, and narrow: the mark stands for names rather than carrying one
         if (from > 1) {
@@ -682,7 +692,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         }
 
         for (Route step : trail.subList(from, trail.size())) {
-            index = appendStep(commandBuilder, eventBuilder, index, step);
+            index = appendStep(commandBuilder, eventBuilder, playerComponents, index, step);
         }
 
         commandBuilder.set(BREADCRUMB_CONTAINER + ".Visible", true);
@@ -692,14 +702,26 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * One named step. The page the player is already on is named too, but leads nowhere: it is
      * where the trail ends rather than somewhere to go.
      */
-    private int appendStep(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, int index, @Nonnull Route step) {
-        Message label = step instanceof LabelledRoute labelled ? labelled.getLabel() : Message.raw(step.getName());
+    private int appendStep(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull EntityComponents playerComponents, int index, @Nonnull Route step) {
+        Message label = labelOf(playerComponents, step);
         boolean here = step == route;
 
         appendCrumb(commandBuilder, index, label, here ? null : step);
         if (!here) bindCrumb(eventBuilder, index, step);
 
         return index + 1;
+    }
+
+    /**
+     * A quest goes by the title the player may read now, since a secret may have been revealed, or
+     * kept again, after the step was taken. One no longer readable keeps the title it had.
+     */
+    @Nonnull
+    private Message labelOf(@Nonnull EntityComponents playerComponents, @Nonnull Route step) {
+        Entry entry = step instanceof QuestRoute quest ? resolve(playerComponents, quest.getTarget(), quest.getMark()) : null;
+        if (entry != null) return entry.title();
+
+        return step instanceof LabelledRoute labelled ? labelled.getLabel() : Message.raw(step.getName());
     }
 
     private void appendCrumb(@Nonnull UICommandBuilder commandBuilder, int index, @Nonnull Message label, @Nullable Route target) {
@@ -942,7 +964,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         // One pass over everything the player holds: a quest that ended is set aside rather than
         // deleted, so the finished half of the journal is read the same way as the running half
         for (AbstractQuestProgression<?> quest : held) {
-            if (!quest.isVisible()) continue;
+            if (!quest.isListed()) continue;
             if (!filter.accepts(QuestMark.of(quest.getStateFor(viewer)))) continue;
 
             entries.add(Entry.held(quest, viewer, isOwed(playerComponents, quest.getId())));
@@ -985,13 +1007,15 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     }
 
     private void renderEntry(@Nonnull QuestPageContext context, @Nonnull Entry entry, @Nonnull QuestShape shape) {
-        String document = QuestPageRows.documentFor(shape, entry.quest(), entry.asset(), theme.document(JournalDocuments.ROW));
+        QuestSecret secret = entry.secret();
+        String document = secret != null ? theme.document(JournalDocuments.ROW) : QuestPageRows.documentFor(shape, entry.quest(), entry.asset(), theme.document(JournalDocuments.ROW));
 
         String rowSelector = context.appendRow(document);
         boolean open = state().unfolded.contains(entry.id());
 
         boolean summarised = !isBlank(entry.summary());
-        boolean described = !isBlank(entry.description());
+        boolean untold = !entry.shows(QuestSecret.Part.DESCRIPTION) && entry.asset().getDescriptionKey() != null;
+        boolean described = untold || !isBlank(entry.description());
 
         context.getBuilder()
                .set(rowSelector + "#Title.TextSpans", entry.title())
@@ -1006,7 +1030,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         boolean tracked = entry.quest() != null && tracks.isTracked(entry.quest(), playerRef.getUuid());
 
         QuestPageRows.setIcon(context, rowSelector + "#Icon", entry.mark());
-        renderCategories(context, rowSelector, entry.asset());
+        if (secret == null) renderCategories(context, rowSelector, entry.asset());
 
         if (tracked) QuestPageRows.setTracked(context, rowSelector);
         dressing.dress(context.getBuilder(), rowSelector, document, entry.mark(), open, tracked);
@@ -1021,7 +1045,12 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
 
         if (!open) return;
 
-        if (described) context.getBuilder().set(rowSelector + "#Description.TextSpans", withMarkup(entry.description()));
+        if (untold) {
+            context.getBuilder().set(rowSelector + "#Description.Visible", false);
+            renderRunes(context, rowSelector + "#Lore");
+        } else if (described) {
+            context.getBuilder().set(rowSelector + "#Description.TextSpans", withMarkup(entry.description()));
+        }
 
         int lines = objectives + renderConditions(context, rowSelector, entry) + renderRewards(context, rowSelector, entry);
         boolean acted = renderActions(context, rowSelector, entry);
@@ -1065,13 +1094,20 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * locked all the way down. A type that can tell better says so itself.
      */
     private int renderObjectives(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry, @Nonnull QuestShape shape) {
+        if (!entry.shows(QuestSecret.Part.OBJECTIVES)) {
+            context.getBuilder().set(rowSelector + "#ObjectivesHeader.Visible", true);
+            return renderRunes(context, rowSelector + "#Objectives");
+        }
+
         int lines = context.into(rowSelector + "#Objectives", () -> {
             AbstractQuestProgression<?> quest = entry.quest();
 
             if (quest != null) {
                 QuestPageRows.render(context, shape, rowSelector, quest, entry.asset());
             } else if (entry.asset() != null) {
-                context.marking(entry.mark(), () -> QuestPageRows.render(context, shape, rowSelector, null, entry.asset()));
+                Runnable body = () -> context.marking(entry.mark(), () -> QuestPageRows.render(context, shape, rowSelector, null, entry.asset()));
+                if (entry.secret() != null) context.lockingMarks(body);
+                else body.run();
             }
         });
         if (lines == 0) return 0;
@@ -1083,6 +1119,13 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     }
 
     /**
+     * Draws what a secret hides in that section, always as much whatever is hidden.
+     */
+    private static int renderRunes(@Nonnull QuestPageContext context, @Nonnull String container) {
+        return context.into(container, () -> context.appendRow(context.document(JournalDocuments.SECRET_LINES)));
+    }
+
+    /**
      * The rules the asset lays on the quest, one line each: its time, its world, how often it can
      * be taken. A rule with nothing left to say (the time left on a quest that is over) draws
      * nothing, and no heading is left behind when none has anything to say.
@@ -1090,6 +1133,10 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     private int renderConditions(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry) {
         OpenQuestAsset asset = entry.asset();
         if (asset == null || asset.getConstraints().length == 0) return 0;
+        if (!entry.shows(QuestSecret.Part.CONDITIONS)) {
+            context.getBuilder().set(rowSelector + "#ConditionsSection.Visible", true);
+            return renderRunes(context, rowSelector + "#Conditions");
+        }
 
         int lines = context.into(rowSelector + "#Conditions", () -> {
             for (QuestConstraint constraint : asset.getConstraints()) {
@@ -1112,6 +1159,10 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     private int renderRewards(@Nonnull QuestPageContext context, @Nonnull String rowSelector, @Nonnull Entry entry) {
         QuestReward[] rewards = entry.rewards();
         if (rewards == null || rewards.length == 0) return 0;
+        if (!entry.shows(QuestSecret.Part.REWARDS)) {
+            context.getBuilder().set(rowSelector + "#RewardsHeader.Visible", true);
+            return renderRunes(context, rowSelector + "#Rewards");
+        }
 
         AbstractQuestProgression<?> paying = entry.quest();
 
@@ -1309,7 +1360,8 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         Entry entry = resolve(EntityComponents.of(ref), target, inherited);
         if (entry == null) return;
 
-        NavigationService.get().push(playerRef, router, new QuestRoute(target, entry.title(), inherited));
+        // A secret wears the locked mark, which would outlive its reveal on the route
+        NavigationService.get().push(playerRef, router, new QuestRoute(target, entry.title(), entry.secret() != null ? null : inherited));
     }
 
     private void toggle(String target) {
@@ -1398,7 +1450,24 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     private record Entry(@Nonnull String id, String assetId, OpenQuestAsset asset, @Nonnull Message title,
                          @Nonnull Message summary, @Nonnull Message description, @Nonnull Message status, @Nonnull QuestMark mark,
-                         AbstractQuestProgression<?> quest, QuestReward[] rewards, boolean claimable) {
+                         AbstractQuestProgression<?> quest, QuestReward[] rewards, boolean claimable, @Nullable QuestSecret secret) {
+
+        /**
+         * @return whether that part may be read, as all may of a quest that is no secret.
+         */
+        boolean shows(@Nonnull QuestSecret.Part part) {
+            return secret == null || secret.shows(part);
+        }
+
+        /**
+         * A quest still a secret, read from its asset alone even when held: a counter or a button
+         * would say it is running.
+         */
+        @Nonnull
+        static Entry masked(@Nonnull OpenQuestAsset asset, @Nonnull QuestSecret secret) {
+            return new Entry(asset.getId(), asset.getId(), asset, SecretTexts.title(asset, secret), SecretTexts.summary(asset, secret), SecretTexts.description(asset, secret),
+                Message.translation(SecretTexts.STATUS_KEY), QuestMark.LOCKED, null, rewardsOf(asset, QuestMark.LOCKED), false, secret);
+        }
 
         /**
          * A quest the player holds, running or finished. One shape for both: a quest that ends is
@@ -1426,6 +1495,11 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         static Entry owed(@Nonnull PendingRewards owed, @Nullable AbstractQuestProgression<?> quest, @Nonnull UUID viewer) {
             if (quest == null) {
                 return of(owed.getQuestId().toString(), null, null, Message.translation("openquests.page.reward.unknown"), Message.raw(""), Message.raw(""), QuestMark.LOST, null, owed.getRewards(), true);
+            }
+
+            // Over, yet still a secret: one failed that only success reveals, say
+            if (quest.isSecret()) {
+                return new Entry(owed.getQuestId().toString(), null, null, SecretTexts.unknown(), Message.raw(""), Message.raw(""), Message.translation(SecretTexts.STATUS_KEY), QuestMark.LOCKED, null, owed.getRewards(), true, null);
             }
 
             return of(quest.getId().toString(), quest.getAssetId(), quest.getAsset(), quest.getTitle(), quest.getShortDescription(), quest.getDescription(), QuestMark.of(quest.getStateFor(viewer)), quest, owed.getRewards(), true);
@@ -1471,7 +1545,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
          */
         @Nonnull
         private static Entry of(@Nonnull String id, String assetId, OpenQuestAsset asset, @Nonnull Message title, @Nonnull Message summary, @Nonnull Message description, @Nonnull QuestMark mark, AbstractQuestProgression<?> quest, QuestReward[] rewards, boolean claimable) {
-            return new Entry(id, assetId, asset, title, summary, description, Message.translation(mark.getStatusKey()), mark, quest, rewards, claimable);
+            return new Entry(id, assetId, asset, title, summary, description, Message.translation(mark.getStatusKey()), mark, quest, rewards, claimable, null);
         }
     }
 

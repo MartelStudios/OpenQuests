@@ -67,6 +67,18 @@ class CompositeQuestHudRendererTest {
         assertTrue(icons.get(1).data.contains("false"));
     }
 
+    @Test
+    void aSecretStepIsLeftOut() {
+        CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.AND)
+            .running(QuestVisibility.ALWAYS)
+            .secret(QuestVisibility.WHEN_COMPLETED);
+
+        UICommandBuilder builder = new UICommandBuilder();
+        new CompositeQuestHudRenderer(scene.steps()).render(new QuestHudContext(builder, UUID.randomUUID()), scene.group);
+
+        assertEquals(1, appended(builder, ROW));
+    }
+
     private static UICommandBuilder render(OpenQuestsCompositeAsset.Operator operator, QuestVisibility... steps) {
         CompositeScene scene = new CompositeScene(operator);
         for (QuestVisibility visibility : steps) scene.running(visibility);

@@ -21,6 +21,8 @@
     "ChapterGroup": "Cinematic/Quests/Pages/QuestPageChapterGroup.ui",
     "Chapter": "Cinematic/Quests/Pages/QuestPageChapter.ui",
     "GraphNode": "Cinematic/Quests/Pages/QuestPageGraphNode.ui",
+    "GraphNodeSecret": "Cinematic/Quests/Pages/QuestPageGraphNodeSecret.ui",
+    "SecretLines": "Cinematic/Quests/Pages/QuestPageSecretLines.ui",
     "GraphLine": "Cinematic/Quests/Pages/QuestPageGraphLine.ui",
     "GraphArrow": "Cinematic/Quests/Pages/QuestPageGraphArrow.ui",
     "GraphCell": "Cinematic/Quests/Pages/QuestPageGraphCell.ui",

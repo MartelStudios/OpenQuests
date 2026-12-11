@@ -43,6 +43,7 @@ import com.martelstudios.opensettings.api.OpenSettings;
 import com.martelstudios.opensettings.api.Options;
 import com.martelstudios.openquests.core.constraints.QuestConstraintValidator;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
+import com.martelstudios.openquests.core.models.QuestSecretValidator;
 import com.martelstudios.openquests.core.models.OpenQuestCategory;
 import com.martelstudios.openquests.core.models.QuestScope;
 import com.martelstudios.openquests.core.persistence.QuestStorage;
@@ -301,6 +302,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
                                                     .build());
 
         getEventRegistry().registerGlobal(LoadAssetEvent.PRIORITY_LOAD_LATE, LoadAssetEvent.class, QuestConstraintValidator::handleLoadAsset);
+        getEventRegistry().registerGlobal(LoadAssetEvent.PRIORITY_LOAD_LATE, LoadAssetEvent.class, QuestSecretValidator::handleLoadAsset);
         // Worlds start before this plugin does, so the saved keys are rewritten as soon as the assignments load
         getEventRegistry().registerGlobal(LoadAssetEvent.PRIORITY_LOAD_LATE, LoadAssetEvent.class, event -> {
             try {

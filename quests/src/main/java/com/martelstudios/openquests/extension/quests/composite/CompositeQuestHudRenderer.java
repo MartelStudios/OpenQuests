@@ -48,7 +48,7 @@ public final class CompositeQuestHudRenderer implements QuestHudRenderer {
         boolean separated = asset.getOperator() == OpenQuestsCompositeAsset.Operator.OR;
         boolean drawnOne = false;
 
-        for (CompositeStep step : steps.listedIn(composite)) {
+        for (CompositeStep step : steps.revealedIn(composite)) {
             if (separated && drawnOne) context.appendRow(context.document(HudDocuments.SEPARATOR));
             drawnOne = true;
 

@@ -65,6 +65,6 @@ public class JournalCommand extends AbstractPlayerCommand {
         if (store == null || !store.getQuestIds().contains(questId)) return null;
 
         AbstractQuestProgression<?> quest = services.getQuestProgressionService().getQuest(questId);
-        return quest != null && quest.isVisible() ? quest : null;
+        return quest != null && quest.isListed() ? quest : null;
     }
 }

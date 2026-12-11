@@ -22,6 +22,12 @@ import com.martelstudios.openquests.core.rewards.QuestReward;
 import com.martelstudios.openquests.core.rewards.models.PendingRewards;
 import com.martelstudios.openquests.core.rewards.stores.PendingRewardStore;
 import com.martelstudios.openquests.core.utils.EntityComponents;
+import com.martelstudios.openquests.core.models.QuestSecret;
+import com.martelstudios.openquests.core.stores.QuestStoreComponent;
+import com.martelstudios.openquests.extension.journal.QuestDisclosure;
+import com.martelstudios.openquests.extension.journal.QuestDisclosures;
+import com.martelstudios.openquests.extension.journal.QuestLookup;
+import com.martelstudios.openquests.extension.journal.QuestMark;
 import com.martelstudios.openquests.extension.journal.QuestPageContext;
 import com.martelstudios.openquests.extension.journal.QuestPageRows;
 
@@ -80,7 +86,7 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
         commandBuilder.set("#ChoicesLeft.TextSpans", Message.translation("openquests.choice.left").param("count", reward.getChoices()));
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#CloseButton", EventData.of(EventDataModel.KEY_ACTION, EventDataModel.ACTION_CLOSE), false);
 
-        var context = new QuestPageContext(commandBuilder, eventBuilder, QuestPageContext.NO_LOOKUP, playerRef.getUuid(), theme);
+        var context = new QuestPageContext(commandBuilder, eventBuilder, lookup(ref), playerRef.getUuid(), theme);
         OpenQuestsChoiceReward.OpenQuestsChoiceEntry[] entries = reward.getEntries();
 
         for (int index = 0; index < entries.length; index++) {
@@ -88,7 +94,7 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
             String optionSelector = OPTIONS_CONTAINER + "[" + index + "] ";
             commandBuilder.append(OPTIONS_CONTAINER, theme.document(JournalDocuments.CHOICE_OPTION));
 
-            context.into(optionSelector + "#Preview", () -> QuestPageRows.renderReward(context, entry.getReward()));
+            context.into(optionSelector + "#Preview", () -> context.offering(() -> QuestPageRows.renderReward(context, entry.getReward())));
 
             if (entry.getCount() > 1) commandBuilder.set(optionSelector + "#Count.TextSpans", Message.translation("openquests.choice.count").param("count", entry.getCount()));
 
@@ -96,6 +102,42 @@ public class ChoiceRewardPage extends InteractiveCustomUIPage<ChoiceRewardPage.E
             eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, optionSelector + "#Choose", EventData.of(EventDataModel.KEY_ACTION, EventDataModel.ACTION_PICK)
                                                                                                                  .append(EventDataModel.KEY_INDEX, String.valueOf(index)), false);
         }
+    }
+
+    /**
+     * Links nothing, the choice being a decision, but names no quest the player may not read.
+     */
+    @Nonnull
+    private QuestLookup lookup(@Nonnull Ref<EntityStore> ref) {
+        QuestDisclosures disclosures = QuestDisclosures.of(services.getQuestProgressionService(), EntityComponents.of(ref).getComponent(QuestStoreComponent.getComponentType()));
+
+        return new QuestLookup() {
+            @Override
+            public boolean canOpen(@Nonnull String target) {
+                return false;
+            }
+
+            @Override
+            public QuestMark markOf(@Nonnull String target) {
+                return null;
+            }
+
+            @Override
+            public String grantedFrom(@Nonnull String sourceQuestId, @Nonnull String assetId) {
+                return null;
+            }
+
+            @Nonnull
+            @Override
+            public QuestDisclosure disclosureOf(@Nonnull String target) {
+                return disclosures.of(target);
+            }
+
+            @Override
+            public QuestSecret secretOf(@Nonnull String target) {
+                return disclosures.secretOf(target);
+            }
+        };
     }
 
     @Override

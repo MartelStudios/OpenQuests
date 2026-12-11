@@ -646,6 +646,7 @@ once it declares one, so a quest can be written over at runtime rather than only
 | Value | Listed |
 | --- | --- |
 | `Always` | From the moment it is handed out, and before that as locked in its chapters. The default. |
+| `WhenNext` | In chapters and links, once the player holds a quest that hands it out. Elsewhere the same as `WhenStarted`. |
 | `WhenStarted` | From the moment it is handed out, and kept out of its chapters until then. |
 | `WhenProgressed` | Once the player has got somewhere with it. |
 | `WhenCompleted` | Only once it is over, however it ended: an achievement, earned before it is named. |
@@ -661,8 +662,33 @@ answers `isCompleted()`, which is what the base does; every counted type answers
 instead, from `QuantityQuestProgression`. So your own type inherits a sensible answer and overrides
 it only if it has something better to say.
 
+A quest kept out of sight is kept out of links too: a reward handing it out says nothing of it, and
+a quest waiting on it reads "???".
+
 What the quest owes the player is untouched by any of this: a debt is listed in its own right, so
 a quest nobody ever sees still pays out, and still announces how it ended.
+
+`Secret` shows a listed quest as a question mark until a moment of its own:
+
+```json
+"Visibility": "Always",
+"Secret": { "Until": "WhenCompleted", "Show": ["Rewards"], "HintKey": "quest.temple.hint" }
+```
+
+`Visibility` says when the quest appears, `Until` when it is revealed, with the same values:
+`WhenStarted` by default, and `Always` is refused at boot. `Show` lists the parts left readable
+meanwhile, none by default: `Icon`, `Title`, `Description`, `Objectives`, `Conditions`, `Rewards`.
+`HintKey` is a line shown under the question marks.
+
+| For | `Visibility` | `Until` |
+| --- | --- | --- |
+| An achievement nobody sees coming | `WhenCompleted` | no `Secret` |
+| A tree of achievements to guess | `Always` | `WhenCompleted` |
+| A story that keeps its next steps quiet | `Always` | `WhenStarted` |
+| Fog that lifts one quest at a time | `WhenNext` | `WhenStarted` |
+
+Until it is revealed, the quest stays out of the Quests tab, the tracker and the map even while it
+runs, and one that ends still a secret announces nothing.
 
 A quest drawn under another one (the steps of a chain) is drawn by its parent, and an inline step
 inherits nothing from the chain it is written inside: its tags are its own. So a step is on the
@@ -728,7 +754,7 @@ in several chapters, or in none. A quest the player was never given shows as loc
 `Visibility` keeps it hidden until then.
 
 A chapter has no visibility of its own: it shows while one of its quests does, and a group while
-one of its chapters does. A quest kept out of sight cannot be glimpsed through its chapter, and a
+one of its chapters does. A secret quest counts as shown. A quest kept out of sight cannot be glimpsed through its chapter, and a
 chapter of quests set to `WhenStarted` or later stays hidden until the player reaches one.
 
 ```json
@@ -742,10 +768,11 @@ chapter of quests set to `WhenStarted` or later stays hidden until the player re
 ```
 
 Each entry of `Quests` names a quest and may give it a `Position` in the chapter's graph, `X` the
-column and `Y` the row of an invisible grid counted from the top left. A quest given none is put one
-column right of the quest handing it out, in the first free row. Its `Icon` overrides the quest's
-own `Icon` in this chapter; a quest with neither is drawn as a book. Links between quests come from
-the assignment's `QuestAssetIds` in each `GrantQuest` reward.
+column and `Y` the row of an invisible grid counted from the top left. A quest given none is put
+one column right of the quest handing it out, in the first free row, where a hidden quest keeps its
+cell. Its `Icon` overrides the quest's own `Icon` in this chapter; a quest with neither is drawn as
+a book. Links between quests come from the assignment's `QuestAssetIds` in each `GrantQuest`
+reward.
 
 A player holding `martelstudios.openquests.journal.edit`, granted to `hytale:WorldEditor`, gets an
 Edit button over the graph. Edit mode draws the grid with each cell's coordinates and every quest of

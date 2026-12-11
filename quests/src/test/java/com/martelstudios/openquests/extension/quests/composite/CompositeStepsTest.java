@@ -46,6 +46,16 @@ class CompositeStepsTest {
     }
 
     @Test
+    void aSecretStepIsListedButNotRevealed() {
+        CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.AND)
+            .running(QuestVisibility.ALWAYS)
+            .secret(QuestVisibility.WHEN_COMPLETED);
+
+        assertEquals(2, scene.steps().listedIn(scene.group).size());
+        assertEquals(1, scene.steps().revealedIn(scene.group).size());
+    }
+
+    @Test
     void aNeverStepIsNotCountedEvenWhenItWins() {
         CompositeScene scene = new CompositeScene(OpenQuestsCompositeAsset.Operator.OR)
             .gone(QuestVisibility.ALWAYS, QuestState.ABANDONED)

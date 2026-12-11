@@ -11,6 +11,7 @@ import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
+import com.martelstudios.openquests.core.models.QuestSecret;
 import com.martelstudios.openquests.core.models.QuestState;
 import com.martelstudios.openquests.extension.journal.QuestPage.QuestPageEventData;
 import org.joml.Vector2i;
@@ -226,13 +227,14 @@ final class ChapterGraphView {
             String selector = CONTAINER + "[" + index++ + "]";
             int offset = (CELL - NODE) / 2;
 
-            commandBuilder.append(CONTAINER, theme.document(JournalDocuments.GRAPH_NODE))
+            boolean drawsIcon = node.secret() == null || node.secret().shows(QuestSecret.Part.ICON);
+            commandBuilder.append(CONTAINER, theme.document(drawsIcon ? JournalDocuments.GRAPH_NODE : JournalDocuments.GRAPH_NODE_SECRET))
                           .setObject(selector + ".Anchor", anchor(node.column() * CELL + offset, node.row() * CELL + offset, NODE, NODE))
                           .set(selector + " #Mark.Background", QuestPageRows.iconOf(theme, node.mark()))
                           .set(selector + ".TooltipTextSpans", tooltip(node));
 
-            commandBuilder.set(selector + " #Icon.AssetPath", node.icon())
-                          .set(selector + " #Name.TextSpans", AbstractQuestProgression.titleOf(node.asset()))
+            if (drawsIcon) commandBuilder.set(selector + " #Icon.AssetPath", node.icon());
+            commandBuilder.set(selector + " #Name.TextSpans", titleOf(node))
                           .set(selector + " #Halo.Visible", node.mark() == QuestMark.IN_PROGRESS);
             if (node.assetId().equals(selected)) commandBuilder.set(selector + " #Tint.Background", QuestPageRows.common(theme, TINT_SELECTED));
 
@@ -310,15 +312,21 @@ final class ChapterGraphView {
     @Nonnull
     private static Message tooltip(@Nonnull ChapterGraph.Node node) {
         Message tooltip = Message.empty()
-                                 .insert(AbstractQuestProgression.titleOf(node.asset()).bold(true))
+                                 .insert(titleOf(node).bold(true))
                                  .insert("\n")
-                                 .insert(Message.translation(node.mark().getStatusKey()).color(COLOR_NEXT));
+                                 .insert(Message.translation(node.secret() == null ? node.mark().getStatusKey() : SecretTexts.STATUS_KEY).color(COLOR_NEXT));
+        if (node.secret() != null) return tooltip;
 
         Message summary = AbstractQuestProgression.shortDescriptionOf(node.asset());
         if (summary.getMessageId() != null || (summary.getRawText() != null && !summary.getRawText().isEmpty())) {
             tooltip.insert("\n").insert(summary);
         }
         return tooltip;
+    }
+
+    @Nonnull
+    private static Message titleOf(@Nonnull ChapterGraph.Node node) {
+        return node.secret() == null ? AbstractQuestProgression.titleOf(node.asset()) : SecretTexts.title(node.asset(), node.secret());
     }
 
     /**
