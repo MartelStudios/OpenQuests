@@ -1,0 +1,74 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Winter_Holiday_Wreath.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.festive-village.title",
+  "DescriptionKey": "adventurequests.winter.quest.festive-village.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.festive-village.short",
+  "QuestAssetIds": [
+    {
+      "Type": "Craft",
+      "TitleKey": "adventurequests.winter.quest.festive-village.craft-wreaths.title",
+      "TargetQuantity": 2,
+      "ItemToCraft": {
+        "ItemId": "Winter_Holiday_Wreath"
+      }
+    },
+    {
+      "Type": "Craft",
+      "TitleKey": "adventurequests.winter.quest.festive-village.craft-stocking.title",
+      "TargetQuantity": 1,
+      "ItemToCraft": {
+        "ItemId": "WinterHoliday_Stocking"
+      }
+    },
+    {
+      "Type": "PlaceBlock",
+      "TitleKey": "adventurequests.winter.quest.festive-village.place-wreaths.title",
+      "TargetQuantity": 2,
+      "BlockToPlace": {
+        "ItemId": "Winter_Holiday_Wreath"
+      }
+    },
+    {
+      "Type": "PlaceBlock",
+      "TitleKey": "adventurequests.winter.quest.festive-village.place-stocking.title",
+      "TargetQuantity": 1,
+      "BlockToPlace": {
+        "ItemId": "WinterHoliday_Stocking"
+      }
+    }
+  ],
+  "Constraints": [
+    {
+      "Type": "Period",
+      "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" }
+    }
+  ],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "WinterHoliday_Garland",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_WinterStolenGifts"
+        ]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

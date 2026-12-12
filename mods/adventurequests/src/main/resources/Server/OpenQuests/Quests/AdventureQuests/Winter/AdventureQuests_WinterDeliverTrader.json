@@ -1,0 +1,13 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.winter.quest.special-delivery.trader.title",
+  "Character": "AdventureQuests_KweebecLootedCart",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Furniture_Christmas_Chest_Small_Red"
+      },
+      "Quantity": 1
+    }
+  ]
+}

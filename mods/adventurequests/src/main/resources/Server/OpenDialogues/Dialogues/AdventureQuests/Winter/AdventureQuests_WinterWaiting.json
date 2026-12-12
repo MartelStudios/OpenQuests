@@ -1,0 +1,42 @@
+{
+  "Character": "AdventureQuests_WinterMerchant",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.winter.dialogue.waiting.text"
+    }
+  ],
+  "Responses": [
+    {
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_WinterLongestNight",
+        "States": ["InProgress"]
+      },
+      "Text": "adventurequests.winter.dialogue.waiting.story",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": { "Dialogue": "AdventureQuests_WinterStory" }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.shop",
+      "Actions": [
+        {
+          "Type": "OpenBarterShop",
+          "Shop": "Kweebec_Merchant"
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "CompassRange": 30,
+  "Epithet": "adventurequests.winter.character.winter-merchant.epithet",
+  "Traits": [
+    {
+      "Type": "Dialogue",
+      "Dialogue": {
+        "Router": "AdventureQuests_WinterMerchant"
+      }
+    },
+    {
+      "Type": "Name",
+      "Names": "AdventureQuests_KweebecNames"
+    }
+  ]
+}

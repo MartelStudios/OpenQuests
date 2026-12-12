@@ -1,0 +1,26 @@
+{
+  "Character": "AdventureQuests_WinterMerchant",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.winter.dialogue.story.page1"
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.story.page2"
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.story.page3"
+    }
+  ],
+  "Responses": [
+    {
+      "Id": "Listen",
+      "Text": "adventurequests.winter.dialogue.story.listen",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

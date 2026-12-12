@@ -1,0 +1,54 @@
+{
+  "Character": "AdventureQuests_WinterMerchant",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.winter.dialogue.intro.page1"
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.intro.page2"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.winter.dialogue.intro.accept",
+      "Actions": [
+        {
+          "Type": "AssignQuest",
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_WinterLongestNight"
+            ]
+          }
+        },
+        {
+          "Type": "Open",
+          "Target": { "Dialogue": "AdventureQuests_WinterStory" }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.shop",
+      "Actions": [
+        {
+          "Type": "OpenBarterShop",
+          "Shop": "Kweebec_Merchant"
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

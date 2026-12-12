@@ -1,0 +1,29 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/WinterHoliday_Stocking.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.special-delivery.title",
+  "DescriptionKey": "adventurequests.winter.quest.special-delivery.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.special-delivery.short",
+  "QuestAssetIds": [
+    "AdventureQuests_WinterDeliverCarver",
+    "AdventureQuests_WinterDeliverBaker",
+    "AdventureQuests_WinterDeliverTrader"
+  ],
+  "Constraints": [
+    {
+      "Type": "Period",
+      "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" }
+    }
+  ],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "WinterHoliday_Ornament_Bauble",
+      "Quantity": 5,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

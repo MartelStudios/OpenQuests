@@ -4,6 +4,18 @@
     "Routes": [
       {
         "When": {
+          "Type": "Composite",
+          "Conditions": [
+            { "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } },
+            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterDeliverTrader", "States": ["InProgress"] }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_WinterGiftTrader"
+        }
+      },
+      {
+        "When": {
           "Type": "RequiresQuest",
           "QuestAssetId": "AdventureQuests_VillageLootedCart",
           "States": [

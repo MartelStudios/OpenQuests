@@ -1,0 +1,12 @@
+{
+  "NameKey": "adventurequests.winter.chapter.name",
+  "Group": "AdventureQuests_Adventure",
+  "Order": 5,
+  "Icon": "Icons/ItemsGenerated/Winter_Holiday_Wreath.png",
+  "Quests": [
+    { "Quest": "AdventureQuests_WinterLongestNight", "Position": { "X": 0, "Y": 0 } },
+    { "Quest": "AdventureQuests_WinterFestiveVillage", "Position": { "X": 1, "Y": 0 } },
+    { "Quest": "AdventureQuests_WinterStolenGifts", "Position": { "X": 2, "Y": 0 } },
+    { "Quest": "AdventureQuests_WinterSpecialDelivery", "Position": { "X": 3, "Y": 0 } }
+  ]
+}

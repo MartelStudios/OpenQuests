@@ -1,0 +1,28 @@
+{
+  "Character": "AdventureQuests_WinterMerchant",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.winter.dialogue.shop-only"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.winter.dialogue.shop",
+      "Actions": [
+        {
+          "Type": "OpenBarterShop",
+          "Shop": "Kweebec_Merchant"
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}
