@@ -1,0 +1,22 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.winter.quest.special-delivery.klops.title",
+  "Character": "AdventureQuests_KlopsGentleman",
+  "Dialogue": { "Dialogue": "AdventureQuests_WinterGiftKlops" },
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Furniture_Christmas_Chest_Small_Red"
+      },
+      "Quantity": 1
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Potion_Morph_Dog",
+      "Quantity": 5,
+      "AutoClaim": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.winter.quest.special-delivery.farmer.title",
+  "Character": "AdventureQuests_KweebecFarmer",
+  "Dialogue": { "Dialogue": "AdventureQuests_WinterGiftFarmer" },
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Furniture_Christmas_Chest_Small_Red"
+      },
+      "Quantity": 1
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Tool_Hoe_Thorium",
+      "Quantity": 1,
+      "AutoClaim": true
+    }
+  ]
+}

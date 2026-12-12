@@ -17,12 +17,6 @@
   "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
   "SuccessfulRewards": [
     {
-      "Type": "Item",
-      "ItemId": "Food_Candy_Cane",
-      "Quantity": 3,
-      "AutoClaim": true
-    },
-    {
       "Type": "GrantQuest",
       "AutoClaim": true,
       "Assignment": {

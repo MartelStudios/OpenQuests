@@ -1,0 +1,21 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.gift-merchant" }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.winter.dialogue.gift.give",
+      "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterDeliverMerchant", "States": ["InProgress"] },
+      "Actions": [
+        { "Type": "Deliver", "Quest": "AdventureQuests_WinterDeliverMerchant" },
+        { "Type": "Close" }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.gift.later",
+      "Actions": [ { "Type": "Close" } ]
+    }
+  ]
+}

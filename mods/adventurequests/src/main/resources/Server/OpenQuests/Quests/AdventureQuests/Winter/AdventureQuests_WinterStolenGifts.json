@@ -23,17 +23,6 @@
   "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
   "SuccessfulRewards": [
     {
-      "Type": "Choice",
-      "Choices": 1,
-      "AutoClaim": true,
-      "Rewards": [
-        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small", "Quantity": 1 }, "Count": 1 },
-        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small_Green", "Quantity": 1 }, "Count": 1 },
-        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small_RedDotted", "Quantity": 1 }, "Count": 1 },
-        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small_White", "Quantity": 1 }, "Count": 1 }
-      ]
-    },
-    {
       "Type": "GrantQuest",
       "AutoClaim": true,
       "Assignment": {

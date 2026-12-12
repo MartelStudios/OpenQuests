@@ -1,0 +1,15 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.report.page1" },
+    { "Text": "adventurequests.winter.dialogue.report.page2" }
+  ],
+  "Responses": [
+    {
+      "Id": "Goblins",
+      "Text": "adventurequests.winter.dialogue.report.accept",
+      "Actions": [ { "Type": "Close" } ]
+    }
+  ]
+}
