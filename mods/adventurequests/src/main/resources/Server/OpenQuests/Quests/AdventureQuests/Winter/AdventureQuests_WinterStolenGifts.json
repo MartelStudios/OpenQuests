@@ -10,8 +10,7 @@
   "Drops": [
     {
       "NpcGroupId": "Goblin",
-      "Chance": 0.5,
-      "GuaranteedAfter": 3
+      "Chance": 0.2
     }
   ],
   "Constraints": [
