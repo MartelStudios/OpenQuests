@@ -6,7 +6,6 @@
   "DescriptionKey": "adventurequests.winter.quest.longest-night.description",
   "ShortDescriptionKey": "adventurequests.winter.quest.longest-night.short",
   "TargetQuantity": 1,
-  "Character": "AdventureQuests_WinterMerchant",
   "Dialogue": "AdventureQuests_WinterStory",
   "Answer": "Listen",
   "Constraints": [

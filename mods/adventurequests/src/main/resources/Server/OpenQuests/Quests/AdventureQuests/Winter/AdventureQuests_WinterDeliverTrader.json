@@ -2,6 +2,7 @@
   "Type": "Deliver",
   "TitleKey": "adventurequests.winter.quest.special-delivery.trader.title",
   "Character": "AdventureQuests_KweebecLootedCart",
+  "Dialogue": { "Dialogue": "AdventureQuests_WinterGiftTrader" },
   "Items": [
     {
       "Item": {

@@ -4,18 +4,6 @@
     "Routes": [
       {
         "When": {
-          "Type": "Composite",
-          "Conditions": [
-            { "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } },
-            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterDeliverBaker", "States": ["InProgress"] }
-          ]
-        },
-        "Then": {
-          "Dialogue": "AdventureQuests_WinterGiftBaker"
-        }
-      },
-      {
-        "When": {
           "Type": "RequiresQuest",
           "QuestAssetId": "AdventureQuests_VillageStolenCheese",
           "States": [

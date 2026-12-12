@@ -4,18 +4,6 @@
     "Routes": [
       {
         "When": {
-          "Type": "Composite",
-          "Conditions": [
-            { "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } },
-            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterDeliverCarver", "States": ["InProgress"] }
-          ]
-        },
-        "Then": {
-          "Dialogue": "AdventureQuests_WinterGiftCarver"
-        }
-      },
-      {
-        "When": {
           "Type": "RequiresQuest",
           "QuestAssetId": "AdventureQuests_VillageLantern",
           "States": [

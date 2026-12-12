@@ -4,6 +4,31 @@
     "Routes": [
       {
         "When": {
+          "Type": "Composite",
+          "Conditions": [
+            { "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } },
+            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterLongestNight", "Min": 0, "Max": 0 },
+            { "Type": "Cooldown", "Dialogue": "AdventureQuests_WinterIntro", "Seconds": 86400 }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_WinterIntro"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Conditions": [
+            { "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } },
+            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterLongestNight", "States": ["InProgress"] }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_WinterWaiting"
+        }
+      },
+      {
+        "When": {
           "Type": "RequiresQuest",
           "QuestAssetId": "AdventureQuests_VillageSpices",
           "States": [

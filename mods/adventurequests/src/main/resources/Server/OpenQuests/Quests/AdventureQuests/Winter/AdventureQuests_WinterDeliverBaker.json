@@ -2,6 +2,7 @@
   "Type": "Deliver",
   "TitleKey": "adventurequests.winter.quest.special-delivery.baker.title",
   "Character": "AdventureQuests_KweebecStolenCheese",
+  "Dialogue": { "Dialogue": "AdventureQuests_WinterGiftBaker" },
   "Items": [
     {
       "Item": {
