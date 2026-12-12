@@ -122,7 +122,7 @@ public final class QuestDisclosures {
      */
     private boolean isReached(@Nonnull QuestVisibility moment, @Nonnull String assetId) {
         if (moment.isReachedBy(null)) return true;
-        if (moment == QuestVisibility.WHEN_NEXT && next().contains(assetId)) return true;
+        if (moment.isReachedByNext() && next().contains(assetId)) return true;
 
         for (AbstractQuestProgression<?> quest : held) {
             if (!(quest instanceof CompositeQuestProgression composite)) continue;

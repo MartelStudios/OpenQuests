@@ -74,7 +74,7 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
                                                                           .append(new KeyedCodec<>("AbandonedRewards", new ArrayCodec<>(QuestReward.CODEC, QuestReward[]::new)), (asset, rewards) -> asset.abandonedRewards = rewards, asset -> asset.abandonedRewards)
                                                                           .documentation("Rewards offered when the quest is abandoned, empty by default.")
                                                                           .add()
-                                                                          .append(new KeyedCodec<>("Visibility", new EnumCodec<>(QuestVisibility.class)), (asset, visibility) -> asset.visibility = visibility, asset -> asset.visibility)
+                                                                          .append(new KeyedCodec<>("Visibility", QuestVisibility.CODEC), (asset, visibility) -> asset.visibility = visibility, asset -> asset.visibility)
                                                                           .documentation("Controls when the quest appears in the journal and tracker, defaulting to Always.")
                                                                           .add()
                                                                           .append(new KeyedCodec<>("Secret", QuestSecret.CODEC), (asset, secret) -> asset.secret = secret, asset -> asset.secret)
