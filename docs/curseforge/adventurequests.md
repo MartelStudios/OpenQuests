@@ -24,7 +24,7 @@ Give your journal, your tracker and your dialogues another look. Click a theme t
 
 ## ✨ What is inside
 
-Over 200 quests in English, French and Italian, across ten chapters, dozens of village stories and a farmer in every Kweebec village. A whole campaign through the Goblin Breach, a trial inside the Forgotten Temple, villagers in need, a tutorial, a hunt, a daily chore, a server event, a talking plush and a few secrets.
+Over 200 quests in English, French and Italian, across eleven chapters, dozens of village stories and a farmer in every Kweebec village. A whole campaign through the Goblin Breach, a trial inside the Forgotten Temple, villagers in need, a tutorial, a hunt, a daily chore, a server event, a talking plush, a winter festival and a few secrets.
 
 🖼️ **Every quest has its icon**, from a crude hatchet to the breach's portal key, so the journal and its chapter graphs read at a glance.
 
@@ -124,6 +124,16 @@ Five quests told entirely through dialogues, with no NPC at all: the chapter tha
 
 📝 **Every dialogue feature in one story.** Pages, speakers and portraits, the cinematic and chat displays, coloured answers with icons, answers that hide until they make sense, lines picked by quest state or at random, and dialogues that hand out, complete or abandon quests through the **OpenQuests Dialogues** bridge.
 
+### ❄️ The longest night
+
+A winter festival, open from December 1 to January 5 every year. Outside those days the chapter is hidden from the journal.
+
+🎄 **Decorate the village.** Any Kweebec merchant tells you the story of the longest night, then asks you to craft and place Winter Wreath, Winter Stocking and Cane Ornament around the village. Come back and he pays you in Prisma Ore.
+
+👺 **Goblins stole the gifts.** Take back three Small Red Christmas Packet from the goblins of the world.
+
+🎁 **Special delivery.** Hand each gift to its owner: the merchant gives you a Royal Magic Bed, the village farmer a Thorium Hoe, and the merchant's friend, the Klops gentleman, five Potion of Dog Morphing. Finish the round and pick a Christmas packet in the colour you like.
+
 ***
 
 ## 🌿 Survival
@@ -172,7 +182,7 @@ Almost every quest type, constraint and reward is in there, along with the four 
 
 ## 🛠️ Installing
 
-Requires **OpenQuests** 6.2.0 or newer, **OpenDialogues** 4.1.0 or newer and **OpenQuests Dialogues** 3.1.0 or newer. CurseForge installs them with it.
+Requires **OpenQuests** 6.5.0 or newer, **OpenDialogues** 4.2.0 or newer and **OpenQuests Dialogues** 3.1.0 or newer. CurseForge installs them with it.
 
 This pack carries no code of its own. By hand, drop the zip in `mods/`, and remove it whenever you want the quest list back to empty.
 

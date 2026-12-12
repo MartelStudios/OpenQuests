@@ -133,6 +133,7 @@ Rewards can be paid on success, on failure or on abandon, handed over at once or
 | ----------------------------- | -------------------------------------------------------------- |
 | <code>TimeLimit</code>        | Ends the quest after a number of seconds, failed or successful |
 | <code>Deadline</code>         | Ends every quest from the asset at a set date                  |
+| <code>Period</code>           | Only open between two days, once or every week, month or year  |
 | <code>Within</code>           | Makes a count a combo: reach it in time or start again         |
 | <code>InWorld</code>          | Only counts in some worlds; leaving can fail the quest         |
 | <code>NearPosition</code>     | Only counts within a radius of a position                      |
@@ -161,6 +162,7 @@ The same quest asset can be played five ways:
 *   **Two texts per quest:** a short line saying what to do, shown on the HUD, and a description that tells the story.
 *   **Categories** colour-code quests in the journal: _Dungeon_, _Server event_, _Side quest_…
 *   **Secret quests** appear only once earned, with `"Visibility": "WhenCompleted"`.
+*   **Seasonal quests** show only during their period and vanish after it, with a `Period` visibility.
 *   **Sounds** per outcome, from the game or your own asset pack.
 *   **Auto-tracking** puts a quest on the HUD the moment it is handed out.
 *   **Default titles** when you write none: a `Gather` quest reads _Gather 2 Sticks_ by itself.
