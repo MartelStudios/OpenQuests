@@ -72,6 +72,7 @@ page.constraint.time-limit = Temps limite
 page.constraint.time-left = Temps restant
 page.constraint.within = Fenêtre de combo
 page.constraint.deadline = Se termine dans
+page.constraint.period = L'événement se termine dans
 page.constraint.in-world = Uniquement dans un monde correspondant à {world}
 page.constraint.in-world.fail = Uniquement dans un monde correspondant à {world}, en sortir fait échouer la quête
 page.constraint.near-position = Uniquement à moins de {radius, number} blocs de {x, number}, {y, number}, {z, number}

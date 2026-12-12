@@ -8,8 +8,10 @@ import com.martelstudios.openquests.extension.quests.gather.OpenQuestsGatherAsse
 import com.martelstudios.openquests.extension.quests.quantity.HeldQuantityQuestAsset;
 import org.junit.jupiter.api.Test;
 
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.UUID;
 
 import static com.martelstudios.openquests.extension.constraints.ConstraintFixtures.asset;
@@ -105,5 +107,54 @@ class TimeConstraintsTest {
 
         assertTrue(constraint.allowsAssignment(request(QuestCompletions.NONE, Instant.parse("2026-12-31T22:59:59Z"))));
         assertFalse(constraint.allowsAssignment(request(QuestCompletions.NONE, Instant.parse("2026-12-31T23:00:00Z"))));
+    }
+
+    private static final ZoneId PARIS = ZoneId.of("Europe/Paris");
+
+    private static final String WINTER = "{\"Period\": {\"Repeat\": \"Yearly\", \"From\": \"12-01\", \"To\": \"01-05\"}}";
+
+    @Test
+    void aPeriodHandsOutOnlyInside() {
+        OpenQuestsPeriodConstraint constraint = winter(Instant.parse("2026-12-20T12:00:00Z"));
+
+        assertTrue(constraint.allowsAssignment(request(QuestCompletions.NONE, Instant.parse("2026-12-20T12:00:00Z"))));
+        assertFalse(constraint.allowsAssignment(request(QuestCompletions.NONE, Instant.parse("2027-02-01T12:00:00Z"))));
+    }
+
+    @Test
+    void aPeriodRunEndsWithItsOccurrence() {
+        OpenQuestsPeriodConstraint constraint = winter(Instant.parse("2026-12-20T12:00:00Z"));
+
+        assertEquals(Instant.parse("2027-01-05T23:00:00Z"), constraint.getDeadline(questStartedAt(Instant.parse("2026-12-20T12:00:00Z"))));
+    }
+
+    @Test
+    void aPeriodRunFromAnEndedOccurrenceIsAlreadyDue() {
+        OpenQuestsPeriodConstraint constraint = winter(Instant.parse("2027-01-07T12:00:00Z"));
+
+        assertTrue(constraint.getDeadline(questStartedAt(Instant.parse("2026-12-20T12:00:00Z"))).isBefore(Instant.parse("2027-01-07T00:00:00Z")));
+    }
+
+    @Test
+    void aPeriodRunThatNeverSaidWhenItStartedIsLeftUntimed() {
+        assertNull(winter(Instant.parse("2026-12-20T12:00:00Z")).getDeadline(questStartedAt(null)));
+    }
+
+    @Test
+    void aPeriodFailsByDefault() {
+        assertEquals(QuestState.FAILED, winter(Instant.parse("2026-12-20T12:00:00Z")).getExpiredState());
+    }
+
+    @Test
+    void progressStopsOutsideThePeriod() {
+        UUID player = UUID.randomUUID();
+        AbstractQuestProgression<?> quest = questStartedAt(Instant.parse("2026-12-20T12:00:00Z"));
+
+        assertTrue(winter(Instant.parse("2026-12-20T12:00:00Z")).allowsProgress(quest, player));
+        assertFalse(winter(Instant.parse("2027-01-06T12:00:00Z")).allowsProgress(quest, player));
+    }
+
+    private static OpenQuestsPeriodConstraint winter(Instant now) {
+        return decode(OpenQuestsPeriodConstraint.CODEC, WINTER).withClock(Clock.fixed(now, PARIS));
     }
 }
