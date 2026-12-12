@@ -130,6 +130,9 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
     protected QuestVisibility visibility = QuestVisibility.ALWAYS;
 
     @Nullable
+    private transient QuestVisibility resolvedVisibility;
+
+    @Nullable
     protected QuestSecret secret;
 
     @Nullable
@@ -281,7 +284,9 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
      */
     @Nonnull
     public QuestVisibility getVisibility() {
-        return visibility;
+        // Resolved once: a visibility may borrow from the asset, such as the dates of its Period constraint
+        if (resolvedVisibility == null) resolvedVisibility = visibility.forAsset(this);
+        return resolvedVisibility;
     }
 
     /**

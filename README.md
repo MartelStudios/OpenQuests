@@ -653,6 +653,17 @@ once it declares one, so a quest can be written over at runtime rather than only
 | `WhenSuccessful` | Only once it succeeded. |
 | `Never` | Not at all, whatever becomes of it. |
 
+`Visibility` can also be an object with a `Type`, for what a single moment cannot say:
+
+| Type | Fields | Listed |
+| --- | --- | --- |
+| `All` | `Of` | Only when every visibility in `Of` would list it. Entries are names or objects. |
+| `Period` | `Period` (optional) | Only inside the period, and only a run started in the current occurrence, so last year's event stays hidden when the next one opens. Without `Period`, it takes the dates of the quest's `Period` constraint; neither is refused at boot. |
+
+A seasonal quest is written `{ "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] }`. Its
+own `Period` lets the quest be seen before it can be played: a teaser from November 20 for an event
+opening December 1. Mods add their own types to `QuestVisibility.TYPES`.
+
 Written in camel case in the asset, as every enum is: `QuestVisibility.WHEN_COMPLETED` in Java is
 `"WhenCompleted"` in JSON, the same way `Operator.OR` is `"Or"`. `EnumCodec` does the mapping, and
 a spelling it does not know fails the asset at boot rather than being quietly ignored.
@@ -921,6 +932,7 @@ malformed one stops the server with the asset named rather than failing the day 
 | --- | --- | --- |
 | `TimeLimit` | `Seconds`, `OnExpire` | Ends the quest that long after it started. A shared quest is timed from its own start. |
 | `Deadline` | `At`, `OnExpire` | Ends every quest from the asset at one moment, an ISO-8601 instant such as `"2026-12-31T23:00:00Z"`. Nothing is handed out past it. |
+| `Period` | `Period`, `OnExpire` | Hands the quest out and counts progress only inside a period of whole days in the server time zone: `{ "Repeat": "Yearly", "From": "12-01", "To": "01-05" }`. `Repeat` is `None` (dates such as `2026-12-19`), `Weekly` (`Friday`), `Monthly` (`1` to `31`, clamped to the month) or `Yearly` (`12-01`); a `To` before `From` runs into the next week, month or year. A running quest ends with the occurrence it started in. |
 | `Within` | `Seconds` | Makes a counted quest a combo: the target is to be reached that long after the first action counted, or the count drops to zero and the next action starts again. The quest never fails for it. Only a quest counting actions takes it; one counting what the player holds (`Gather`, `ReachValue`, `Dialogue`, `MMOSkillTreeReachLevel`) is refused at boot. |
 | `InWorld` | `WorldNamePattern`, `OnLeave` | Counts progress only in a world whose whole name matches, the way `EnterWorld` reads its own. `"OnLeave": "Fail"` fails the quest when its player goes from a matching world to one that is not; logging out is not leaving. |
 | `NearPosition` | `Position`, `Radius`, `WorldNamePattern` | Counts progress only within the radius, its edge included. The pattern, optional, says which world the position is in. |
