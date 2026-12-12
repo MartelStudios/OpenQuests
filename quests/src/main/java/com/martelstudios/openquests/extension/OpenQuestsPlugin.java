@@ -42,6 +42,7 @@ import com.martelstudios.openquests.extension.themes.OpenQuestJournalTheme;
 import com.martelstudios.opensettings.api.OpenSettings;
 import com.martelstudios.opensettings.api.Options;
 import com.martelstudios.openquests.core.constraints.QuestConstraintValidator;
+import com.martelstudios.openquests.extension.visibility.VisibilityFeature;
 import com.martelstudios.openquests.core.models.OpenQuestAsset;
 import com.martelstudios.openquests.core.models.QuestSecretValidator;
 import com.martelstudios.openquests.core.models.OpenQuestCategory;
@@ -370,6 +371,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
 
         // Constraints
         TimeConstraintsFeature.register(this, services);
+        VisibilityFeature.register(this);
         LocationConstraintsFeature.register(this, services);
         ConditionConstraintsFeature.register(this, services);
         PlayersConstraintsFeature.register(this, services);

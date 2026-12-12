@@ -1,0 +1,35 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/WinterHoliday_Stocking.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.special-delivery.title",
+  "DescriptionKey": "adventurequests.winter.quest.special-delivery.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.special-delivery.short",
+  "QuestAssetIds": [
+    "AdventureQuests_WinterDeliverMerchant",
+    "AdventureQuests_WinterDeliverFarmer",
+    "AdventureQuests_WinterDeliverKlops"
+  ],
+  "Constraints": [
+    {
+      "Type": "Period",
+      "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" }
+    }
+  ],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "Choice",
+      "Choices": 1,
+      "AutoClaim": true,
+      "Rewards": [
+        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small", "Quantity": 1 }, "Count": 1 },
+        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small_Red", "Quantity": 1 }, "Count": 1 },
+        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small_Green", "Quantity": 1 }, "Count": 1 },
+        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small_RedDotted", "Quantity": 1 }, "Count": 1 },
+        { "Reward": { "Type": "Item", "ItemId": "Furniture_Christmas_Chest_Small_White", "Quantity": 1 }, "Count": 1 }
+      ]
+    }
+  ],
+  "AutoTrack": true
+}

@@ -72,6 +72,7 @@ page.constraint.time-limit = Limite di tempo
 page.constraint.time-left = Tempo rimasto
 page.constraint.within = Finestra combo
 page.constraint.deadline = Termina tra
+page.constraint.period = L'evento termina tra
 page.constraint.in-world = Solo in un mondo corrispondente a {world}
 page.constraint.in-world.fail = Solo in un mondo corrispondente a {world}, uscirne fa fallire la missione
 page.constraint.near-position = Solo entro {radius, number} blocchi da {x, number}, {y, number}, {z, number}

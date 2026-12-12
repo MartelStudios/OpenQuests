@@ -1,0 +1,22 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.winter.quest.special-delivery.merchant.title",
+  "Target": "GiverNpc",
+  "Dialogue": { "Dialogue": "AdventureQuests_WinterGiftMerchant" },
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Furniture_Christmas_Chest_Small_Red"
+      },
+      "Quantity": 1
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Furniture_Royal_Magic_Bed",
+      "Quantity": 1,
+      "AutoClaim": true
+    }
+  ]
+}

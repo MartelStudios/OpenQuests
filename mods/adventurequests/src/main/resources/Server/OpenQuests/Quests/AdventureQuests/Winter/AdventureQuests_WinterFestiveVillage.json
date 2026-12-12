@@ -1,0 +1,84 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Winter_Holiday_Wreath.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.festive-village.title",
+  "DescriptionKey": "adventurequests.winter.quest.festive-village.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.festive-village.short",
+  "QuestAssetIds": [
+    {
+      "Type": "Craft",
+      "TitleKey": "adventurequests.winter.quest.festive-village.craft-wreaths.title",
+      "TargetQuantity": 4,
+      "ItemToCraft": {
+        "ItemId": "Winter_Holiday_Wreath"
+      }
+    },
+    {
+      "Type": "Craft",
+      "TitleKey": "adventurequests.winter.quest.festive-village.craft-stockings.title",
+      "TargetQuantity": 4,
+      "ItemToCraft": {
+        "ItemId": "WinterHoliday_Stocking"
+      }
+    },
+    {
+      "Type": "Craft",
+      "TitleKey": "adventurequests.winter.quest.festive-village.craft-canes.title",
+      "TargetQuantity": 2,
+      "ItemToCraft": {
+        "ItemId": "WinterHoliday_Cane"
+      }
+    },
+    {
+      "Type": "PlaceBlock",
+      "TitleKey": "adventurequests.winter.quest.festive-village.place-wreaths.title",
+      "TargetQuantity": 4,
+      "BlockToPlace": {
+        "ItemId": "Winter_Holiday_Wreath"
+      }
+    },
+    {
+      "Type": "PlaceBlock",
+      "TitleKey": "adventurequests.winter.quest.festive-village.place-stockings.title",
+      "TargetQuantity": 4,
+      "BlockToPlace": {
+        "ItemId": "WinterHoliday_Stocking"
+      }
+    },
+    {
+      "Type": "PlaceBlock",
+      "TitleKey": "adventurequests.winter.quest.festive-village.place-canes.title",
+      "TargetQuantity": 2,
+      "BlockToPlace": {
+        "ItemId": "WinterHoliday_Cane"
+      }
+    }
+  ],
+  "Constraints": [
+    {
+      "Type": "Period",
+      "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" }
+    }
+  ],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_WinterReport"
+        ]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

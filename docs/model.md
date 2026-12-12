@@ -95,11 +95,12 @@ classDiagram
             ABANDONED
         }
         class QuestVisibility {
-            <<enum>>
-            ALWAYS
-            WHEN_PROGRESSED
-            WHEN_COMPLETED
-            NEVER
+            <<abstract>>
+            isReachedBy(run)
+            forAsset(asset)
+        }
+        class BuiltInVisibility {
+            Moment moment
         }
         class QuestGiver {
             <<abstract>>
@@ -243,6 +244,7 @@ classDiagram
     OpenQuestAsset *-- QuestConstraint
     OpenQuestAsset *-- QuestReward
     OpenQuestAsset --> QuestVisibility
+    QuestVisibility <|-- BuiltInVisibility
     OpenQuestAsset ..> OpenQuestCategory : categories
     QuestVisitor <|.. SetStateVisitor
     QuestVisitor <|.. PlayerSetStateVisitor

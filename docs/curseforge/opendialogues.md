@@ -90,6 +90,7 @@ Your server has its own look? Give its dialogues the same. A custom display take
 | <code>Answered</code>      | An answer of a dialogue was picked a number of times        |
 | <code>Cooldown</code>      | Enough real time went by since a dialogue was opened        |
 | <code>OpenedAfter</code>   | A dialogue was opened more recently than another            |
+| <code>Period</code>        | Today falls between two days, once or every week, month or year |
 | <code>Holding</code>       | The item in hand matches                                    |
 | <code>Inventory</code>     | The inventory holds enough of an item, a resource or a tag  |
 | <code>HasPermission</code> | The player has a permission                                 |

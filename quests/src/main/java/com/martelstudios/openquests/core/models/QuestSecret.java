@@ -33,7 +33,7 @@ public final class QuestSecret {
 
     public static final BuilderCodec<QuestSecret> CODEC =
         BuilderCodec.builder(QuestSecret.class, QuestSecret::new)
-                    .append(new KeyedCodec<>("Until", new EnumCodec<>(QuestVisibility.class)), (secret, until) -> { if (until != null) secret.until = until; }, secret -> secret.until)
+                    .append(new KeyedCodec<>("Until", QuestVisibility.CODEC), (secret, until) -> { if (until != null) secret.until = until; }, secret -> secret.until)
                     .documentation("When the quest is revealed, WhenStarted by default. Always is refused.")
                     .add()
                     .append(new KeyedCodec<>("Show", new ArrayCodec<>(new EnumCodec<>(Part.class), Part[]::new)), (secret, show) -> { if (show != null) secret.show = show; }, secret -> secret.show)

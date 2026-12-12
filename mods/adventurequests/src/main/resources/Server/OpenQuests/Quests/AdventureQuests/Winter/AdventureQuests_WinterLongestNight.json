@@ -1,0 +1,37 @@
+{
+  "Type": "Dialogue",
+  "Icon": "Icons/ItemsGenerated/Food_Candy_Cane.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.longest-night.title",
+  "DescriptionKey": "adventurequests.winter.quest.longest-night.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.longest-night.short",
+  "TargetQuantity": 1,
+  "Dialogue": "AdventureQuests_WinterStory",
+  "Answer": "Listen",
+  "Constraints": [
+    {
+      "Type": "Period",
+      "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" }
+    }
+  ],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_WinterFestiveVillage"
+        ]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

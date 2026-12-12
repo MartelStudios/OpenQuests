@@ -15,19 +15,22 @@ public final class TimeConstraintsFeature {
     public static final String TIME_LIMIT_TYPE_ID = "TimeLimit";
     public static final String DEADLINE_TYPE_ID = "Deadline";
     public static final String WITHIN_TYPE_ID = "Within";
+    public static final String PERIOD_TYPE_ID = "Period";
 
     private TimeConstraintsFeature() {}
 
     /**
-     * Registers both constraints under their type ids, and how the journal describes them.
+     * Registers the time constraints under their type ids, and how the journal describes them.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         QuestConstraint.CODEC.register(TIME_LIMIT_TYPE_ID, OpenQuestsTimeLimitConstraint.class, OpenQuestsTimeLimitConstraint.CODEC);
         QuestConstraint.CODEC.register(DEADLINE_TYPE_ID, OpenQuestsDeadlineConstraint.class, OpenQuestsDeadlineConstraint.CODEC);
         QuestConstraint.CODEC.register(WITHIN_TYPE_ID, OpenQuestsWithinConstraint.class, OpenQuestsWithinConstraint.CODEC);
+        QuestConstraint.CODEC.register(PERIOD_TYPE_ID, OpenQuestsPeriodConstraint.class, OpenQuestsPeriodConstraint.CODEC);
 
         QuestPageService.register(new TimeLimitRenderer());
         QuestPageService.register(new DeadlineRenderer());
         QuestPageService.register(new WithinRenderer());
+        QuestPageService.register(new PeriodRenderer());
     }
 }

@@ -1,0 +1,21 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.gift-farmer" }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.winter.dialogue.gift.give",
+      "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterDeliverFarmer", "States": ["InProgress"] },
+      "Actions": [
+        { "Type": "Deliver", "Quest": "AdventureQuests_WinterDeliverFarmer" },
+        { "Type": "Close" }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.gift.later",
+      "Actions": [ { "Type": "Close" } ]
+    }
+  ]
+}

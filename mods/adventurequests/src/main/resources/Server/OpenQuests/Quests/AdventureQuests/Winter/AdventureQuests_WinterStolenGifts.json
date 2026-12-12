@@ -1,0 +1,42 @@
+{
+  "Type": "LootNpc",
+  "Icon": "Icons/ItemsGenerated/Furniture_Christmas_Chest_Small_Red.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.stolen-gifts.title",
+  "DescriptionKey": "adventurequests.winter.quest.stolen-gifts.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.stolen-gifts.short",
+  "ItemId": "Furniture_Christmas_Chest_Small_Red",
+  "TargetQuantity": 3,
+  "Drops": [
+    {
+      "NpcGroupId": "Goblin",
+      "Chance": 0.2
+    }
+  ],
+  "Constraints": [
+    {
+      "Type": "Period",
+      "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" }
+    }
+  ],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_WinterSpecialDelivery"
+        ]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

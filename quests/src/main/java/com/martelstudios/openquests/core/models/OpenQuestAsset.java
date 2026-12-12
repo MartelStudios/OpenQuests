@@ -74,7 +74,7 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
                                                                           .append(new KeyedCodec<>("AbandonedRewards", new ArrayCodec<>(QuestReward.CODEC, QuestReward[]::new)), (asset, rewards) -> asset.abandonedRewards = rewards, asset -> asset.abandonedRewards)
                                                                           .documentation("Rewards offered when the quest is abandoned, empty by default.")
                                                                           .add()
-                                                                          .append(new KeyedCodec<>("Visibility", new EnumCodec<>(QuestVisibility.class)), (asset, visibility) -> asset.visibility = visibility, asset -> asset.visibility)
+                                                                          .append(new KeyedCodec<>("Visibility", QuestVisibility.CODEC), (asset, visibility) -> asset.visibility = visibility, asset -> asset.visibility)
                                                                           .documentation("Controls when the quest appears in the journal and tracker, defaulting to Always.")
                                                                           .add()
                                                                           .append(new KeyedCodec<>("Secret", QuestSecret.CODEC), (asset, secret) -> asset.secret = secret, asset -> asset.secret)
@@ -128,6 +128,9 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
     protected QuestReward[] abandonedRewards = NO_REWARDS;
 
     protected QuestVisibility visibility = QuestVisibility.ALWAYS;
+
+    @Nullable
+    private transient QuestVisibility resolvedVisibility;
 
     @Nullable
     protected QuestSecret secret;
@@ -281,7 +284,9 @@ public abstract class OpenQuestAsset implements JsonAssetWithMap<String, Default
      */
     @Nonnull
     public QuestVisibility getVisibility() {
-        return visibility;
+        // Resolved once: a visibility may borrow from the asset, such as the dates of its Period constraint
+        if (resolvedVisibility == null) resolvedVisibility = visibility.forAsset(this);
+        return resolvedVisibility;
     }
 
     /**

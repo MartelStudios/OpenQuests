@@ -67,6 +67,7 @@ that does not hold, and the selector moves on. See `AdventureQuests_Plush` in th
 | `Inventory` | The inventory holds between `Min` and `Max` items matching `Item`. |
 | `NearNpc` | Between `Min` and `Max` living NPCs of `Role` or `Group` stand within `Radius` (at most 128) of the NPC talking, and never hold without one. That NPC counts when it matches. |
 | `NearBlock` | Between `Min` and `Max` blocks whose item matches `Block` (only in `State`, such as `StageFinal`, when set) lie within `Radius` (at most 128) of the NPC talking, and never hold without one. Chunks not in memory count nothing. |
+| `Period` | Today falls inside `Period`, whole days in the server time zone: `{ "Repeat": "Yearly", "From": "12-01", "To": "01-05" }`. `Repeat` is `None` (dates such as `2026-12-19`), `Weekly` (`Friday`), `Monthly` (`1` to `31`) or `Yearly` (`12-01`); a `To` before `From` runs into the next week, month or year. |
 | `Composite` | Every (`Operator` `And`, the default), or one (`Or`), of `Conditions` holds. |
 
 Every condition also takes `Not`: when true, it holds exactly when it would not.

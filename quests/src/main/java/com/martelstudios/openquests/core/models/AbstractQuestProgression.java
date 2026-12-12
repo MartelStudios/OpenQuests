@@ -95,7 +95,7 @@ public abstract class AbstractQuestProgression<Q extends AbstractQuestProgressio
                                                                                         .append(new KeyedCodec<>("PersistHistory", Codec.BOOLEAN), (quest, value) -> quest.persistHistory = value, quest -> quest.persistHistory)
                                                                                         .documentation("Overrides whether the ended quest is kept in player history, falling back to the asset when omitted.")
                                                                                         .add()
-                                                                                        .append(new KeyedCodec<>("Visibility", new EnumCodec<>(QuestVisibility.class)), (quest, value) -> quest.visibility = value, quest -> quest.visibility)
+                                                                                        .append(new KeyedCodec<>("Visibility", QuestVisibility.CODEC), (quest, value) -> quest.visibility = value, quest -> quest.visibility)
                                                                                         .documentation("Overrides when the quest is displayed, falling back to the asset when omitted.")
                                                                                         .add()
                                                                                         .append(new KeyedCodec<>("AnnounceOutcome", Codec.BOOLEAN), (quest, value) -> quest.announceOutcome = value, quest -> quest.announceOutcome)

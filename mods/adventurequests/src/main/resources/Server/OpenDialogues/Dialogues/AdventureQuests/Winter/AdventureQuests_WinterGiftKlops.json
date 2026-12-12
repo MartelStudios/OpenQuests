@@ -1,0 +1,21 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.gift-klops" }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.winter.dialogue.gift.give",
+      "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterDeliverKlops", "States": ["InProgress"] },
+      "Actions": [
+        { "Type": "Deliver", "Quest": "AdventureQuests_WinterDeliverKlops" },
+        { "Type": "Close" }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.gift.later",
+      "Actions": [ { "Type": "Close" } ]
+    }
+  ]
+}

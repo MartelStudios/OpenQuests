@@ -1,0 +1,44 @@
+{
+  "Type": "Dialogue",
+  "Icon": "Icons/ItemsGenerated/Ore_Prisma.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.report.title",
+  "DescriptionKey": "adventurequests.winter.quest.report.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.report.short",
+  "TargetQuantity": 1,
+  "Target": "GiverNpc",
+  "Dialogue": "AdventureQuests_WinterReport",
+  "Answer": "Goblins",
+  "Constraints": [
+    {
+      "Type": "Period",
+      "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" }
+    }
+  ],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ore_Prisma",
+      "Quantity": 10,
+      "AutoClaim": true
+    },
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Scope": {
+          "Type": "Chain"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_WinterStolenGifts"
+        ]
+      }
+    }
+  ],
+  "AutoTrack": true
+}
