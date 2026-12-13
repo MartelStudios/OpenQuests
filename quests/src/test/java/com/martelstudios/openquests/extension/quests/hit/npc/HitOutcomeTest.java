@@ -30,6 +30,13 @@ class HitOutcomeTest {
     }
 
     @Test
+    void anEffectTickIsNotAHit() {
+        Damage poison = new Damage(new Damage.EntityEffectSource(null, null), 0, 5);
+
+        assertNull(HitOutcome.of(poison));
+    }
+
+    @Test
     void aHarmlessHitIsNothing() {
         assertNull(HitOutcome.of(hit(0, false)));
     }

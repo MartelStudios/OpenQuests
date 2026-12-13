@@ -15,10 +15,13 @@ public enum HitOutcome {
     BLOCKED;
 
     /**
-     * @return the hit's outcome, {@code null} for a hit neither blocked nor damaging.
+     * @return the hit's outcome, {@code null} for a hit neither blocked nor damaging, or for an
+     * effect ticking on the victim.
      */
     @Nullable
     public static HitOutcome of(@Nonnull Damage damage) {
+        // An effect's damage names the player who applied it, yet each tick is no blow of theirs
+        if (damage.getSource() instanceof Damage.EntityEffectSource) return null;
         if (Boolean.TRUE.equals(damage.getIfPresentMetaObject(Damage.BLOCKED))) return BLOCKED;
         return damage.getAmount() > 0 ? LANDED : null;
     }
