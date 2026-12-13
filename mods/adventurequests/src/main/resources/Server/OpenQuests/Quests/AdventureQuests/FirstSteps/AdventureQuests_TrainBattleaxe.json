@@ -1,0 +1,13 @@
+{
+  "Type": "HitNpc",
+  "Icon": "Icons/ItemsGenerated/Weapon_Battleaxe_Crude.png",
+  "Categories": ["AdventureQuests_Tutorial"],
+  "TitleKey": "adventurequests.firststeps.quest.train-battleaxe.title",
+  "DescriptionKey": "adventurequests.firststeps.quest.train-battleaxe.description",
+  "ShortDescriptionKey": "adventurequests.firststeps.quest.train-battleaxe.short",
+  "Weapon": {
+    "BlockTag": "Battleaxe"
+  },
+  "TargetQuantity": 5,
+  "AutoTrack": true
+}
