@@ -1,7 +1,7 @@
 {
     "Group": "MartelStudios",
     "Name": "AdventureQuests",
-    "Version": "1.32.1",
+    "Version": "1.33.0",
     "Description": "Quests, characters and dialogues that bring vanilla Hytale to life. Delete to start from an empty quest list.",
     "Authors": [
         {
@@ -11,7 +11,7 @@
     "Website": "https://github.com/MartelStudios/OpenQuests",
     "ServerVersion": "^0.8.0",
     "Dependencies": {
-        "MartelStudios:OpenQuests": "^6.5.0",
+        "MartelStudios:OpenQuests": "^6.6.0",
         "MartelStudios:OpenDialogues": "^4.2.0",
         "MartelStudios:OpenQuestsDialogues": "^3.2.0"
     },
