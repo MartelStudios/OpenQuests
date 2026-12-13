@@ -86,6 +86,7 @@ import com.martelstudios.openquests.extension.quests.dropitem.DropItemFeature;
 import com.martelstudios.openquests.extension.quests.enterworld.EnterWorldFeature;
 import com.martelstudios.openquests.extension.quests.gather.GatherFeature;
 import com.martelstudios.openquests.extension.quests.interactivelypickup.InteractivelyPickupFeature;
+import com.martelstudios.openquests.extension.quests.hit.HitFeature;
 import com.martelstudios.openquests.extension.quests.kill.KillFeature;
 import com.martelstudios.openquests.extension.quests.loot.LootFeature;
 import com.martelstudios.openquests.extension.quests.movement.MovementFeature;
@@ -342,6 +343,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
         FeedbackFeature.register(this, services, themes);
         KillFeature.register(this, services);
         LootFeature.register(this, services);
+        HitFeature.register(this, services);
         CraftFeature.register(this, services);
         UseBlockFeature.register(this, services);
         BreakBlockFeature.register(this, services);

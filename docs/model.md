@@ -474,6 +474,15 @@ classDiagram
         }
     }
 
+    namespace extension_hit {
+        class OpenQuestsHitNpcAsset {
+            String npcGroupId
+        }
+        class HitNpcQuestProgression {
+            String npcGroupId
+        }
+    }
+
     namespace extension_other {
         class OpenQuestsCompositeAsset {
             String[] assetIds
@@ -571,6 +580,8 @@ classDiagram
     QuantityQuestProgression <|-- KillPlayerQuestProgression
     QuantityQuestAsset <|-- OpenQuestsLootNpcAsset
     QuantityQuestProgression <|-- LootNpcQuestProgression
+    QuantityQuestAsset <|-- OpenQuestsHitNpcAsset
+    QuantityQuestProgression <|-- HitNpcQuestProgression
 
     OpenQuestAsset <|-- OpenQuestsCompositeAsset
     AbstractCompositeQuestProgression <|-- CompositeQuestProgression
@@ -595,7 +606,7 @@ classDiagram
 
 ## Inconsistencies
 
-1. **Instance overrides of asset parameters, unevenly honoured.** Thirteen types let an instance
+1. **Instance overrides of asset parameters, unevenly honoured.** Fourteen types let an instance
    override its asset's parameter (`itemToGather`, `npcGroupId`, `playerToKill`...), and every
    counted quest its `targetQuantity`, so that a script can hand out a quest generated from a
    template asset (a daily bounty board, say). Nothing writes them yet, and they fall short of that
