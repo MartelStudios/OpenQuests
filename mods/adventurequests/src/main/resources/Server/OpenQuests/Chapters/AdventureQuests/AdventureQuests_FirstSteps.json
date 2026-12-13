@@ -8,6 +8,10 @@
     { "Quest": "AdventureQuests_Intro", "Position": { "X": 0, "Y": 0 } },
     { "Quest": "AdventureQuests_CraftTools", "Position": { "X": 1, "Y": 0 } },
     { "Quest": "AdventureQuests_CraftWorkbench", "Position": { "X": 2, "Y": 0 } },
-    { "Quest": "AdventureQuests_ChooseYourWeapon", "Position": { "X": 3, "Y": 0 } }
+    { "Quest": "AdventureQuests_ChooseYourWeapon", "Position": { "X": 3, "Y": 0 } },
+    { "Quest": "AdventureQuests_TrainSword", "Position": { "X": 4, "Y": 0 } },
+    { "Quest": "AdventureQuests_TrainDaggers", "Position": { "X": 4, "Y": 1 } },
+    { "Quest": "AdventureQuests_TrainMace", "Position": { "X": 4, "Y": 2 } },
+    { "Quest": "AdventureQuests_TrainBattleaxe", "Position": { "X": 4, "Y": 3 } }
   ]
 }

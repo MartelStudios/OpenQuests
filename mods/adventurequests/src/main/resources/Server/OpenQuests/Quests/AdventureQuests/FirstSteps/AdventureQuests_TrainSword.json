@@ -1,0 +1,13 @@
+{
+  "Type": "HitNpc",
+  "Icon": "Icons/ItemsGenerated/Weapon_Sword_Crude.png",
+  "Categories": ["AdventureQuests_Tutorial"],
+  "TitleKey": "adventurequests.firststeps.quest.train-sword.title",
+  "DescriptionKey": "adventurequests.firststeps.quest.train-sword.description",
+  "ShortDescriptionKey": "adventurequests.firststeps.quest.train-sword.short",
+  "Weapon": {
+    "BlockTag": "Sword"
+  },
+  "TargetQuantity": 5,
+  "AutoTrack": true
+}

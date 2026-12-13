@@ -14,7 +14,21 @@
       "TargetQuantity": 1,
       "ItemToCraft": {
         "ItemId": "Weapon_Sword_Crude"
-      }
+      },
+      "SuccessfulRewards": [
+        {
+          "Type": "GrantQuest",
+          "AutoClaim": true,
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_TrainSword"
+            ]
+          }
+        }
+      ]
     },
     {
       "Type": "Craft",
@@ -23,7 +37,21 @@
       "TargetQuantity": 1,
       "ItemToCraft": {
         "ItemId": "Weapon_Daggers_Crude"
-      }
+      },
+      "SuccessfulRewards": [
+        {
+          "Type": "GrantQuest",
+          "AutoClaim": true,
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_TrainDaggers"
+            ]
+          }
+        }
+      ]
     },
     {
       "Type": "Craft",
@@ -32,7 +60,21 @@
       "TargetQuantity": 1,
       "ItemToCraft": {
         "ItemId": "Weapon_Mace_Crude"
-      }
+      },
+      "SuccessfulRewards": [
+        {
+          "Type": "GrantQuest",
+          "AutoClaim": true,
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_TrainMace"
+            ]
+          }
+        }
+      ]
     },
     {
       "Type": "Craft",
@@ -41,7 +83,21 @@
       "TargetQuantity": 1,
       "ItemToCraft": {
         "ItemId": "Weapon_Battleaxe_Crude"
-      }
+      },
+      "SuccessfulRewards": [
+        {
+          "Type": "GrantQuest",
+          "AutoClaim": true,
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_TrainBattleaxe"
+            ]
+          }
+        }
+      ]
     }
   ],
   "SuccessfulRewards": [

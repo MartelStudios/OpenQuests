@@ -1,0 +1,13 @@
+{
+  "Type": "HitNpc",
+  "Icon": "Icons/ItemsGenerated/Weapon_Daggers_Crude.png",
+  "Categories": ["AdventureQuests_Tutorial"],
+  "TitleKey": "adventurequests.firststeps.quest.train-daggers.title",
+  "DescriptionKey": "adventurequests.firststeps.quest.train-daggers.description",
+  "ShortDescriptionKey": "adventurequests.firststeps.quest.train-daggers.short",
+  "Weapon": {
+    "BlockTag": "Dagger"
+  },
+  "TargetQuantity": 5,
+  "AutoTrack": true
+}

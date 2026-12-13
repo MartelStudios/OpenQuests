@@ -1,0 +1,13 @@
+{
+  "Type": "HitNpc",
+  "Icon": "Icons/ItemsGenerated/Weapon_Mace_Crude.png",
+  "Categories": ["AdventureQuests_Tutorial"],
+  "TitleKey": "adventurequests.firststeps.quest.train-mace.title",
+  "DescriptionKey": "adventurequests.firststeps.quest.train-mace.description",
+  "ShortDescriptionKey": "adventurequests.firststeps.quest.train-mace.short",
+  "Weapon": {
+    "BlockTag": "Mace"
+  },
+  "TargetQuantity": 5,
+  "AutoTrack": true
+}
