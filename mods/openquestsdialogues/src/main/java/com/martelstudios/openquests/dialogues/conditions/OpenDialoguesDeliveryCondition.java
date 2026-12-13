@@ -14,7 +14,7 @@ import com.martelstudios.openquests.dialogues.quests.deliver.DeliveryTake;
 import javax.annotation.Nonnull;
 
 /**
- * Holds when the player carries all, some or none of what their running delivery of an asset
+ * Holds when the player carries all, some, any or none of what their running delivery of an asset
  * still misses, counted as a delivery would take it.
  */
 public class OpenDialoguesDeliveryCondition extends DialogueCondition {
@@ -24,7 +24,17 @@ public class OpenDialoguesDeliveryCondition extends DialogueCondition {
     /**
      * How much of what a delivery still misses the player carries.
      */
-    public enum Carried { All, Some, None }
+    public enum Carried {
+        All, Some, None, Any;
+
+        /**
+         * @param found what {@link #classify} gave, never {@code Any}.
+         * @return whether this wanted amount accepts it: {@code Any} accepts all or some.
+         */
+        public boolean accepts(@Nonnull Carried found) {
+            return this == Any ? found != None : this == found;
+        }
+    }
 
     public static final BuilderCodec<OpenDialoguesDeliveryCondition> CODEC = BuilderCodec.builder(OpenDialoguesDeliveryCondition.class, OpenDialoguesDeliveryCondition::new, DialogueCondition.BASE_CODEC)
                                                                                          .append(new KeyedCodec<>("Quest", Codec.STRING), (condition, quest) -> condition.quest = quest, condition -> condition.quest)
@@ -32,7 +42,7 @@ public class OpenDialoguesDeliveryCondition extends DialogueCondition {
                                                                                          .documentation("Asset ID of the delivery quest to check.")
                                                                                          .add()
                                                                                          .append(new KeyedCodec<>("Carried", new EnumCodec<>(Carried.class)), (condition, carried) -> condition.carried = carried, condition -> condition.carried)
-                                                                                         .documentation("All, Some or None of the still missing items, All by default.")
+                                                                                         .documentation("All, Some, Any (all or some) or None of the still missing items, All by default.")
                                                                                          .add()
                                                                                          .documentation("Holds when the player carries all, some or none of what a running delivery still misses.")
                                                                                          .build();
@@ -51,7 +61,7 @@ public class OpenDialoguesDeliveryCondition extends DialogueCondition {
     protected boolean evaluate(@Nonnull ConditionContext context) {
         if (context.player() == null || !context.canReadEntity()) return false;
         int[][] plan = Deliveries.plan(OpenQuestsServices.installed().getQuestProgressionService(), context.store(), context.entity(), context.player().getUuid(), quest);
-        return plan != null && classify(plan[0], plan[1]) == carried;
+        return plan != null && carried.accepts(classify(plan[0], plan[1]));
     }
 
     /**
