@@ -7,7 +7,7 @@
   "Responses": [
     {
       "Text": "adventurequests.winter.dialogue.gift.give",
-      "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterDeliverKlops", "States": ["InProgress"] },
+      "When": { "Type": "Delivery", "Quest": "AdventureQuests_WinterDeliverKlops", "Carried": "Any" },
       "Actions": [
         { "Type": "Deliver", "Quest": "AdventureQuests_WinterDeliverKlops" },
         { "Type": "Close" }

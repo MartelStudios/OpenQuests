@@ -9,6 +9,11 @@
   "Responses": [
     {
       "Text": "adventurequests.ferancamp.dialogue.camp.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_CampAncestorSkullsGive",
+        "Carried": "Any"
+      },
       "Actions": [
         {
           "Type": "Deliver",
