@@ -477,6 +477,8 @@ classDiagram
     namespace extension_hit {
         class OpenQuestsHitNpcAsset {
             String npcGroupId
+            OpenQuestsItemFilter weapon
+            HitOutcome[] outcomes
         }
         class HitNpcQuestProgression {
             String npcGroupId

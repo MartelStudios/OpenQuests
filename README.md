@@ -564,7 +564,7 @@ comes from.
 | `PickupItem` | Picking a quantity of an item up off the ground or by hand, counted as it arrives. With `"AntiAbuse": true`, what the player threw themselves while holding the quest does not count. |
 | `UseEntity` | Interacting with NPCs of a group a number of times. |
 | `KillNpc` | Killing NPCs of a group, either an existing one or one written inline. |
-| `HitNpc` | Landing hits on NPCs of a group, in melee or by projectile: each blow that deals damage counts one, the killing blow included. A blocked or cancelled hit does not count. |
+| `HitNpc` | Landing hits on NPCs, in melee or by projectile, the killing blow included. `NpcGroupId` limits it to a group, any NPC otherwise. `Weapon` names the item the attacker holds, the same way as the item quests: it is read when the hit lands, so an arrow counts the item held on impact, and `Category` scans every recipe on each hit. `Outcomes` lists the hits that count: `Landed` deals damage (the default), `Blocked` is one the NPC guards against, which only an NPC whose role guards can do. A cancelled hit, on an invulnerable NPC for instance, never counts. See below. |
 | `KillPlayer` | Killing players, optionally a designated one. |
 | `LootNpc` | Receiving a quantity of `ItemId` that NPCs drop only for this step. Each entry of `Drops` names a `NpcGroupId` and may set `Chance` (1 by default), `Min` and `Max` (1 by default) and `GuaranteedAfter`, the kill in a row without a drop that is forced to drop. The item flies from the corpse straight into the killer's inventory, so nobody else can take it, and the drops stop once the step has its quantity. Several running steps wanting the same item from the same victim share one roll, at the highest chance; each drop is announced in gold in the chat, and a drop lost to a full inventory is announced in red and counts as a miss. Only these drops count: combine it with a `PickupItem` under a `Composite` with `"Operator": "Or"` to accept other sources. See below. |
 | `ReachLocation` | Entering a radius around a position. Shown on the map, and on the compass while tracked, unless `"ShowOnMap": false`. `Marker` names a particle system (`Drop_Uncommon` is the green glow of a dropped item) shown on the spot to its players while they run it; `Sound` plays to whoever reaches it, at `SoundPitch` (1 by default). |
@@ -1224,6 +1224,17 @@ asset of its own:
 
 ```json
 { "Type": "KillNpc", "NpcGroupId": { "IncludeRoles": ["Golem_Crystal_*"] }, "TargetQuantity": 3 }
+```
+
+A hit quest can leave the group out and name a weapon instead, for a first sword hit on anything,
+or count the hits a golem blocks:
+
+```json
+{ "Type": "HitNpc", "Weapon": { "BlockTag": "Sword" }, "TargetQuantity": 1 }
+```
+
+```json
+{ "Type": "HitNpc", "NpcGroupId": { "IncludeRoles": ["Golem_Crystal_*"] }, "Outcomes": ["Blocked"], "TargetQuantity": 10 }
 ```
 
 A loot quest names its sources the same way. Here Trorks drop the spears half the time, and the

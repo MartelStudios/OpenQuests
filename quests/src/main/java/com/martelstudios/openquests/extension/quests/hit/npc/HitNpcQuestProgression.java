@@ -35,9 +35,9 @@ public class HitNpcQuestProgression extends QuantityQuestProgression<HitNpcQuest
     }
 
     /**
-     * @return this instance's group if one was set on it, the asset's otherwise.
+     * @return this instance's group if one was set on it, else the asset's, {@code null} for any NPC.
      */
-    @Nonnull
+    @Nullable
     public String getNpcGroupId() {
         return npcGroupId != null ? npcGroupId : getAsset().getNpcGroupId();
     }
@@ -69,10 +69,20 @@ public class HitNpcQuestProgression extends QuantityQuestProgression<HitNpcQuest
     }
 
     /**
-     * @return {@code true} when the victim's type belongs to this quest's group.
+     * @param victim   the NPC hit.
+     * @param outcome  how the hit ended.
+     * @param weaponId the item the attacker held, {@code null} for empty hands.
+     * @return {@code true} when the victim belongs to this quest's group, if any, and the asset accepts the outcome and weapon.
      */
-    public boolean matchesVictim(@Nonnull NPCComponent victim) {
-        int groupIndex = NPCGroup.getAssetMap().getIndex(getNpcGroupId());
+    public boolean matches(@Nonnull NPCComponent victim, @Nonnull HitOutcome outcome, @Nullable String weaponId) {
+        return isInGroup(victim) && getAsset().accepts(outcome, weaponId);
+    }
+
+    private boolean isInGroup(@Nonnull NPCComponent victim) {
+        String groupId = getNpcGroupId();
+        if (groupId == null) return true;
+
+        int groupIndex = NPCGroup.getAssetMap().getIndex(groupId);
         if (groupIndex < 0) return false;
 
         return TagSetPlugin.get(NPCGroup.class).tagInSet(groupIndex, victim.getNPCTypeIndex());
