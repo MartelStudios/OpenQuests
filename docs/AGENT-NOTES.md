@@ -22,6 +22,7 @@ Project rules for coding agents working in this repo. Generic Hytale platform le
 
 - Titles and descriptions state the objective with a touch of flavour, nothing else: no anti-abuse rule, no counting mechanic, no key binding, no scope or player count.
 - `ShortDescriptionKey` names the action, count and place ("Kill 10 goblins in the Goblin Breach"); `DescriptionKey` stays lore and never restates the action. New example quests get both.
+- Name items exactly as the game's translation does (`items.<ItemId>.name` in `Server/Languages/<lang>/server.lang` of the Assets zip, typographic apostrophes included), so players find them in inventory and benches. The game ships no Italian file: keep our Italian names consistent. Check an item has a recipe before a quest asks to craft it.
 
 ## Versioning
 
