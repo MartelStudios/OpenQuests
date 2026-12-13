@@ -38,7 +38,7 @@ Over 200 quests in English, French and Italian, across eleven chapters, dozens o
 
 🔀 **Introduction** asks for your first sticks, fibre and rubble, or lets you take the other way out: **Skip Intro** completes the moment you abandon the tutorial, for players who would rather get on with it.
 
-⛓️ **Then a chain that hands itself along.** Tools, a workbench, then **Choose your weapon**: four crude weapons, any one of which ends it.
+⛓️ **Then a chain that hands itself along.** Tools, a workbench, then **Choose your weapon**: four crude weapons, any one of which ends it. The one you craft brings its own training quest: land 5 hits with it.
 
 🤝 **Play it as a party.** The story, from the introduction to the Forgotten Temple, is shared by your party: invite friends with `/oquest team invite party <player>` and every step counts for all of you.
 
@@ -182,7 +182,7 @@ Almost every quest type, constraint and reward is in there, along with the four 
 
 ## 🛠️ Installing
 
-Requires **OpenQuests** 6.5.0 or newer, **OpenDialogues** 4.2.0 or newer and **OpenQuests Dialogues** 3.1.0 or newer. CurseForge installs them with it.
+Requires **OpenQuests** 6.6.0 or newer, **OpenDialogues** 4.2.0 or newer and **OpenQuests Dialogues** 3.1.0 or newer. CurseForge installs them with it.
 
 This pack carries no code of its own. By hand, drop the zip in `mods/`, and remove it whenever you want the quest list back to empty.
 
