@@ -10,6 +10,8 @@ import com.martelstudios.opendialogues.map.CharacterMarkerProvider;
 import com.martelstudios.opendialogues.map.CharacterMarkerRule;
 import com.martelstudios.opendialogues.map.CharacterStatusProvider;
 import com.martelstudios.openquests.core.OpenQuestsServices;
+import com.martelstudios.openquests.core.models.AbstractQuestProgression;
+import com.martelstudios.openquests.core.services.QuestProgressionService;
 import com.martelstudios.openquests.core.stores.QuestStoreComponent;
 import com.martelstudios.openquests.core.targets.QuestTarget;
 import com.martelstudios.openquests.extension.OpenQuestsPlugin;
@@ -23,10 +25,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 /**
- * Marks the characters a player's running quests lead to with a "to turn in" icon, revealing them
- * on the map, and on the compass while the player tracks such a quest. A right-click opens the quest.
+ * Marks the characters a player's running quests lead to with a "to turn in" icon, golden when the
+ * quest can be handed in now and grey before, revealing them on the map, and on the compass while
+ * the player tracks such a quest. A right-click opens the quest.
  */
 public final class TurnInMarkers implements CharacterStatusProvider {
 
@@ -36,45 +40,56 @@ public final class TurnInMarkers implements CharacterStatusProvider {
     /** Above a character's own icon and any status that does not care to replace it. */
     public static final int PRIORITY = 100;
 
+    /** Shipped next to {@link #IMAGE}, for a quest not ready to hand in yet. */
+    public static final String PENDING_IMAGE = "OpenQuestsDialogues/TurnInPending.png";
+
+    /** Below {@link QuestOfferMarkers}: a quest to take matters more than one still under way. */
+    public static final int PENDING_PRIORITY = 25;
+
     private final QuestTargets targets;
     private final Function<UUID, QuestStoreComponent> stores;
+    private final Function<UUID, Predicate<AbstractQuestProgression<?>>> readiness;
 
     /**
-     * @param stores a hosted player's quest store, {@code null} for another.
+     * @param stores    a hosted player's quest store, {@code null} for another.
+     * @param readiness for a player, whether they can hand one of their running quests in now.
      */
-    public TurnInMarkers(@Nonnull QuestTargets targets, @Nonnull Function<UUID, QuestStoreComponent> stores) {
+    public TurnInMarkers(@Nonnull QuestTargets targets, @Nonnull Function<UUID, QuestStoreComponent> stores, @Nonnull Function<UUID, Predicate<AbstractQuestProgression<?>>> readiness) {
         this.targets = targets;
         this.stores = stores;
+        this.readiness = readiness;
     }
 
     /**
-     * Adds the status to OpenDialogues' markers and recomputes a player's markers when their quests change.
+     * Adds the status to OpenDialogues' markers and recomputes a player's markers when their quests,
+     * or the inventory a delivery of theirs reads, change.
      */
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         CharacterMarkerProvider markers = OpenDialoguesPlugin.get().getCharacterMarkers();
-        markers.addStatusProvider(new TurnInMarkers(OpenQuestsPlugin.get().getQuestTargets(), services.getQuestPlayerStateService()::getQuestStore));
+        QuestProgressionService progression = services.getQuestProgressionService();
+        markers.addStatusProvider(new TurnInMarkers(OpenQuestsPlugin.get().getQuestTargets(), services.getQuestPlayerStateService()::getQuestStore, TurnInReadiness::of));
         plugin.getEventRegistry().registerGlobal(PlayerQuestTargetsChangedEvent.class, event -> markers.invalidate(event.getPlayerId()));
+        plugin.getEntityStoreRegistry().registerSystem(new TurnInInventoryRefresh(playerId -> TurnInReadiness.delivering(progression, playerId), markers::invalidate));
     }
 
     @Nonnull
     @Override
     public Map<String, CharacterMapStatus> statusesFor(@Nonnull UUID playerId) {
         QuestStoreComponent store = stores.apply(playerId);
-        return store == null ? Map.of() : statuses(targets.runningFor(playerId, store.getQuestIds()), menu(playerId));
+        return store == null ? Map.of() : statuses(targets.runningFor(playerId, store.getQuestIds()), menu(playerId), readiness.apply(playerId));
     }
 
     /**
-     * A {@code Deliver} counts whether or not the player carries the items yet.
-     *
-     * @param menu the right-click entry of a running quest.
+     * @param menu  the right-click entry of a running quest.
+     * @param ready whether a running quest can be handed in now, which turns its icon golden.
      * @return one status per character a running quest leads to, on the compass if any such quest is tracked.
      */
     @Nonnull
-    public static Map<String, CharacterMapStatus> statuses(@Nonnull List<QuestTargets.Running> running, @Nonnull Function<QuestTargets.Running, ContextMenuItem> menu) {
+    public static Map<String, CharacterMapStatus> statuses(@Nonnull List<QuestTargets.Running> running, @Nonnull Function<QuestTargets.Running, ContextMenuItem> menu, @Nonnull Predicate<AbstractQuestProgression<?>> ready) {
         Map<String, CharacterMapStatus> statuses = new HashMap<>();
         for (QuestTargets.Running quest : running) {
             if (!(quest.target() instanceof QuestTarget.Character character)) continue;
-            statuses.merge(character.id(), status(quest, menu), TurnInMarkers::merge);
+            statuses.merge(character.id(), status(quest, menu, ready), TurnInMarkers::merge);
         }
         return statuses;
     }
@@ -83,26 +98,28 @@ public final class TurnInMarkers implements CharacterStatusProvider {
     @Override
     public Map<UUID, CharacterMapStatus> npcStatusesFor(@Nonnull UUID playerId) {
         QuestStoreComponent store = stores.apply(playerId);
-        return store == null ? Map.of() : npcStatuses(targets.runningFor(playerId, store.getQuestIds()), menu(playerId));
+        return store == null ? Map.of() : npcStatuses(targets.runningFor(playerId, store.getQuestIds()), menu(playerId), readiness.apply(playerId));
     }
 
     /**
-     * @param menu the right-click entry of a running quest.
+     * @param menu  the right-click entry of a running quest.
+     * @param ready whether a running quest can be handed in now, which turns its icon golden.
      * @return one status per NPC a running quest leads to alone, on the compass if any such quest is tracked.
      */
     @Nonnull
-    public static Map<UUID, CharacterMapStatus> npcStatuses(@Nonnull List<QuestTargets.Running> running, @Nonnull Function<QuestTargets.Running, ContextMenuItem> menu) {
+    public static Map<UUID, CharacterMapStatus> npcStatuses(@Nonnull List<QuestTargets.Running> running, @Nonnull Function<QuestTargets.Running, ContextMenuItem> menu, @Nonnull Predicate<AbstractQuestProgression<?>> ready) {
         Map<UUID, CharacterMapStatus> statuses = new HashMap<>();
         for (QuestTargets.Running quest : running) {
             if (!(quest.target() instanceof QuestTarget.Npc npc)) continue;
-            statuses.merge(npc.npc(), status(quest, menu), TurnInMarkers::merge);
+            statuses.merge(npc.npc(), status(quest, menu, ready), TurnInMarkers::merge);
         }
         return statuses;
     }
 
     @Nonnull
-    private static CharacterMapStatus status(@Nonnull QuestTargets.Running quest, @Nonnull Function<QuestTargets.Running, ContextMenuItem> menu) {
-        return new CharacterMapStatus(IMAGE, PRIORITY, quest.tracked(), List.of(menu.apply(quest)));
+    private static CharacterMapStatus status(@Nonnull QuestTargets.Running quest, @Nonnull Function<QuestTargets.Running, ContextMenuItem> menu, @Nonnull Predicate<AbstractQuestProgression<?>> ready) {
+        if (ready.test(quest.quest())) return new CharacterMapStatus(IMAGE, PRIORITY, quest.tracked(), List.of(menu.apply(quest)));
+        return new CharacterMapStatus(PENDING_IMAGE, PENDING_PRIORITY, quest.tracked(), List.of(menu.apply(quest)));
     }
 
     @Nonnull

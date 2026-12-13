@@ -7,7 +7,7 @@
   "Responses": [
     {
       "Text": "adventurequests.winter.dialogue.gift.give",
-      "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterDeliverMerchant", "States": ["InProgress"] },
+      "When": { "Type": "Delivery", "Quest": "AdventureQuests_WinterDeliverMerchant", "Carried": "Any" },
       "Actions": [
         { "Type": "Deliver", "Quest": "AdventureQuests_WinterDeliverMerchant" },
         { "Type": "Close" }

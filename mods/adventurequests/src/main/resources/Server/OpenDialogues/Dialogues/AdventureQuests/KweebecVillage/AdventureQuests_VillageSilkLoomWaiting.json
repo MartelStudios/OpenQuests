@@ -9,6 +9,11 @@
   "Responses": [
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_VillageSilkLoomGive",
+        "Carried": "Any"
+      },
       "Actions": [
         {
           "Type": "Deliver",

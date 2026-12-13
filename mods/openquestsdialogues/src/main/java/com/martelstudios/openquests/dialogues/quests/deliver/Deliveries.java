@@ -9,6 +9,7 @@ import com.martelstudios.openquests.core.visitors.QuestVisitor;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.UUID;
 
@@ -100,6 +101,17 @@ public final class Deliveries {
             return new int[][]{DeliveryTake.take(inventory.ids, inventory.quantities, DeliveryInventory.filters(quest.getAsset().getItems()), missing).perItem(), missing};
         }
         return null;
+    }
+
+    /**
+     * Whether F on the quest's target would hand something over now: everything it misses for a
+     * whole-only quest, any of it for another. Runs on the player's world thread.
+     */
+    public static boolean ready(@Nonnull DeliverQuestProgression quest, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> player) {
+        int[] missing = missing(quest);
+        DeliveryInventory inventory = DeliveryInventory.of(store, player);
+        int[] covered = DeliveryTake.take(inventory.ids, inventory.quantities, DeliveryInventory.filters(quest.getAsset().getItems()), missing).perItem();
+        return quest.getAsset().isPartial() ? Arrays.stream(covered).anyMatch(amount -> amount > 0) : DeliveryTake.whole(covered, missing);
     }
 
     private static void credit(@Nonnull DeliverQuestProgression quest, @Nonnull int[] perItem) {

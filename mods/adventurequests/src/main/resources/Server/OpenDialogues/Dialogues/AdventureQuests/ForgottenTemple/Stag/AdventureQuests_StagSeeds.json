@@ -8,11 +8,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.stag.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_StagWheat",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_StagWheat",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -27,11 +25,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.stag.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_StagLettuce",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_StagLettuce",
+        "Carried": "Any"
       },
       "Actions": [
         {

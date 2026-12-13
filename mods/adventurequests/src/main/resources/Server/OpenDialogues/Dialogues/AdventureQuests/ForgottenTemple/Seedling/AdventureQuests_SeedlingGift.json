@@ -10,11 +10,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingFeathersLight",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingFeathersLight",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -29,11 +27,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingFeathersDark",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingFeathersDark",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -48,11 +44,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingFeathersRed",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingFeathersRed",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -67,11 +61,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShell",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShell",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -86,11 +78,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShardsGreen",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShardsGreen",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -105,11 +95,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShardsCyan",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShardsCyan",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -124,11 +112,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShardsPink",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShardsPink",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -143,11 +129,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShardsWhite",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShardsWhite",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -162,11 +146,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingFeatherBlue",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingFeatherBlue",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -181,11 +163,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShardsBlue",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShardsBlue",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -200,11 +180,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingFeathersBlue",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingFeathersBlue",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -219,11 +197,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShardsPurple",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShardsPurple",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -238,11 +214,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShardsYellow",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShardsYellow",
+        "Carried": "Any"
       },
       "Actions": [
         {
@@ -257,11 +231,9 @@
     {
       "Text": "adventurequests.forgottentemple.dialogue.seedling-gift.give",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_SeedlingShardsRed",
-        "States": [
-          "InProgress"
-        ]
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_SeedlingShardsRed",
+        "Carried": "Any"
       },
       "Actions": [
         {
