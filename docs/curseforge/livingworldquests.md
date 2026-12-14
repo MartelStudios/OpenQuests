@@ -48,7 +48,7 @@ Fifteen quests, handed to every player, that follow each event from its first en
 
 💍 **Room for charms.** An Accessory Pouch, then a pendant, a bracer or a lamp to put in it.
 
-🌱 **The saplings.** Where the Kweebec Saplings event runs, a first sapling rescue opens a suit of leaves, then a Razorleaf Bow.
+🌱 **The saplings.** A first sapling rescue opens the Wayfarer Pathfinder set, then a Razorleaf Bow.
 
 Each sub-quest of an armor or a weapon names its bench, its tier and its ingredients.
 
@@ -63,7 +63,7 @@ Thirteen commissions from six characters. Each one takes on a villager of an ear
 *   🧺 **Mado, the robbed merchant**, numbers every shelf, even the empty ones since a goblin ran off with his savings. He still keeps his shop.
 *   🪖 **Tavin, the road veteran**, still walks on the ditch side of every path.
 *   ⚒️ **Sena, the armorer**, wants to see where the weight of a full Warlord suit really goes.
-*   🌿 **Brindle, the Kweebec scout**, looks for a place to root a sapling, where the Kweebec Saplings event runs.
+*   🌿 **Brindle, the Kweebec scout**, looks for a place to root a sapling.
 
 🔍 **Yselle's last three commissions are a small story of their own**, told across two characters. Her confession, what Tavin saw that night, and what she does about it.
 
@@ -83,7 +83,7 @@ Fifteen achievements for the moments Living World Events makes rare: the crowned
 
 Take part in events and climb five ranks: **Watcher**, **Sentinel**, **Warden**, **Keeper of the Nights** and **Dawnbringer**, each one paying its own reward. Five short quests are handed out as an event begins, count that event alone and credit each player for what they did themselves: carry barrels and seal tunnels in a drill defense, repair the drill, hold every wave, slay the Blood Moon's Champion, keep hold of a Treasure Goblin you spotted. Miss one and the next event offers it again.
 
-📜 **A weekly Watch Contract** is handed to every player each Monday: win 3 drill defenses or hold 2 Blood Moons to dawn.
+📜 **A weekly Watch Contract** is handed to every player each Monday: win 2 drill defenses, win 2 sapling rescues or hold a Blood Moon to dawn.
 
 ***
 
@@ -107,7 +107,7 @@ The pack hears Living World Events as it happens and gives its tools to your own
 
 ## 🛠️ Installing
 
-Requires **Living World Events** 1.10.0 or newer, **OpenQuests** 6.0.0 or newer, **OpenDialogues** 4.0.0 or newer and **OpenQuests Dialogues** 3.0.0 or newer. CurseForge installs them with it.
+Requires **Living World Events** 1.17.1 or newer, **OpenQuests** 6.1.0 or newer, **OpenDialogues** 4.1.0 or newer and **OpenQuests Dialogues** 3.1.0 or newer. CurseForge installs them with it.
 
 By hand, drop the jar in `mods/` next to the jars of the mods above.
 
