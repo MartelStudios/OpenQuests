@@ -1,31 +1,43 @@
 {
-  "$Comment": "Win 3 drill defenses or hold 2 Blood Moons to dawn.",
+  "$Comment": "Win 2 drill defenses, win 2 sapling rescues or hold a Blood Moon to dawn.",
   "Type": "Composite",
   "Operator": "Or",
   "QuestAssetIds": [
     {
-      "$Comment": "Win 3 drill defenses.",
+      "$Comment": "Win 2 drill defenses.",
       "Type": "LivingWorldQuestsRunEnded",
       "Event": "drill_defense",
       "Endings": [
         "Success"
       ],
-      "TargetQuantity": 3,
+      "TargetQuantity": 2,
       "TitleKey": "livingworldquests.quest.watch-contract-drill.title",
       "ShortDescriptionKey": "livingworldquests.quest.watch-contract-drill.short",
       "DescriptionKey": "livingworldquests.quest.watch-contract-drill.description"
     },
     {
-      "$Comment": "Hold 2 Blood Moons to dawn.",
+      "$Comment": "Hold a Blood Moon to dawn.",
       "Type": "LivingWorldQuestsRunEnded",
       "Event": "blood_moon",
       "Endings": [
         "Dawn"
       ],
-      "TargetQuantity": 2,
+      "TargetQuantity": 1,
       "TitleKey": "livingworldquests.quest.watch-contract-blood-moon.title",
       "ShortDescriptionKey": "livingworldquests.quest.watch-contract-blood-moon.short",
       "DescriptionKey": "livingworldquests.quest.watch-contract-blood-moon.description"
+    },
+    {
+      "$Comment": "Win 2 sapling rescues. Kept last: a run saved before it existed pairs its children with these by position.",
+      "Type": "LivingWorldQuestsRunEnded",
+      "Event": "kweebec_saplings",
+      "Endings": [
+        "Success"
+      ],
+      "TargetQuantity": 2,
+      "TitleKey": "livingworldquests.quest.watch-contract-saplings.title",
+      "ShortDescriptionKey": "livingworldquests.quest.watch-contract-saplings.short",
+      "DescriptionKey": "livingworldquests.quest.watch-contract-saplings.description"
     }
   ],
   "TitleKey": "livingworldquests.quest.watch-contract.title",

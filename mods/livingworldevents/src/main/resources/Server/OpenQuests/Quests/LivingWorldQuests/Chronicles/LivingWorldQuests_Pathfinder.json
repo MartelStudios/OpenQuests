@@ -1,10 +1,10 @@
 {
-  "$Comment": "Craft all 4 early Pathfinder armor pieces.",
+  "$Comment": "Craft all 4 Wayfarer Pathfinder armor pieces.",
   "Type": "Composite",
   "Operator": "And",
   "QuestAssetIds": [
     {
-      "$Comment": "Craft a Pathfinder Hood.",
+      "$Comment": "Craft a Wayfarer Pathfinder Hood.",
       "Type": "Craft",
       "ItemToCraft": {
         "ItemId": "LWE_Pathfinder_Early_Head"
@@ -15,7 +15,7 @@
       "DescriptionKey": "livingworldquests.quest.pathfinder-pathfinder-early-head.description"
     },
     {
-      "$Comment": "Craft a Pathfinder Jerkin.",
+      "$Comment": "Craft a Wayfarer Pathfinder Tunic.",
       "Type": "Craft",
       "ItemToCraft": {
         "ItemId": "LWE_Pathfinder_Early_Chest"
@@ -26,7 +26,7 @@
       "DescriptionKey": "livingworldquests.quest.pathfinder-pathfinder-early-chest.description"
     },
     {
-      "$Comment": "Craft Pathfinder Gloves.",
+      "$Comment": "Craft Wayfarer Pathfinder Gloves.",
       "Type": "Craft",
       "ItemToCraft": {
         "ItemId": "LWE_Pathfinder_Early_Hands"
@@ -37,7 +37,7 @@
       "DescriptionKey": "livingworldquests.quest.pathfinder-pathfinder-early-hands.description"
     },
     {
-      "$Comment": "Craft Pathfinder Leggings.",
+      "$Comment": "Craft Wayfarer Pathfinder Trousers.",
       "Type": "Craft",
       "ItemToCraft": {
         "ItemId": "LWE_Pathfinder_Early_Legs"
