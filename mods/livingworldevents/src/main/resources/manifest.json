@@ -14,7 +14,7 @@
         "MartelStudios:OpenQuests": "^6.1.0",
         "MartelStudios:OpenDialogues": "^4.1.0",
         "MartelStudios:OpenQuestsDialogues": "^3.1.0",
-        "NoeKing:LivingWorldEvents": "^1.10.0"
+        "NoeKing:LivingWorldEvents": "^1.17.1"
     },
     "DisabledByDefault": false,
     "IncludesAssetPack": true,
