@@ -57,7 +57,7 @@ public final class OpenQuestsDialoguesOverheadMarkers extends DelayedSystem<Enti
             OpenQuestsDialoguesMarkerEntities.OpenQuestsDialoguesMarkerPairs.class,
             OpenQuestsDialoguesMarkerEntities.OpenQuestsDialoguesMarkerPairs::new));
         registry.registerSystem(new OpenQuestsDialoguesOverheadMarkers(player -> offers.npcStatusesFor(player).keySet(),
-            player -> turnIns.npcStatusesFor(player).keySet(), player -> turnIns.statusesFor(player).keySet(),
+            player -> TurnInMarkers.ready(turnIns.npcStatusesFor(player)), player -> TurnInMarkers.ready(turnIns.statusesFor(player)),
             cacheType, entities));
         registry.registerSystem(entities);
         registry.registerSystem(new OpenQuestsDialoguesMarkerVisibility(markerType, cacheType));

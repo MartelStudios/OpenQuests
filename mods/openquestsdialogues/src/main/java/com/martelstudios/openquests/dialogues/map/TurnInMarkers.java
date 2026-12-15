@@ -21,8 +21,10 @@ import com.martelstudios.openquests.extension.map.events.PlayerQuestTargetsChang
 
 import javax.annotation.Nonnull;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -123,6 +125,18 @@ public final class TurnInMarkers implements CharacterStatusProvider {
     private static CharacterMapStatus status(@Nonnull QuestTargets.Running quest, @Nonnull Function<QuestTargets.Running, ContextMenuItem> menu, @Nonnull Predicate<AbstractQuestProgression<?>> ready) {
         if (ready.test(quest.quest())) return new CharacterMapStatus(IMAGE, PRIORITY, quest.tracked(), List.of(menu.apply(quest)));
         return new CharacterMapStatus(PENDING_IMAGE, PENDING_PRIORITY, quest.tracked(), List.of(menu.apply(quest)));
+    }
+
+    /**
+     * The targets whose turn-in mark is golden, so that other cues show exactly when the map does.
+     */
+    @Nonnull
+    public static <K> Set<K> ready(@Nonnull Map<K, CharacterMapStatus> statuses) {
+        Set<K> ready = new HashSet<>();
+        statuses.forEach((target, status) -> {
+            if (IMAGE.equals(status.image())) ready.add(target);
+        });
+        return ready;
     }
 
     @Nonnull

@@ -36,8 +36,8 @@ character, wherever it stands: "plant 4 carrots here, in the village" works in e
 🗺️ **On the map.** While such a quest runs, its character shows on the map with a "to turn in" mark, and on the compass
 while the quest is tracked. The mark is grey while the quest is under way and turns golden once you can hand it in, for a
 delivery as soon as you carry what it needs. An NPC whose next conversation would hand you a quest shows a "quest to give" mark on the map.
-Above their heads, a golden spinning `!` floats over an NPC with a quest for you, and a golden `?` over the one a running
-quest sends you to. Each player sees only their own marks.
+Above their heads, a golden spinning `!` floats over an NPC with a quest for you, and a golden `?` over the one you can
+hand a quest in to, as soon as its map mark turns golden. Each player sees only their own marks.
 
 👤 **Aimed at who gave it.** A quest handed out in a dialogue remembers the NPC who gave it, and shows its name. `Deliver` and `Dialogue` quests and `NearCharacter` constraints can aim at that very NPC (`GiverNpc`) or any NPC of its character (`GiverCharacter`). If that NPC dies or loses its character, the quest fails.
 
