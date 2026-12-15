@@ -36,6 +36,8 @@ character, wherever it stands: "plant 4 carrots here, in the village" works in e
 🗺️ **On the map.** While such a quest runs, its character shows on the map with a "to turn in" mark, and on the compass
 while the quest is tracked. The mark is grey while the quest is under way and turns golden once you can hand it in, for a
 delivery as soon as you carry what it needs. An NPC whose next conversation would hand you a quest shows a "quest to give" mark on the map.
+Above their heads, a golden spinning `!` floats over an NPC with a quest for you, and a golden `?` over the one you can
+hand a quest in to, as soon as its map mark turns golden. Each player sees only their own marks.
 
 👤 **Aimed at who gave it.** A quest handed out in a dialogue remembers the NPC who gave it, and shows its name. `Deliver` and `Dialogue` quests and `NearCharacter` constraints can aim at that very NPC (`GiverNpc`) or any NPC of its character (`GiverCharacter`). If that NPC dies or loses its character, the quest fails.
 
@@ -77,7 +79,7 @@ full. Its Kweebec farmers show the rest: one per village, each with its own stor
 
 ## 🛠️ Installing
 
-Requires **OpenQuests** 6.0.0 or newer, and **OpenDialogues** 4.0.0 or newer. CurseForge
+Requires **OpenQuests** 6.1.0 or newer, and **OpenDialogues** 4.1.0 or newer. CurseForge
 installs them with it; by hand, drop them all in `mods/`.
 
 ***

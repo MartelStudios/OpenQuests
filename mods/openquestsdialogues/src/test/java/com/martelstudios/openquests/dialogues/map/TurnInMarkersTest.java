@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -73,6 +74,16 @@ class TurnInMarkersTest {
         Map<String, CharacterMapStatus> statuses = TurnInMarkers.statuses(List.of(pending, ready), MENU, quest -> quest == ready.quest());
 
         assertEquals(TurnInMarkers.IMAGE, statuses.get("farmer").image());
+    }
+
+    @Test
+    void onlyGoldenTargetsAreReady() {
+        QuestTargets.Running pending = running(new QuestTarget.Character("farmer"), false);
+        QuestTargets.Running ready = running(new QuestTarget.Character("mage"), false);
+
+        Map<String, CharacterMapStatus> statuses = TurnInMarkers.statuses(List.of(pending, ready), MENU, quest -> quest == ready.quest());
+
+        assertEquals(Set.of("mage"), TurnInMarkers.ready(statuses));
     }
 
     private static QuestTargets.Running running(QuestTarget target, boolean tracked) {
