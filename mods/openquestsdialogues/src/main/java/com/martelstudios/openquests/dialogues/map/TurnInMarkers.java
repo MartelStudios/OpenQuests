@@ -63,13 +63,16 @@ public final class TurnInMarkers implements CharacterStatusProvider {
     /**
      * Adds the status to OpenDialogues' markers and recomputes a player's markers when their quests,
      * or the inventory a delivery of theirs reads, change.
+     * @return the shared turn-in status provider.
      */
-    public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
+    public static TurnInMarkers register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         CharacterMarkerProvider markers = OpenDialoguesPlugin.get().getCharacterMarkers();
         QuestProgressionService progression = services.getQuestProgressionService();
-        markers.addStatusProvider(new TurnInMarkers(OpenQuestsPlugin.get().getQuestTargets(), services.getQuestPlayerStateService()::getQuestStore, TurnInReadiness::of));
+        TurnInMarkers turnIns = new TurnInMarkers(OpenQuestsPlugin.get().getQuestTargets(), services.getQuestPlayerStateService()::getQuestStore, TurnInReadiness::of);
+        markers.addStatusProvider(turnIns);
         plugin.getEventRegistry().registerGlobal(PlayerQuestTargetsChangedEvent.class, event -> markers.invalidate(event.getPlayerId()));
         plugin.getEntityStoreRegistry().registerSystem(new TurnInInventoryRefresh(playerId -> TurnInReadiness.delivering(progression, playerId), markers::invalidate));
+        return turnIns;
     }
 
     @Nonnull

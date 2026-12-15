@@ -37,7 +37,7 @@ import java.util.function.Predicate;
 
 /**
  * Marks the NPCs whose next conversation would hand the player a quest with a "quest to give" icon,
- * on the map only. An NPC out of the loaded world gets none, since its surroundings cannot be judged.
+ * for each player. An NPC out of the loaded world gets none, since its surroundings cannot be judged.
  */
 public final class QuestOfferMarkers implements CharacterStatusProvider {
 
@@ -65,13 +65,15 @@ public final class QuestOfferMarkers implements CharacterStatusProvider {
 
     /**
      * Adds the status to OpenDialogues' markers, recomputed on the triggers they already listen to.
+     * @return the shared offer status provider.
      */
-    public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
+    public static QuestOfferMarkers register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         QuestOfferMarkers markers = new QuestOfferMarkers(OpenDialoguesPlugin.get().getDialoguePreview(), services.getQuestAssignmentService());
         OpenDialoguesPlugin.get().getCharacterMarkers().addStatusProvider(markers);
         for (Class<?> assets : new Class<?>[]{OpenDialogueAsset.class, OpenDialogueRouterAsset.class, OpenDialogueCharacterAsset.class}) {
             plugin.getEventRegistry().register((Class) LoadedAssetsEvent.class, assets, event -> markers.givers.clear());
         }
+        return markers;
     }
 
     @Nonnull
