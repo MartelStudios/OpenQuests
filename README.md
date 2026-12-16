@@ -1288,9 +1288,15 @@ The Adventure Quests pack (`mods/adventurequests/src/main/resources`) follows on
 
 ## Building
 
+The Gradle modules are `settings`, `quests`, `dialogues` and `mods:<mod>` for the content pack,
+integration packs, bridges and themes.
+
 ```bash
 ./gradlew build
 ```
+
+Run it before opening a pull request. If `verifyReleaseArtifacts` fails on jars left by an earlier
+version, run `./gradlew clean build`.
 
 The persistence backends have tests of their own, run against H2 and SQLite, which need nothing
 started:
@@ -1309,6 +1315,23 @@ docker compose -f docker/postgres.yml up -d
 The same compose file brings up Adminer to read and edit what the server wrote, on
 <http://localhost:8081/?pgsql=postgres&username=openquests&db=openquests>, password `openquests`.
 Both it and the database listen on the loopback only.
+
+### Running a development server
+
+```bash
+./gradlew runAllMods
+```
+
+Each run rebuilds `run/mods/`, so files a mod writes there, such as `config.json`, are reset. Only the
+OpenSettings choices are kept.
+
+Integrations with other mods join the run on request, alone or together:
+
+| Property | Adds |
+| --- | --- |
+| `-PwithMmoSkillTree` | The MMO Skill Tree pack. |
+| `-PwithLivingWorldQuests` | The Living World Events bridge, with the pinned Living World Events jar on the server classpath. |
+| `-PwithCozyFishingQuests` | The Cozy Tales: Fishing bridge, with the pinned Cozy Tales: Fishing jar on the server classpath. |
 
 ## License
 
