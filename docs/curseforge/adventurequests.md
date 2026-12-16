@@ -50,7 +50,7 @@ Give your journal, your tracker and your dialogues another look. Click a theme t
 
 ## 🛠️ Installing
 
-Requires **OpenQuests** 6.6.0 or newer, **OpenDialogues** 4.2.0 or newer and **OpenQuests Dialogues** 3.1.0 or newer. CurseForge installs them with it.
+Requires **OpenQuests** 6.6.0 or newer, **OpenDialogues** 4.2.0 or newer and **OpenQuests Dialogues** 3.2.0 or newer. CurseForge installs them with it.
 
 This pack carries no code of its own. By hand, drop the zip in `mods/`, and remove it whenever you want the quest list back to empty.
 
