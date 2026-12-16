@@ -24,7 +24,7 @@ Give your journal, your tracker and your dialogues another look. Click a theme t
 
 ## ✨ What is inside
 
-🧭 **Over 300 quests across eleven chapters**, in English, French and Italian. Play them alone, or share the story with your party.
+🧭 **Over 300 quests across eleven chapters**, in English, French, Italian and Simplified Chinese. Play them alone, or share the story with your party.
 
 🏡 **Villages with people in them.** Every Kweebec village has its farmer, and about one villager in two has a small trouble of their own: a cart stolen by goblins, a forge gone cold, a sapling who wants a carrot. Each farmer remembers what you did for him.
 
@@ -50,7 +50,7 @@ Give your journal, your tracker and your dialogues another look. Click a theme t
 
 ## 🛠️ Installing
 
-Requires **OpenQuests** 6.6.0 or newer, **OpenDialogues** 4.2.0 or newer and **OpenQuests Dialogues** 3.1.0 or newer. CurseForge installs them with it.
+Requires **OpenQuests** 6.6.0 or newer, **OpenDialogues** 4.2.0 or newer and **OpenQuests Dialogues** 3.2.0 or newer. CurseForge installs them with it.
 
 This pack carries no code of its own. By hand, drop the zip in `mods/`, and remove it whenever you want the quest list back to empty.
 
