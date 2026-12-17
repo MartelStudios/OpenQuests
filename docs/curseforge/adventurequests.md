@@ -24,7 +24,7 @@ Give your journal, your tracker and your dialogues another look. Click a theme t
 
 ## ✨ What is inside
 
-🧭 **Over 300 quests across eleven chapters**, in English, French, Italian and Simplified Chinese. Play them alone, or share the story with your party.
+🧭 **Over 300 quests across eleven chapters**, in English, French, Italian, Simplified Chinese and Brazilian Portuguese. Play them alone, or share the story with your party.
 
 🏡 **Villages with people in them.** Every Kweebec village has its farmer, and about one villager in two has a small trouble of their own: a cart stolen by goblins, a forge gone cold, a sapling who wants a carrot. Each farmer remembers what you did for him.
 
