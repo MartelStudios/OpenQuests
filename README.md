@@ -1257,7 +1257,7 @@ Enum values are written in CamelCase: `Successfully`, `InProgress`, `And`, `Or`.
 Text lives in `Server/Languages/<locale>/*.lang`, whose file name is the first segment of every key
 it holds: `hud.or` in `openquests.lang` answers to `openquests.hud.or`. The server loads them and
 pushes them to clients, so they resolve from markup as `%openquests.hud.or` and from code as
-`Message.translation(...)` alike. OpenQuests, OpenDialogues, OpenQuests Dialogues, and AdventureQuests ship English, French, and Italian (`it-IT`). Italian translation by **Peppe73**. AdventureQuests also ships Simplified Chinese (`zh-CN`), Brazilian Portuguese (`pt-BR`) and Spanish (`es-ES`). Cozy Fishing Quests and Living World Quests also ship English, French, and Italian.
+`Message.translation(...)` alike. OpenQuests, OpenDialogues, OpenQuests Dialogues, and AdventureQuests ship English, French, and Italian (`it-IT`). Italian translation by **Peppe73**. AdventureQuests also ships Simplified Chinese (`zh-CN`), Brazilian Portuguese (`pt-BR`), Spanish (`es-ES`) and German (`de-DE`). Cozy Fishing Quests and Living World Quests also ship English, French, and Italian.
 
 A quest says what it is in three texts. `ShortDescriptionKey` states the concrete action (what the
 HUD shows and the journal puts under the title), and `DescriptionKey` tells the story, drawn in
