@@ -12,7 +12,7 @@
     "ServerVersion": "^0.8.0",
     "Dependencies": {
         "MartelStudios:OpenQuests": "^6.6.0",
-        "MartelStudios:OpenDialogues": "^4.2.0",
+        "MartelStudios:OpenDialogues": "^4.3.0",
         "MartelStudios:OpenQuestsDialogues": "^3.2.0"
     },
     "OptionalDependencies": {
