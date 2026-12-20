@@ -28,6 +28,8 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
+import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
+import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.opendialogues.actions.impl.close.OpenDialoguesCloseAction;
 import com.martelstudios.opendialogues.actions.impl.character.OpenDialoguesUseCharacterAction;
@@ -273,11 +275,13 @@ public class OpenDialoguesPlugin extends JavaPlugin {
                                                     .setPath("OpenDialogues/Dialogues/")
                                                     .setCodec(OpenDialogueAsset.CODEC)
                                                     .setKeyFunction(OpenDialogueAsset::getId)
+                                                    .loadsAfter(Item.class, EntityEffect.class)
                                                     .build());
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueRouterAsset.class, new DefaultAssetMap<>())
                                                     .setPath("OpenDialogues/Routers/")
                                                     .setCodec(OpenDialogueRouterAsset.CODEC)
                                                     .setKeyFunction(OpenDialogueRouterAsset::getId)
+                                                    .loadsAfter(Item.class, EntityEffect.class)
                                                     .build());
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueTextListAsset.class, new DefaultAssetMap<>())
                                                     .setPath("OpenDialogues/TextLists/")
@@ -288,6 +292,7 @@ public class OpenDialoguesPlugin extends JavaPlugin {
                                                     .setPath("OpenDialogues/Characters/")
                                                     .setCodec(OpenDialogueCharacterAsset.CODEC)
                                                     .setKeyFunction(OpenDialogueCharacterAsset::getId)
+                                                    .loadsAfter(Item.class, EntityEffect.class)
                                                     .build());
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueCharacterDistributionAsset.class, new DefaultAssetMap<>())
                                                     .setPath("OpenDialogues/CharacterDistributions/")
