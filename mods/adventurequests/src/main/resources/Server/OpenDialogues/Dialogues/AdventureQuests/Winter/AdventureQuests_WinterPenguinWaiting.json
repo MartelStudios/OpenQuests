@@ -1,0 +1,7 @@
+{
+  "Character": "AdventureQuests_Penguin",
+  "Pages": [{ "Text": "adventurequests.winter.dialogue.penguin-waiting" }],
+  "Responses": [
+    { "Text": "adventurequests.winter.dialogue.penguin-waiting.accept", "Actions": [{ "Type": "Close" }] }
+  ]
+}

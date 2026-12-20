@@ -1,0 +1,8 @@
+{
+  "OverrideInteraction": true,
+  "Filters": [
+    { "Type": "Role", "Roles": ["Penguin"] },
+    { "Type": "World", "Worlds": ["instance-.*"], "Not": true }
+  ],
+  "Characters": [{ "Character": "AdventureQuests_Penguin", "Weight": 1 }]
+}

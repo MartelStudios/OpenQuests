@@ -8,7 +8,6 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.event.IEventBus;
 import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.modules.entity.component.DisplayNameComponent;
-import com.hypixel.hytale.server.core.modules.entity.component.Interactable;
 import com.hypixel.hytale.server.core.modules.entity.component.PersistentDisplayName;
 import com.hypixel.hytale.server.core.modules.interaction.Interactions;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -20,6 +19,7 @@ import com.martelstudios.opendialogues.characters.ReleaseReason;
 import com.martelstudios.opendialogues.characters.events.CharacterEvent;
 import com.martelstudios.opendialogues.characters.filters.FilterContext;
 import com.martelstudios.opendialogues.characters.traits.CharacterContext;
+import com.martelstudios.opendialogues.characters.traits.CharacterPrompt;
 import com.martelstudios.opendialogues.characters.traits.CharacterTrait;
 import com.martelstudios.opendialogues.nameplates.TranslatedNameplate;
 
@@ -436,11 +436,11 @@ public class CharacterService {
         if (npc.accessor() == null || traitHint(character) != null) return;
         Interactions interactions = npc.accessor().getComponent(npc.ref(), Interactions.getComponentType());
         if (demanded(character.getId())) {
-            npc.accessor().ensureAndGetComponent(npc.ref(), Interactable.getComponentType());
+            CharacterPrompt.hold(npc.accessor(), npc.ref());
             if (interactions != null && !CharacterTrait.DEFAULT_HINT.equals(interactions.getInteractionHint())) interactions.setInteractionHint(CharacterTrait.DEFAULT_HINT);
         } else if (interactions != null && CharacterTrait.DEFAULT_HINT.equals(interactions.getInteractionHint())) {
             interactions.setInteractionHint(null);
-            npc.accessor().tryRemoveComponent(npc.ref(), Interactable.getComponentType());
+            CharacterPrompt.release(npc.accessor(), npc.ref());
         }
     }
 
@@ -528,7 +528,7 @@ public class CharacterService {
         npc.accessor().tryRemoveComponent(npc.ref(), TranslatedNameplate.getComponentType());
         Interactions interactions = npc.accessor().getComponent(npc.ref(), Interactions.getComponentType());
         if (interactions != null) interactions.setInteractionHint(null);
-        npc.accessor().tryRemoveComponent(npc.ref(), Interactable.getComponentType());
+        CharacterPrompt.release(npc.accessor(), npc.ref());
     }
 
     /**

@@ -4,12 +4,12 @@ import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.validation.Validators;
-import com.hypixel.hytale.server.core.modules.entity.component.Interactable;
 import com.hypixel.hytale.server.core.modules.interaction.Interactions;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.opendialogues.characters.CharacterAssets;
 import com.martelstudios.opendialogues.characters.ReleaseReason;
 import com.martelstudios.opendialogues.characters.traits.CharacterContext;
+import com.martelstudios.opendialogues.characters.traits.CharacterPrompt;
 import com.martelstudios.opendialogues.characters.traits.CharacterTrait;
 import com.martelstudios.opendialogues.dialogues.OpenDialogueAsset;
 import com.martelstudios.opendialogues.routers.OpenDialogueRouterAsset;
@@ -72,7 +72,7 @@ public class OpenDialoguesDialogueTrait extends CharacterTrait {
     @Override
     public void onApplied(@Nonnull CharacterContext context) {
         if (context.accessor() == null) return;
-        context.accessor().ensureAndGetComponent(context.npc(), Interactable.getComponentType());
+        CharacterPrompt.hold(context.accessor(), context.npc());
         Interactions interactions = context.accessor().getComponent(context.npc(), Interactions.getComponentType());
         if (interactions != null && !interactionHint().equals(interactions.getInteractionHint())) interactions.setInteractionHint(interactionHint());
     }
@@ -92,7 +92,7 @@ public class OpenDialoguesDialogueTrait extends CharacterTrait {
         if (context.accessor() == null || reason != ReleaseReason.Revoked) return;
         Interactions interactions = context.accessor().getComponent(context.npc(), Interactions.getComponentType());
         if (interactions != null && interactionHint().equals(interactions.getInteractionHint())) interactions.setInteractionHint(null);
-        context.accessor().tryRemoveComponent(context.npc(), Interactable.getComponentType());
+        CharacterPrompt.release(context.accessor(), context.npc());
     }
 
     @Override

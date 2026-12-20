@@ -1,0 +1,25 @@
+{
+  "Type": "Gather",
+  "Icon": "Icons/ItemsGenerated/Soil_Snow.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.north-road.title",
+  "DescriptionKey": "adventurequests.winter.quest.north-road.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.north-road.short",
+  "TargetQuantity": 10,
+  "ItemToGather": { "ItemId": "Soil_Snow" },
+  "Constraints": [{ "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } }],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": { "Type": "OnDemand" },
+        "Scope": { "Type": "Chain" },
+        "Line": "Continue",
+        "QuestAssetIds": ["AdventureQuests_WinterSnowDelivery"]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

@@ -1,0 +1,26 @@
+{
+  "Character": "AdventureQuests_Penguin",
+  "Pages": [{ "Text": "adventurequests.winter.dialogue.penguin-give" }],
+  "Responses": [
+    {
+      "When": { "Type": "Delivery", "Quest": "AdventureQuests_WinterPenguinPlushGive", "Carried": "Any" },
+      "Text": "adventurequests.winter.dialogue.gift.give",
+      "Actions": [
+        { "Type": "Deliver", "Quest": "AdventureQuests_WinterPenguinPlushGive" },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": {
+              "Character": "AdventureQuests_Penguin",
+              "Pages": [{ "Text": "adventurequests.winter.dialogue.penguin-farewell" }],
+              "Responses": [
+                { "Text": "adventurequests.winter.dialogue.bye", "Actions": [{ "Type": "Close" }] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    { "Text": "adventurequests.winter.dialogue.gift.later", "Actions": [{ "Type": "Close" }] }
+  ]
+}

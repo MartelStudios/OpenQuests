@@ -1,0 +1,8 @@
+{
+  "CompassRange": 30,
+  "Uniqueness": "Alive",
+  "Scope": "World",
+  "Name": "adventurequests.winter.character.penguin.name",
+  "Epithet": "adventurequests.winter.character.penguin.epithet",
+  "Traits": [{ "Type": "Dialogue", "Dialogue": { "Router": "AdventureQuests_Penguin" } }]
+}

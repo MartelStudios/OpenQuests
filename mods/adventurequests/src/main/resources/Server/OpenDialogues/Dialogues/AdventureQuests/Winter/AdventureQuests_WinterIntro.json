@@ -43,10 +43,11 @@
       ]
     },
     {
-      "Text": "adventurequests.winter.dialogue.bye",
+      "Id": "NotInterested",
+      "Text": "adventurequests.winter.dialogue.not-interested",
       "Actions": [
         {
-          "Type": "Close"
+          "Type": "UseCharacter"
         }
       ]
     }

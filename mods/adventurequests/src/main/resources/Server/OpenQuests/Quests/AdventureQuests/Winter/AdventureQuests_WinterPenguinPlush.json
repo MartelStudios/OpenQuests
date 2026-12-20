@@ -1,0 +1,15 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Deco_Penguin_Plush.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.penguin-plush.title",
+  "DescriptionKey": "adventurequests.winter.quest.penguin-plush.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.penguin-plush.short",
+  "QuestAssetIds": ["AdventureQuests_WinterPenguinPlushCraft", "AdventureQuests_WinterPenguinPlushGive"],
+  "Constraints": [{ "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } }],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    { "Type": "Item", "ItemId": "AdventureQuests_PenguinPlush", "Quantity": 1, "AutoClaim": true }
+  ],
+  "AutoTrack": true
+}

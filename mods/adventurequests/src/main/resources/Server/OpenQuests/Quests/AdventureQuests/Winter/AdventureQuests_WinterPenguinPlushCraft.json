@@ -1,0 +1,6 @@
+{
+  "Type": "Craft",
+  "TitleKey": "adventurequests.winter.quest.penguin-plush.craft.title",
+  "TargetQuantity": 1,
+  "ItemToCraft": { "ItemId": "Deco_Penguin_Plush" }
+}

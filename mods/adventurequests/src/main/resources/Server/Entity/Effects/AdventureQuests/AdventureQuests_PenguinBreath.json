@@ -1,0 +1,8 @@
+{
+  "StatModifiers": { "Oxygen": 100 },
+  "Duration": 300,
+  "DamageCalculatorCooldown": 1,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "StatusEffectIcon": "Icons/ItemsGenerated/Deco_Penguin_Plush.png"
+}

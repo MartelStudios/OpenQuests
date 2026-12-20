@@ -28,10 +28,13 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
+import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
+import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.opendialogues.actions.impl.close.OpenDialoguesCloseAction;
 import com.martelstudios.opendialogues.actions.impl.character.OpenDialoguesUseCharacterAction;
 import com.martelstudios.opendialogues.actions.impl.command.OpenDialoguesCommandAction;
+import com.martelstudios.opendialogues.actions.impl.effect.OpenDialoguesApplyEffectAction;
 import com.martelstudios.opendialogues.actions.impl.shop.OpenDialoguesOpenBarterShopAction;
 import com.martelstudios.opendialogues.actions.impl.inventory.OpenDialoguesConsumeInventoryAction;
 import com.martelstudios.opendialogues.actions.impl.open.OpenDialoguesOpenAction;
@@ -203,6 +206,7 @@ public class OpenDialoguesPlugin extends JavaPlugin {
         getCodecRegistry(Interaction.CODEC).register(OpenDialoguesOpenInteraction.TYPE, OpenDialoguesOpenInteraction.class, OpenDialoguesOpenInteraction.CODEC);
         NPCPlugin.get().registerCoreComponentType(BuilderActionOpenDialogue.TYPE, BuilderActionOpenDialogue::new);
         registry.registerAction(OpenDialoguesCommandAction.TYPE, OpenDialoguesCommandAction.class, OpenDialoguesCommandAction.CODEC);
+        registry.registerAction(OpenDialoguesApplyEffectAction.TYPE, OpenDialoguesApplyEffectAction.class, OpenDialoguesApplyEffectAction.CODEC);
         registry.registerAction(OpenDialoguesConsumeInventoryAction.TYPE, OpenDialoguesConsumeInventoryAction.class, OpenDialoguesConsumeInventoryAction.CODEC);
         registry.registerAction(OpenDialoguesUseCharacterAction.TYPE, OpenDialoguesUseCharacterAction.class, OpenDialoguesUseCharacterAction.CODEC);
         registry.registerAction(OpenDialoguesOpenBarterShopAction.TYPE, OpenDialoguesOpenBarterShopAction.class, OpenDialoguesOpenBarterShopAction.CODEC);
@@ -271,11 +275,13 @@ public class OpenDialoguesPlugin extends JavaPlugin {
                                                     .setPath("OpenDialogues/Dialogues/")
                                                     .setCodec(OpenDialogueAsset.CODEC)
                                                     .setKeyFunction(OpenDialogueAsset::getId)
+                                                    .loadsAfter(Item.class, EntityEffect.class)
                                                     .build());
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueRouterAsset.class, new DefaultAssetMap<>())
                                                     .setPath("OpenDialogues/Routers/")
                                                     .setCodec(OpenDialogueRouterAsset.CODEC)
                                                     .setKeyFunction(OpenDialogueRouterAsset::getId)
+                                                    .loadsAfter(Item.class, EntityEffect.class)
                                                     .build());
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueTextListAsset.class, new DefaultAssetMap<>())
                                                     .setPath("OpenDialogues/TextLists/")
@@ -286,6 +292,7 @@ public class OpenDialoguesPlugin extends JavaPlugin {
                                                     .setPath("OpenDialogues/Characters/")
                                                     .setCodec(OpenDialogueCharacterAsset.CODEC)
                                                     .setKeyFunction(OpenDialogueCharacterAsset::getId)
+                                                    .loadsAfter(Item.class, EntityEffect.class)
                                                     .build());
         getAssetRegistry().register(HytaleAssetStore.builder(OpenDialogueCharacterDistributionAsset.class, new DefaultAssetMap<>())
                                                     .setPath("OpenDialogues/CharacterDistributions/")

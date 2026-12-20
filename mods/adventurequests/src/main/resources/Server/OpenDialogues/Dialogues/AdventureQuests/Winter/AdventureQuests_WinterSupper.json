@@ -1,0 +1,37 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.supper.page1" },
+    { "Text": "adventurequests.winter.dialogue.supper.page2" }
+  ],
+  "Responses": [
+    {
+      "Id": "Celebrate",
+      "Text": "adventurequests.winter.dialogue.supper.celebrate",
+      "Actions": [{ "Type": "Close" }]
+    },
+    {
+      "When": { "Type": "Holding", "Item": { "ItemId": "AdventureQuests_PenguinPlush" } },
+      "Text": "adventurequests.winter.dialogue.supper.plush",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": {
+              "Character": "AdventureQuests_KweebecVillager",
+              "UseSourceCharacter": true,
+              "Pages": [{ "Text": "adventurequests.winter.dialogue.supper-plush" }],
+              "Responses": [
+                {
+                  "Text": "adventurequests.winter.dialogue.supper-plush.back",
+                  "Actions": [{ "Type": "Open", "Target": { "Dialogue": "AdventureQuests_WinterSupper" } }]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

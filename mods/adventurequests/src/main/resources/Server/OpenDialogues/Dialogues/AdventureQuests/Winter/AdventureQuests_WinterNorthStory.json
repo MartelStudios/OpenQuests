@@ -1,0 +1,21 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.north-story.page1" },
+    { "Text": "adventurequests.winter.dialogue.north-story.page2" },
+    { "Text": "adventurequests.winter.dialogue.north-story.page3" },
+    { "Text": "adventurequests.winter.dialogue.north-story.page4" }
+  ],
+  "Responses": [
+    {
+      "Id": "Listen",
+      "Text": "adventurequests.winter.dialogue.north-story.listen",
+      "Actions": [{ "Type": "Close" }]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.shop",
+      "Actions": [{ "Type": "OpenBarterShop", "Shop": "Kweebec_Merchant" }]
+    }
+  ]
+}
