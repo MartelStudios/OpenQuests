@@ -1,0 +1,43 @@
+{
+  "Selector": {
+    "Type": "Sequence",
+    "Routes": [
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_WinterReport",
+          "States": ["InProgress"]
+        },
+        "Then": { "Dialogue": "AdventureQuests_WinterReport" }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_WinterLongestNight",
+              "Min": 0,
+              "Max": 0
+            },
+            {
+              "Type": "Cooldown",
+              "Dialogue": "AdventureQuests_WinterIntro",
+              "Answer": "NotInterested",
+              "Seconds": 86400
+            }
+          ]
+        },
+        "Then": { "Dialogue": "AdventureQuests_WinterIntro" }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_WinterLongestNight",
+          "States": ["InProgress"]
+        },
+        "Then": { "Dialogue": "AdventureQuests_WinterWaiting" }
+      }
+    ]
+  }
+}
