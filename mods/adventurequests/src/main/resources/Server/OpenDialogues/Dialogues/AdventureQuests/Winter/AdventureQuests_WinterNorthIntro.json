@@ -1,0 +1,33 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.north-intro.page1" },
+    { "Text": "adventurequests.winter.dialogue.north-intro.page2" }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.winter.dialogue.north-intro.accept",
+      "Actions": [
+        {
+          "Type": "AssignQuest",
+          "Assignment": {
+            "Source": { "Type": "OnDemand" },
+            "Policy": { "PerOccasion": "EachTime" },
+            "QuestAssetIds": ["AdventureQuests_WinterNorthTale"]
+          }
+        },
+        { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_WinterNorthStory" } }
+      ]
+    },
+    {
+      "Text": "adventurequests.winter.dialogue.shop",
+      "Actions": [{ "Type": "OpenBarterShop", "Shop": "Kweebec_Merchant" }]
+    },
+    {
+      "Id": "NotInterested",
+      "Text": "adventurequests.winter.dialogue.not-interested",
+      "Actions": [{ "Type": "UseCharacter" }]
+    }
+  ]
+}

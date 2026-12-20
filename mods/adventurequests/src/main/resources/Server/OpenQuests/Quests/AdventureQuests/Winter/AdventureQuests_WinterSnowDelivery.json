@@ -1,0 +1,36 @@
+{
+  "Type": "Deliver",
+  "Icon": "Icons/ItemsGenerated/Soil_Snow.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.snow-delivery.title",
+  "DescriptionKey": "adventurequests.winter.quest.snow-delivery.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.snow-delivery.short",
+  "Target": "GiverNpc",
+  "Dialogue": { "Dialogue": "AdventureQuests_WinterSnowDelivery" },
+  "Items": [
+    { "Item": { "ItemId": "Soil_Snow" }, "Quantity": 10 },
+    { "Item": { "ItemId": "Ingredient_Ice_Essence" }, "Quantity": 10 }
+  ],
+  "Partial": false,
+  "Constraints": [
+    { "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } },
+    { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterNorthRoad", "States": ["Successful"] },
+    { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterFrostEssence", "States": ["Successful"] },
+    { "Type": "MaxQuests", "Count": 1, "States": ["InProgress", "Successful"] }
+  ],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    { "Type": "Item", "ItemId": "Soil_Snow", "Quantity": 3, "AutoClaim": true },
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": { "Type": "OnDemand" },
+        "Scope": { "Type": "Chain" },
+        "Line": "Continue",
+        "QuestAssetIds": ["AdventureQuests_WinterSnowFriend"]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

@@ -1,0 +1,6 @@
+{
+  "Type": "KillNpc",
+  "TitleKey": "adventurequests.winter.quest.frost-essence.hunt.title",
+  "TargetQuantity": 10,
+  "NpcGroupId": { "IncludeRoles": ["Skeleton_Frost_*"] }
+}

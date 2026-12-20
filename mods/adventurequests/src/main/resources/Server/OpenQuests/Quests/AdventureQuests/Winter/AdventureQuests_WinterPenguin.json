@@ -1,0 +1,27 @@
+{
+  "Type": "Dialogue",
+  "Icon": "Icons/ItemsGenerated/Deco_Penguin_Plush.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.penguin.title",
+  "DescriptionKey": "adventurequests.winter.quest.penguin.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.penguin.short",
+  "TargetQuantity": 1,
+  "Character": "AdventureQuests_Penguin",
+  "Dialogue": "AdventureQuests_WinterPenguinIntro",
+  "Answer": "Accept",
+  "Constraints": [{ "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } }],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": { "Type": "OnDemand" },
+        "Scope": { "Type": "Chain" },
+        "Line": "Continue",
+        "QuestAssetIds": ["AdventureQuests_WinterPenguinFish"]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

@@ -1,0 +1,22 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.snow-delivery" }
+  ],
+  "Responses": [
+    {
+      "When": { "Type": "Delivery", "Quest": "AdventureQuests_WinterSnowDelivery" },
+      "Text": "adventurequests.winter.dialogue.snow-delivery.give",
+      "Actions": [
+        { "Type": "Deliver", "Quest": "AdventureQuests_WinterSnowDelivery" },
+        { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_WinterSnowTreated" } }
+      ]
+    },
+    { "Text": "adventurequests.winter.dialogue.gift.later", "Actions": [{ "Type": "Close" }] },
+    {
+      "Text": "adventurequests.winter.dialogue.shop",
+      "Actions": [{ "Type": "OpenBarterShop", "Shop": "Kweebec_Merchant" }]
+    }
+  ]
+}

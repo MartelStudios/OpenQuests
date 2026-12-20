@@ -1,0 +1,14 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.winter.quest.penguin-plush.give.title",
+  "Character": "AdventureQuests_Penguin",
+  "Dialogue": { "Dialogue": "AdventureQuests_WinterPenguinGive" },
+  "Items": [{ "Item": { "ItemId": "Deco_Penguin_Plush" }, "Quantity": 1 }],
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_WinterPenguinPlushCraft",
+      "States": ["Successful"]
+    }
+  ]
+}

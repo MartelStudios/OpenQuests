@@ -1,0 +1,17 @@
+{
+  "NameKey": "adventurequests.winter.north.chapter.name",
+  "Group": "AdventureQuests_WinterAdventures",
+  "Order": 1,
+  "Icon": "Icons/ItemsGenerated/Soil_Snow.png",
+  "Quests": [
+    { "Quest": "AdventureQuests_WinterNorthTale", "Position": { "X": 0, "Y": 1 } },
+    { "Quest": "AdventureQuests_WinterNorthRoad", "Position": { "X": 1, "Y": 1 } },
+    { "Quest": "AdventureQuests_WinterFrostEssence", "Position": { "X": 1, "Y": 3 } },
+    { "Quest": "AdventureQuests_WinterSnowDelivery", "Position": { "X": 2, "Y": 2 } },
+    { "Quest": "AdventureQuests_WinterSnowFriend", "Position": { "X": 3, "Y": 2 } },
+    { "Quest": "AdventureQuests_WinterSupper", "Position": { "X": 4, "Y": 2 } },
+    { "Quest": "AdventureQuests_WinterPenguin", "Position": { "X": 1, "Y": 0 } },
+    { "Quest": "AdventureQuests_WinterPenguinFish", "Position": { "X": 2, "Y": 0 } },
+    { "Quest": "AdventureQuests_WinterPenguinPlush", "Position": { "X": 3, "Y": 0 } }
+  ]
+}

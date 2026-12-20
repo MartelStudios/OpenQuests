@@ -1,0 +1,38 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/WinterHoliday_Snowman.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.snow-friend.title",
+  "DescriptionKey": "adventurequests.winter.quest.snow-friend.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.snow-friend.short",
+  "QuestAssetIds": [
+    {
+      "Type": "Craft",
+      "TitleKey": "adventurequests.winter.quest.snow-friend.craft.title",
+      "TargetQuantity": 1,
+      "ItemToCraft": { "ItemId": "WinterHoliday_Snowman" }
+    },
+    {
+      "Type": "PlaceBlock",
+      "TitleKey": "adventurequests.winter.quest.snow-friend.place.title",
+      "TargetQuantity": 1,
+      "BlockToPlace": { "ItemId": "WinterHoliday_Snowman" },
+      "Constraints": [{ "Type": "NearCharacter", "Target": "GiverNpc", "Radius": 30 }]
+    }
+  ],
+  "Constraints": [{ "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } }],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": { "Type": "OnDemand" },
+        "Scope": { "Type": "Chain" },
+        "Line": "Continue",
+        "QuestAssetIds": ["AdventureQuests_WinterSupper"]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

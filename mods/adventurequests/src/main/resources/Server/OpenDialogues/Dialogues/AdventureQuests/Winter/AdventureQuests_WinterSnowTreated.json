@@ -1,0 +1,11 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.snow-treated.page1" },
+    { "Text": "adventurequests.winter.dialogue.snow-treated.page2" }
+  ],
+  "Responses": [
+    { "Text": "adventurequests.winter.dialogue.snow-treated.accept", "Actions": [{ "Type": "Close" }] }
+  ]
+}

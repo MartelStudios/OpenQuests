@@ -1,0 +1,13 @@
+{
+  "Parent": "Deco_Penguin_Plush",
+  "TranslationProperties": {
+    "Name": "adventurequests.winter.item.penguin-plush.name",
+    "Description": "adventurequests.winter.item.penguin-plush.description"
+  },
+  "MaxStack": 1,
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [{ "Type": "OpenDialoguesOpen", "Dialogue": "AdventureQuests_PenguinPlush" }]
+    }
+  }
+}

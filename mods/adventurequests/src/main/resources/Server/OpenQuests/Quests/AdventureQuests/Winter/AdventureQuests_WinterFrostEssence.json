@@ -1,0 +1,40 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Ingredient_Ice_Essence.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.frost-essence.title",
+  "DescriptionKey": "adventurequests.winter.quest.frost-essence.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.frost-essence.short",
+  "QuestAssetIds": [
+    "AdventureQuests_WinterFrostEssenceHunt",
+    {
+      "Type": "Gather",
+      "TitleKey": "adventurequests.winter.quest.frost-essence.gather.title",
+      "TargetQuantity": 10,
+      "ItemToGather": { "ItemId": "Ingredient_Ice_Essence" },
+      "Constraints": [
+        {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_WinterFrostEssenceHunt",
+          "States": ["Successful"]
+        }
+      ]
+    }
+  ],
+  "Constraints": [{ "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } }],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    { "Type": "Item", "ItemId": "Ingredient_Fabric_Scrap_Shadoweave", "Quantity": 20, "AutoClaim": true },
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": { "Type": "OnDemand" },
+        "Scope": { "Type": "Chain" },
+        "Line": "Continue",
+        "QuestAssetIds": ["AdventureQuests_WinterSnowDelivery"]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

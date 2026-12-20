@@ -37,6 +37,53 @@
           "States": ["InProgress"]
         },
         "Then": { "Dialogue": "AdventureQuests_WinterWaiting" }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_WinterSupper",
+          "States": ["InProgress"]
+        },
+        "Then": { "Dialogue": "AdventureQuests_WinterSupper" }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Conditions": [
+            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterSnowDelivery", "States": ["InProgress"] },
+            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterNorthRoad", "States": ["Successful"] },
+            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterFrostEssence", "States": ["Successful"] }
+          ]
+        },
+        "Then": { "Dialogue": "AdventureQuests_WinterSnowDelivery" }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_WinterNorthTale",
+          "States": ["InProgress"]
+        },
+        "Then": { "Dialogue": "AdventureQuests_WinterNorthStory" }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_WinterSpecialDelivery",
+              "States": ["Successful"]
+            },
+            { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterNorthTale", "Min": 0, "Max": 0 },
+            {
+              "Type": "Cooldown",
+              "Dialogue": "AdventureQuests_WinterNorthIntro",
+              "Answer": "NotInterested",
+              "Seconds": 86400
+            }
+          ]
+        },
+        "Then": { "Dialogue": "AdventureQuests_WinterNorthIntro" }
       }
     ]
   }

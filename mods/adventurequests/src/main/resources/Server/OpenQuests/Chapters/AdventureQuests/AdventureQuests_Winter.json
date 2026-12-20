@@ -1,7 +1,7 @@
 {
   "NameKey": "adventurequests.winter.chapter.name",
-  "Group": "AdventureQuests_Adventure",
-  "Order": 5,
+  "Group": "AdventureQuests_WinterAdventures",
+  "Order": 0,
   "Icon": "Icons/ItemsGenerated/Winter_Holiday_Wreath.png",
   "Quests": [
     { "Quest": "AdventureQuests_WinterLongestNight", "Position": { "X": 0, "Y": 0 } },

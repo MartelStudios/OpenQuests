@@ -1,0 +1,31 @@
+{
+  "Type": "Dialogue",
+  "Icon": "Icons/ItemsGenerated/Furniture_Christmas_Chest_Small.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.supper.title",
+  "DescriptionKey": "adventurequests.winter.quest.supper.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.supper.short",
+  "TargetQuantity": 1,
+  "Target": "GiverNpc",
+  "Dialogue": "AdventureQuests_WinterSupper",
+  "Answer": "Celebrate",
+  "Constraints": [{ "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } }],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    { "Type": "Item", "ItemId": "Food_Candy_Cane", "Quantity": 5, "AutoClaim": true },
+    { "Type": "Item", "ItemId": "Potion_Morph_Pigeon", "Quantity": 1, "AutoClaim": true },
+    {
+      "Type": "Choice",
+      "Choices": 1,
+      "AutoClaim": true,
+      "Rewards": [
+        { "Reward": { "Type": "Item", "ItemId": "Weapon_Sword_Cobalt", "Quantity": 1 }, "Count": 1 },
+        { "Reward": { "Type": "Item", "ItemId": "Weapon_Battleaxe_Cobalt", "Quantity": 1 }, "Count": 1 },
+        { "Reward": { "Type": "Item", "ItemId": "Weapon_Mace_Cobalt", "Quantity": 1 }, "Count": 1 },
+        { "Reward": { "Type": "Item", "ItemId": "Weapon_Daggers_Cobalt", "Quantity": 1 }, "Count": 1 },
+        { "Reward": { "Type": "Item", "ItemId": "Weapon_Shortbow_Cobalt", "Quantity": 1 }, "Count": 1 }
+      ]
+    }
+  ],
+  "AutoTrack": true
+}

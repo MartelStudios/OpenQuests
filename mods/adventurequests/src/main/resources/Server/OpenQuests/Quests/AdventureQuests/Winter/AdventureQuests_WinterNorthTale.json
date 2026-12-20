@@ -1,0 +1,30 @@
+{
+  "Type": "Dialogue",
+  "Icon": "Icons/ItemsGenerated/Deco_Map.png",
+  "Categories": ["AdventureQuests_SideQuest"],
+  "TitleKey": "adventurequests.winter.quest.north-tale.title",
+  "DescriptionKey": "adventurequests.winter.quest.north-tale.description",
+  "ShortDescriptionKey": "adventurequests.winter.quest.north-tale.short",
+  "TargetQuantity": 1,
+  "Dialogue": "AdventureQuests_WinterNorthStory",
+  "Answer": "Listen",
+  "Constraints": [{ "Type": "Period", "Period": { "Repeat": "Yearly", "From": "12-01", "To": "01-05" } }],
+  "Visibility": { "Type": "All", "Of": ["WhenStarted", { "Type": "Period" }] },
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": { "Type": "OnDemand" },
+        "Scope": { "Type": "Chain" },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_WinterNorthRoad",
+          "AdventureQuests_WinterFrostEssence",
+          "AdventureQuests_WinterPenguin"
+        ]
+      }
+    }
+  ],
+  "AutoTrack": true
+}

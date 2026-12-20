@@ -1,0 +1,63 @@
+{
+  "Character": "AdventureQuests_PenguinPlush",
+  "Pages": [{ "Text": "adventurequests.winter.dialogue.plush.text" }],
+  "Responses": [
+    {
+      "Id": "Breath",
+      "Color": "#9fd8ff",
+      "When": {
+        "Type": "Cooldown",
+        "Dialogue": "AdventureQuests_PenguinPlush",
+        "Answer": "Breath",
+        "Seconds": 600
+      },
+      "Text": "adventurequests.winter.dialogue.plush.breath",
+      "Actions": [{ "Type": "ApplyEffect", "Effect": "AdventureQuests_PenguinBreath" }, { "Type": "Close" }]
+    },
+    {
+      "Id": "BreathTired",
+      "Color": "#9fd8ff",
+      "When": {
+        "Type": "Cooldown",
+        "Dialogue": "AdventureQuests_PenguinPlush",
+        "Answer": "Breath",
+        "Seconds": 600,
+        "Not": true
+      },
+      "Text": "adventurequests.winter.dialogue.plush.breath",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": {
+              "Character": "AdventureQuests_PenguinPlush",
+              "Pages": [{ "Text": "adventurequests.winter.dialogue.plush.tired" }],
+              "Responses": [
+                { "Text": "adventurequests.winter.dialogue.bye", "Actions": [{ "Type": "Close" }] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Id": "Road",
+      "Text": "adventurequests.winter.dialogue.plush.road",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": {
+              "Character": "AdventureQuests_PenguinPlush",
+              "Pages": [{ "Text": "adventurequests.winter.dialogue.plush.road-text" }],
+              "Responses": [
+                { "Text": "adventurequests.winter.dialogue.bye", "Actions": [{ "Type": "Close" }] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    { "Text": "adventurequests.winter.dialogue.bye", "Actions": [{ "Type": "Close" }] }
+  ]
+}

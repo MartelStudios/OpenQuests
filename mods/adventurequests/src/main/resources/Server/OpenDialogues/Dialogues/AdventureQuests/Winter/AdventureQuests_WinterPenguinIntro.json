@@ -1,0 +1,15 @@
+{
+  "Character": "AdventureQuests_Penguin",
+  "Pages": [
+    { "Text": "adventurequests.winter.dialogue.penguin-intro.page1" },
+    { "Text": "adventurequests.winter.dialogue.penguin-intro.page2" }
+  ],
+  "Responses": [
+    {
+      "Id": "Accept",
+      "Text": "adventurequests.winter.dialogue.penguin-intro.accept",
+      "Actions": [{ "Type": "Open", "Target": { "Dialogue": "AdventureQuests_WinterPenguinHungry" } }]
+    },
+    { "Text": "adventurequests.winter.dialogue.bye", "Actions": [{ "Type": "Close" }] }
+  ]
+}

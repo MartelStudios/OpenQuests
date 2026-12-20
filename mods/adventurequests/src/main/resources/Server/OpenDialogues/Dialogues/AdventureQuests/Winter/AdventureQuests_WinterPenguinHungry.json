@@ -1,0 +1,7 @@
+{
+  "Character": "AdventureQuests_Penguin",
+  "Pages": [{ "Text": "adventurequests.winter.dialogue.penguin-hungry" }],
+  "Responses": [
+    { "Text": "adventurequests.winter.dialogue.penguin-hungry.accept", "Actions": [{ "Type": "Close" }] }
+  ]
+}

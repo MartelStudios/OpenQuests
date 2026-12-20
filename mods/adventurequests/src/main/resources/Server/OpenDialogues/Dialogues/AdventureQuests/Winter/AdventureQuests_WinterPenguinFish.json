@@ -1,0 +1,15 @@
+{
+  "Character": "AdventureQuests_Penguin",
+  "Pages": [{ "Text": "adventurequests.winter.dialogue.penguin-fish" }],
+  "Responses": [
+    {
+      "When": { "Type": "Delivery", "Quest": "AdventureQuests_WinterPenguinFish", "Carried": "Any" },
+      "Text": "adventurequests.winter.dialogue.gift.give",
+      "Actions": [
+        { "Type": "Deliver", "Quest": "AdventureQuests_WinterPenguinFish" },
+        { "Type": "Open", "Target": { "Dialogue": "AdventureQuests_WinterPenguinWaiting" } }
+      ]
+    },
+    { "Text": "adventurequests.winter.dialogue.gift.later", "Actions": [{ "Type": "Close" }] }
+  ]
+}

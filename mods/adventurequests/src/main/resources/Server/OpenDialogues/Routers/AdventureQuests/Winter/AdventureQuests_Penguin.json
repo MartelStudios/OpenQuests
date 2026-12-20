@@ -1,0 +1,24 @@
+{
+  "Selector": {
+    "Type": "Sequence",
+    "Routes": [
+      {
+        "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterPenguin", "States": ["InProgress"] },
+        "Then": { "Dialogue": "AdventureQuests_WinterPenguinIntro" }
+      },
+      {
+        "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterPenguinFish", "States": ["InProgress"] },
+        "Then": { "Dialogue": "AdventureQuests_WinterPenguinHungry" }
+      },
+      {
+        "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterPenguinPlush", "States": ["InProgress"] },
+        "Then": { "Dialogue": "AdventureQuests_WinterPenguinWaiting" }
+      },
+      {
+        "When": { "Type": "RequiresQuest", "QuestAssetId": "AdventureQuests_WinterPenguinPlush", "States": ["Successful"] },
+        "Then": { "Dialogue": "AdventureQuests_WinterPenguinThanks" }
+      },
+      { "Then": { "Dialogue": "AdventureQuests_WinterPenguinIdle" } }
+    ]
+  }
+}
