@@ -64,7 +64,7 @@ What the policy settings mean:
 - `WhileRunning`: `Stack` (default) hands out even while an earlier quest of this assignment runs, `Wait` skips, `Replace` fails the running line and hands out again.
 - `Max`: hand-outs per holder and quest, `0` (default) for no limit.
 
-New in v6, with no v5 equivalent: `Pick` (`All` by default, or `One` drawn by `Weights`), `Chance` (0 to 1, default 1), `Line` (`New` by default, or `Continue`), the `OnDemand` source and the `Chain` scope. The author skill's `references/assignments.md` describes them.
+New in v6, with no v5 equivalent: `Pick` (`All` by default, or `One` drawn by `Weights`), `Chance` (0 to 1, default 1), `Line` (`New` by default, or `Continue`), the `OnDemand` source and the `Chain` scope.
 
 ## Dialogues: `AssignQuest`
 

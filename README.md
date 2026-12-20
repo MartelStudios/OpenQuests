@@ -24,20 +24,6 @@ Built-in quest types only run for assets that use them, so a mod can build its o
 `OpenQuests` and ignore the rest; the `extension` packages are the reference for how to add one.
 Up to v5 the system shipped apart as `OpenQuestsCore`; OpenQuests 6 replaces both.
 
-## Writing quests with an AI agent
-
-The `openquests-author` skill turns a quest described in plain words ("a daily quest to collect
-15 flowers", "a blacksmith who asks for 10 iron bars") into the assets of an asset pack: quests,
-assignments, characters, dialogues, routers and lang files. It then checks the pack loads, and
-when something fails it drafts a GitHub issue holding what a maintainer needs.
-
-The skill is kept for supporters: after a donation on Ko-fi, you get access to its private GitHub
-repository, which explains how to install it in Claude Code, claude.ai or another agent.
-
-Validation needs [Node.js](https://nodejs.org) 18 or later. The optional server check also needs
-Hytale installed, JDK 25, Git Bash on Windows, and the `mods/` folder of a server running the mods
-the pack depends on.
-
 ## Concepts
 
 | Piece | Role |
@@ -1332,6 +1318,10 @@ Integrations with other mods join the run on request, alone or together:
 | `-PwithMmoSkillTree` | The MMO Skill Tree pack. |
 | `-PwithLivingWorldQuests` | The Living World Events bridge, with the pinned Living World Events jar on the server classpath. |
 | `-PwithCozyFishingQuests` | The Cozy Tales: Fishing bridge, with the pinned Cozy Tales: Fishing jar on the server classpath. |
+
+## Support
+
+Tips are welcome on [Ko-fi](https://ko-fi.com/martelstudios). The mods stay free either way.
 
 ## License
 
