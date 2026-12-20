@@ -32,6 +32,7 @@ import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.opendialogues.actions.impl.close.OpenDialoguesCloseAction;
 import com.martelstudios.opendialogues.actions.impl.character.OpenDialoguesUseCharacterAction;
 import com.martelstudios.opendialogues.actions.impl.command.OpenDialoguesCommandAction;
+import com.martelstudios.opendialogues.actions.impl.effect.OpenDialoguesApplyEffectAction;
 import com.martelstudios.opendialogues.actions.impl.shop.OpenDialoguesOpenBarterShopAction;
 import com.martelstudios.opendialogues.actions.impl.inventory.OpenDialoguesConsumeInventoryAction;
 import com.martelstudios.opendialogues.actions.impl.open.OpenDialoguesOpenAction;
@@ -203,6 +204,7 @@ public class OpenDialoguesPlugin extends JavaPlugin {
         getCodecRegistry(Interaction.CODEC).register(OpenDialoguesOpenInteraction.TYPE, OpenDialoguesOpenInteraction.class, OpenDialoguesOpenInteraction.CODEC);
         NPCPlugin.get().registerCoreComponentType(BuilderActionOpenDialogue.TYPE, BuilderActionOpenDialogue::new);
         registry.registerAction(OpenDialoguesCommandAction.TYPE, OpenDialoguesCommandAction.class, OpenDialoguesCommandAction.CODEC);
+        registry.registerAction(OpenDialoguesApplyEffectAction.TYPE, OpenDialoguesApplyEffectAction.class, OpenDialoguesApplyEffectAction.CODEC);
         registry.registerAction(OpenDialoguesConsumeInventoryAction.TYPE, OpenDialoguesConsumeInventoryAction.class, OpenDialoguesConsumeInventoryAction.CODEC);
         registry.registerAction(OpenDialoguesUseCharacterAction.TYPE, OpenDialoguesUseCharacterAction.class, OpenDialoguesUseCharacterAction.CODEC);
         registry.registerAction(OpenDialoguesOpenBarterShopAction.TYPE, OpenDialoguesOpenBarterShopAction.class, OpenDialoguesOpenBarterShopAction.CODEC);
