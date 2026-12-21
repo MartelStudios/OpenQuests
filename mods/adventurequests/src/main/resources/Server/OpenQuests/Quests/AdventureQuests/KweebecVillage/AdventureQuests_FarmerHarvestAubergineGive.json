@@ -1,0 +1,13 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.harvest-aubergine.give.title",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Plant_Crop_Aubergine_Item"
+      },
+      "Quantity": 1
+    }
+  ]
+}

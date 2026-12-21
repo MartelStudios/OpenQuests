@@ -1,0 +1,13 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.harvest-potato.give.title",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Plant_Crop_Potato_Item"
+      },
+      "Quantity": 3
+    }
+  ]
+}

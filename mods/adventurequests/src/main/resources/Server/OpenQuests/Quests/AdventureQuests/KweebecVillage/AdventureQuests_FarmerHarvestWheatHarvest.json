@@ -1,0 +1,15 @@
+{
+  "Type": "InteractivelyPickup",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.harvest-wheat.harvest.title",
+  "TargetQuantity": 2,
+  "ItemToPickup": {
+    "ItemId": "Plant_Crop_Wheat_Item"
+  },
+  "Constraints": [
+    {
+      "Type": "NearCharacter",
+      "Target": "GiverNpc",
+      "Radius": 30
+    }
+  ]
+}

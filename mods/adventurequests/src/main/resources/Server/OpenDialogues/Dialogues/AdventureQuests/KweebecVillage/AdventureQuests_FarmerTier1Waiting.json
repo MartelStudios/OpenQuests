@@ -8,6 +8,186 @@
   ],
   "Responses": [
     {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestWheatGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestWheatGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestPotatoGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestPotatoGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestOnionGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestOnionGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestLettuceGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestLettuceGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestCottonGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestCottonGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestCarrotGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestCarrotGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestCauliflowerGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestCauliflowerGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestPumpkinGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestPumpkinGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.give",
+      "When": {
+        "Type": "Delivery",
+        "Quest": "AdventureQuests_FarmerHarvestAubergineGive",
+        "Carried": "Any"
+      },
+      "Actions": [
+        {
+          "Type": "Deliver",
+          "Quest": "AdventureQuests_FarmerHarvestAubergineGive"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier1Thanks"
+          }
+        }
+      ]
+    },
+    {
       "Text": "adventurequests.kweebecvillage.dialogue.village.later",
       "Actions": [
         {
