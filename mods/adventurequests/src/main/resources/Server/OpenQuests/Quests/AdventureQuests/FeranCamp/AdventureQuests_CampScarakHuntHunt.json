@@ -1,0 +1,17 @@
+{
+  "Type": "KillNpc",
+  "TitleKey": "adventurequests.ferancamp.quest.camp-scarak-hunt.hunt.title",
+  "TargetQuantity": 3,
+  "NpcGroupId": {
+    "IncludeRoles": [
+      "Scarak_Seeker*"
+    ]
+  },
+  "Constraints": [
+    {
+      "Type": "NearCharacter",
+      "Character": "AdventureQuests_FeranScarakHunt",
+      "Radius": 100
+    }
+  ]
+}

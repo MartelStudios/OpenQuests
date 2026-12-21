@@ -1,0 +1,17 @@
+{
+  "Type": "KillNpc",
+  "TitleKey": "adventurequests.ferancamp.quest.camp-vultures.hunt.title",
+  "TargetQuantity": 3,
+  "NpcGroupId": {
+    "IncludeRoles": [
+      "Vulture"
+    ]
+  },
+  "Constraints": [
+    {
+      "Type": "NearCharacter",
+      "Character": "AdventureQuests_FeranVultures",
+      "Radius": 128
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.ferancamp.quest.camp-vultures.report.title",
+  "TargetQuantity": 1,
+  "Character": "AdventureQuests_FeranVultures",
+  "Dialogue": "AdventureQuests_CampVulturesWaiting",
+  "Answer": "Report",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_CampVulturesHunt",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

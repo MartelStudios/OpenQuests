@@ -8,12 +8,61 @@
   ],
   "Responses": [
     {
+      "Id": "Report",
+      "Text": "adventurequests.ferancamp.dialogue.camp.report",
       "When": {
-        "Type": "NearNpc",
-        "Group": "Scarak",
-        "Radius": 100,
-        "Min": 0,
-        "Max": 0
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampScarakHuntReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampScarakHuntHunt",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character",
+            "Min": 0,
+            "Max": 0
+          }
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_CampScarakHuntThanks"
+          }
+        }
+      ]
+    },
+    {
+      "When": {
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "NearNpc",
+            "Group": "Scarak",
+            "Radius": 100,
+            "Min": 0,
+            "Max": 0
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampScarakHuntHunt",
+            "States": [
+              "InProgress"
+            ]
+          }
+        ]
       },
       "Text": "adventurequests.ferancamp.dialogue.camp.giveup",
       "Actions": [

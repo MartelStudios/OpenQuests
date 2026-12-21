@@ -1,5 +1,5 @@
 {
-  "Type": "KillNpc",
+  "Type": "Composite",
   "Icon": "Icons/ItemsGenerated/Ingredient_Hide_Scaled.png",
   "Categories": [
     "AdventureQuests_SideQuest"
@@ -7,18 +7,9 @@
   "TitleKey": "adventurequests.kweebecvillage.quest.village-snakes.title",
   "DescriptionKey": "adventurequests.kweebecvillage.quest.village-snakes.description",
   "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.village-snakes.short",
-  "TargetQuantity": 3,
-  "NpcGroupId": {
-    "IncludeRoles": [
-      "Snake_*"
-    ]
-  },
-  "Constraints": [
-    {
-      "Type": "NearCharacter",
-      "Character": "AdventureQuests_KweebecSnakes",
-      "Radius": 100
-    }
+  "QuestAssetIds": [
+    "AdventureQuests_VillageSnakesHunt",
+    "AdventureQuests_VillageSnakesReport"
   ],
   "SuccessfulRewards": [
     {

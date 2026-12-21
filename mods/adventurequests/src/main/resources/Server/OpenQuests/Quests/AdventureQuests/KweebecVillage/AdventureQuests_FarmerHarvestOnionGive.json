@@ -1,0 +1,28 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.harvest-onion.give.title",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Plant_Crop_Onion_Item"
+      },
+      "Quantity": 1
+    }
+  ],
+  "Dialogue": {
+    "Dialogue": "AdventureQuests_FarmerTier1Waiting"
+  },
+  "Partial": false,
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerHarvestOnionHarvest",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

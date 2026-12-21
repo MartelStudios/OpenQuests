@@ -1,0 +1,17 @@
+{
+  "Type": "KillNpc",
+  "TitleKey": "adventurequests.ferancamp.quest.camp-crocodile.hunt.title",
+  "TargetQuantity": 1,
+  "NpcGroupId": {
+    "IncludeRoles": [
+      "Crocodile"
+    ]
+  },
+  "Constraints": [
+    {
+      "Type": "NearCharacter",
+      "Character": "AdventureQuests_FeranCrocodile",
+      "Radius": 128
+    }
+  ]
+}

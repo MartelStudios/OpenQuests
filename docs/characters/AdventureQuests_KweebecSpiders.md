@@ -25,18 +25,19 @@ One of the random village stories: the NPC lives this one incident, then stays a
 
 ## Quests and rewards
 
-`AdventureQuests_VillageSpiders` (`KillNpc` 3 `Spider`, counted only within 100 blocks of an NPC carrying this character), offered by the intro's accept answer.
-Reward: 2 spider silk and 1 antidote.
+`AdventureQuests_VillageSpiders` (`Composite`: `VillageSpidersHunt`, then `VillageSpidersReport`, a report back to this character; the action is `KillNpc` 3 `Spider`, counted only within 100 blocks of an NPC carrying this character), offered by the intro's accept answer.
+Reward, on the return: 2 spider silk and 1 antidote.
 
 ## Assets
 
 - `OpenDialogues/Characters/AdventureQuests/KweebecVillage/AdventureQuests_KweebecSpiders.json`
-- `OpenDialogues/Routers/AdventureQuests/KweebecVillage/AdventureQuests_KweebecSpiders.json`: intro when the quest is not started and at least 3 spiders are within 100 blocks (`NearNpc`); a short absent line when not started and too few spiders; waiting while it runs; thanks after.
+- `OpenDialogues/Routers/AdventureQuests/KweebecVillage/AdventureQuests_KweebecSpiders.json`: intro when the quest is not started and at least 3 spiders are within 100 blocks (`NearNpc`); a short absent line when not started and too few spiders; waiting while it runs; thanks opened by the waiting dialogue's hand-in answer, then `AdventureQuests_VillageThanksAgain` on later visits.
 - `OpenDialogues/Dialogues/AdventureQuests/KweebecVillage/AdventureQuests_VillageSpiders{Intro,Absent,Waiting,Thanks}.json`: waiting offers to give up (`SetQuestState` `Abandoned`) when no spider is within 100 blocks.
-- `OpenQuests/Quests/AdventureQuests/KweebecVillage/AdventureQuests_VillageSpiders.json`
+- `OpenQuests/Quests/AdventureQuests/KweebecVillage/AdventureQuests_VillageSpiders{,Hunt,Report}.json`
 - Lang keys `village-spiders` in `Languages/*/adventurequests/kweebecvillage.lang`.
 
 ## Decision log
 
 - 2026-11-17: idea 21 of the catalogue; offered only where spiders are near, since Oak villages spawn none and spiders spawn by day only (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user). Any NPC carrying this character takes the report, so the quest survives the death of its giver (agent's call).

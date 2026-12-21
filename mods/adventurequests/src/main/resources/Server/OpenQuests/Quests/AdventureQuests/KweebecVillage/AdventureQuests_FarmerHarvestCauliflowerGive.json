@@ -1,0 +1,28 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.harvest-cauliflower.give.title",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Plant_Crop_Cauliflower_Item"
+      },
+      "Quantity": 2
+    }
+  ],
+  "Dialogue": {
+    "Dialogue": "AdventureQuests_FarmerTier1Waiting"
+  },
+  "Partial": false,
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerHarvestCauliflowerHarvest",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

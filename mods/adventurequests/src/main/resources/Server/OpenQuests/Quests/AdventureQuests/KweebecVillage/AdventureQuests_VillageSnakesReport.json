@@ -1,0 +1,19 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-snakes.report.title",
+  "TargetQuantity": 1,
+  "Character": "AdventureQuests_KweebecSnakes",
+  "Dialogue": "AdventureQuests_VillageSnakesWaiting",
+  "Answer": "Report",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_VillageSnakesHunt",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

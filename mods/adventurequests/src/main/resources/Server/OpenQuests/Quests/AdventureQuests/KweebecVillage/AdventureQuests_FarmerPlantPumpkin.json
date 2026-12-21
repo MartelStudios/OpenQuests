@@ -1,5 +1,5 @@
 {
-  "Type": "PlaceBlock",
+  "Type": "Composite",
   "Icon": "Icons/ItemsGenerated/Plant_Seeds_Pumpkin.png",
   "Categories": [
     "AdventureQuests_SideQuest"
@@ -7,16 +7,9 @@
   "TitleKey": "adventurequests.kweebecvillage.quest.farmer.plant-pumpkin.title",
   "DescriptionKey": "adventurequests.kweebecvillage.quest.farmer.plant-pumpkin.description",
   "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.farmer.plant-pumpkin.short",
-  "TargetQuantity": 4,
-  "BlockToPlace": {
-    "ItemId": "Plant_Seeds_Pumpkin"
-  },
-  "Constraints": [
-    {
-      "Type": "NearCharacter",
-      "Target": "GiverNpc",
-      "Radius": 30
-    }
+  "QuestAssetIds": [
+    "AdventureQuests_FarmerPlantPumpkinPlant",
+    "AdventureQuests_FarmerPlantPumpkinReport"
   ],
   "SuccessfulRewards": [
     {

@@ -1,0 +1,15 @@
+{
+  "Type": "PlaceBlock",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-chillies.place.title",
+  "TargetQuantity": 4,
+  "BlockToPlace": {
+    "ItemId": "Plant_Seeds_Chilli"
+  },
+  "Constraints": [
+    {
+      "Type": "NearCharacter",
+      "Character": "AdventureQuests_KweebecChillies",
+      "Radius": 20
+    }
+  ]
+}

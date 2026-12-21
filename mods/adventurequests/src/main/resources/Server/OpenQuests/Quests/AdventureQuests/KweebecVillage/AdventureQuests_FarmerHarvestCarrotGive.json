@@ -1,0 +1,28 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.harvest-carrot.give.title",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Plant_Crop_Carrot_Item"
+      },
+      "Quantity": 2
+    }
+  ],
+  "Dialogue": {
+    "Dialogue": "AdventureQuests_FarmerTier1Waiting"
+  },
+  "Partial": false,
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerHarvestCarrotHarvest",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

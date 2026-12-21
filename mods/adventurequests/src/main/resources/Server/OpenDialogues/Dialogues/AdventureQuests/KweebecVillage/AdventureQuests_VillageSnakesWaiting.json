@@ -8,13 +8,62 @@
   ],
   "Responses": [
     {
+      "Id": "Report",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageSnakesReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageSnakesHunt",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character",
+            "Min": 0,
+            "Max": 0
+          }
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_VillageSnakesThanks"
+          }
+        }
+      ]
+    },
+    {
       "Text": "adventurequests.kweebecvillage.dialogue.village-snakes.giveup",
       "When": {
-        "Type": "NearNpc",
-        "Group": "Snakes",
-        "Radius": 100,
-        "Min": 0,
-        "Max": 0
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "NearNpc",
+            "Group": "Snakes",
+            "Radius": 100,
+            "Min": 0,
+            "Max": 0
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageSnakesHunt",
+            "States": [
+              "InProgress"
+            ]
+          }
+        ]
       },
       "Actions": [
         {

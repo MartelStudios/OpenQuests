@@ -1,5 +1,5 @@
 {
-  "Type": "KillNpc",
+  "Type": "Composite",
   "Icon": "Icons/ItemsGenerated/Ingredient_Feathers_Dark.png",
   "Categories": [
     "AdventureQuests_SideQuest"
@@ -7,18 +7,9 @@
   "TitleKey": "adventurequests.ferancamp.quest.camp-vultures.title",
   "DescriptionKey": "adventurequests.ferancamp.quest.camp-vultures.description",
   "ShortDescriptionKey": "adventurequests.ferancamp.quest.camp-vultures.short",
-  "TargetQuantity": 3,
-  "NpcGroupId": {
-    "IncludeRoles": [
-      "Vulture"
-    ]
-  },
-  "Constraints": [
-    {
-      "Type": "NearCharacter",
-      "Character": "AdventureQuests_FeranVultures",
-      "Radius": 128
-    }
+  "QuestAssetIds": [
+    "AdventureQuests_CampVulturesHunt",
+    "AdventureQuests_CampVulturesReport"
   ],
   "SuccessfulRewards": [
     {

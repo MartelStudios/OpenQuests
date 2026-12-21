@@ -1,0 +1,19 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.plant-tomato.report.title",
+  "TargetQuantity": 1,
+  "Target": "GiverNpc",
+  "Dialogue": "AdventureQuests_FarmerTier2Waiting",
+  "Answer": "PlantTomato",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerPlantTomatoPlant",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

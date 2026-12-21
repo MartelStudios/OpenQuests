@@ -1,0 +1,17 @@
+{
+  "Type": "KillNpc",
+  "TitleKey": "adventurequests.ferancamp.quest.camp-sand-skeletons.hunt.title",
+  "TargetQuantity": 4,
+  "NpcGroupId": {
+    "IncludeRoles": [
+      "Skeleton_Sand_*"
+    ]
+  },
+  "Constraints": [
+    {
+      "Type": "NearCharacter",
+      "Character": "AdventureQuests_FeranSandSkeletons",
+      "Radius": 100
+    }
+  ]
+}

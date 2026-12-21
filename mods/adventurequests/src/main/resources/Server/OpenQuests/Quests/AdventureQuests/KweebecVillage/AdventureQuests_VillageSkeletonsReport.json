@@ -1,0 +1,19 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-skeletons.report.title",
+  "TargetQuantity": 1,
+  "Character": "AdventureQuests_KweebecSkeletons",
+  "Dialogue": "AdventureQuests_VillageSkeletonsWaiting",
+  "Answer": "Report",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_VillageSkeletonsHunt",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

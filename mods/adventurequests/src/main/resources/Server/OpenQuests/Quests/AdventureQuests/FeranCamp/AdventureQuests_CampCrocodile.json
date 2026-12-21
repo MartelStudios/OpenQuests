@@ -1,5 +1,5 @@
 {
-  "Type": "KillNpc",
+  "Type": "Composite",
   "Icon": "Icons/ItemsGenerated/Ingredient_Hide_Heavy.png",
   "Categories": [
     "AdventureQuests_SideQuest"
@@ -7,18 +7,9 @@
   "TitleKey": "adventurequests.ferancamp.quest.camp-crocodile.title",
   "DescriptionKey": "adventurequests.ferancamp.quest.camp-crocodile.description",
   "ShortDescriptionKey": "adventurequests.ferancamp.quest.camp-crocodile.short",
-  "TargetQuantity": 1,
-  "NpcGroupId": {
-    "IncludeRoles": [
-      "Crocodile"
-    ]
-  },
-  "Constraints": [
-    {
-      "Type": "NearCharacter",
-      "Character": "AdventureQuests_FeranCrocodile",
-      "Radius": 128
-    }
+  "QuestAssetIds": [
+    "AdventureQuests_CampCrocodileHunt",
+    "AdventureQuests_CampCrocodileReport"
   ],
   "SuccessfulRewards": [
     {

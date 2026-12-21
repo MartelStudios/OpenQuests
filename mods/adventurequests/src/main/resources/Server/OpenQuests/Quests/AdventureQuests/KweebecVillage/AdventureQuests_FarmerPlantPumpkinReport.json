@@ -1,0 +1,19 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.plant-pumpkin.report.title",
+  "TargetQuantity": 1,
+  "Target": "GiverNpc",
+  "Dialogue": "AdventureQuests_FarmerTier2Waiting",
+  "Answer": "PlantPumpkin",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerPlantPumpkinPlant",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

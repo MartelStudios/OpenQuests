@@ -1,0 +1,19 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.plant-cotton.report.title",
+  "TargetQuantity": 1,
+  "Target": "GiverNpc",
+  "Dialogue": "AdventureQuests_FarmerTier2Waiting",
+  "Answer": "PlantCotton",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerPlantCottonPlant",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

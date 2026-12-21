@@ -9,7 +9,8 @@
   "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.village-scarecrow.short",
   "QuestAssetIds": [
     "AdventureQuests_VillageScarecrowCraft",
-    "AdventureQuests_VillageScarecrowPlace"
+    "AdventureQuests_VillageScarecrowPlace",
+    "AdventureQuests_VillageScarecrowReport"
   ],
   "SuccessfulRewards": [
     {

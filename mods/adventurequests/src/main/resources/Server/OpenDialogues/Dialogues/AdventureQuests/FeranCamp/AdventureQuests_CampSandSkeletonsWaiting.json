@@ -8,12 +8,61 @@
   ],
   "Responses": [
     {
+      "Id": "Report",
+      "Text": "adventurequests.ferancamp.dialogue.camp.report",
       "When": {
-        "Type": "NearNpc",
-        "Group": "Skeleton",
-        "Radius": 100,
-        "Min": 0,
-        "Max": 0
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampSandSkeletonsReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampSandSkeletonsHunt",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character",
+            "Min": 0,
+            "Max": 0
+          }
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_CampSandSkeletonsThanks"
+          }
+        }
+      ]
+    },
+    {
+      "When": {
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "NearNpc",
+            "Group": "Skeleton",
+            "Radius": 100,
+            "Min": 0,
+            "Max": 0
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampSandSkeletonsHunt",
+            "States": [
+              "InProgress"
+            ]
+          }
+        ]
       },
       "Text": "adventurequests.ferancamp.dialogue.camp.giveup",
       "Actions": [

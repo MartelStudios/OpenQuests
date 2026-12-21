@@ -8,6 +8,42 @@
   ],
   "Responses": [
     {
+      "Id": "Report",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageChilliesReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageChilliesPlace",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character",
+            "Min": 0,
+            "Max": 0
+          }
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_VillageChilliesThanks"
+          }
+        }
+      ]
+    },
+    {
       "Text": "adventurequests.kweebecvillage.dialogue.village.later",
       "Actions": [
         {

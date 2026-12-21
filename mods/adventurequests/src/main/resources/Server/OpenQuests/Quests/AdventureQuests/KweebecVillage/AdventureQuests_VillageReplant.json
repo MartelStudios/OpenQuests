@@ -1,5 +1,5 @@
 {
-  "Type": "PlaceBlock",
+  "Type": "Composite",
   "Icon": "Icons/ItemsGenerated/Plant_Seeds_Carrot.png",
   "Categories": [
     "AdventureQuests_SideQuest"
@@ -7,16 +7,9 @@
   "TitleKey": "adventurequests.kweebecvillage.quest.village-replant.title",
   "DescriptionKey": "adventurequests.kweebecvillage.quest.village-replant.description",
   "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.village-replant.short",
-  "TargetQuantity": 4,
-  "BlockToPlace": {
-    "ItemId": "Plant_Seeds_Carrot"
-  },
-  "Constraints": [
-    {
-      "Type": "NearCharacter",
-      "Target": "GiverNpc",
-      "Radius": 30
-    }
+  "QuestAssetIds": [
+    "AdventureQuests_VillageReplantPlace",
+    "AdventureQuests_VillageReplantReport"
   ],
   "SuccessfulRewards": [
     {

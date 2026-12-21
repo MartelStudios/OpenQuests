@@ -19,15 +19,15 @@ Scarak seekers scout a Feran camp before the swarm attacks. A hunter wants them 
 
 ## Quests and rewards
 
-`AdventureQuests_CampScarakHunt` (`KillNpc`: 3 of `Scarak_Seeker*`, constraint `NearCharacter` on this character, radius 100).
-Reward: 1 `Weapon_Spear_Bone` and 4 `Ingredient_Chitin_Sturdy`.
+`AdventureQuests_CampScarakHunt` (`Composite`: `CampScarakHuntHunt`, then `CampScarakHuntReport`, a report back to this character; the action is `KillNpc`: 3 of `Scarak_Seeker*`, constraint `NearCharacter` on this character, radius 100).
+Reward, on the return: 1 `Weapon_Spear_Bone` and 4 `Ingredient_Chitin_Sturdy`.
 
 ## Assets
 
 - `OpenDialogues/Characters/AdventureQuests/FeranCamp/AdventureQuests_FeranScarakHunt.json`
-- `OpenDialogues/Routers/AdventureQuests/FeranCamp/AdventureQuests_FeranScarakHunt.json`: intro when the quest is not started and group `Scarak` is within 100 blocks; a short absent line otherwise; waiting while it runs; thanks after.
+- `OpenDialogues/Routers/AdventureQuests/FeranCamp/AdventureQuests_FeranScarakHunt.json`: intro when the quest is not started and group `Scarak` is within 100 blocks; a short absent line otherwise; waiting while it runs; thanks opened by the waiting dialogue's hand-in answer, then `AdventureQuests_CampThanksAgain` on later visits.
 - `OpenDialogues/Dialogues/AdventureQuests/FeranCamp/AdventureQuests_CampScarakHunt{Intro,Absent,Waiting,Thanks}.json`: waiting offers to give up (`SetQuestState` `Abandoned`) when none is left within 100 blocks.
-- `OpenQuests/Quests/AdventureQuests/FeranCamp/AdventureQuests_CampScarakHunt.json`
+- `OpenQuests/Quests/AdventureQuests/FeranCamp/AdventureQuests_CampScarakHunt{,Hunt,Report}.json`
 - `OpenDialogues/CharacterDistributions/AdventureQuests/FeranCamp/AdventureQuests_FeranScarakHunt.json`
 - Lang keys `camp-scarak-hunt` in `Languages/*/adventurequests/ferancamp.lang`.
 
@@ -36,3 +36,4 @@ Reward: 1 `Weapon_Spear_Bone` and 4 `Ingredient_Chitin_Sturdy`.
 - 2026-11-18: one of the Feran camp stories, offered by the role that fits the task (user).
 
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user). Any NPC carrying this character takes the report, so the quest survives the death of its giver (agent's call).
