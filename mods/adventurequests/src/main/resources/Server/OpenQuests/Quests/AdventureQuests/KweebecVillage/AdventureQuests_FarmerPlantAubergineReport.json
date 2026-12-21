@@ -1,0 +1,8 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.kweebecvillage.quest.farmer.plant-aubergine.report.title",
+  "TargetQuantity": 1,
+  "Target": "GiverNpc",
+  "Dialogue": "AdventureQuests_FarmerTier2Waiting",
+  "Answer": "PlantAubergine"
+}

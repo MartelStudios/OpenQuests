@@ -8,6 +8,158 @@
   ],
   "Responses": [
     {
+      "Id": "PlantTomato",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_FarmerPlantTomatoPlant",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "PlantPumpkin",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_FarmerPlantPumpkinPlant",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "PlantPotato",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_FarmerPlantPotatoPlant",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "PlantOnion",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_FarmerPlantOnionPlant",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "PlantLettuce",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_FarmerPlantLettucePlant",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "PlantCotton",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_FarmerPlantCottonPlant",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "PlantCauliflower",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_FarmerPlantCauliflowerPlant",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "PlantAubergine",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_FarmerPlantAuberginePlant",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
       "Id": "Wheat",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
