@@ -8,13 +8,45 @@
   ],
   "Responses": [
     {
+      "Id": "Report",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_VillageSkeletonsHunt",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_VillageSkeletonsThanks"
+          }
+        }
+      ]
+    },
+    {
       "Text": "adventurequests.kweebecvillage.dialogue.village-skeletons.giveup",
       "When": {
-        "Type": "NearNpc",
-        "Group": "Skeleton",
-        "Radius": 100,
-        "Min": 0,
-        "Max": 0
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "NearNpc",
+            "Group": "Skeleton",
+            "Radius": 100,
+            "Min": 0,
+            "Max": 0
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageSkeletonsHunt",
+            "States": [
+              "InProgress"
+            ]
+          }
+        ]
       },
       "Actions": [
         {

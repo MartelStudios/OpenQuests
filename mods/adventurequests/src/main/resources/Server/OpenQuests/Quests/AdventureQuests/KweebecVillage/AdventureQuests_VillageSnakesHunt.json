@@ -1,0 +1,17 @@
+{
+  "Type": "KillNpc",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-snakes.hunt.title",
+  "TargetQuantity": 3,
+  "NpcGroupId": {
+    "IncludeRoles": [
+      "Snake_*"
+    ]
+  },
+  "Constraints": [
+    {
+      "Type": "NearCharacter",
+      "Character": "AdventureQuests_KweebecSnakes",
+      "Radius": 100
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Type": "KillNpc",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-skeletons.hunt.title",
+  "TargetQuantity": 3,
+  "NpcGroupId": {
+    "IncludeRoles": [
+      "*Skeleton*"
+    ]
+  },
+  "Constraints": [
+    {
+      "Type": "NearCharacter",
+      "Character": "AdventureQuests_KweebecSkeletons",
+      "Radius": 100
+    }
+  ]
+}
