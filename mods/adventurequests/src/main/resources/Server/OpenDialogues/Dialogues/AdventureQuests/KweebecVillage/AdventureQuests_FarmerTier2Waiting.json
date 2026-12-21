@@ -8,6 +8,44 @@
   ],
   "Responses": [
     {
+      "Id": "Wheat",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_VillageWheatPlace",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "Replant",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_VillageReplantPlace",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier2Thanks"
+          }
+        }
+      ]
+    },
+    {
       "Text": "adventurequests.kweebecvillage.dialogue.village.later",
       "Actions": [
         {

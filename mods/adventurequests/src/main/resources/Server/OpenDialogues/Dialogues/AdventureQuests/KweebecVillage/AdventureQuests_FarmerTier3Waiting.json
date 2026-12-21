@@ -8,6 +8,25 @@
   ],
   "Responses": [
     {
+      "Id": "Scarecrow",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_VillageScarecrowPlace",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_FarmerTier3Thanks"
+          }
+        }
+      ]
+    },
+    {
       "Text": "adventurequests.kweebecvillage.dialogue.village.later",
       "Actions": [
         {

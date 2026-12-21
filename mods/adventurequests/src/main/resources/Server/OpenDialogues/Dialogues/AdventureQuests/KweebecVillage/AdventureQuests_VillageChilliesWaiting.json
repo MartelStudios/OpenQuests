@@ -8,6 +8,25 @@
   ],
   "Responses": [
     {
+      "Id": "Report",
+      "Text": "adventurequests.kweebecvillage.dialogue.village.report",
+      "When": {
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_VillageChilliesPlace",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_VillageChilliesThanks"
+          }
+        }
+      ]
+    },
+    {
       "Text": "adventurequests.kweebecvillage.dialogue.village.later",
       "Actions": [
         {
