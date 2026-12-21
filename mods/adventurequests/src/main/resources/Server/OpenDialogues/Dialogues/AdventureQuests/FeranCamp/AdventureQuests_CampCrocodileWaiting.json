@@ -8,12 +8,44 @@
   ],
   "Responses": [
     {
+      "Id": "Report",
+      "Text": "adventurequests.ferancamp.dialogue.camp.report",
       "When": {
-        "Type": "NearNpc",
-        "Role": "Crocodile",
-        "Radius": 128,
-        "Min": 0,
-        "Max": 0
+        "Type": "RequiresQuest",
+        "QuestAssetId": "AdventureQuests_CampCrocodileHunt",
+        "States": [
+          "Successful"
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_CampCrocodileThanks"
+          }
+        }
+      ]
+    },
+    {
+      "When": {
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "NearNpc",
+            "Role": "Crocodile",
+            "Radius": 128,
+            "Min": 0,
+            "Max": 0
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampCrocodileHunt",
+            "States": [
+              "InProgress"
+            ]
+          }
+        ]
       },
       "Text": "adventurequests.ferancamp.dialogue.camp.giveup",
       "Actions": [

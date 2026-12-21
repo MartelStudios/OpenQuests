@@ -1,0 +1,8 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.ferancamp.quest.camp-hyenas.report.title",
+  "TargetQuantity": 1,
+  "Target": "GiverNpc",
+  "Dialogue": "AdventureQuests_CampHyenasWaiting",
+  "Answer": "Report"
+}

@@ -58,7 +58,7 @@
       },
       {
         "Then": {
-          "Dialogue": "AdventureQuests_CampCrocodileThanks"
+          "Dialogue": "AdventureQuests_CampThanksAgain"
         }
       }
     ]

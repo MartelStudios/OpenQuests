@@ -1,5 +1,5 @@
 {
-  "Type": "KillNpc",
+  "Type": "Composite",
   "Icon": "Icons/ItemsGenerated/Ingredient_Hide_Medium.png",
   "Categories": [
     "AdventureQuests_SideQuest"
@@ -7,18 +7,9 @@
   "TitleKey": "adventurequests.ferancamp.quest.camp-hyenas.title",
   "DescriptionKey": "adventurequests.ferancamp.quest.camp-hyenas.description",
   "ShortDescriptionKey": "adventurequests.ferancamp.quest.camp-hyenas.short",
-  "TargetQuantity": 3,
-  "NpcGroupId": {
-    "IncludeRoles": [
-      "Hyena"
-    ]
-  },
-  "Constraints": [
-    {
-      "Type": "NearCharacter",
-      "Character": "AdventureQuests_FeranHyenas",
-      "Radius": 128
-    }
+  "QuestAssetIds": [
+    "AdventureQuests_CampHyenasHunt",
+    "AdventureQuests_CampHyenasReport"
   ],
   "SuccessfulRewards": [
     {

@@ -19,15 +19,15 @@ Hyenas raid the food stores of a Feran camp every night.
 
 ## Quests and rewards
 
-`AdventureQuests_CampHyenas` (`KillNpc`: 3 of `Hyena`, constraint `NearCharacter` on this character, radius 128).
-Reward: 5 `Ingredient_Salt` and 3 `Ingredient_Hide_Medium`.
+`AdventureQuests_CampHyenas` (`Composite`: `CampHyenasHunt`, then `CampHyenasReport`, a report back to this character; the action is `KillNpc`: 3 of `Hyena`, constraint `NearCharacter` on this character, radius 128).
+Reward, on the return: 5 `Ingredient_Salt` and 3 `Ingredient_Hide_Medium`.
 
 ## Assets
 
 - `OpenDialogues/Characters/AdventureQuests/FeranCamp/AdventureQuests_FeranHyenas.json`
-- `OpenDialogues/Routers/AdventureQuests/FeranCamp/AdventureQuests_FeranHyenas.json`: intro when the quest is not started and role `Hyena` is within 128 blocks; a short absent line otherwise; waiting while it runs; thanks after.
+- `OpenDialogues/Routers/AdventureQuests/FeranCamp/AdventureQuests_FeranHyenas.json`: intro when the quest is not started and role `Hyena` is within 128 blocks; a short absent line otherwise; waiting while it runs; thanks opened by the waiting dialogue's hand-in answer, then `AdventureQuests_CampThanksAgain` on later visits.
 - `OpenDialogues/Dialogues/AdventureQuests/FeranCamp/AdventureQuests_CampHyenas{Intro,Absent,Waiting,Thanks}.json`: waiting offers to give up (`SetQuestState` `Abandoned`) when none is left within 128 blocks.
-- `OpenQuests/Quests/AdventureQuests/FeranCamp/AdventureQuests_CampHyenas.json`
+- `OpenQuests/Quests/AdventureQuests/FeranCamp/AdventureQuests_CampHyenas{,Hunt,Report}.json`
 - `OpenDialogues/CharacterDistributions/AdventureQuests/FeranCamp/AdventureQuests_FeranHyenas.json`
 - Lang keys `camp-hyenas` in `Languages/*/adventurequests/ferancamp.lang`.
 
@@ -37,3 +37,4 @@ Reward: 5 `Ingredient_Salt` and 3 `Ingredient_Hide_Medium`.
 - 2026-11-22: radius 150, since prey rarely comes within 64 or 100 blocks of a camp; a rare story is accepted (user).
 - 2026-11-22: radius 128, the most a `NearNpc` condition accepts: at 150 the router and waiting dialogue failed validation and the story never loaded.
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user).

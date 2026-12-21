@@ -1,0 +1,8 @@
+{
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.ferancamp.quest.camp-vultures.report.title",
+  "TargetQuantity": 1,
+  "Target": "GiverNpc",
+  "Dialogue": "AdventureQuests_CampVulturesWaiting",
+  "Answer": "Report"
+}
