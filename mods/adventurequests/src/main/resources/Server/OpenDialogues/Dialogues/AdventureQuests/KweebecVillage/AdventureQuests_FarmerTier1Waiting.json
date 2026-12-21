@@ -10,9 +10,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestWheatGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestWheatGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestWheatGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {
@@ -30,9 +44,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestPotatoGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestPotatoGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestPotatoGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {
@@ -50,9 +78,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestOnionGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestOnionGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestOnionGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {
@@ -70,9 +112,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestLettuceGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestLettuceGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestLettuceGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {
@@ -90,9 +146,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestCottonGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestCottonGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestCottonGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {
@@ -110,9 +180,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestCarrotGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestCarrotGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestCarrotGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {
@@ -130,9 +214,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestCauliflowerGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestCauliflowerGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestCauliflowerGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {
@@ -150,9 +248,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestPumpkinGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestPumpkinGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestPumpkinGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {
@@ -170,9 +282,23 @@
     {
       "Text": "adventurequests.kweebecvillage.dialogue.village.give",
       "When": {
-        "Type": "Delivery",
-        "Quest": "AdventureQuests_FarmerHarvestAubergineGive",
-        "Carried": "Any"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerHarvestAubergineGive",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "Delivery",
+            "Quest": "AdventureQuests_FarmerHarvestAubergineGive",
+            "Carried": "All"
+          }
+        ]
       },
       "Actions": [
         {

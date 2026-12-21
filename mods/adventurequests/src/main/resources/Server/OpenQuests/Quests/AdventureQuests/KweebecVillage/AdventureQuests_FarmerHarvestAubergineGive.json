@@ -9,5 +9,20 @@
       },
       "Quantity": 1
     }
+  ],
+  "Dialogue": {
+    "Dialogue": "AdventureQuests_FarmerTier1Waiting"
+  },
+  "Partial": false,
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerHarvestAubergineHarvest",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
   ]
 }

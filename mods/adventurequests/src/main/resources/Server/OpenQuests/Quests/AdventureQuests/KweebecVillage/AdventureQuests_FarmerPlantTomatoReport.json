@@ -4,5 +4,16 @@
   "TargetQuantity": 1,
   "Target": "GiverNpc",
   "Dialogue": "AdventureQuests_FarmerTier2Waiting",
-  "Answer": "PlantTomato"
+  "Answer": "PlantTomato",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerPlantTomatoPlant",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
 }

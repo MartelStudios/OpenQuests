@@ -11,10 +11,27 @@
       "Id": "PlantTomato",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_FarmerPlantTomatoPlant",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantTomatoReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantTomatoPlant",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -30,10 +47,27 @@
       "Id": "PlantPumpkin",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_FarmerPlantPumpkinPlant",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantPumpkinReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantPumpkinPlant",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -49,10 +83,27 @@
       "Id": "PlantPotato",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_FarmerPlantPotatoPlant",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantPotatoReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantPotatoPlant",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -68,10 +119,27 @@
       "Id": "PlantOnion",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_FarmerPlantOnionPlant",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantOnionReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantOnionPlant",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -87,10 +155,27 @@
       "Id": "PlantLettuce",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_FarmerPlantLettucePlant",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantLettuceReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantLettucePlant",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -106,10 +191,27 @@
       "Id": "PlantCotton",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_FarmerPlantCottonPlant",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantCottonReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantCottonPlant",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -125,10 +227,27 @@
       "Id": "PlantCauliflower",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_FarmerPlantCauliflowerPlant",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantCauliflowerReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantCauliflowerPlant",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -144,10 +263,27 @@
       "Id": "PlantAubergine",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_FarmerPlantAuberginePlant",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantAubergineReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_FarmerPlantAuberginePlant",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -163,10 +299,27 @@
       "Id": "Wheat",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_VillageWheatPlace",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageWheatReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageWheatPlace",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [
@@ -182,10 +335,27 @@
       "Id": "Replant",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_VillageReplantPlace",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageReplantReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageReplantPlace",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [

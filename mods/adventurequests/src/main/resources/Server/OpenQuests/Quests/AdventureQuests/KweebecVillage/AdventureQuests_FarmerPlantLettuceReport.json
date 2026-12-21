@@ -4,5 +4,16 @@
   "TargetQuantity": 1,
   "Target": "GiverNpc",
   "Dialogue": "AdventureQuests_FarmerTier2Waiting",
-  "Answer": "PlantLettuce"
+  "Answer": "PlantLettuce",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_FarmerPlantLettucePlant",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
 }

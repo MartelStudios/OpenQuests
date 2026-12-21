@@ -11,10 +11,27 @@
       "Id": "Scarecrow",
       "Text": "adventurequests.kweebecvillage.dialogue.village.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_VillageScarecrowPlace",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageScarecrowReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_VillageScarecrowPlace",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Npc",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [

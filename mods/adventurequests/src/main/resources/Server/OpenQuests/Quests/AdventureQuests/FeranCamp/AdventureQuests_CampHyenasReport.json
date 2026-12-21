@@ -2,7 +2,18 @@
   "Type": "Dialogue",
   "TitleKey": "adventurequests.ferancamp.quest.camp-hyenas.report.title",
   "TargetQuantity": 1,
-  "Target": "GiverNpc",
+  "Character": "AdventureQuests_FeranHyenas",
   "Dialogue": "AdventureQuests_CampHyenasWaiting",
-  "Answer": "Report"
+  "Answer": "Report",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_CampHyenasHunt",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
 }

@@ -11,10 +11,27 @@
       "Id": "Report",
       "Text": "adventurequests.ferancamp.dialogue.camp.report",
       "When": {
-        "Type": "RequiresQuest",
-        "QuestAssetId": "AdventureQuests_CampScarakHuntHunt",
-        "States": [
-          "Successful"
+        "Type": "Composite",
+        "Operator": "And",
+        "Conditions": [
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampScarakHuntReport",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character"
+          },
+          {
+            "Type": "RequiresQuest",
+            "QuestAssetId": "AdventureQuests_CampScarakHuntHunt",
+            "States": [
+              "InProgress"
+            ],
+            "GivenBy": "Character",
+            "Min": 0,
+            "Max": 0
+          }
         ]
       },
       "Actions": [

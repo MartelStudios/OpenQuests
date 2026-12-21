@@ -40,4 +40,4 @@ Reward, on the return: 2 spider silk and 1 antidote.
 
 - 2026-11-17: idea 21 of the catalogue; offered only where spiders are near, since Oak villages spawn none and spiders spawn by day only (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
-- 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user).
+- 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user). Any NPC carrying this character takes the report, so the quest survives the death of its giver (agent's call).

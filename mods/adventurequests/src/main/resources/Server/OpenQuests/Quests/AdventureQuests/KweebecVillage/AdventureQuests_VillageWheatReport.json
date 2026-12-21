@@ -4,5 +4,16 @@
   "TargetQuantity": 1,
   "Target": "GiverNpc",
   "Dialogue": "AdventureQuests_FarmerTier2Waiting",
-  "Answer": "Wheat"
+  "Answer": "Wheat",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_VillageWheatPlace",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
 }
