@@ -1,0 +1,23 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Food_Egg.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.eggs.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.eggs.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.eggs.short",
+  "QuestAssetIds": [
+    "AdventureQuests_CookEggsHarvest",
+    "AdventureQuests_CookEggsGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Food_Bread",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

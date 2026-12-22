@@ -1,0 +1,9 @@
+{
+  "Type": "PickupItem",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.firewood.harvest.title",
+  "TargetQuantity": 6,
+  "AntiAbuse": true,
+  "ItemToPickup": {
+    "ResourceTypeId": "Wood_Trunk"
+  }
+}

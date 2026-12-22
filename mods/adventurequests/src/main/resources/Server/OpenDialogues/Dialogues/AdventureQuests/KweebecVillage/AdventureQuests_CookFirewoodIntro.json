@@ -1,0 +1,47 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.firewood.intro.page1"
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.firewood.intro.page2"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.tier1.accept",
+      "Actions": [
+        {
+          "Type": "AssignQuest",
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_CookFirewood"
+            ]
+          }
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_CookTier1Accepted"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.decline",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

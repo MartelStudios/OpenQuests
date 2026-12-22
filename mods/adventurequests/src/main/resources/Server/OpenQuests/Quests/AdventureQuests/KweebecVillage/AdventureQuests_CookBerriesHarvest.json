@@ -1,0 +1,8 @@
+{
+  "Type": "InteractivelyPickup",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.berries.harvest.title",
+  "TargetQuantity": 10,
+  "ItemToPickup": {
+    "ItemId": "Plant_Fruit_Berries_Red"
+  }
+}

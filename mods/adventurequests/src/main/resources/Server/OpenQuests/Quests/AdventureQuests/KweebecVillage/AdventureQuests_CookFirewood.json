@@ -1,0 +1,23 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Wood_Oak_Trunk.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.firewood.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.firewood.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.firewood.short",
+  "QuestAssetIds": [
+    "AdventureQuests_CookFirewoodHarvest",
+    "AdventureQuests_CookFirewoodGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Food_Kebab_Vegetable",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}
