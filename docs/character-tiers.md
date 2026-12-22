@@ -141,7 +141,9 @@ flowchart TD
 ## Cook example
 
 `AdventureQuests_KweebecCook` follows the same pattern with one tier so far, the pot (threshold 2): four
-`Deliver` quests to `GiverNpc`, always offered, so its last fallback is the small talk.
+quests, always offered, so its last fallback is the small talk. Each has two steps, a fresh harvest then
+a `Deliver` to `GiverNpc` constrained by `RequiresQuest` on the harvest `InProgress` with `Min` and `Max` 0:
+the delivery stays locked while the harvest runs, on every repeat.
 
 ## Limits
 

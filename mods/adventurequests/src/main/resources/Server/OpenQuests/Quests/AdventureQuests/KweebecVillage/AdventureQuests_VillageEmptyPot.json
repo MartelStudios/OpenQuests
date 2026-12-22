@@ -1,5 +1,5 @@
 {
-  "Type": "Deliver",
+  "Type": "Composite",
   "Icon": "Icons/ItemsGenerated/Food_Kebab_Mushroom.png",
   "Categories": [
     "AdventureQuests_SideQuest"
@@ -7,14 +7,9 @@
   "TitleKey": "adventurequests.kweebecvillage.quest.village-empty-pot.title",
   "DescriptionKey": "adventurequests.kweebecvillage.quest.village-empty-pot.description",
   "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.village-empty-pot.short",
-  "Target": "GiverNpc",
-  "Items": [
-    {
-      "Item": {
-        "ResourceTypeId": "Mushrooms"
-      },
-      "Quantity": 6
-    }
+  "QuestAssetIds": [
+    "AdventureQuests_VillageEmptyPotHarvest",
+    "AdventureQuests_VillageEmptyPotGive"
   ],
   "SuccessfulRewards": [
     {

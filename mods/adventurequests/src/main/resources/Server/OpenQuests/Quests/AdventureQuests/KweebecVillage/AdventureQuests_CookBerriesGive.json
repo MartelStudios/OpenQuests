@@ -1,0 +1,24 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.berries.give.title",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Plant_Fruit_Berries_Red"
+      },
+      "Quantity": 10
+    }
+  ],
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_CookBerriesHarvest",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

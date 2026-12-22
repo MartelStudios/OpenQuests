@@ -1,0 +1,9 @@
+{
+  "Type": "PickupItem",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.eggs.harvest.title",
+  "TargetQuantity": 2,
+  "AntiAbuse": true,
+  "ItemToPickup": {
+    "ItemId": "Food_Egg"
+  }
+}

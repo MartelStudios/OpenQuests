@@ -10,7 +10,7 @@
 
 ## Personality and voice
 
-Proud of its broth, fond of the hungry guards it grumbles about, and at war with the cook next door.
+Proud of its broth, fussy about fresh ingredients, fond of the hungry guards it grumbles about, and at war with the cook next door.
 
 - "The secret of a good broth is patience. The cook next door has none. You can taste it."
 - "I'm stirring an empty pot so the guards think dinner is coming. Hurry."
@@ -25,11 +25,11 @@ The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/charact
 
 ## Quests and rewards
 
-- Tier 1, the pot, drawn among the quests not yet succeeded with this NPC, all `Deliver` to `GiverNpc` and always offered:
-  - `AdventureQuests_VillageEmptyPot`: 6 `Mushrooms`; reward 3 `Food_Kebab_Mushroom`.
-  - `AdventureQuests_CookFirewood`: 6 `Wood_Trunk`; reward 2 `Food_Kebab_Vegetable`.
-  - `AdventureQuests_CookBerries`: 10 `Plant_Fruit_Berries_Red`; reward 2 `Food_Salad_Berry`.
-  - `AdventureQuests_CookEggs`: 4 `Food_Egg`; reward 2 `Food_Bread`.
+- Tier 1, the pot, drawn among the quests not yet succeeded with this NPC, always offered. Each is a `Composite` of a fresh harvest (`*Harvest`), then a `Deliver` to `GiverNpc` (`*Give`) locked while that harvest runs, so items already in the bag do not skip it:
+  - `AdventureQuests_VillageEmptyPot`: pick 6 `Mushrooms` by hand (`InteractivelyPickup`); reward 3 `Food_Kebab_Mushroom`.
+  - `AdventureQuests_CookFirewood`: cut trees and pick up 6 `Wood_Trunk` (`PickupItem`, `AntiAbuse`); reward 2 `Food_Kebab_Vegetable`.
+  - `AdventureQuests_CookBerries`: pick 10 `Plant_Fruit_Berries_Red` by hand (`InteractivelyPickup`); reward 2 `Food_Salad_Berry`.
+  - `AdventureQuests_CookEggs`: pick up 2 `Food_Egg` (`PickupItem`, `AntiAbuse`) from nests or hens; reward 2 `Food_Bread`.
 - After the last tier: the same quests, offered again 20 minutes (real time) after the last one accepted.
 - Every quest title names the cook (`{giver}`).
 - Planned, one release per tier: tier 2 the pantry, tier 3 the oven (pies and their recipes), tier 4 the feast.
@@ -40,7 +40,7 @@ The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/charact
 - `OpenDialogues/CharacterDistributions/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook.json`
 - `OpenDialogues/Routers/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook{,Tier1,Ongoing}.json`: entry, tier 1, after the last tier.
 - `OpenDialogues/Dialogues/AdventureQuests/KweebecVillage/AdventureQuests_Cook*.json`: one intro per quest, `Tier1{Accepted,Waiting,Thanks}`, `SmallTalk`; `AdventureQuests_VillageEmptyPotIntro.json` for the quest moved from a one-off character.
-- `OpenQuests/Quests/AdventureQuests/KweebecVillage/AdventureQuests_Cook{Firewood,Berries,Eggs}.json`, `AdventureQuests_VillageEmptyPot.json`
+- `OpenQuests/Quests/AdventureQuests/KweebecVillage/AdventureQuests_Cook{Firewood,Berries,Eggs}{,Harvest,Give}.json`, `AdventureQuests_VillageEmptyPot{,Harvest,Give}.json`
 - Lang keys `cook` and `village-empty-pot` in `Languages/*/adventurequests/kweebecvillage.lang`.
 
 ## Decision log
@@ -48,3 +48,6 @@ The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/charact
 - 2026-12-15: one cook gathers the cooking stories in four tiers, released one by one; carried by the three sapling roles so most villages get one (user).
 - 2026-12-15: "The empty pot" joins tier 1 with its quest id, its one-off character `AdventureQuests_KweebecEmptyPot` removed and the sproutling distribution's empty weight shrunk to keep its share. It no longer pays the Caesar salad recipe, kept for tier 4 (user).
 - 2026-12-15: the stolen cheese and stolen recipes stories will join the cook in tiers 2 and 4 (user).
+- 2026-12-15: the cook asks for fresh ingredients, so each tier 1 quest starts with gathering them before the delivery opens (user).
+- 2026-12-15: 2 eggs instead of 4: a hen lays one every 36 to 48 game hours and village nests do not refill; 2 is what one dough takes.
+- 2026-12-15: the delivery waits for no harvest `InProgress`, not for one `Successful`: successes are counted for life, so a repeated quest would open its delivery at once.

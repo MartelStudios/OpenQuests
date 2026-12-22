@@ -1,0 +1,8 @@
+{
+  "Type": "InteractivelyPickup",
+  "TitleKey": "adventurequests.kweebecvillage.quest.village-empty-pot.harvest.title",
+  "TargetQuantity": 6,
+  "ItemToPickup": {
+    "ResourceTypeId": "Mushrooms"
+  }
+}

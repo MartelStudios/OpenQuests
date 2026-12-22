@@ -1,5 +1,5 @@
 {
-  "Type": "Deliver",
+  "Type": "Composite",
   "Icon": "Icons/ItemsGenerated/Plant_Fruit_Berries_Red.png",
   "Categories": [
     "AdventureQuests_SideQuest"
@@ -7,14 +7,9 @@
   "TitleKey": "adventurequests.kweebecvillage.quest.cook.berries.title",
   "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.berries.description",
   "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.berries.short",
-  "Target": "GiverNpc",
-  "Items": [
-    {
-      "Item": {
-        "ItemId": "Plant_Fruit_Berries_Red"
-      },
-      "Quantity": 10
-    }
+  "QuestAssetIds": [
+    "AdventureQuests_CookBerriesHarvest",
+    "AdventureQuests_CookBerriesGive"
   ],
   "SuccessfulRewards": [
     {
