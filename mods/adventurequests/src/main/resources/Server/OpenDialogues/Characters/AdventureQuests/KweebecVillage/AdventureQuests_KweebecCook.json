@@ -1,11 +1,12 @@
 {
   "CompassRange": 30,
-  "Epithet": "adventurequests.kweebecvillage.character.village-empty-pot.epithet",
+  "Epithet": "adventurequests.kweebecvillage.character.cook.epithet",
+  "Uniqueness": "None",
   "Traits": [
     {
       "Type": "Dialogue",
       "Dialogue": {
-        "Router": "AdventureQuests_KweebecEmptyPot"
+        "Router": "AdventureQuests_KweebecCook"
       }
     },
     {

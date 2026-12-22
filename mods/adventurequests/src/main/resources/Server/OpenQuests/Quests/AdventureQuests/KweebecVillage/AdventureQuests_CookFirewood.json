@@ -1,0 +1,28 @@
+{
+  "Type": "Deliver",
+  "Icon": "Icons/ItemsGenerated/Wood_Oak_Trunk.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.firewood.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.firewood.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.firewood.short",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ResourceTypeId": "Wood_Trunk"
+      },
+      "Quantity": 6
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Food_Kebab_Vegetable",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

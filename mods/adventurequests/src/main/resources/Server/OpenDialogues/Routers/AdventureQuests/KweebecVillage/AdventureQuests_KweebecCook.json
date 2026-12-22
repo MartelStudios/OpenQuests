@@ -1,0 +1,32 @@
+{
+  "Selector": {
+    "Type": "Sequence",
+    "Routes": [
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetIds": [
+            "AdventureQuests_VillageEmptyPot",
+            "AdventureQuests_CookFirewood",
+            "AdventureQuests_CookBerries",
+            "AdventureQuests_CookEggs"
+          ],
+          "States": [
+            "Successful"
+          ],
+          "GivenBy": "Npc",
+          "Min": 0,
+          "Max": 1
+        },
+        "Then": {
+          "Router": "AdventureQuests_KweebecCookTier1"
+        }
+      },
+      {
+        "Then": {
+          "Router": "AdventureQuests_KweebecCookOngoing"
+        }
+      }
+    ]
+  }
+}

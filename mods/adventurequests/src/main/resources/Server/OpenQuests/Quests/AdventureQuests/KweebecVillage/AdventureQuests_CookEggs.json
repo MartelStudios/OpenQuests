@@ -1,0 +1,28 @@
+{
+  "Type": "Deliver",
+  "Icon": "Icons/ItemsGenerated/Food_Egg.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.eggs.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.eggs.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.eggs.short",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Food_Egg"
+      },
+      "Quantity": 4
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Food_Bread",
+      "Quantity": 2,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

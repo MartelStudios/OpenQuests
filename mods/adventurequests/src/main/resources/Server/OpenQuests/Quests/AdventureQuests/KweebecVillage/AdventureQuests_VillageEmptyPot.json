@@ -7,7 +7,7 @@
   "TitleKey": "adventurequests.kweebecvillage.quest.village-empty-pot.title",
   "DescriptionKey": "adventurequests.kweebecvillage.quest.village-empty-pot.description",
   "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.village-empty-pot.short",
-  "Character": "AdventureQuests_KweebecEmptyPot",
+  "Target": "GiverNpc",
   "Items": [
     {
       "Item": {
@@ -21,12 +21,6 @@
       "Type": "Item",
       "ItemId": "Food_Kebab_Mushroom",
       "Quantity": 3,
-      "AutoClaim": true
-    },
-    {
-      "Type": "Item",
-      "ItemId": "Recipe_Food_Salad_Caesar",
-      "Quantity": 1,
       "AutoClaim": true
     }
   ],
