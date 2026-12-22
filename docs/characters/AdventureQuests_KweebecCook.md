@@ -1,0 +1,50 @@
+# AdventureQuests_KweebecCook
+
+## Identity
+
+- **Id:** `AdventureQuests_KweebecCook` (AdventureQuests pack), epithet "Village cook" / "Cuisinier du village".
+- **Uniqueness:** none: any number of NPCs may carry it, each NPC living its own story with each player.
+- **Carrier:** `Kweebec_Sapling`, `Kweebec_Sapling_Orange` and `Kweebec_Sapling_Pink`, overworld only (no instance).
+- **Distribution:** `AdventureQuests_KweebecCook`: role filter, `World` `instance-.*` with `Not`, `NearCharacter` with `Not` on itself within 64 blocks, so a village gets at most one cook. `Priority` 10, above the Kweebec one-off characters, weight 1.
+- **Name:** drawn from `AdventureQuests_KweebecNames`.
+
+## Personality and voice
+
+Proud of its broth, fond of the hungry guards it grumbles about, and at war with the cook next door.
+
+- "The secret of a good broth is patience. The cook next door has none. You can taste it."
+- "I'm stirring an empty pot so the guards think dinner is coming. Hurry."
+
+## Wants
+
+A village that never goes to bed hungry. The player grows from kitchen help to chef.
+
+## Backstory and relations
+
+The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/character-tiers.md`): each cook NPC remembers what the player did for it alone.
+
+## Quests and rewards
+
+- Tier 1, the pot, drawn among the quests not yet succeeded with this NPC, all `Deliver` to `GiverNpc` and always offered:
+  - `AdventureQuests_VillageEmptyPot`: 6 `Mushrooms`; reward 3 `Food_Kebab_Mushroom`.
+  - `AdventureQuests_CookFirewood`: 6 `Wood_Trunk`; reward 2 `Food_Kebab_Vegetable`.
+  - `AdventureQuests_CookBerries`: 10 `Plant_Fruit_Berries_Red`; reward 2 `Food_Salad_Berry`.
+  - `AdventureQuests_CookEggs`: 4 `Food_Egg`; reward 2 `Food_Bread`.
+- After the last tier: the same quests, offered again 20 minutes (real time) after the last one accepted.
+- Every quest title names the cook (`{giver}`).
+- Planned, one release per tier: tier 2 the pantry, tier 3 the oven (pies and their recipes), tier 4 the feast.
+
+## Assets
+
+- `OpenDialogues/Characters/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook.json`
+- `OpenDialogues/CharacterDistributions/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook.json`
+- `OpenDialogues/Routers/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook{,Tier1,Ongoing}.json`: entry, tier 1, after the last tier.
+- `OpenDialogues/Dialogues/AdventureQuests/KweebecVillage/AdventureQuests_Cook*.json`: one intro per quest, `Tier1{Accepted,Waiting,Thanks}`, `SmallTalk`; `AdventureQuests_VillageEmptyPotIntro.json` for the quest moved from a one-off character.
+- `OpenQuests/Quests/AdventureQuests/KweebecVillage/AdventureQuests_Cook{Firewood,Berries,Eggs}.json`, `AdventureQuests_VillageEmptyPot.json`
+- Lang keys `cook` and `village-empty-pot` in `Languages/*/adventurequests/kweebecvillage.lang`.
+
+## Decision log
+
+- 2026-12-15: one cook gathers the cooking stories in four tiers, released one by one; carried by the three sapling roles so most villages get one (user).
+- 2026-12-15: "The empty pot" joins tier 1 with its quest id, its one-off character `AdventureQuests_KweebecEmptyPot` removed and the sproutling distribution's empty weight shrunk to keep its share. It no longer pays the Caesar salad recipe, kept for tier 4 (user).
+- 2026-12-15: the stolen cheese and stolen recipes stories will join the cook in tiers 2 and 4 (user).

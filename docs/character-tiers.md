@@ -138,6 +138,11 @@ flowchart TD
 - A new tier adds its router, one entry route, its waiting and thanks routes in the shared head,
   and its quests to the ongoing draw.
 
+## Cook example
+
+`AdventureQuests_KweebecCook` follows the same pattern with one tier so far, the pot (threshold 2): four
+`Deliver` quests to `GiverNpc`, always offered, so its last fallback is the small talk.
+
 ## Limits
 
 - In the ongoing phase a quest succeeded long ago, offered again, accepted and failed, is thanked:
