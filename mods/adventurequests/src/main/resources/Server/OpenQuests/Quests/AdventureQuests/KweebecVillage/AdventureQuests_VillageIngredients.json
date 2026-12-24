@@ -26,13 +26,13 @@
     {
       "Type": "Item",
       "ItemId": "Potion_Health_Lesser",
-      "Quantity": 2,
+      "Quantity": 5,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Potion_Stamina_Lesser",
-      "Quantity": 1,
+      "Quantity": 4,
       "AutoClaim": true
     }
   ],

@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageIngredients` (`Deliver`), offered by the intro's accept answer. Steps: Deliver: 12 `Plant_Fruit_Berries_Red`, 6 `Plant_Petals_Red`.
-Reward: 2 lesser health potions and 1 lesser stamina potion, its share of the batch: saves an alchemy bench and flasks early on.
+Reward: 5 lesser health potions and 4 lesser stamina potions, its share of the batch: saves an alchemy bench and flasks early on.
 
 ## Assets
 
@@ -40,3 +40,4 @@ Reward: 2 lesser health potions and 1 lesser stamina potion, its share of the ba
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

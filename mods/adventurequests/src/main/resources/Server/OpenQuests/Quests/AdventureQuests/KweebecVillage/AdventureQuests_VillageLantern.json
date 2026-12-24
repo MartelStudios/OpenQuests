@@ -13,34 +13,10 @@
   ],
   "SuccessfulRewards": [
     {
-      "Type": "Random",
-      "AutoClaim": true,
-      "Rewards": [
-        {
-          "Weight": 40,
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Ingredient_Leather_Medium",
-            "Quantity": 2
-          }
-        },
-        {
-          "Weight": 40,
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Ingredient_Bar_Copper",
-            "Quantity": 3
-          }
-        },
-        {
-          "Weight": 20,
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Ingredient_Crystal_Yellow",
-            "Quantity": 2
-          }
-        }
-      ]
+      "Type": "Item",
+      "ItemId": "Furniture_Kweebec_Lantern",
+      "Quantity": 2,
+      "AutoClaim": true
     }
   ],
   "AutoTrack": true

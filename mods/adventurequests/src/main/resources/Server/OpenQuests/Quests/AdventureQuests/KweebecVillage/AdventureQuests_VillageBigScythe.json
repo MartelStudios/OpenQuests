@@ -14,14 +14,14 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Iron",
-      "Quantity": 2,
+      "ItemId": "Tool_Sickle_Iron",
+      "Quantity": 1,
       "AutoClaim": true
     },
     {
       "Type": "Item",
-      "ItemId": "Food_Pie_Pumpkin",
-      "Quantity": 1,
+      "ItemId": "Food_Bread",
+      "Quantity": 5,
       "AutoClaim": true
     }
   ],

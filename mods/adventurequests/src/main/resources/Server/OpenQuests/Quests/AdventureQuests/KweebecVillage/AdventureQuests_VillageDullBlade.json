@@ -26,13 +26,13 @@
     {
       "Type": "Item",
       "ItemId": "Tool_Repair_Kit_Iron",
-      "Quantity": 1,
+      "Quantity": 2,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Leather_Medium",
-      "Quantity": 2,
+      "Quantity": 4,
       "AutoClaim": true
     }
   ],

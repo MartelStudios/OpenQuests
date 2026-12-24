@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageMushroom` (`Composite`: `AdventureQuests_VillageMushroomHarvest`, `AdventureQuests_VillageMushroomGive`), offered by the intro's accept answer. Steps: Pick a mushroom within 100 blocks of an NPC carrying this character; Give the mushroom to the young Kweebec.
-Reward: 30 essences of life and 1 lesser stamina potion, from its treasure box.
+Reward: 50 essences of life and 1 lesser stamina potion, from its treasure box.
 
 ## Assets
 
@@ -41,3 +41,4 @@ Reward: 30 essences of life and 1 lesser stamina potion, from its treasure box.
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-17: offered only near mushrooms and the harvest counted only near the village, since picked mushrooms do not grow back (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

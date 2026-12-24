@@ -14,7 +14,7 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Tool_Repair_Kit_Iron",
+      "ItemId": "Tool_Spyglass",
       "Quantity": 1,
       "AutoClaim": true
     },

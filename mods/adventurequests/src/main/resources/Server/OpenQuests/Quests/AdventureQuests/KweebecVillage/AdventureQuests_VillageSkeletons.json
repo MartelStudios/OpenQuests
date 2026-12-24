@@ -15,13 +15,13 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bone_Fragment",
-      "Quantity": 3,
+      "Quantity": 10,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Potion_Health",
-      "Quantity": 1,
+      "Quantity": 2,
       "AutoClaim": true
     }
   ],

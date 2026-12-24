@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageDryingRack` (`Composite`: `AdventureQuests_VillageDryingRackHunt`, `AdventureQuests_VillageDryingRackGive`), offered by the intro's accept answer. Steps: Hunt 3 boars; Give 4 medium hides to the tanner.
-Reward: 4 medium leathers and 2 light leathers: every hide comes back tanned, plus light leather.
+Reward: 4 medium leathers and 8 light leathers: every hide comes back tanned, plus light leather.
 
 ## Assets
 
@@ -40,3 +40,4 @@ Reward: 4 medium leathers and 2 light leathers: every hide comes back tanned, pl
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

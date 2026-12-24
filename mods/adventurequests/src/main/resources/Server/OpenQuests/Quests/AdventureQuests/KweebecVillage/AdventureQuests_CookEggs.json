@@ -15,7 +15,7 @@
     {
       "Type": "Item",
       "ItemId": "Food_Bread",
-      "Quantity": 2,
+      "Quantity": 4,
       "AutoClaim": true
     }
   ],

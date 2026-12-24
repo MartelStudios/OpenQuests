@@ -13,34 +13,16 @@
   ],
   "SuccessfulRewards": [
     {
-      "Type": "Random",
-      "AutoClaim": true,
-      "Rewards": [
-        {
-          "Weight": 40,
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Ingredient_Bolt_Cotton",
-            "Quantity": 1
-          }
-        },
-        {
-          "Weight": 40,
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Ingredient_Fabric_Scrap_Linen",
-            "Quantity": 3
-          }
-        },
-        {
-          "Weight": 20,
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Ingredient_Crystal_Pink",
-            "Quantity": 2
-          }
-        }
-      ]
+      "Type": "Item",
+      "ItemId": "Furniture_Kweebec_Statue",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Fabric_Scrap_Linen",
+      "Quantity": 4,
+      "AutoClaim": true
     }
   ],
   "AutoTrack": true

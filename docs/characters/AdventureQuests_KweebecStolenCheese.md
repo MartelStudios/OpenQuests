@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageStolenCheese` (`Composite`: `AdventureQuests_VillageStolenCheeseLoot`, `LootNpc` 4 `Food_Cheese` from `Mouse` chance 0.5, guaranteed after 3; then `AdventureQuests_VillageStolenCheeseGive`, `Deliver` them to this character), offered by the intro's accept answer.
-Reward: 3 apple pies baked while the player was away.
+Reward: 3 apple pies baked while the player was away, and 30 essences of life.
 
 ## Assets
 
@@ -42,3 +42,4 @@ Reward: 3 apple pies baked while the player was away.
 - 2026-11-20: new light loot story for beginners: mice (Mouse, plains of zone 1 and forests of zone 3) emptied the pantry and fled into the plains; rats only live in caves, so the story keeps mice (user).
 - 2026-11-28: updated the hand-in dialogue in English and French to name the apple pies and say they were baked while the player was away.
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: 30 essences of life added so the quest pays more than the cheese is worth (user asked for the review, amounts are the agent's call).

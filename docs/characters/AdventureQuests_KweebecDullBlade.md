@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageDullBlade` (`Deliver`), offered by the intro's accept answer. Steps: Deliver: 6 `Ingredient_Tree_Sap`, 10 `Ingredient_Fibre`.
-Reward: 1 iron repair kit and 2 medium leathers, spares from its own kit.
+Reward: 2 iron repair kits and 4 medium leathers, spares from its own kit.
 
 ## Assets
 
@@ -40,3 +40,4 @@ Reward: 1 iron repair kit and 2 medium leathers, spares from its own kit.
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

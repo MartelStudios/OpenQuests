@@ -14,14 +14,14 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Copper",
-      "Quantity": 3,
+      "ItemId": "Tool_Hoe_Iron",
+      "Quantity": 1,
       "AutoClaim": true
     },
     {
       "Type": "Item",
-      "ItemId": "Potion_Stamina_Lesser",
-      "Quantity": 2,
+      "ItemId": "Ingredient_Bar_Copper",
+      "Quantity": 6,
       "AutoClaim": true
     }
   ],

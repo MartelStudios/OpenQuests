@@ -29,7 +29,7 @@ The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/charact
   - `AdventureQuests_VillageEmptyPot`: pick 6 `Mushrooms` by hand (`InteractivelyPickup`); reward 3 `Food_Kebab_Mushroom`.
   - `AdventureQuests_CookFirewood`: cut trees and pick up 6 `Wood_Trunk` (`PickupItem`, `AntiAbuse`); reward 2 `Food_Kebab_Vegetable`.
   - `AdventureQuests_CookBerries`: pick 10 `Plant_Fruit_Berries_Red` by hand (`InteractivelyPickup`); reward 2 `Food_Salad_Berry`.
-  - `AdventureQuests_CookEggs`: pick up 4 `Food_Egg` (`PickupItem`, `AntiAbuse`) from nests or hens; reward 2 `Food_Bread`.
+  - `AdventureQuests_CookEggs`: pick up 4 `Food_Egg` (`PickupItem`, `AntiAbuse`) from nests or hens; reward 4 `Food_Bread`.
 - After the last tier: the same quests, offered again 20 minutes (real time) after the last one accepted.
 - Every quest title names the cook (`{giver}`).
 - Planned, one release per tier: tier 2 the pantry, tier 3 the oven (pies and their recipes), tier 4 the feast.
@@ -51,3 +51,4 @@ The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/charact
 - 2026-12-15: the cook asks for fresh ingredients, so each tier 1 quest starts with gathering them before the delivery opens (user).
 - 2026-12-15: 4 eggs, though a hen lays one every 36 to 48 game hours and village nests do not refill: the player may keep hens or look beyond the village (user).
 - 2026-12-15: the delivery waits for no harvest `InProgress`, not for one `Successful`: successes are counted for life, so a repeated quest would open its delivery at once.
+- 2026-12-15: reward raised so the quest pays more than it takes (user asked for the review, amounts are the agent's call).
