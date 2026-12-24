@@ -13,8 +13,14 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Mithril",
-      "Quantity": 2,
+      "ItemId": "Ingredient_Bar_Gold",
+      "Quantity": 10,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Silver",
+      "Quantity": 5,
       "AutoClaim": true
     }
   ]

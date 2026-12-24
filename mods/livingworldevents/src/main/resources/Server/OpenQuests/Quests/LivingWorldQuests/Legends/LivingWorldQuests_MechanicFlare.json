@@ -21,6 +21,18 @@
       "ItemId": "LWE_Tinkerers_Lamp",
       "Quantity": 1,
       "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "LWE_Chitin_Plate",
+      "Quantity": 4,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Thorium",
+      "Quantity": 5,
+      "AutoClaim": true
     }
   ]
 }
