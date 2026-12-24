@@ -26,14 +26,13 @@
   "SuccessfulRewards": [
     {
       "Type": "Random",
-      "AutoClaim": true,
       "Rewards": [
         {
           "Weight": 50,
           "Reward": {
             "Type": "Item",
             "ItemId": "Ingredient_Life_Essence",
-            "Quantity": 3
+            "Quantity": 40
           }
         },
         {
@@ -41,7 +40,7 @@
           "Reward": {
             "Type": "Item",
             "ItemId": "Ingredient_Life_Essence",
-            "Quantity": 5
+            "Quantity": 60
           }
         },
         {
@@ -49,15 +48,16 @@
           "Reward": {
             "Type": "Item",
             "ItemId": "Ingredient_Life_Essence",
-            "Quantity": 8
+            "Quantity": 90
           }
         }
-      ]
+      ],
+      "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Leather_Medium",
-      "Quantity": 2,
+      "Quantity": 8,
       "AutoClaim": true
     },
     {
