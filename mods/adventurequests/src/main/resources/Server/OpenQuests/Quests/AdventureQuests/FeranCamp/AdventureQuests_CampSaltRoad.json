@@ -20,7 +20,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Thorium",
-      "Quantity": 4,
+      "Quantity": 6,
       "AutoClaim": true
     }
   ],

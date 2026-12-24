@@ -15,13 +15,19 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Salt",
-      "Quantity": 5,
+      "Quantity": 10,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Hide_Medium",
-      "Quantity": 8,
+      "Quantity": 4,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Potion_Antidote",
+      "Quantity": 2,
       "AutoClaim": true
     }
   ],

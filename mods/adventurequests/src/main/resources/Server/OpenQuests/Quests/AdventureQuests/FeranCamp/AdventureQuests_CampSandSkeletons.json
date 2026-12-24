@@ -20,7 +20,7 @@
     },
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Thorium",
+      "ItemId": "Potion_Antidote",
       "Quantity": 2,
       "AutoClaim": true
     }

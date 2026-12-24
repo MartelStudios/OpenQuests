@@ -20,7 +20,7 @@ Vultures steal the meat a Feran hangs out to dry.
 ## Quests and rewards
 
 `AdventureQuests_CampVultures` (`Composite`: `CampVulturesHunt`, then `CampVulturesReport`, a report back to this character; the action is `KillNpc`: 3 of `Vulture`, constraint `NearCharacter` on this character, radius 128).
-Reward, on the return: 9 `Ingredient_Feathers_Dark` (a full Raven armor) and 4 `Ingredient_Bar_Silver`.
+Reward, on the return: 1 `Weapon_Shortbow_Iron`, 4 `Ingredient_Feathers_Dark` for the fletching and 2 `Ingredient_Bar_Silver`. Feathers and silver have little use, so the bow is the real reward.
 
 ## Assets
 
@@ -39,3 +39,4 @@ Reward, on the return: 9 `Ingredient_Feathers_Dark` (a full Raven armor) and 4 `
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
 - 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user). Any NPC carrying this character takes the report, so the quest survives the death of its giver (agent's call).
 - 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).
+- 2026-12-15: reward set to lots a player can use at once, after the appeal notes of the reward guide (agent's call).
