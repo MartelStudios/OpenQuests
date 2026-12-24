@@ -48,11 +48,11 @@ done) and `LabAllRepaired`. In chapter `AdventureQuests_ForgottenTemple`.
 | Quest | Flag | Reward | Grants |
 |---|---|---|---|
 | `AdventureQuests_LabGateway` | `goblin_lab_gate` | 1 dubious assembly | `LabTeleporter` |
-| `AdventureQuests_LabTeleporter` | `goblin_lab_teleporter` | 10 scraps | `LabBoiler`, `LabEngine`, `LabCompressor` |
+| `AdventureQuests_LabTeleporter` | `goblin_lab_teleporter` | 100 scraps | `LabBoiler`, `LabEngine`, `LabCompressor` |
 | `AdventureQuests_LabBoiler` | `goblin_lab_recipe_a` | 1 dubious assembly | `LabConsole` |
 | `AdventureQuests_LabEngine` | `goblin_lab_recipe_b` | 2 dubious assemblies | `LabConsole` |
 | `AdventureQuests_LabCompressor` | `goblin_lab_recipe_c` | 2 dubious assemblies | `LabConsole` |
-| `AdventureQuests_LabConsole` | `goblin_breach_duration` | 3 void crystals | `LabThrough`, back to the young Kweebec |
+| `AdventureQuests_LabConsole` | `goblin_breach_duration` | 5 void crystals, what a Deepworks fragment takes | `LabThrough`, back to the young Kweebec |
 
 The three machines run in parallel. `LabConsole` is a plain `ReachValue` on a game flag, without a report: `MaxQuests`
 1 keeps the three grants to one quest, and `RequiresQuest` on each machine holds its progress back
@@ -94,3 +94,4 @@ hide (engine), Voidhearts (compressor, console).
 - 2026-11-05: `LabAllRepaired` listed once it succeeded, so a player arriving in a repaired lab reads why the quest ended instead of a `0/1` (user).
 - 2026-11-07: nameplates now show in each player's language (`TranslatedNameplate`); she keeps a drawn name, a plate still shows one text, never name and title together (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).
