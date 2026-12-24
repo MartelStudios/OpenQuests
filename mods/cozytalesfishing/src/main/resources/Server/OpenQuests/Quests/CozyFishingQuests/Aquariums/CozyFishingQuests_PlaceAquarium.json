@@ -13,8 +13,20 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Life_Essence",
-      "Quantity": 3,
+      "ItemId": "Plant_Coral_Bush_Blue",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Plant_Coral_Bush_Pink",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Plant_Coral_Bush_Yellow",
+      "Quantity": 1,
       "AutoClaim": true
     },
     {

@@ -13,8 +13,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Silver",
-      "Quantity": 3,
+      "ItemId": "Potion_Health_Greater",
+      "Quantity": 2,
       "AutoClaim": true
     },
     {

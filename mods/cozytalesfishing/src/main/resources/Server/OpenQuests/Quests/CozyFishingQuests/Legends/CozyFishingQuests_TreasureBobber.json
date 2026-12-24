@@ -13,7 +13,7 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
+      "ItemId": "CozyFishing_Fish_Scale_Legendary",
       "Quantity": 2,
       "AutoClaim": true
     }

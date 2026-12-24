@@ -13,8 +13,20 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Life_Essence",
-      "Quantity": 3,
+      "ItemId": "Deco_Coral_Shell",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Deco_Coral_Shell_Purple",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Deco_Coral_Shell_Swirly",
+      "Quantity": 1,
       "AutoClaim": true
     },
     {
