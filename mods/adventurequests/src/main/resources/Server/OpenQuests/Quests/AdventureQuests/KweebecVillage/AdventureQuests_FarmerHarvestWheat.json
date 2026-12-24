@@ -20,8 +20,8 @@
     },
     {
       "Type": "Item",
-      "ItemId": "Food_Pie_Pumpkin",
-      "Quantity": 1,
+      "ItemId": "Food_Bread",
+      "Quantity": 3,
       "AutoClaim": true
     }
   ],
