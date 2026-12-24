@@ -15,7 +15,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Life_Essence",
-      "Quantity": 30,
+      "Quantity": 50,
       "AutoClaim": true
     },
     {

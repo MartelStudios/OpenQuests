@@ -15,13 +15,13 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Iron",
-      "Quantity": 2,
+      "Quantity": 6,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Life_Essence",
-      "Quantity": 5,
+      "Quantity": 20,
       "AutoClaim": true
     }
   ],

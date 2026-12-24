@@ -14,8 +14,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 2,
+      "ItemId": "CozyFishing_Bobber_Treasure",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

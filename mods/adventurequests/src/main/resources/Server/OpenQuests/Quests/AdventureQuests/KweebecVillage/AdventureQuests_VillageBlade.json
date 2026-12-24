@@ -15,13 +15,13 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Copper",
-      "Quantity": 2,
+      "Quantity": 6,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Leather_Light",
-      "Quantity": 3,
+      "Quantity": 6,
       "AutoClaim": true
     }
   ],

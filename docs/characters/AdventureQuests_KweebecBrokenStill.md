@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageBrokenStill` (`Composite`: `AdventureQuests_VillageBrokenStillCraft`, `AdventureQuests_VillageBrokenStillGive`), offered by the intro's accept answer. Steps: Brew 2 lesser health potions; Give the potions to the alchemist.
-Reward: 2 iron ingots and 5 essences of life: the player does the brewing, so the pay is rarer than potions.
+Reward: 6 iron ingots (a sword) and 20 essences of life: the player does the brewing, so the pay is rarer than potions.
 
 ## Assets
 
@@ -40,3 +40,4 @@ Reward: 2 iron ingots and 5 essences of life: the player does the brewing, so th
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

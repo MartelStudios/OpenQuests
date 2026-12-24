@@ -22,7 +22,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Copper",
-      "Quantity": 3,
+      "Quantity": 6,
       "AutoClaim": true
     }
   ],

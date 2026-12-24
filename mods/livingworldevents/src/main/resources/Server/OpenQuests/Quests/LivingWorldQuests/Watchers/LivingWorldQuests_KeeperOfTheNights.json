@@ -11,7 +11,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Mithril",
-      "Quantity": 3,
+      "Quantity": 5,
       "AutoClaim": true
     }
   ]

@@ -26,7 +26,7 @@ One of the random camp stories: the NPC lives this one incident, then stays a pl
 ## Quests and rewards
 
 `AdventureQuests_CampStolenEggs` (`Composite`: `AdventureQuests_CampStolenEggsLoot`, `LootNpc` 5 `Food_Egg` from `Scarak` chance 0.5, guaranteed after 3; then `AdventureQuests_CampStolenEggsGive`, `Deliver` them to this character), offered by the intro's accept answer.
-Reward: 3 medium leathers and 20 life essences from the breeder's stores.
+Reward: 6 medium leathers and 30 life essences from the breeder's stores.
 
 ## Assets
 
@@ -41,3 +41,4 @@ Reward: 3 medium leathers and 20 life essences from the breeder's stores.
 
 - 2026-11-20: new Feran loot story: Scarak raided the breeder's hatch some days ago and carried the eggs off to their hive, so no Scarak needs to be nearby (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

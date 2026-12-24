@@ -20,7 +20,7 @@ A crocodile keeps the Feran away from the water of their oasis.
 ## Quests and rewards
 
 `AdventureQuests_CampCrocodile` (`Composite`: `CampCrocodileHunt`, then `CampCrocodileReport`, a report back to this character; the action is `KillNpc`: 1 of `Crocodile`, constraint `NearCharacter` on this character, radius 128).
-Reward, on the return: 3 `Ingredient_Hide_Heavy` and 2 `Ingredient_Bar_Gold`.
+Reward, on the return: 4 `Ingredient_Hide_Heavy` and 5 `Ingredient_Bar_Gold` (an alchemy bench).
 
 ## Assets
 
@@ -38,3 +38,5 @@ Reward, on the return: 3 `Ingredient_Hide_Heavy` and 2 `Ingredient_Bar_Gold`.
 - 2026-11-22: radius 128, the most a `NearNpc` condition accepts: at 150 the router and waiting dialogue failed validation and the story never loaded.
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
 - 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user). Any NPC carrying this character takes the report, so the quest survives the death of its giver (agent's call).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).
+- 2026-12-15: reward set to lots a player can use at once, after the appeal notes of the reward guide (agent's call).

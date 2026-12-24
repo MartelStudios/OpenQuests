@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageBandages` (`Composite`: `AdventureQuests_VillageBandagesCraft`, `AdventureQuests_VillageBandagesGive`), offered by the intro's accept answer. Steps: Craft 3 bandages; Give the bandages to the healer.
-Reward: 2 lesser health potions and 1 antidote, kept for emergencies.
+Reward: 4 lesser health potions and 2 antidotes, kept for emergencies.
 
 ## Assets
 
@@ -40,3 +40,4 @@ Reward: 2 lesser health potions and 1 antidote, kept for emergencies.
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

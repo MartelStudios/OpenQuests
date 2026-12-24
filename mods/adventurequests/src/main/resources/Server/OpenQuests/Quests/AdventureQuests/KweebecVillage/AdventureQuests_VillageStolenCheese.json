@@ -17,6 +17,12 @@
       "ItemId": "Food_Pie_Apple",
       "Quantity": 3,
       "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Life_Essence",
+      "Quantity": 30,
+      "AutoClaim": true
     }
   ],
   "AutoTrack": true

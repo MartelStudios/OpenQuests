@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageSnakes` (`Composite`: `VillageSnakesHunt`, then `VillageSnakesReport`, a report back to this character; the action is `KillNpc` 3 roles matching `Snake_*`, the same roles as the `Snakes` NPC group, counted only within 100 blocks of an NPC carrying this character), offered by the intro's accept answer.
-Reward, on the return: 2 antidotes and 2 scaled hides.
+Reward, on the return: 3 antidotes and 6 light hides (scaled hide has no use in the game).
 
 ## Assets
 
@@ -41,3 +41,4 @@ Reward, on the return: 2 antidotes and 2 scaled hides.
 - 2026-11-17: variant of the spiders story with another monster (user). Marsh snakes spawn from 6:00 to 24:00 in the Swamps environment only (`Spawns_Zone1_Swamps_Predator`), so in practice the story runs in swamp villages; elsewhere the NPC keeps its absent line (agent's call).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
 - 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user). Any NPC carrying this character takes the report, so the quest survives the death of its giver (agent's call).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

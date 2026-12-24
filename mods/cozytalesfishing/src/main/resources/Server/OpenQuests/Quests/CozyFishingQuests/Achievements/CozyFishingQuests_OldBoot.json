@@ -14,8 +14,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Leather_Light",
-      "Quantity": 2,
+      "ItemId": "CozyFishing_Bobber_Trash",
+      "Quantity": 1,
       "AutoClaim": true
     }
   ]

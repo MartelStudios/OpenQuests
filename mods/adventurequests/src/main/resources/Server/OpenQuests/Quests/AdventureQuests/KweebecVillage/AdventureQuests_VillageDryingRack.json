@@ -21,7 +21,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Leather_Light",
-      "Quantity": 2,
+      "Quantity": 8,
       "AutoClaim": true
     }
   ],

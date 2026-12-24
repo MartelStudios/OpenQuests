@@ -21,7 +21,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Gold",
-      "Quantity": 3,
+      "Quantity": 5,
       "AutoClaim": true
     },
     {

@@ -24,6 +24,12 @@
       "AutoClaim": true
     },
     {
+      "Type": "Item",
+      "ItemId": "Potion_Health",
+      "Quantity": 3,
+      "AutoClaim": true
+    },
+    {
       "Type": "GrantQuest",
       "AutoClaim": true,
       "Assignment": {

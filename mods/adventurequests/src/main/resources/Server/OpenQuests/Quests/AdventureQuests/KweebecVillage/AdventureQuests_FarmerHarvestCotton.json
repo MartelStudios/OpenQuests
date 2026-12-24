@@ -20,8 +20,8 @@
     },
     {
       "Type": "Item",
-      "ItemId": "Food_Pie_Pumpkin",
-      "Quantity": 1,
+      "ItemId": "Ingredient_Fabric_Scrap_Linen",
+      "Quantity": 8,
       "AutoClaim": true
     }
   ],

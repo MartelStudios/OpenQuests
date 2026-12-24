@@ -15,13 +15,13 @@
     {
       "Type": "Item",
       "ItemId": "Potion_Health_Lesser",
-      "Quantity": 2,
+      "Quantity": 4,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Potion_Antidote",
-      "Quantity": 1,
+      "Quantity": 2,
       "AutoClaim": true
     }
   ],

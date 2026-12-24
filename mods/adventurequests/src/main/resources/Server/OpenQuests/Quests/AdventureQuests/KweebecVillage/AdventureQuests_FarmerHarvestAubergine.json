@@ -20,8 +20,8 @@
     },
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Iron",
-      "Quantity": 2,
+      "ItemId": "Food_Kebab_Vegetable",
+      "Quantity": 4,
       "AutoClaim": true
     }
   ],

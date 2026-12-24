@@ -15,13 +15,13 @@
     {
       "Type": "Item",
       "ItemId": "Potion_Antidote",
-      "Quantity": 2,
+      "Quantity": 3,
       "AutoClaim": true
     },
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Hide_Scaled",
-      "Quantity": 2,
+      "ItemId": "Ingredient_Hide_Light",
+      "Quantity": 6,
       "AutoClaim": true
     }
   ],

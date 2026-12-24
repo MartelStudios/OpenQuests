@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageLootedCart` (`Composite`: `AdventureQuests_VillageLootedCartLoot`, `LootNpc` 3 `Furniture_Village_Crate` from `Goblin` chance 0.4, guaranteed after 4; then `AdventureQuests_VillageLootedCartGive`, `Deliver` them to this character), offered by the intro's accept answer.
-Reward: one of the player's choice from the recovered goods: 3 silver ingots, a greater health potion or 2 boom powders.
+Reward: one of the player's choice from the recovered goods: 8 silver ingots (a crystal staff), 3 greater health potions or 10 boom powders.
 
 ## Assets
 
@@ -41,3 +41,4 @@ Reward: one of the player's choice from the recovered goods: 3 silver ingots, a 
 
 - 2026-11-20: catalogue idea 29 told from the village merchant instead of a wandering Klops (still blocked by kit gap G4); the goblins raided the cart days ago and vanished, so no goblin needs to be nearby (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

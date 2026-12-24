@@ -14,14 +14,13 @@
   "SuccessfulRewards": [
     {
       "Type": "Random",
-      "AutoClaim": true,
       "Rewards": [
         {
           "Weight": 34,
           "Reward": {
             "Type": "Item",
             "ItemId": "Ingredient_Leather_Light",
-            "Quantity": 3
+            "Quantity": 6
           }
         },
         {
@@ -29,7 +28,7 @@
           "Reward": {
             "Type": "Item",
             "ItemId": "Ingredient_Fabric_Scrap_Linen",
-            "Quantity": 3
+            "Quantity": 8
           }
         },
         {
@@ -37,10 +36,11 @@
           "Reward": {
             "Type": "Item",
             "ItemId": "Ingredient_Bar_Copper",
-            "Quantity": 2
+            "Quantity": 6
           }
         }
-      ]
+      ],
+      "AutoClaim": true
     }
   ],
   "AutoTrack": true

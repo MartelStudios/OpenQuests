@@ -5,7 +5,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Scraps",
-      "Quantity": 5,
+      "Quantity": 50,
       "AutoClaim": true
     },
     {

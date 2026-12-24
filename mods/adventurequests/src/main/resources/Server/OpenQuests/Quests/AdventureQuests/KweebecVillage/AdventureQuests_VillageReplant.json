@@ -20,13 +20,12 @@
     },
     {
       "Type": "Random",
-      "AutoClaim": true,
       "Rewards": [
         {
           "Weight": 50,
           "Reward": {
             "Type": "Item",
-            "ItemId": "Food_Pie_Pumpkin",
+            "ItemId": "Tool_Fertilizer",
             "Quantity": 2
           }
         },
@@ -38,7 +37,8 @@
             "Quantity": 50
           }
         }
-      ]
+      ],
+      "AutoClaim": true
     }
   ],
   "AutoTrack": true

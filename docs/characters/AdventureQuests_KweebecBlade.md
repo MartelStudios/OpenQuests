@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageBlade` (`Composite`: `AdventureQuests_VillageBladeCraft`, `AdventureQuests_VillageBladeGive`), offered by the intro's accept answer. Steps: Craft a crude sword; Give the sword to the young Kweebec.
-Reward: 2 copper ingots and 3 light leathers, its savings for a real blade.
+Reward: 6 copper ingots (a helmet) and 6 light leathers, its savings for a real blade.
 
 ## Assets
 
@@ -40,3 +40,4 @@ Reward: 2 copper ingots and 3 light leathers, its savings for a real blade.
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

@@ -37,21 +37,22 @@ old magic of the temple.
 `AdventureQuests_EnterForgottenTemple` grants `AdventureQuests_MeetStag`, completed by the `Accept` answer of his
 intro, which grants the first delivery (assigned directly for a player without the meeting quest).
 `Deliver` quests aimed at him, chained by `GrantQuest`. Every one
-pays a random amount of `Ingredient_Life_Essence` (3, 5 or 8 at weights 50, 35, 15 for quests 1 to
-5; 5, 8 or 12 for quests 6 to 10). From quest 3 he also sheds 2 leathers, ordered by `ItemLevel`.
+pays a random amount of `Ingredient_Life_Essence` (40, 60 or 90 at weights 50, 35, 15 for quests 1 to
+5; 60, 90 or 140 for quests 6 to 10). From quest 3 he also sheds leather, finer and in larger lots,
+only of the kinds a recipe uses. The two eternal seeds also earn 2 `Ingredient_Life_Essence_Concentrated`.
 
-| Quest | Seeds (farming bench tier) | Leather ×2 |
+| Quest | Seeds (farming bench tier) | Leather |
 |---|---|---|
 | `AdventureQuests_StagWheat` | 5 wheat (1) | none |
 | `AdventureQuests_StagLettuce` | 5 lettuce (1) | none |
-| `AdventureQuests_StagCarrotCorn` | 2 carrot, 2 corn (2) | Soft |
-| `AdventureQuests_StagCauliflowerTurnip` | 2 cauliflower, 2 turnip (3) | Light |
-| `AdventureQuests_StagAuberginePumpkin` | 2 aubergine, 2 pumpkin (4) | Medium |
-| `AdventureQuests_StagTomatoChilli` | 2 tomato, 2 chilli (5) | Heavy |
-| `AdventureQuests_StagRiceCotton` | 2 rice, 2 cotton (6) | Scaled |
-| `AdventureQuests_StagOnionPotato` | 2 onion, 2 potato (7) | Storm |
-| `AdventureQuests_StagEternal` | 1 eternal tomato (6) | Dark |
-| `AdventureQuests_StagEternalRoots` | 1 eternal potato (8) | Prismic |
+| `AdventureQuests_StagCarrotCorn` | 2 carrot, 2 corn (2) | 4 Light |
+| `AdventureQuests_StagCauliflowerTurnip` | 2 cauliflower, 2 turnip (3) | 7 Light (iron chestplate) |
+| `AdventureQuests_StagAuberginePumpkin` | 2 aubergine, 2 pumpkin (4) | 8 Medium (backpack) |
+| `AdventureQuests_StagTomatoChilli` | 2 tomato, 2 chilli (5) | 5 Heavy |
+| `AdventureQuests_StagRiceCotton` | 2 rice, 2 cotton (6) | 7 Heavy (cobalt chestplate) |
+| `AdventureQuests_StagOnionPotato` | 2 onion, 2 potato (7) | 10 Heavy |
+| `AdventureQuests_StagEternal` | 1 eternal tomato (6) | 8 Heavy |
+| `AdventureQuests_StagEternalRoots` | 1 eternal potato (8) | 24 Heavy (backpack upgrade I) |
 
 ## Assets
 
@@ -76,3 +77,4 @@ pays a random amount of `Ingredient_Life_Essence` (3, 5 or 8 at weights 50, 35, 
   enchanté" so players can tell him apart; ids renamed from `Doe` to `Stag` (user).
 - 2026-11-04: a meeting quest from `AdventureQuests_EnterForgottenTemple` leads to him, not auto tracked (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

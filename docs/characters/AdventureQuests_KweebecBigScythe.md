@@ -24,7 +24,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageBigScythe` (`Composite`: `AdventureQuests_VillageBigScytheHarvest` (`InteractivelyPickup` 5 `Plant_Crop_Wheat_Item`, constraint `NearCharacter` on this character, radius 30), then `AdventureQuests_VillageBigScytheGive` (`Deliver` them to this character, from the waiting dialogue)).
-Reward: 2 `Ingredient_Bar_Iron` and 1 `Food_Pie_Pumpkin`.
+Reward: 1 `Tool_Sickle_Iron`, a scythe of the player's size, and 5 `Food_Bread`.
 
 ## Assets
 
@@ -38,3 +38,4 @@ Reward: 2 `Ingredient_Bar_Iron` and 1 `Food_Pie_Pumpkin`.
 
 - 2026-11-18: reverse variant of the replant story: the farmer cannot harvest, the player picks for it; offered only where enough crops are ripe (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

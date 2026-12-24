@@ -20,7 +20,7 @@ Scarak seekers scout a Feran camp before the swarm attacks. A hunter wants them 
 ## Quests and rewards
 
 `AdventureQuests_CampScarakHunt` (`Composite`: `CampScarakHuntHunt`, then `CampScarakHuntReport`, a report back to this character; the action is `KillNpc`: 3 of `Scarak_Seeker*`, constraint `NearCharacter` on this character, radius 100).
-Reward, on the return: 1 `Weapon_Spear_Bone` and 4 `Ingredient_Chitin_Sturdy`.
+Reward, on the return: 1 `Weapon_Spear_Bone` and 5 `Ingredient_Chitin_Sturdy` (a tannery upgrade).
 
 ## Assets
 
@@ -37,3 +37,4 @@ Reward, on the return: 1 `Weapon_Spear_Bone` and 4 `Ingredient_Chitin_Sturdy`.
 
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
 - 2026-12-14: the reward waits for the player to come back to this character; the hand-in answer opens the thanks (user). Any NPC carrying this character takes the report, so the quest survives the death of its giver (agent's call).
+- 2026-12-15: small lots raised to what one recipe or bench upgrade takes, after the reward guide (agent's call).

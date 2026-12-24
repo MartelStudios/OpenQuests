@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageSleepyGuard` (`Composite`: `AdventureQuests_VillageSleepyGuardLoot`, `LootNpc` 3 `Weapon_Spear_Crude` from `Trork` chance 0.5, guaranteed after 3; then `AdventureQuests_VillageSleepyGuardGive`, `Deliver` them to this character), offered by the intro's accept answer.
-Reward: 1 iron spear and 2 iron ingots, its own spare spear and the iron it set aside to replace the stolen ones.
+Reward: 1 iron spear and 5 iron ingots, its own spare spear and the iron it set aside to replace the stolen ones.
 
 ## Assets
 
@@ -41,3 +41,4 @@ Reward: 1 iron spear and 2 iron ingots, its own spare spear and the iron it set 
 
 - 2026-11-20: kit gap G2 closed by LootNpc; the Trorks left about a week ago, so the story needs no Trork nearby and drops anywhere (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: small lots raised to what one recipe or bench upgrade takes, after the reward guide (agent's call).

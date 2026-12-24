@@ -19,14 +19,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Chitin_Sturdy",
-      "Quantity": 4,
-      "AutoClaim": true
-    },
-    {
-      "Type": "Item",
-      "ItemId": "Ingredient_Bar_Silver",
-      "Quantity": 2,
+      "ItemId": "Ingredient_Bar_Thorium",
+      "Quantity": 6,
       "AutoClaim": true
     }
   ],

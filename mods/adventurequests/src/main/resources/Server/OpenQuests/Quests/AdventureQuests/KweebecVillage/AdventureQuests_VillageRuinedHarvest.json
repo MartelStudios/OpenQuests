@@ -17,7 +17,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Iron",
-      "Quantity": 3,
+      "Quantity": 10,
       "AutoClaim": true
     },
     {

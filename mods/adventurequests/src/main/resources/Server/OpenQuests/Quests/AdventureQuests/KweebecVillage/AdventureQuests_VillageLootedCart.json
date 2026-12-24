@@ -15,13 +15,12 @@
     {
       "Type": "Choice",
       "Choices": 1,
-      "AutoClaim": true,
       "Rewards": [
         {
           "Reward": {
             "Type": "Item",
             "ItemId": "Ingredient_Bar_Silver",
-            "Quantity": 3
+            "Quantity": 8
           },
           "Count": 1
         },
@@ -29,7 +28,7 @@
           "Reward": {
             "Type": "Item",
             "ItemId": "Potion_Health_Greater",
-            "Quantity": 1
+            "Quantity": 3
           },
           "Count": 1
         },
@@ -37,11 +36,12 @@
           "Reward": {
             "Type": "Item",
             "ItemId": "Ingredient_Powder_Boom",
-            "Quantity": 2
+            "Quantity": 10
           },
           "Count": 1
         }
-      ]
+      ],
+      "AutoClaim": true
     }
   ],
   "AutoTrack": true

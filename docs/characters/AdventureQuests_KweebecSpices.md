@@ -26,7 +26,7 @@ Trades through the player with the `Klops_Gentleman` NPCs of the Klops caves, al
 ## Quests and rewards
 
 `AdventureQuests_VillageSpices` (`Composite`): `AdventureQuests_VillageSpicesPumpkins` (`Deliver` 4 `Plant_Crop_Pumpkin_Item` to any Klops gentleman, who pays 5 salt and 5 spices as that step's reward), then `AdventureQuests_VillageSpicesGive` (`Deliver` the 5 salt and 5 spices to this character, from the waiting dialogue).
-Reward: the pumpkin pie recipe, 3 gold bars and 2 greater health potions, higher than the temple trade since the caves are rare and deep.
+Reward: the pumpkin pie recipe, 5 gold bars and 2 greater health potions, higher than the temple trade since the caves are rare and deep.
 
 ## Assets
 
@@ -41,3 +41,4 @@ Reward: the pumpkin pie recipe, 3 gold bars and 2 greater health potions, higher
 
 - 2026-11-18: idea 27 of the catalogue. The Klops merchant never spawns in the open world, so the player travels to the Klops gentlemen of the caves instead of a visitor coming to the village (user). The salt and spices come as the reward of the delivery step, since no dialogue action gives items (agent's call).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: small lots raised to what one recipe or bench upgrade takes, after the reward guide (agent's call).

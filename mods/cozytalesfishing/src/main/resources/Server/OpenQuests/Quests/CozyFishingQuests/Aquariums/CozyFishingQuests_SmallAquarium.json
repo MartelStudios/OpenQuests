@@ -13,8 +13,8 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
-      "ItemId": "Soil_Sand",
-      "Quantity": 4,
+      "ItemId": "CozyFishing_Fish_Scale_Common",
+      "Quantity": 3,
       "AutoClaim": true
     },
     {

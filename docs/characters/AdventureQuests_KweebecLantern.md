@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageLantern` (`Composite`: `AdventureQuests_VillageLanternHarvest`, `AdventureQuests_VillageLanternGive`), offered by the intro's accept answer. Steps: Pick a ripe pumpkin; Give the pumpkin to the young Kweebec.
-Reward: Random: 2 medium leathers, 3 copper ingots, or 2 yellow crystal shards (rarer), the glow it meant to put inside.
+Reward: 2 `Furniture_Kweebec_Lantern`.
 
 ## Assets
 
@@ -40,3 +40,4 @@ Reward: Random: 2 medium leathers, 3 copper ingots, or 2 yellow crystal shards (
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

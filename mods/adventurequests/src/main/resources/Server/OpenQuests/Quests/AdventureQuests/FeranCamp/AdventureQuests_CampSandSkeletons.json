@@ -20,7 +20,7 @@
     },
     {
       "Type": "Item",
-      "ItemId": "Ingredient_Bar_Silver",
+      "ItemId": "Potion_Antidote",
       "Quantity": 2,
       "AutoClaim": true
     }

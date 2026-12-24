@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageOutlanderMap` (`Composite`: `AdventureQuests_VillageOutlanderMapLoot`, `LootNpc` 1 `Deco_Map` from `Outlander` chance 0.3, guaranteed after 5; then `AdventureQuests_VillageOutlanderMapGive`, `Deliver` them to this character), offered by the intro's accept answer.
-Reward: an iron repair kit and 3 small health potions from the guard's own supplies.
+Reward: 1 `Tool_Spyglass` to watch for the next scouts and 3 small health potions from the guard's own supplies.
 
 ## Assets
 
@@ -41,3 +41,4 @@ Reward: an iron repair kit and 3 small health potions from the guard's own suppl
 
 - 2026-11-20: new loot story: the intercepted letter became an Outlander map (Deco_Map), so it never mixes with the stolen recipe scrolls (Deco_Scroll); the scouts were seen a week ago and left, so no Outlander needs to be nearby (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

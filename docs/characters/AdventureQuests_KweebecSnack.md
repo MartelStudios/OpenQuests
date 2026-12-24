@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageSnack` (`Composite`: `AdventureQuests_VillageSnackHarvest`, `AdventureQuests_VillageSnackGive`), offered by the intro's accept answer. Steps: Pick a ripe carrot; Give the carrot to the young Kweebec.
-Reward: Random: 3 light leathers, 3 linen scraps or 2 copper ingots, the little treasures it hoarded.
+Reward: Random: 6 light leathers, 8 linen scraps or 6 copper ingots, the little treasures it hoarded.
 
 ## Assets
 
@@ -40,3 +40,4 @@ Reward: Random: 3 light leathers, 3 linen scraps or 2 copper ingots, the little 
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: rewards raised so the quest pays more than it takes and gives a lot worth using; items named by the dialogues kept (user asked for the review, amounts are the agent's call).

@@ -14,14 +14,20 @@
   "SuccessfulRewards": [
     {
       "Type": "Item",
+      "ItemId": "Weapon_Shortbow_Iron",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
       "ItemId": "Ingredient_Feathers_Dark",
-      "Quantity": 6,
+      "Quantity": 4,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Silver",
-      "Quantity": 2,
+      "Quantity": 5,
       "AutoClaim": true
     }
   ],
