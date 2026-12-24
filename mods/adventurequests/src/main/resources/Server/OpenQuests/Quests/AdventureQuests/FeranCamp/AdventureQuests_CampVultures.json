@@ -15,13 +15,13 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Feathers_Dark",
-      "Quantity": 6,
+      "Quantity": 9,
       "AutoClaim": true
     },
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Silver",
-      "Quantity": 2,
+      "Quantity": 4,
       "AutoClaim": true
     }
   ],
