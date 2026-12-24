@@ -21,7 +21,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Spices",
-      "Quantity": 2,
+      "Quantity": 5,
       "AutoClaim": true
     }
   ],

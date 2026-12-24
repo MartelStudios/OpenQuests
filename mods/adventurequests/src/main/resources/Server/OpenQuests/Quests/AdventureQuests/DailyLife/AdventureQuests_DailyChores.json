@@ -52,6 +52,12 @@
       "ItemId": "Food_Bread",
       "Quantity": 3,
       "AutoClaim": false
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Life_Essence",
+      "Quantity": 20,
+      "AutoClaim": false
     }
   ]
 }

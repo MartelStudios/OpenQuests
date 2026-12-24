@@ -26,7 +26,7 @@ One of the random village stories: the NPC lives this one incident, then stays a
 ## Quests and rewards
 
 `AdventureQuests_VillageDisplay` (`Composite`: `AdventureQuests_VillageDisplayCraft`, `AdventureQuests_VillageDisplayGive`), offered by the intro's accept answer. Steps: Make 2 wild berry salads; Give the salads to the merchant.
-Reward: The apple pie recipe and 2 spices, from the merchant's own stock.
+Reward: The apple pie recipe and 5 spices, from the merchant's own stock.
 Every dialogue keeps a "Show me your wares" answer opening the `Kweebec_Merchant` barter shop.
 
 ## Assets
@@ -41,3 +41,4 @@ Every dialogue keeps a "Show me your wares" answer opening the `Kweebec_Merchant
 
 - 2026-11-14: picked from the brainstorm catalogue; reward reviewed for usefulness and coherence (user).
 - 2026-11-29: `CompassRange` 30, so the "quest to give" mark and the character's own icon show on the compass within 30 blocks (user).
+- 2026-12-15: small lots raised to what one recipe or bench upgrade takes, after the reward guide (agent's call).

@@ -27,7 +27,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Bar_Silver",
-      "Quantity": 2,
+      "Quantity": 5,
       "AutoClaim": true
     }
   ],

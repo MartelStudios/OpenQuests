@@ -21,7 +21,7 @@
     {
       "Type": "Item",
       "ItemId": "Ingredient_Chitin_Sturdy",
-      "Quantity": 4,
+      "Quantity": 5,
       "AutoClaim": true
     }
   ],
