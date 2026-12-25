@@ -23,6 +23,7 @@ hytaleTools {
     modCredits = property("mod_author").toString()
     manifestDependencies = property("manifest_dependencies").toString()
     manifestOptionalDependencies = property("manifest_opt_dependencies").toString()
+    curseforgeId = property("curseforgeID").toString()
     disabledByDefault = property("disabled_by_default").toString().toBoolean()
     includesPack = property("includes_pack").toString().toBoolean()
     patchline = property("patchline").toString()
