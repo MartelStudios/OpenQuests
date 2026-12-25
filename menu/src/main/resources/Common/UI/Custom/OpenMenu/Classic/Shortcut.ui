@@ -1,0 +1,6 @@
+$C = "../../Common.ui";
+
+$C.@SmallSecondaryTextButton {
+  @Anchor = (Horizontal: 3, Bottom: 6);
+  TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+}

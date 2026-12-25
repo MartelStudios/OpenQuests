@@ -1,0 +1,26 @@
+// The loop of tabs in the title strip of a window. Absolute places, so a missing neighbour never
+// moves the open tab off the middle.
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+Group {
+  Button #MenuAll {
+    Anchor: (Left: 52, Top: 7, Width: 32, Height: 30);
+    Style: $S.@AllStyle;
+    TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+
+    Group {
+      Anchor: (Left: 8, Top: 7, Width: 16, Height: 16);
+      Group { Anchor: (Left: 0, Top: 0, Width: 7, Height: 7); Background: $S.@Glyph; }
+      Group { Anchor: (Left: 9, Top: 0, Width: 7, Height: 7); Background: $S.@Glyph; }
+      Group { Anchor: (Left: 0, Top: 9, Width: 7, Height: 7); Background: $S.@Glyph; }
+      Group { Anchor: (Left: 9, Top: 9, Width: 7, Height: 7); Background: $S.@Glyph; }
+    }
+  }
+
+  TextButton #MenuFarLeft { Anchor: (Left: 100, Top: 7, Width: 165, Height: 30); Padding: (Horizontal: 6); Style: $S.@FarTab; TextTooltipStyle: $C.@DefaultTextTooltipStyle; }
+  TextButton #MenuLeft { Anchor: (Left: 265, Top: 7, Width: 165, Height: 30); Padding: (Horizontal: 6); Style: $S.@NearTab; TextTooltipStyle: $C.@DefaultTextTooltipStyle; }
+  Label #MenuCurrent { Text: ""; Anchor: (Left: 430, Top: 7, Width: 220, Height: 30); Style: $S.@CurrentTab; }
+  TextButton #MenuRight { Anchor: (Left: 650, Top: 7, Width: 165, Height: 30); Padding: (Horizontal: 6); Style: $S.@NearTab; TextTooltipStyle: $C.@DefaultTextTooltipStyle; }
+  TextButton #MenuFarRight { Anchor: (Left: 815, Top: 7, Width: 165, Height: 30); Padding: (Horizontal: 6); Style: $S.@FarTab; TextTooltipStyle: $C.@DefaultTextTooltipStyle; }
+}

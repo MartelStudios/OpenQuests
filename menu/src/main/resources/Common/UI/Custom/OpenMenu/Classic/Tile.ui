@@ -1,0 +1,20 @@
+// A tab of the menu, as a quest in a chapter's graph: its icon, else four squares, over its name
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+Button {
+  Anchor: (Width: 154, Height: 122, Horizontal: 4, Bottom: 8);
+  Style: $C.@SecondaryButtonStyle;
+
+  AssetImage #MenuIcon { Anchor: (Left: 45, Top: 14, Width: 64, Height: 64); Visible: false; }
+
+  Group #MenuMark {
+    Anchor: (Left: 59, Top: 28, Width: 36, Height: 36);
+    Group { Anchor: (Left: 0, Top: 0, Width: 16, Height: 16); Background: $S.@Glyph; }
+    Group { Anchor: (Left: 20, Top: 0, Width: 16, Height: 16); Background: $S.@Glyph; }
+    Group { Anchor: (Left: 0, Top: 20, Width: 16, Height: 16); Background: $S.@Glyph; }
+    Group { Anchor: (Left: 20, Top: 20, Width: 16, Height: 16); Background: $S.@Glyph; }
+  }
+
+  Label #MenuName { Text: ""; Anchor: (Left: 6, Right: 6, Bottom: 11, Height: 24); Style: $S.@TileName; }
+}

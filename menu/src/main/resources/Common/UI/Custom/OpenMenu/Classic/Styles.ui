@@ -1,0 +1,31 @@
+$C = "../../Common.ui";
+
+@Accent = #ffd477;
+@Caption = (FontSize: 14, TextColor: #bacada, VerticalAlignment: Center);
+
+// The title strip: the open tab in gold under the ornament, the others in the strip's own blue
+@Glyph = #9fb6c9;
+@Fitted = (HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9);
+@CurrentTab = (...$C.@TitleStyle, ...@Fitted, TextColor: $C.@ColorGoldHighlight);
+@NearLabel = (...@Fitted, FontSize: 13, RenderBold: true, RenderUppercase: true, TextColor: #9fb6c9);
+@FarLabel = (...@NearLabel, FontSize: 12, TextColor: #7890a6);
+@NearTab = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @NearLabel),
+  Hovered: (Background: (Color: #7a9cc6(0.22)), LabelStyle: (...@NearLabel, TextColor: #ffffff)),
+  Pressed: (Background: (Color: #7a9cc6(0.12)), LabelStyle: (...@NearLabel, TextColor: #ffffff)),
+  Sounds: $C.@ButtonSounds
+);
+@FarTab = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @FarLabel),
+  Hovered: (Background: (Color: #7a9cc6(0.22)), LabelStyle: (...@FarLabel, TextColor: #ffffff)),
+  Pressed: (Background: (Color: #7a9cc6(0.12)), LabelStyle: (...@FarLabel, TextColor: #ffffff)),
+  Sounds: $C.@ButtonSounds
+);
+@AllStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: #7a9cc6(0.22)),
+  Pressed: (Background: #7a9cc6(0.12)),
+  Sounds: $C.@ButtonSounds
+);
+
+@TileName = (...@Fitted, FontSize: 14, RenderBold: true, TextColor: #ffffff);
