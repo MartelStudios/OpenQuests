@@ -3,10 +3,26 @@
 Group #QuestBanner {
   Anchor: (Top: 60, Width: 900, Height: 240);
 
-    Sprite #Plate {
-      Anchor: (Top: 0, Width: 900, Height: 240);
-      TexturePath: "../Textures/Banner/Plate_FadeIn.png";
-      Frame: (Width: 900, Height: 240, PerRow: 3, Count: 5);
+    Sprite #Veil {
+      Anchor: (Top: 0, Left: 0, Width: 900, Height: 240);
+      TexturePath: "../Textures/Banner/Veil_FadeIn.png";
+      Frame: (Width: 225, Height: 60, PerRow: 3, Count: 5);
+      FramesPerSecond: 15;
+      RepeatCount: 1;
+      KeepLastFrame: true;
+    }
+    Sprite #RuleTop {
+      Anchor: (Top: 62, Left: 103, Width: 694, Height: 4);
+      TexturePath: "../Textures/Banner/RuleTop_FadeIn.png";
+      Frame: (Width: 694, Height: 4, PerRow: 3, Count: 5);
+      FramesPerSecond: 15;
+      RepeatCount: 1;
+      KeepLastFrame: true;
+    }
+    Sprite #RuleBottom {
+      Anchor: (Top: 148, Left: 24, Width: 852, Height: 4);
+      TexturePath: "../Textures/Banner/RuleBottom_FadeIn.png";
+      Frame: (Width: 852, Height: 4, PerRow: 3, Count: 5);
       FramesPerSecond: 15;
       RepeatCount: 1;
       KeepLastFrame: true;
@@ -16,10 +32,10 @@ Group #QuestBanner {
     Anchor: (Top: 0, Width: 900, Height: 240);
     Visible: false;
 
-    Sprite #SuccessfulGems {
-      Anchor: (Top: 0, Width: 900, Height: 240);
+    Sprite #GemsSuccessful {
+      Anchor: (Top: 57, Left: 443, Width: 14, Height: 100);
       TexturePath: "../Textures/Banner/GemsSuccessful_FadeIn.png";
-      Frame: (Width: 900, Height: 240, PerRow: 3, Count: 5);
+      Frame: (Width: 14, Height: 100, PerRow: 3, Count: 5);
       FramesPerSecond: 15;
       RepeatCount: 1;
       KeepLastFrame: true;
@@ -122,10 +138,10 @@ Group #QuestBanner {
     Anchor: (Top: 0, Width: 900, Height: 240);
     Visible: false;
 
-    Sprite #FailedGems {
-      Anchor: (Top: 0, Width: 900, Height: 240);
+    Sprite #GemsFailed {
+      Anchor: (Top: 57, Left: 443, Width: 14, Height: 100);
       TexturePath: "../Textures/Banner/GemsFailed_FadeIn.png";
-      Frame: (Width: 900, Height: 240, PerRow: 3, Count: 5);
+      Frame: (Width: 14, Height: 100, PerRow: 3, Count: 5);
       FramesPerSecond: 15;
       RepeatCount: 1;
       KeepLastFrame: true;
@@ -228,10 +244,10 @@ Group #QuestBanner {
     Anchor: (Top: 0, Width: 900, Height: 240);
     Visible: false;
 
-    Sprite #AbandonedGems {
-      Anchor: (Top: 0, Width: 900, Height: 240);
+    Sprite #GemsAbandoned {
+      Anchor: (Top: 57, Left: 443, Width: 14, Height: 100);
       TexturePath: "../Textures/Banner/GemsAbandoned_FadeIn.png";
-      Frame: (Width: 900, Height: 240, PerRow: 3, Count: 5);
+      Frame: (Width: 14, Height: 100, PerRow: 3, Count: 5);
       FramesPerSecond: 15;
       RepeatCount: 1;
       KeepLastFrame: true;

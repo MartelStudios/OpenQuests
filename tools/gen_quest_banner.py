@@ -24,6 +24,10 @@ FADE_IN_FRAMES = 5
 FADE_OUT_FRAMES = 9
 PER_ROW = 3
 
+# Every pixel here is taken from the interface atlas all the mods of a server share
+VEIL_SHRINK = 4
+MARGIN = 1
+
 TEXT_LEVELS = (0.25, 0.5, 0.75, 1.0)
 
 
@@ -47,6 +51,25 @@ class Theme:
     @property
     def height(self) -> int:
         return HEIGHT + 2 * self.bleed
+
+
+@dataclass(frozen=True)
+class Layer:
+    """One picture of the banner. Only its box is stored, so the sheets hold no empty pixels."""
+    name: str
+    # Drawn on the whole banner
+    image: Image.Image
+    box: tuple | None = None
+    # How many times smaller the texture is than on screen, for a picture smooth enough to stretch
+    shrink: int = 1
+
+    @property
+    def area(self) -> tuple:
+        return self.box or (0, 0, *self.image.size)
+
+    @property
+    def texture(self) -> Image.Image:
+        return self.image.crop(self.area).reduce(self.shrink)
 
 
 THEMES = (
@@ -77,19 +100,24 @@ def smoothstep(value: float) -> float:
     return value * value * (3 - 2 * value)
 
 
-def plate(theme: Theme) -> Image.Image:
-    """Dark radial veil and the two pairs of centred rules, without the marks."""
+def veil(theme: Theme) -> Image.Image:
+    """Dark radial veil behind the texts."""
     image = Image.new("RGBA", (WIDTH, theme.height), (0, 0, 0, 0))
 
     # Radial falloff reaching zero on every edge, so the sprite has no visible border
-    veil = Image.new("L", (WIDTH, theme.height), 0)
+    mask = Image.new("L", (WIDTH, theme.height), 0)
     cx, cy = (WIDTH - 1) / 2, (theme.height - 1) / 2
-    veil.putdata([
+    mask.putdata([
         round(255 * theme.veil * smoothstep(1 - ((x - cx) / cx) ** 2 - ((y - cy) / cy) ** 2))
         for y in range(theme.height) for x in range(WIDTH)
     ])
-    image.paste(Image.new("RGBA", (WIDTH, theme.height), theme.ink), (0, 0), veil)
+    image.paste(Image.new("RGBA", (WIDTH, theme.height), theme.ink), (0, 0), mask)
+    return image
 
+
+def rules(theme: Theme) -> Image.Image:
+    """The two pairs of centred rules, without the marks."""
+    image = Image.new("RGBA", (WIDTH, theme.height), (0, 0, 0, 0))
     rule = Image.open(theme.ui / "Shared/RuleCentered@2x.png").convert("RGBA")
     for y, length, gem in ((TOP_LINE, TOP_RULE, TOP_GEM), (BOTTOM_LINE, BOTTOM_RULE, BOTTOM_GEM)):
         scaled = rule.resize((length, 2), Image.LANCZOS)
@@ -108,6 +136,27 @@ def marks(theme: Theme, texture: str, tint_colour: str | None) -> Image.Image:
     for y, size in ((TOP_LINE, TOP_GEM), (BOTTOM_LINE, BOTTOM_GEM)):
         image.alpha_composite(source.resize((size, size), Image.LANCZOS), (WIDTH // 2 - size // 2, theme.bleed + y - size // 2))
     return image
+
+
+def plate_layers(theme: Theme) -> list[Layer]:
+    drawn = rules(theme)
+    return [
+        Layer("Veil", veil(theme), shrink=VEIL_SHRINK),
+        *(Layer(name, drawn, around(theme, line, 2 * length + gem, 2))
+          for name, line, length, gem in (("RuleTop", TOP_LINE, TOP_RULE, TOP_GEM), ("RuleBottom", BOTTOM_LINE, BOTTOM_RULE, BOTTOM_GEM))),
+    ]
+
+
+def marks_layer(theme: Theme, kind: str) -> Layer:
+    texture, tint_colour, _ = theme.kinds[kind]
+    middle = (TOP_LINE + BOTTOM_LINE) // 2
+    return Layer("Gems" + kind, marks(theme, texture, tint_colour), around(theme, middle, TOP_GEM, BOTTOM_LINE - TOP_LINE + TOP_GEM))
+
+
+def around(theme: Theme, line: int, width: int, height: int) -> tuple:
+    """The box of that size centred on a line, with a clear margin so neighbouring frames never bleed in."""
+    left, top = (WIDTH - width) // 2 - MARGIN, theme.bleed + line - height // 2 - MARGIN
+    return left, top, left + width + 2 * MARGIN, top + height + 2 * MARGIN
 
 
 def faded(image: Image.Image, alpha: float) -> Image.Image:
@@ -137,11 +186,13 @@ def tint(colour: str, alpha: float) -> str:
     return colour if alpha >= 1 else f"{colour}({alpha:g})"
 
 
-def sprite(theme: Theme, name: str, texture: str, count: int) -> str:
-    return f"""    Sprite #{name} {{
-      Anchor: (Top: 0, Width: {WIDTH}, Height: {theme.height});
-      TexturePath: "{texture}";
-      Frame: (Width: {WIDTH}, Height: {theme.height}, PerRow: {PER_ROW}, Count: {count});
+def sprite(layer: Layer, phase: str, count: int) -> str:
+    left, top, right, bottom = layer.area
+    width, height = layer.texture.size
+    return f"""    Sprite #{layer.name} {{
+      Anchor: (Top: {top}, Left: {left}, Width: {right - left}, Height: {bottom - top});
+      TexturePath: "../Textures/Banner/{layer.name}_{phase}.png";
+      Frame: (Width: {width}, Height: {height}, PerRow: {PER_ROW}, Count: {count});
       FramesPerSecond: {FPS};
       RepeatCount: 1;
       KeepLastFrame: true;
@@ -179,14 +230,14 @@ def text_levels(theme: Theme, colour: str) -> str:
     return "\n".join(blocks)
 
 
-def document(theme: Theme, phase: str, frames: int, comment: str) -> str:
+def document(theme: Theme, plate: list[Layer], gems: dict[str, Layer], phase: str, frames: int, comment: str) -> str:
     kinds = []
     for kind, (_, _, colour) in theme.kinds.items():
         kinds.append(f"""  Group #{kind} {{
     Anchor: (Top: 0, Width: {WIDTH}, Height: {theme.height});
     Visible: false;
 
-{sprite(theme, kind + "Gems", f"../Textures/Banner/Gems{kind}_{phase}.png", frames)}
+{sprite(gems[kind], phase, frames)}
 {text_levels(theme, colour)}  }}
 """)
     return f"""// Generated by tools/gen_quest_banner.py: {comment}
@@ -194,7 +245,7 @@ def document(theme: Theme, phase: str, frames: int, comment: str) -> str:
 Group #QuestBanner {{
   Anchor: (Top: {110 - theme.bleed}, Width: {WIDTH}, Height: {theme.height});
 
-{sprite(theme, "Plate", f"../Textures/Banner/Plate_{phase}.png", frames)}
+{"".join(sprite(layer, phase, frames) for layer in plate)}
 {chr(10).join(kinds)}}}
 """
 
@@ -202,17 +253,15 @@ Group #QuestBanner {{
 def generate(theme: Theme) -> None:
     textures = theme.quests / "Textures/Banner"
     textures.mkdir(parents=True, exist_ok=True)
-    layers = {"Plate": plate(theme)}
-    for kind, (texture, tint_colour, _) in theme.kinds.items():
-        layers["Gems" + kind] = marks(theme, texture, tint_colour)
-
-    for name, image in layers.items():
-        sheet(image, fade_in_alphas()).save(textures / f"{name}_FadeIn.png", optimize=True)
-        sheet(image, fade_out_alphas()).save(textures / f"{name}_FadeOut.png", optimize=True)
+    plate = plate_layers(theme)
+    gems = {kind: marks_layer(theme, kind) for kind in theme.kinds}
+    for layer in (*plate, *gems.values()):
+        sheet(layer.texture, fade_in_alphas()).save(textures / f"{layer.name}_FadeIn.png", optimize=True)
+        sheet(layer.texture, fade_out_alphas()).save(textures / f"{layer.name}_FadeOut.png", optimize=True)
 
     hud = theme.quests / "Hud"
-    (hud / "QuestBanner.ui").write_text(document(theme, "FadeIn", FADE_IN_FRAMES, "the quest outcome banner, fading in then held."), encoding="utf-8")
-    (hud / "QuestBannerOut.ui").write_text(document(theme, "FadeOut", FADE_OUT_FRAMES, "the quest outcome banner, fading out."), encoding="utf-8")
+    (hud / "QuestBanner.ui").write_text(document(theme, plate, gems, "FadeIn", FADE_IN_FRAMES, "the quest outcome banner, fading in then held."), encoding="utf-8")
+    (hud / "QuestBannerOut.ui").write_text(document(theme, plate, gems, "FadeOut", FADE_OUT_FRAMES, "the quest outcome banner, fading out."), encoding="utf-8")
 
 
 def main() -> None:
