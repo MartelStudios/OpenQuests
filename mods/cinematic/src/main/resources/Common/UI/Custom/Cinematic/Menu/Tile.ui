@@ -1,0 +1,12 @@
+// A tab of the menu: its icon, else the theme's mark, over its name, in a glow once the mouse finds it
+$S = "Styles.ui";
+
+Button {
+  Anchor: (Width: 200, Height: 150, Horizontal: 6, Bottom: 12);
+  Style: $S.@TileStyle;
+
+  AssetImage #MenuIcon { Anchor: (Left: 68, Top: 24, Width: 64, Height: 64); Visible: false; }
+  Group #MenuMark { Anchor: (Left: 80, Top: 36, Width: 40, Height: 40); Background: "../Quests/Textures/GemDefault.png"; }
+
+  Label #MenuName { Text: ""; Anchor: (Left: 8, Right: 8, Bottom: 22, Height: 24); Style: $S.@TileName; }
+}

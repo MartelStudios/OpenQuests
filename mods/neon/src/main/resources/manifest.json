@@ -16,7 +16,8 @@
     "OptionalDependencies": {
         "MartelStudios:OpenQuests": "^6.1.0",
         "MartelStudios:OpenDialogues": "^4.1.0",
-        "MartelStudios:OpenSettings": "^1.1.0"
+        "MartelStudios:OpenSettings": "^1.1.0",
+        "MartelStudios:OpenMenu": "*"
     },
     "DisabledByDefault": false,
     "Main": "com.martelstudios.openseries.neontheme.NeonThemePlugin",

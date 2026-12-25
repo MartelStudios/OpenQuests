@@ -1,0 +1,57 @@
+// The menu: no window, tiles straight on the fade, five to a row, under their name block, all in the middle
+// of the screen. The player's shortcuts follow the tiles.
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+Group {
+  Background: #060b12(0.93);
+
+  // The bottom of the screen lit by a low mist, as under a dialogue
+  Group { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 360); Background: "../Shared/Mist.png"; }
+
+  Group {
+    Anchor: (Width: 1160, Top: 56, Bottom: 48);
+    LayoutMode: Middle;
+
+    Group {
+      Anchor: (Height: 72);
+
+      Label { Text: %openmenu.screen.launcher; Anchor: (Left: 380, Top: 0, Width: 400, Height: 38); Style: $S.@CurrentTab; }
+      Label #MenuStatus { Text: ""; Anchor: (Left: 180, Top: 38, Width: 800, Height: 18); Style: $S.@Under; }
+      Group { Anchor: (Left: 360, Top: 62, Width: 440, Height: 2); Background: "../Shared/RuleCentered.png"; }
+      Group { Anchor: (Left: 572, Top: 55, Width: 16, Height: 16); Background: "../Quests/Textures/WindowDefault.png"; }
+    }
+
+    Group {
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Anchor: (Top: 48);
+      // As wide as the scrollbar on the other side, so the tiles stay centered
+      Padding: (Left: 12);
+
+      Group #MenuTabs { LayoutMode: LeftCenterWrap; }
+
+      Group #MenuCommands {
+        LayoutMode: Top;
+        Anchor: (Top: 24);
+        Visible: false;
+
+        Group #MenuShortcuts { LayoutMode: LeftCenterWrap; }
+      }
+    }
+  }
+
+  // Where the other screens have it
+  Group {
+    Anchor: (Width: 1160, Top: 56, Bottom: 48);
+
+    Button #CloseButton {
+      Anchor: (Right: 0, Top: 4, Width: 32, Height: 32);
+      Style: (
+        Default: (Background: "../../Common/ContainerCloseButton.png"),
+        Hovered: (Background: "../../Common/ContainerCloseButtonHovered.png"),
+        Pressed: (Background: "../../Common/ContainerCloseButtonPressed.png"),
+      );
+    }
+  }
+}
