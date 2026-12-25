@@ -17,7 +17,7 @@
         "MartelStudios:OpenQuests": "^6.1.0",
         "MartelStudios:OpenDialogues": "^4.1.0",
         "MartelStudios:OpenSettings": "^1.1.0",
-        "MartelStudios:OpenMenu": "*"
+        "MartelStudios:OpenMenu": "^1.0.1"
     },
     "DisabledByDefault": false,
     "Main": "com.martelstudios.openseries.neontheme.NeonThemePlugin",
