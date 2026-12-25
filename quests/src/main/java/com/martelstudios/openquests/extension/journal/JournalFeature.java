@@ -37,19 +37,21 @@ public final class JournalFeature {
     /**
      * Registers the Classic display and opens the journal through whichever display the server's theme dresses.
      */
-    public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestTrackService tracks, @Nonnull QuestThemes themes, @Nonnull Predicate<UUID> mapOpen) {
+    public static JournalCommand register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestTrackService tracks, @Nonnull QuestThemes themes, @Nonnull Predicate<UUID> mapOpen) {
         themes.registerJournalDisplay(new ClassicJournalDisplay(services, tracks, mapOpen));
 
         // Granted the way world editing commands are; the groups are rebuilt once already at boot
         PermissionsModule.registerPermission(EDIT_PERMISSION, HytalePermissionsProvider.GROUP_WORLD_EDITOR);
         PermissionsModule.get().refreshVirtualGroups();
 
-        plugin.getCommandRegistry().registerCommand(new JournalCommand(services));
+        var command = new JournalCommand(services);
+        plugin.getCommandRegistry().registerCommand(command);
         plugin.registerInputAction(PlayerInputActionEvent.Started.class, OPEN_ACTION, JournalFeature::openByKey);
         OpenSettings.get().control(OPEN_ACTION);
         plugin.getEntityStoreRegistry().registerSystem(new QuestPageTickingSystem());
         plugin.getEventRegistry()
               .register(RouteChangedEvent.class, JournalRoutes.NAMESPACE, event -> themes.journalDisplay().show(event, themes.journalTheme()));
+        return command;
     }
 
     /**

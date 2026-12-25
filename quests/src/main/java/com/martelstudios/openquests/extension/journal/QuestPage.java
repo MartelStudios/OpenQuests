@@ -12,6 +12,7 @@ import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.protocol.packets.interface_.Page;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.common.CommonAssetRegistry;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.PageManager;
@@ -26,6 +27,7 @@ import com.martelstudios.opennavigation.routers.RouterId;
 import com.martelstudios.opennavigation.routes.Route;
 import com.martelstudios.opennavigation.routes.TabRoute;
 import com.martelstudios.opennavigation.services.NavigationService;
+import com.martelstudios.opensettings.api.PageBar;
 import com.martelstudios.openquests.core.chapters.OpenQuestsChapterQuest;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapter;
 import com.martelstudios.openquests.core.chapters.OpenQuestChapterGroup;
@@ -156,6 +158,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      * Kept for the page's whole life: every redraw lands in the root document it opened with.
      */
     private final Theme theme;
+    private final JournalBar bar = new JournalBar();
 
     /**
      * Draws with the Classic documents.
@@ -169,7 +172,6 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     public QuestPage(@Nonnull QuestProgressionService progression, @Nonnull QuestRewardService rewards, @Nonnull QuestTrackService tracks, @Nonnull PlayerRef playerRef, @Nonnull RouterId router, @Nonnull Route route, @Nonnull Theme theme) {
         super(playerRef, CustomPageLifetime.CanDismiss, QuestPageEventData.CODEC);
-
         this.progression = progression;
         this.rewards = rewards;
         this.tracks = tracks;
@@ -192,6 +194,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
      */
     @Override
     public void onDismiss(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        bar.close();
         super.onDismiss(ref, store);
         if (!returnsToMap) return;
 
@@ -223,6 +226,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull Store<EntityStore> store) {
         commandBuilder.append(theme.document(JournalDocuments.PAGE));
+        bar.open(playerRef, theme, CommonAssetRegistry::hasCommonAsset, commandBuilder, eventBuilder);
 
         commandBuilder.set("#PageTitle.TextSpans", Message.translation("openquests.page.title"));
 
@@ -297,7 +301,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
 
         commandBuilder.set("#Empty.Visible", count == 0)
                       .set("#Empty.TextSpans", Message.translation("openquests.page.empty"))
-                      .set("#Counts.TextSpans", Message.translation("openquests.page.counts")
+                      .set(bar.countsLabel() + ".TextSpans", Message.translation("openquests.page.counts")
                                                        .param("count", count));
     }
 
@@ -1227,6 +1231,15 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
     public void handleDataEvent(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull QuestPageEventData data) {
         String action = data.getAction();
         if (action == null) return;
+        if (PageBar.ACTION.equals(action)) {
+            if (!ref.equals(playerRef.getReference())) return;
+            Player player = store.getComponent(ref, Player.getComponentType());
+            if (player == null || player.getPageManager().getCustomPage() != this) return;
+            var ui = new UICommandBuilder();
+            var events = new UIEventBuilder();
+            if (bar.redraw(data.getTarget(), ui, events)) sendUpdate(ui, events, false);
+            return;
+        }
 
         // Anything redrawing the page closes the filter menu; a hover only recolours in place
         if (!KEEPS_FILTER_MENU.contains(action)) filterMenuOpen = false;
@@ -1311,6 +1324,7 @@ public class QuestPage extends InteractiveCustomUIPage<QuestPage.QuestPageEventD
         var player = EntityComponents.of(ref).getComponent(Player.getComponentType());
         if (player == null) return;
 
+        if (player.getPageManager().getCustomPage() != this) return;
         player.getPageManager().setPage(ref, store, Page.None);
     }
 

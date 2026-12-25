@@ -19,13 +19,17 @@ Group {
       LayoutMode: Left;
       Anchor: (Height: 62);
 
-      Group {
+      // Where PageBar.ui goes, over the same place, once #Heading is hidden
+      Group #Header {
         FlexWeight: 1;
-        LayoutMode: Top;
 
-        Label #PageTitle { Text: ""; Anchor: (Height: 38); Style: $P.@PageTitleStyle; }
-        Label #Counts { Text: ""; Anchor: (Height: 18); Style: $P.@EpithetStyle; }
-        Group { Anchor: (Height: 2, Top: 6, Width: 440, Left: 0); Background: $P.@Rule; }
+        Group #Heading {
+          LayoutMode: Top;
+
+          Label #PageTitle { Text: ""; Anchor: (Height: 38); Style: $P.@PageTitleStyle; }
+          Label #Counts { Text: ""; Anchor: (Height: 18); Style: $P.@EpithetStyle; }
+          Group { Anchor: (Height: 2, Top: 6, Width: 440, Left: 0); Background: $P.@Rule; }
+        }
       }
 
       Button #CloseButton {

@@ -229,3 +229,4 @@ map.journal = Diario
 settings.page.map = Mappa
 settings.map.help = Un pulsante in fondo alla mappa del mondo apre il diario. Hytale lascia un solo posto ai mod: il pulsante di un altro mod ha la precedenza.
 settings.map.button = Pulsante del diario sulla mappa
+menu.journal = Diario

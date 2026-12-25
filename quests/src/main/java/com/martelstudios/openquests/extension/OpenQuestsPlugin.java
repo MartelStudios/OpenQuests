@@ -159,6 +159,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
     private QuestTrackService tracks;
 
     private MapFeature map;
+    private Runnable removeJournalTab;
 
     private QuestThemes themes;
 
@@ -338,7 +339,9 @@ public class OpenQuestsPlugin extends JavaPlugin {
         TriggerVolumeFeature.register(this, services);
         CompositeFeature.register(this, services);
         HudFeature.register(this, services, tracks, themes);
-        JournalFeature.register(this, services, tracks, themes, player -> map.isMapOpen(player));
+        var journal = JournalFeature.register(this, services, tracks, themes, player -> map.isMapOpen(player));
+        var menu = PluginManager.get().getPlugin(new PluginIdentifier("MartelStudios", "OpenMenu"));
+        if (menu != null && menu.isEnabled()) removeJournalTab = JournalTab.register(journal);
         map = new MapFeature(this, services, tracks, themes);
         FeedbackFeature.register(this, services, themes);
         KillFeature.register(this, services);
@@ -424,6 +427,7 @@ public class OpenQuestsPlugin extends JavaPlugin {
 
     @Override
     protected void shutdown() {
+        if (removeJournalTab != null) removeJournalTab.run();
         if (map != null) map.shutdown();
 
         saveEverything(true);

@@ -7,25 +7,39 @@ $C.@PageOverlay {}
 
 $C.@DecoratedContainer {
   @CloseButton = true;
-  Anchor: (Width: 900, Height: 700);
+  Anchor: (Width: 1080, Height: 780);
+
+  #Title {
+    Group #OpenMenuBar { Anchor: (Left: 0, Right: 0, Top: -7, Height: 38); Visible: false; }
+  }
 
   #Content {
     LayoutMode: Top;
 
-    Group #HeaderRow {
-      LayoutMode: Left;
-      Anchor: (Height: 34);
+    // Hidden while the menu bar names the page in the title strip
+    Group #Heading {
+      LayoutMode: Top;
 
-      Label #PageTitle { Text: ""; FlexWeight: 1; Style: (...$C.@TitleStyle, FontSize: 20); }
-      Label #Counts { Text: ""; Anchor: (Width: 220); Style: $P.@RowStatusStyle; }
+      Group #HeaderRow {
+        LayoutMode: Left;
+        Anchor: (Height: 34);
+
+        Label #PageTitle { Text: ""; FlexWeight: 1; Style: (...$C.@TitleStyle, FontSize: 20); }
+        Label #Counts { Text: ""; Anchor: (Width: 220); Style: $P.@RowStatusStyle; }
+      }
+
+      $C.@ContentSeparator { Anchor: (Top: 4, Bottom: 8); }
     }
 
-    $C.@ContentSeparator { Anchor: (Top: 4, Bottom: 8); }
-
-    // Filled by the page rather than declared here, so the tab standing open follows the state
-    Group #Tabs {
+    Group {
       LayoutMode: Left;
       Anchor: (Height: 32);
+
+      // Filled by the page rather than declared here, so the tab standing open follows the state
+      Group #Tabs { LayoutMode: Left; FlexWeight: 1; }
+
+      // Stands for #Counts while #Heading is hidden
+      Label #BarCounts { Text: ""; Anchor: (Width: 220); Style: $P.@RowStatusStyle; Visible: false; }
     }
 
     // Tools of the open list, on a line of their own so the tabs keep the whole width. Hidden by
@@ -137,15 +151,23 @@ $C.@DecoratedContainer {
 // The filter's menu, over the page and under #QuestFilter: the container's frame is mirrored so the
 // panel lines up with the button (title 38, padding 17, the header, rule, tabs and tools rows).
 Group {
-  Anchor: (Width: 900, Height: 700);
+  Anchor: (Width: 1080, Height: 780);
+  LayoutMode: Top;
 
-  // Height fits one 31-high entry per value of the journal's Filter (7) plus padding: grow it with Filter
-  Group #FilterMenu {
-    Anchor: (Left: 17, Top: 178, Width: 200, Height: 229);
-    Padding: (Full: 6);
-    Background: (TexturePath: "../../Common/DropdownBox.png", Border: 16);
-    Visible: false;
+  // As high as #Heading, hidden along with it
+  Group #FilterHeading { Anchor: (Height: 47); }
 
-    Group #FilterEntries { LayoutMode: Top; }
+  Group {
+    FlexWeight: 1;
+
+    // Height fits one 31-high entry per value of the journal's Filter (7) plus padding: grow it with Filter
+    Group #FilterMenu {
+      Anchor: (Left: 17, Top: 131, Width: 200, Height: 229);
+      Padding: (Full: 6);
+      Background: (TexturePath: "../../Common/DropdownBox.png", Border: 16);
+      Visible: false;
+
+      Group #FilterEntries { LayoutMode: Top; }
+    }
   }
 }

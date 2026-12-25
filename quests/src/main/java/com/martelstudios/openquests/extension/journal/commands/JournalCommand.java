@@ -53,6 +53,11 @@ public class JournalCommand extends AbstractPlayerCommand {
             return;
         }
 
+        open(playerRef);
+    }
+
+    /** Resumes the journal after the caller has checked command access. */
+    public static void open(@Nonnull PlayerRef playerRef) {
         NavigationService.get().resume(playerRef, JournalRoutes.ROUTER, () -> JournalRoutes.journal(JournalRoutes.TAB_QUESTS));
     }
 

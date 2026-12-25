@@ -20,10 +20,10 @@
         "Hytale:TagSet": "*",
         "Hytale:TriggerVolumes": "*",
         "MartelStudios:OpenNavigation": "^2.0.0",
-        "MartelStudios:OpenSettings": "^1.1.0"
+        "MartelStudios:OpenSettings": "^1.2.0"
     },
     "OptionalDependencies": {
-        
+        "MartelStudios:OpenMenu": "*"
     },
     "DisabledByDefault": false,
     "Main": "com.martelstudios.openquests.extension.OpenQuestsPlugin",
