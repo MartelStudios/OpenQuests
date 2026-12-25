@@ -220,6 +220,8 @@ it, and its clients never download those textures.
   never loads one.
 - **Shared textures.** Images both looks draw (gems, backdrop, halo, rules) exist once, in
   `Common/UI/Custom/Cinematic/Shared/`.
+  The animated runes of a secret quest are OpenQuests' own sheets, named by a relative path: every
+  texture a pack ships takes room in the atlas the client shares between all mods.
 - **Checks.** `ThemeCommonTest` runs the `Common` contract check above on the pack's themes, and
   `ThemeDocumentsTest` checks every document and texture path the pack names.
   `SettingsThemeContractTest` checks the settings theme against `SettingsDocuments`.

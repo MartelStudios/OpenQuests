@@ -4,7 +4,7 @@ No game font holds runes, so they are pictures: a Sprite plays each sheet, and t
 Runes are strokes on a 2 x 4 grid, so no font is needed here either.
 
 Usage: py -3 tools/gen_secret_runes.py
-Needs Pillow. Writes into the Classic journal and the Cinematic and Neon packs.
+Needs Pillow. Writes into OpenQuests, whose sheets the Cinematic and Neon packs draw too.
 """
 import random
 from pathlib import Path
@@ -12,11 +12,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGETS = {
-    "quests/src/main/resources/Common/UI/Custom/OpenQuests/Pages/Secret": "#8d9db5",
-    "mods/cinematic/src/main/resources/Common/UI/Custom/Cinematic/Quests/Textures/Secret": "#8e9aab",
-    "mods/neon/src/main/resources/Common/UI/Custom/Neon/Quests/Textures/Secret": "#93b4be",
-}
+TARGET = ROOT / "quests/src/main/resources/Common/UI/Custom/OpenQuests/Pages/Secret"
+# One colour for every theme: a Sprite cannot be tinted, and a copy per theme would weigh on the texture atlas
+COLOR = "#8d9db5"
 
 # In interface pixels; the sheets are drawn at twice that, as @2x textures
 CELL_WIDTH, HEIGHT, RUNES = 11, 18, 24
@@ -82,8 +80,6 @@ def sheet(seed: int, color: str) -> Image.Image:
 
 
 if __name__ == "__main__":
-    for folder, color in TARGETS.items():
-        target = ROOT / folder
-        target.mkdir(parents=True, exist_ok=True)
-        for seed in range(len(BLANKS)):
-            sheet(seed, color).save(target / f"Runes{seed + 1}@2x.png", optimize=True)
+    TARGET.mkdir(parents=True, exist_ok=True)
+    for seed in range(len(BLANKS)):
+        sheet(seed, COLOR).save(TARGET / f"Runes{seed + 1}@2x.png", optimize=True)
