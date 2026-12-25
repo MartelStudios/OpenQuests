@@ -26,6 +26,8 @@ import com.martelstudios.opensettings.SettingsRegistry;
 import com.martelstudios.opensettings.api.Component;
 import com.martelstudios.opensettings.api.OpenSettings;
 import com.martelstudios.opensettings.api.Options;
+import com.martelstudios.opensettings.api.PageBar;
+import com.martelstudios.opensettings.api.PageExitGuard;
 import com.martelstudios.opensettings.api.Setting;
 import com.martelstudios.opensettings.api.SettingsDraft;
 import com.martelstudios.opensettings.api.SettingsGroup;
@@ -40,6 +42,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -49,10 +52,12 @@ import java.util.function.Predicate;
  * components in the middle. Changes wait in a draft until Save. Groups fold like the chapters of
  * the OpenQuests journal.
  */
-public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen.ScreenEvent> {
+public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen.ScreenEvent> implements PageExitGuard {
 
     private static final String GROUPS = "#Groups";
     private static final String COMPONENTS = "#Components";
+    // What the exit prompt resumes when the player asked to close rather than to follow a bar tab
+    private static final String CLOSE_REQUEST = "close";
     // Its own document: a theme's Binding lacking the element would disconnect whoever is sent it
     private static final String BINDING_KEY = "OpenSettings/BindingKey.ui";
     // The pickers a component may hold: a dropdown's, and an Entries list's add row and fallback
@@ -67,6 +72,9 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
     @Nullable
     private SettingsPage page;
     private SettingsDraft draft;
+    private final SettingsBar bar = new SettingsBar();
+    private final ExitPrompt exit = new ExitPrompt();
+    private final PanelButtons panelButtons = new PanelButtons();
     // The picker standing open, as "<component>:<slot>", null when none
     @Nullable
     private String picker;
@@ -100,7 +108,10 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder, @Nonnull Store<EntityStore> store) {
-        commandBuilder.append(SettingsThemes.document(SettingsDocuments.FRAME));
+        String frame = SettingsThemes.document(SettingsDocuments.FRAME);
+        commandBuilder.append(frame);
+        exit.close();
+        if (bar.open(playerRef, frame, commandBuilder, eventBuilder)) exit.draw(commandBuilder, eventBuilder);
         commandBuilder.set("#Save.Text", Message.translation("opensettings.screen.save"))
                       .set("#Cancel.Text", Message.translation("opensettings.screen.cancel"))
                       .set("#Reset.Text", Message.translation("opensettings.screen.reset"));
@@ -109,19 +120,113 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#Cancel", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.CANCEL), false);
         eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#Reset", EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.RESET), false);
 
+        panelButtons.clear();
         renderGroups(commandBuilder, eventBuilder);
         if (page != null) renderPage(page, commandBuilder, eventBuilder);
+        if (page != null && page.panel() != null && granted().test(page.permission())) panelButtons.draw(page.panel(), playerRef, COMPONENTS, commandBuilder, eventBuilder);
         renderActions(commandBuilder);
+    }
+
+    /**
+     * Ends the page's navigation session when another page replaces it.
+     */
+    @Override
+    public void onDismiss(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        bar.close();
+        exit.close();
+        super.onDismiss(ref, store);
+    }
+
+    /**
+     * Keeps pending changes on screen until the player explicitly saves or cancels them.
+     */
+    @Override
+    public boolean mayLeave() {
+        if (draft.isEmpty()) return true;
+        playerRef.sendMessage(Message.translation("opensettings.screen.unsaved"));
+        return false;
+    }
+
+    private boolean isCurrent(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        if (!ref.equals(playerRef.getReference())) return false;
+        Player player = store.getComponent(ref, Player.getComponentType());
+        return player != null && player.getPageManager().getCustomPage() == this;
+    }
+
+    private void followBar(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nullable String token) {
+        if (!isCurrent(ref, store)) return;
+        UICommandBuilder commandBuilder = new UICommandBuilder();
+        UIEventBuilder eventBuilder = new UIEventBuilder();
+        if (bar.redraw(token, () -> requestExit(token), commandBuilder, eventBuilder)) sendUpdate(commandBuilder, eventBuilder, false);
+    }
+
+    private boolean requestExit(@Nonnull String request) {
+        if (draft.isEmpty()) return true;
+        UICommandBuilder commandBuilder = new UICommandBuilder();
+        exit.ask(request, commandBuilder);
+        sendUpdate(commandBuilder, false);
+        return false;
+    }
+
+    private void closeScreen(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        Player player = store.getComponent(ref, Player.getComponentType());
+        if (player != null) player.getPageManager().setPage(ref, store, Page.None);
+    }
+
+    private void answerExit(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull ExitPrompt.Choice choice) {
+        String request = exit.answer(choice, draft, this::save);
+        if (request == null) {
+            UICommandBuilder commandBuilder = new UICommandBuilder();
+            exit.hide(commandBuilder);
+            sendUpdate(commandBuilder, false);
+        } else if (CLOSE_REQUEST.equals(request)) {
+            closeScreen(ref, store);
+        } else {
+            followBar(ref, store, request);
+            // A refused destination or a shortcut can leave this page on screen
+            if (isCurrent(ref, store)) rebuild();
+        }
+    }
+
+    private void pressPanel(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull ScreenEvent event) {
+        PanelButtons.Button button = panelButtons.find(event.target);
+        if (button != null && runPanel(ref, store, button, event.text, event.detail)) rebuild();
+    }
+
+    /**
+     * @return whether the panel took the press; the player is told of a refusal.
+     */
+    private boolean runPanel(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull PanelButtons.Button button, @Nullable String first, @Nullable String second) {
+        if (page == null || !isCurrent(ref, store) || !granted().test(page.permission())) return false;
+
+        try {
+            Optional<String> refusal = button.action().apply(first, second);
+            refusal.ifPresent(error -> refusePanel(button, error));
+            return refusal.isEmpty();
+        } catch (SettingsStorageException e) {
+            playerRef.sendMessage(Message.translation("opensettings.screen.refused"));
+            return false;
+        }
+    }
+
+    private void refusePanel(@Nonnull PanelButtons.Button button, @Nonnull String error) {
+        if (button.refusal() == null) playerRef.sendMessage(Message.translation(error));
+        else sendUpdate(new UICommandBuilder().set(button.refusal(), Message.translation(error)), false);
     }
 
     @Override
     public void handleDataEvent(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull ScreenEvent event) {
         if (event.action == null) return;
 
+        if (exit.isPending()) {
+            ExitPrompt.Choice choice = ExitPrompt.choice(event.action);
+            if (choice != null && isCurrent(ref, store)) answerExit(ref, store, choice);
+            return;
+        }
         switch (event.action) {
+            case PageBar.ACTION -> followBar(ref, store, event.target);
             case ScreenEvent.CLOSE -> {
-                Player player = store.getComponent(ref, Player.getComponentType());
-                if (player != null) player.getPageManager().setPage(ref, store, Page.None);
+                if (isCurrent(ref, store) && (!bar.isOpen() || requestExit(CLOSE_REQUEST))) closeScreen(ref, store);
             }
             case ScreenEvent.OPEN -> open(event.target);
             case ScreenEvent.FOLD -> fold(event.target);
@@ -141,7 +246,8 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                 draft.discard();
                 rebuild();
             }
-            case ScreenEvent.RESET -> reset();
+            case ScreenEvent.RESET -> reset(ref, store);
+            case ScreenEvent.PANEL -> pressPanel(ref, store, event);
             case ScreenEvent.PRESS -> press(event.index);
             case ScreenEvent.ADD, ScreenEvent.REMOVE, ScreenEvent.RAISE, ScreenEvent.LOWER -> editEntries(event);
             case ScreenEvent.TOGGLE -> toggle(event.target);
@@ -183,16 +289,17 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         NavigationService.get().replace(playerRef, SettingsRoutes.ROUTER, SettingsRoutes.page(chosen));
     }
 
-    private void reset() {
+    private void reset(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
         if (page == null) return;
+        PanelButtons.Button panel = panelButtons.reset();
+        if (panel != null && !runPanel(ref, store, panel, null, null)) return;
 
-        // Saved at once, so what the page shows afterwards is what players get
-        draft.discard();
+        var resets = OpenSettings.get().draft(SettingsScreenEvents.layer(page, playerRef.getUuid()));
         for (Component component : page.components()) {
             Setting<?> setting = SettingsScreenEvents.settingOf(component);
-            if (setting != null) draft.reset(setting);
+            if (setting != null) resets.reset(setting);
         }
-        save(draft);
+        if (save(resets)) draft.discard();
         rebuild();
     }
 
@@ -225,16 +332,11 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         if (took || !event.action.equals(ScreenEvent.ADD)) rebuild();
     }
 
-    private void save(@Nonnull SettingsDraft changes) {
-        try {
-            changes.commit();
-        } catch (IllegalArgumentException e) {
-            changes.discard();
-            playerRef.sendMessage(Message.translation("opensettings.screen.refused"));
-        } catch (SettingsStorageException e) {
-            changes.discard();
-            playerRef.sendMessage(Message.translation("opensettings.screen.failed"));
-        }
+    private boolean save(@Nonnull SettingsDraft changes) {
+        String failure = SettingsScreenEvents.save(changes, page != null && granted().test(page.permission()));
+        if (failure == null) return true;
+        playerRef.sendMessage(Message.translation(failure));
+        return false;
     }
 
     private void renderGroups(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
@@ -268,7 +370,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
     }
 
     private void renderPage(@Nonnull SettingsPage open, @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
-        commandBuilder.set("#PageTitle.TextSpans", Message.translation(open.nameKey()));
+        commandBuilder.set(bar.titleLabel() + ".TextSpans", Message.translation(open.nameKey()));
 
         List<Component> components = open.components();
         for (int index = 0; index < components.size(); index++) {
@@ -523,10 +625,13 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
     }
 
     /**
-     * Save and Cancel wait for a change, Reset for a saved value to clear.
+     * Save and Cancel wait for a change, and are left out where changes apply at once; Reset waits for a saved value to clear.
      */
     private void renderActions(@Nonnull UICommandBuilder commandBuilder) {
-        boolean resettable = page != null && SettingsScreenEvents.resettable(page, playerRef.getUuid(), OpenSettings.get());
+        boolean resettable = page != null && (panelButtons.reset() != null || SettingsScreenEvents.resettable(page, playerRef.getUuid(), OpenSettings.get()));
+        boolean drafted = page != null && SettingsScreenEvents.drafted(page);
+        commandBuilder.set("#Save.Visible", drafted)
+                      .set("#Cancel.Visible", drafted);
         commandBuilder.set("#Save.Disabled", draft.isEmpty())
                       .set("#Cancel.Disabled", draft.isEmpty())
                       .set("#Reset.Disabled", !resettable);
@@ -583,6 +688,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         static final String KEY_FLAG = "@Flag";
         static final String KEY_NUMBER = "@Number";
         static final String KEY_TEXT = "@Text";
+        static final String KEY_DETAIL = "@Detail";
         static final String KEY_OPTION = "Option";
 
         static final String CLOSE = "close";
@@ -593,6 +699,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         static final String CANCEL = "cancel";
         static final String RESET = "reset";
         static final String PRESS = "press";
+        static final String PANEL = "panel";
         static final String ADD = "add";
         static final String REMOVE = "remove";
         static final String RAISE = "raise";
@@ -613,6 +720,9 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                                                                           .add()
                                                                           .append(new KeyedCodec<>(KEY_TEXT, Codec.STRING), (event, value) -> event.text = value, event -> event.text)
                                                                           .add()
+                                                                          .append(new KeyedCodec<>(KEY_DETAIL, Codec.STRING), (event, value) -> event.detail = value, event -> event.detail)
+                                                                          .documentation("Optional second text field for a panel button, absent by default.")
+                                                                          .add()
                                                                           .append(new KeyedCodec<>(KEY_OPTION, Codec.STRING), (event, value) -> event.option = value, event -> event.option)
                                                                           .add()
                                                                           .build();
@@ -623,6 +733,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         private Boolean flag;
         private Double number;
         private String text;
+        private String detail;
         private String option;
     }
 }

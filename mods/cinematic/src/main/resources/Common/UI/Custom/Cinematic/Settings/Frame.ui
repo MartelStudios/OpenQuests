@@ -16,14 +16,18 @@ Group {
 
     Group #HeaderRow {
       LayoutMode: Left;
-      Anchor: (Height: 50);
+      Anchor: (Height: 62);
 
-      Group {
+      // Where PageBar.ui goes, over the same place, once #Heading is hidden
+      Group #Header {
         FlexWeight: 1;
-        LayoutMode: Top;
 
-        Label #PageTitle { Text: ""; Anchor: (Height: 38); Style: $S.@PageTitleStyle; }
-        Group { Anchor: (Height: 2, Top: 6, Width: 440, Left: 0); Background: $S.@Rule; }
+        Group #Heading {
+          LayoutMode: Top;
+
+          Label #PageTitle { Text: ""; Anchor: (Height: 38); Style: $S.@PageTitleStyle; }
+          Group { Anchor: (Height: 2, Top: 6, Width: 440, Left: 0); Background: $S.@Rule; }
+        }
       }
 
       Button #CloseButton {
@@ -39,7 +43,7 @@ Group {
     Group #Body {
       FlexWeight: 1;
       LayoutMode: Left;
-      Anchor: (Top: 28);
+      Anchor: (Top: 16);
 
       Group #Groups {
         Anchor: (Width: 290, Right: 24);

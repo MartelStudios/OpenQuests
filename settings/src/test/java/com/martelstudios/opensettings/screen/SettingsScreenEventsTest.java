@@ -2,6 +2,7 @@ package com.martelstudios.opensettings.screen;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.codecs.EnumCodec;
+import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.martelstudios.opensettings.MemoryStorage;
 import com.martelstudios.opensettings.SettingValues;
 import com.martelstudios.opensettings.SettingsRegistry;
@@ -23,8 +24,75 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 class SettingsScreenEventsTest {
+
+    @Test
+    void failedOrForbiddenSaveKeepsTheDraftForRetry() {
+        var storage = new MemoryStorage();
+        var service = new OpenSettings(new SettingValues(storage), new SettingsRegistry(), event -> {});
+        var draft = service.draft(PLAYER).set(TOP, 60);
+        assertEquals("opensettings.screen.refused", SettingsScreenEvents.save(draft, false));
+        assertEquals(24, service.read(PLAYER, TOP));
+        storage.broken = true;
+        assertEquals("opensettings.screen.failed", SettingsScreenEvents.save(draft, true));
+        assertEquals(60, draft.pending(TOP).orElseThrow());
+        storage.broken = false;
+        assertNull(SettingsScreenEvents.save(draft, true));
+        assertTrue(draft.isEmpty());
+        assertEquals(60, service.read(PLAYER, TOP));
+    }
+
+    @Test
+    void stayKeepsTheDraftAndDiscardReturnsTheOriginalDestinationWithoutSaving() {
+        var exit = new ExitPrompt();
+        var draft = settings.draft(PLAYER).set(TOP, 60);
+        exit.ask("journal", new UICommandBuilder());
+        assertNull(exit.answer(ExitPrompt.Choice.STAY, draft, changes -> fail()));
+        assertFalse(exit.isPending());
+        assertEquals(60, draft.pending(TOP).orElseThrow());
+        exit.ask("journal", new UICommandBuilder());
+        assertEquals("journal", exit.answer(ExitPrompt.Choice.DISCARD, draft, changes -> fail()));
+        assertTrue(draft.isEmpty());
+        assertEquals(24, settings.read(PLAYER, TOP));
+    }
+
+    @Test
+    void navigationRequiresSuccessfulSave() {
+        var exit = new ExitPrompt();
+        exit.ask("journal", new UICommandBuilder());
+        var storage = new MemoryStorage();
+        var service = new OpenSettings(new SettingValues(storage), new SettingsRegistry(), event -> {});
+        var draft = service.draft(PLAYER).set(TOP, 60);
+        storage.broken = true;
+        assertNull(exit.answer(ExitPrompt.Choice.SAVE, draft, changes -> SettingsScreenEvents.save(changes, true) == null));
+        assertEquals(60, draft.pending(TOP).orElseThrow());
+        storage.broken = false;
+        exit.ask("journal", new UICommandBuilder());
+        assertEquals("journal", exit.answer(ExitPrompt.Choice.SAVE, draft, changes -> SettingsScreenEvents.save(changes, true) == null));
+        assertTrue(draft.isEmpty());
+        assertEquals(60, service.read(PLAYER, TOP));
+    }
+
+    @Test
+    void onlyPagesWithDraftedValuesOfferSave() {
+        var group = new SettingsRegistry().group("drafted", "drafted.name", 0, null);
+        var immediate = group.page("list", "list", 0, GROUP_WORLD_EDITOR).help("help")
+                             .entries(List::of, Options.of(List::of, id -> null), (key, choice) -> true, key -> true, (key, offset) -> true, Setting.server("drafted", "fallback", Codec.STRING, ""));
+        assertFalse(SettingsScreenEvents.drafted(immediate));
+        assertTrue(SettingsScreenEvents.drafted(group.page("values", "values", 1, GROUP_ADVENTURER).slider(TOP, 0, 100, 1)));
+    }
+
+    @Test
+    void invalidValueStaysEditable() {
+        var checked = TOP.validatedBy(n -> n >= 0);
+        var draft = settings.draft(PLAYER).set(checked, -1);
+        assertEquals("opensettings.screen.refused", SettingsScreenEvents.save(draft, true));
+        assertEquals(-1, draft.pending(checked).orElseThrow());
+        draft.discard();
+        assertTrue(draft.isEmpty());
+    }
 
     enum Side { LEFT, RIGHT }
 

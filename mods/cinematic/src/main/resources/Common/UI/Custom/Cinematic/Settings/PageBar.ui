@@ -1,0 +1,9 @@
+// Takes the place of #Heading while a menu bar heads the page
+$S = "Styles.ui";
+
+Group {
+  Group #OpenMenuBar { Anchor: (Left: 0, Right: 0, Top: 0, Height: 38); }
+  Label #BarTitle { Text: ""; Anchor: (Left: 380, Top: 38, Width: 400, Height: 18); Style: (...$S.@ActionLabelStyle, TextColor: $S.@Muted); }
+  Group { Anchor: (Left: 360, Top: 62, Width: 440, Height: 2); Background: "../Shared/RuleCentered.png"; }
+  Group { Anchor: (Left: 572, Top: 55, Width: 16, Height: 16); Background: "../Quests/Textures/GemDefault.png"; }
+}
