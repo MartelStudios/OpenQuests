@@ -63,6 +63,7 @@ $C = "../../Common.ui";
   Default: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
   Hovered: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive_Hovered.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
   Pressed: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Destructive_Pressed.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonLabelStyle),
+  Disabled: (Background: PatchStyle(TexturePath: "../../Common/Buttons/Disabled.png", Border: $C.@ButtonBorder), LabelStyle: $C.@SmallButtonDisabledLabelStyle),
   Sounds: $C.@ButtonsCancel
 );
 

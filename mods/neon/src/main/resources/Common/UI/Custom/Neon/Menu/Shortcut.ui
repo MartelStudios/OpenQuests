@@ -1,0 +1,10 @@
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+// Wide enough for both ends of the band drawn under the mouse
+TextButton {
+  Anchor: (MinWidth: 110, Height: 32, Horizontal: 5, Bottom: 6);
+  Padding: (Horizontal: 18);
+  Style: $S.@NearTab;
+  TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+}

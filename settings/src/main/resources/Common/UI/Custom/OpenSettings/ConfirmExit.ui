@@ -1,0 +1,26 @@
+$C = "../Common.ui";
+
+Group #ConfirmExit {
+  Visible: false;
+  Background: #000000(0.65);
+
+  Group {
+    Anchor: (Width: 540, Height: 140);
+    Background: #192738;
+    LayoutMode: Top;
+    Padding: (Full: 24);
+
+    Label #ExitQuestion {
+      Anchor: (Height: 50);
+      Style: (FontSize: 17, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+
+    Group {
+      LayoutMode: Left;
+      Anchor: (Height: 36);
+      $C.@SmallSecondaryTextButton #ExitSAVE { FlexWeight: 1; }
+      $C.@SmallSecondaryTextButton #ExitDISCARD { FlexWeight: 1; Anchor: (Left: 8); }
+      $C.@SmallSecondaryTextButton #ExitSTAY { FlexWeight: 1; Anchor: (Left: 8); }
+    }
+  }
+}

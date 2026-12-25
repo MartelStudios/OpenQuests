@@ -1,0 +1,11 @@
+{
+  "Contract": 1,
+  "Documents": {
+    "Eye": "Cinematic/Menu/Eye.ui",
+    "Bar": "Cinematic/Menu/Bar.ui",
+    "Tile": "Cinematic/Menu/Tile.ui",
+    "Shortcut": "Cinematic/Menu/Shortcut.ui",
+    "Launcher": "Cinematic/Menu/Launcher.ui",
+    "Organize": "Cinematic/Menu/Organize.ui"
+  }
+}

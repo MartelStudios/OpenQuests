@@ -9,6 +9,8 @@ import com.martelstudios.opensettings.SettingsRegistry;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -28,14 +30,28 @@ public final class OpenSettings {
     private final SettingValues values;
     private final SettingsRegistry registry;
     private final Consumer<SettingsChangedEvent> dispatcher;
+    private final Consumer<PlayerRef> opener;
+    private final PageBars bars = new PageBars();
+
+    /**
+     * Settings without a screen: {@link #open} is refused.
+     */
+    public OpenSettings(@Nonnull SettingValues values, @Nonnull SettingsRegistry registry, @Nonnull Consumer<SettingsChangedEvent> dispatcher) {
+        this(values, registry, dispatcher, player -> {
+            throw new IllegalStateException("OpenSettings has no screen");
+        });
+    }
 
     /**
      * Built by the plugin at setup; mods use {@link #get()}.
+     *
+     * @param opener shows the settings screen to a player
      */
-    public OpenSettings(@Nonnull SettingValues values, @Nonnull SettingsRegistry registry, @Nonnull Consumer<SettingsChangedEvent> dispatcher) {
+    public OpenSettings(@Nonnull SettingValues values, @Nonnull SettingsRegistry registry, @Nonnull Consumer<SettingsChangedEvent> dispatcher, @Nonnull Consumer<PlayerRef> opener) {
         this.values = values;
         this.registry = registry;
         this.dispatcher = dispatcher;
+        this.opener = opener;
     }
 
     /**
@@ -52,7 +68,32 @@ public final class OpenSettings {
      * Makes {@code settings} the one {@link #get()} returns. Called by the plugin.
      */
     public static void install(@Nullable OpenSettings settings) {
+        if (instance != null && instance != settings) instance.bars.clear();
         instance = settings;
+    }
+
+    /**
+     * Opens the settings screen where {@code player} left it. Called on their world thread, once the
+     * caller has checked they may use the settings command.
+     */
+    public void open(@Nonnull PlayerRef player) {
+        opener.accept(player);
+    }
+
+    /**
+     * Installs the sole optional page bar provider until the returned registration closes.
+     */
+    @Nonnull
+    public AutoCloseable registerPageBar(@Nonnull PageBarProvider provider) {
+        return bars.register(Objects.requireNonNull(provider));
+    }
+
+    /**
+     * Opens a session for one host page, if navigation is available for this player.
+     */
+    @Nonnull
+    public Optional<PageBar> createPageBar(@Nonnull PlayerRef player, @Nonnull String activeId, @Nonnull String themeId) {
+        return bars.create(player, activeId, themeId);
     }
 
     /**

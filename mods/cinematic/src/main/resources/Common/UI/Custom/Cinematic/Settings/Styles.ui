@@ -88,6 +88,7 @@ $C = "../../Common.ui";
   Default: (Background: (Color: #000000(0)), LabelStyle: (...@SquareLabelStyle, TextColor: @Warning)),
   Hovered: (Background: (TexturePath: "../Shared/Halo.png", Color: #e5606a(0.75)), LabelStyle: (...@SquareLabelStyle, TextColor: #ff8a92)),
   Pressed: (Background: (TexturePath: "../Shared/Halo.png", Color: #e5606a), LabelStyle: (...@SquareLabelStyle, TextColor: @Cream)),
+  Disabled: (Background: (Color: #000000(0)), LabelStyle: (...@SquareLabelStyle, TextColor: @Dim)),
   Sounds: $C.@ButtonsCancel
 );
 

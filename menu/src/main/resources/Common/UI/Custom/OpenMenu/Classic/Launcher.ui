@@ -1,0 +1,60 @@
+// The menu: a window as large as its tiles, five to a row, and the player's shortcuts under them
+$C = "../../Common.ui";
+$S = "Styles.ui";
+
+$C.@PageOverlay {}
+
+Group {
+  Anchor: (Width: 860, Top: 60, Bottom: 60);
+  LayoutMode: Middle;
+
+  Group {
+    LayoutMode: Center;
+
+    $C.@DecoratedContainer {
+      @CloseButton = true;
+      @ContentPadding = Padding(Vertical: 17, Horizontal: 0);
+
+      #Title {
+        $C.@Title { @Text = %openmenu.screen.launcher; }
+      }
+
+      #Content {
+        LayoutMode: Top;
+
+        // Empty groups for the space around: the window leaves margins and paddings out of the width it takes
+        Group {
+          LayoutMode: Left;
+
+          Group { Anchor: (Width: 17); }
+
+          Group {
+            LayoutMode: TopScrolling;
+            // No scrollbar: rounding to the pixel would show it even when everything fits
+            ScrollbarStyle: ScrollbarStyle(Spacing: 0, Size: 0);
+
+            // Wide enough for the title and the ornaments over a single tile
+            Group { Anchor: (Width: 330, Height: 4); }
+
+            Group #MenuTabs { LayoutMode: LeftCenterWrap; }
+
+            Group #MenuCommands {
+              LayoutMode: Top;
+              Visible: false;
+
+              Group { Anchor: (Height: 4); }
+              $C.@ContentSeparator {}
+              Group { Anchor: (Height: 12); }
+
+              Group #MenuShortcuts { LayoutMode: LeftCenterWrap; }
+            }
+          }
+
+          Group { Anchor: (Width: 17); }
+        }
+
+        Label #MenuStatus { Text: ""; Anchor: (Height: 24); Visible: false; Style: (...$S.@Caption, TextColor: $S.@Accent, HorizontalAlignment: Center); }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+    "Group": "MartelStudios",
+    "Name": "OpenMenu",
+    "Version": "0.1.0",
+    "Description": "Shared menu and personal shortcuts for Hytale mods",
+    "Authors": [
+        {
+            "Name": "Hazard4U"
+        }
+    ],
+    "Website": "https://github.com/MartelStudios/OpenQuests",
+    "ServerVersion": "^0.8.0",
+    "Dependencies": {
+        "MartelStudios:OpenSettings": "^1.3.0",
+        "MartelStudios:OpenNavigation": "^2.0.0"
+    },
+    "OptionalDependencies": {
+        
+    },
+    "DisabledByDefault": false,
+    "Main": "com.martelstudios.openmenu.OpenMenuPlugin",
+    "IncludesAssetPack": true,
+    "UpdateChecker": {
+        "CurseForge": "1896977"
+    }
+}

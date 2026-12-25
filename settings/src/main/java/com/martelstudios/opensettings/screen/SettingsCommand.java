@@ -31,6 +31,13 @@ public class SettingsCommand extends AbstractPlayerCommand {
 
     @Override
     protected void execute(@Nonnull CommandContext context, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull PlayerRef playerRef, @Nonnull World world) {
+        open(registry, playerRef);
+    }
+
+    /**
+     * Resumes the screen where the player left it, or opens the first page they may see.
+     */
+    public static void open(@Nonnull SettingsRegistry registry, @Nonnull PlayerRef playerRef) {
         SettingsPage first = SettingsScreen.firstPage(registry, playerRef.getUuid());
         if (first == null) {
             playerRef.sendMessage(Message.translation("opensettings.screen.empty"));

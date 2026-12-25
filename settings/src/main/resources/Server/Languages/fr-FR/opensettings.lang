@@ -1,12 +1,16 @@
 commands.settings.desc = Ouvre les paramètres des mods du serveur
 screen.save = Enregistrer
+screen.unsaved = Enregistre ou annule tes modifications avant de quitter les paramètres.
+screen.confirmExit = Enregistrer les modifications avant de quitter ?
+screen.discard = Abandonner
+screen.stay = Rester
 screen.cancel = Annuler
 screen.reset = Réinitialiser
 screen.refused = Une valeur a été refusée, rien n'a été enregistré.
 screen.failed = Certains paramètres n'ont pas pu être enregistrés. Préviens un admin.
 screen.empty = Aucun paramètre ne peut être modifié ici.
 settings.group = Écran des paramètres
-settings.appearance = Apparence
+settings.appearance = Thèmes
 settings.theme = Thème de l'écran des paramètres
 screen.unbound = Aucune
 settings.controls = Contrôles

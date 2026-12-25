@@ -1,0 +1,36 @@
+$C = "../../Common.ui";
+// The name block, the bands and the palette of the settings, which are those of the journal
+$T = "../Settings/Styles.ui";
+
+@Glyph = #93b4be;
+@Fitted = (HorizontalAlignment: Center, VerticalAlignment: Center, ShrinkTextToFit: true, MinShrinkTextToFitFontSize: 9);
+@CurrentTab = (...$T.@PageTitleStyle, ...@Fitted);
+@Under = (FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 2.5, TextColor: $T.@Muted, HorizontalAlignment: Center, VerticalAlignment: Center);
+@NearLabel = (...$T.@ActionLabelStyle, ...@Fitted, TextColor: $T.@Muted);
+@FarLabel = (...@NearLabel, FontSize: 11, TextColor: $T.@Dim);
+@NearTab = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @NearLabel),
+  Hovered: (Background: $T.@BandHovered, LabelStyle: (...@NearLabel, TextColor: $T.@Cream)),
+  Pressed: (Background: $T.@BandPressed, LabelStyle: (...@NearLabel, TextColor: $T.@Neon)),
+  Sounds: $C.@ButtonSounds
+);
+@FarTab = TextButtonStyle(
+  Default: (Background: (Color: #000000(0)), LabelStyle: @FarLabel),
+  Hovered: (Background: $T.@BandHovered, LabelStyle: (...@FarLabel, TextColor: $T.@Cream)),
+  Pressed: (Background: $T.@BandPressed, LabelStyle: (...@FarLabel, TextColor: $T.@Neon)),
+  Sounds: $C.@ButtonSounds
+);
+// Too narrow for a band
+@AllStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: #14506b(0.82)),
+  Pressed: (Background: #14506b),
+  Sounds: $C.@ButtonSounds
+);
+@TileStyle = ButtonStyle(
+  Default: (Background: #000000(0)),
+  Hovered: (Background: "../Shared/Halo.png"),
+  Pressed: (Background: "../Shared/Halo.png"),
+  Sounds: $C.@ButtonSounds
+);
+@TileName = (...$T.@ActionLabelStyle, ...@Fitted);

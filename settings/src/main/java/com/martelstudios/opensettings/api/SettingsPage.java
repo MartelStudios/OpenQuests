@@ -26,6 +26,8 @@ public final class SettingsPage {
     private final int order;
     private final Set<String> permissionGroups;
     private final List<Component> components = new CopyOnWriteArrayList<>();
+    @Nullable
+    private SettingsPanel panel;
 
     SettingsPage(@Nonnull String namespace, @Nonnull String key, @Nonnull String nameKey, int order, @Nonnull String... permissionGroups) {
         if (permissionGroups.length == 0) throw new IllegalArgumentException("Page " + namespace + "/" + key + " names no permission group");
@@ -37,6 +39,23 @@ public final class SettingsPage {
         this.permissionGroups = Set.of(permissionGroups);
         // A node of its own rather than group membership, so operators and custom grants see it too
         PermissionsModule.registerPermission(permission(), permissionGroups);
+    }
+
+    /**
+     * Draws controls of the mod's own under the page's components.
+     */
+    @Nonnull
+    public SettingsPage panel(@Nonnull SettingsPanel panel) {
+        this.panel = panel;
+        return this;
+    }
+
+    /**
+     * @return the mod's own controls, {@code null} when the page has none.
+     */
+    @Nullable
+    public SettingsPanel panel() {
+        return panel;
     }
 
     /**

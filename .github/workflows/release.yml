@@ -14,6 +14,10 @@ on:
         description: 'Version of OpenSettings to publish, or empty to leave it out'
         required: false
         default: ''
+      menu_version:
+        description: 'Version of OpenMenu to publish, or empty to leave it out'
+        required: false
+        default: ''
       dialogues_version:
         description: 'Version of OpenDialogues to publish, or empty to leave it out'
         required: false
@@ -65,6 +69,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           SETTINGS_VERSION: ${{ inputs.settings_version }}
+          MENU_VERSION: ${{ inputs.menu_version }}
           DIALOGUES_VERSION: ${{ inputs.dialogues_version }}
           BRIDGE_VERSION: ${{ inputs.openquestsdialogues_version }}
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
@@ -83,6 +88,10 @@ jobs:
           if [[ -n "$SETTINGS_VERSION" ]]; then
             TAGS+=("settings-v$SETTINGS_VERSION")
             FILES+=$'settings/build/libs/*.jar\n'
+          fi
+          if [[ -n "$MENU_VERSION" ]]; then
+            TAGS+=("menu-v$MENU_VERSION")
+            FILES+=$'menu/build/libs/*.jar\n'
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             TAGS+=("dialogues-v$DIALOGUES_VERSION")
@@ -152,6 +161,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           SETTINGS_VERSION: ${{ inputs.settings_version }}
+          MENU_VERSION: ${{ inputs.menu_version }}
           DIALOGUES_VERSION: ${{ inputs.dialogues_version }}
           BRIDGE_VERSION: ${{ inputs.openquestsdialogues_version }}
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
@@ -166,6 +176,9 @@ jobs:
           fi
           if [[ -n "$SETTINGS_VERSION" ]]; then
             sed -i "s/^settings_version = .*/settings_version = $SETTINGS_VERSION/" settings/gradle.properties
+          fi
+          if [[ -n "$MENU_VERSION" ]]; then
+            sed -i "s/^menu_version = .*/menu_version = $MENU_VERSION/" menu/gradle.properties
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             sed -i "s/^dialogues_version = .*/dialogues_version = $DIALOGUES_VERSION/" dialogues/gradle.properties
@@ -238,7 +251,7 @@ jobs:
       matrix:
         include:
           - name: OpenQuests
-            relations: opennavigation:requiredDependency,opensettings:requiredDependency
+            relations: opennavigation:requiredDependency,opensettings:requiredDependency,openmenu:requiredDependency
             project_id: '1678106'
             changelog: openquests
             file: quests/build/libs/OpenQuests-*.jar
@@ -248,6 +261,12 @@ jobs:
             changelog: opensettings
             file: settings/build/libs/OpenSettings-*.jar
             version_input: settings_version
+          - name: OpenMenu
+            relations: opensettings:requiredDependency,opennavigation:requiredDependency
+            project_id: '1896977'
+            changelog: openmenu
+            file: menu/build/libs/OpenMenu-*.jar
+            version_input: menu_version
           - name: Adventure Quests
             relations: openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
             project_id: '1680200'
@@ -286,13 +305,13 @@ jobs:
             file: mods/cozytalesfishing/build/libs/CozyFishingQuests-*.jar
             version_input: cozyfishingquests_version
           - name: OpenSeries Cinematic Theme
-            relations: openquests:optionalDependency,opendialogues:optionalDependency,opensettings:optionalDependency
+            relations: openquests:optionalDependency,opendialogues:optionalDependency,opensettings:optionalDependency,openmenu:optionalDependency
             project_id: '1858780'
             changelog: cinematictheme
             file: mods/cinematic/build/libs/OpenSeriesCinematicTheme-*.jar
             version_input: cinematictheme_version
           - name: OpenSeries Neon Theme
-            relations: openquests:optionalDependency,opendialogues:optionalDependency,opensettings:optionalDependency
+            relations: openquests:optionalDependency,opendialogues:optionalDependency,opensettings:optionalDependency,openmenu:optionalDependency
             project_id: '1864292'
             changelog: neontheme
             file: mods/neon/build/libs/OpenSeriesNeonTheme-*.jar

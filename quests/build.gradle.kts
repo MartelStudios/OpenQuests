@@ -33,6 +33,8 @@ repositories {
 dependencies {
     vineImplementation("curse.maven:opennavigation-1692713:10196913")
     compileOnly(project(":settings"))
+    compileOnly(project(":menu"))
+    testImplementation(project(":menu"))
     testImplementation(project(":settings"))
 
     // The persistence backends and what a constraint decides from its own fields are exercised off a

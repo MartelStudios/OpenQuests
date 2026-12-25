@@ -211,7 +211,8 @@ it, and its clients never download those textures.
   `HudThemes/Cinematic.json` point at documents under `Common/UI/Custom/Cinematic/Quests/`. The
   server loads a `Server/` folder only for an asset store some mod registered, so without OpenQuests
   these files are never read and log nothing. `Server/OpenSettings/Themes/Cinematic.json` does the
-  same for the OpenSettings screen, with documents under `Common/UI/Custom/Cinematic/Settings/`.
+  same for the OpenSettings screen, with documents under `Common/UI/Custom/Cinematic/Settings/`,
+  and `Server/OpenMenu/Themes/Cinematic.json` for the menu, under `Common/UI/Custom/Cinematic/Menu/`.
 - **The dialogue display is Java.** `CinematicThemePlugin` asks `PluginManager.get().getPlugin(...)`
   whether OpenDialogues is loaded and enabled, and only then calls `CinematicDialogues.register()`,
   which registers a `PageDisplay` drawing `CinematicDialoguePage`, a `DialogueCustomPage` over the

@@ -6,6 +6,7 @@ import com.martelstudios.opensettings.api.Options;
 import com.martelstudios.opensettings.api.Setting;
 import com.martelstudios.opensettings.api.SettingsDraft;
 import com.martelstudios.opensettings.api.SettingsPage;
+import com.martelstudios.opensettings.storage.SettingsStorageException;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -20,6 +21,19 @@ import java.util.function.Predicate;
 final class SettingsScreenEvents {
 
     private SettingsScreenEvents() {}
+
+    @Nullable
+    static String save(@Nonnull SettingsDraft draft, boolean permitted) {
+        if (!permitted) return "opensettings.screen.refused";
+        try {
+            draft.commit();
+            return null;
+        } catch (IllegalArgumentException e) {
+            return "opensettings.screen.refused";
+        } catch (SettingsStorageException e) {
+            return "opensettings.screen.failed";
+        }
+    }
 
     /**
      * @param hasPermission whether the player holds a permission node
@@ -110,6 +124,13 @@ final class SettingsScreenEvents {
     @Nullable
     static UUID layer(@Nonnull SettingsPage page, @Nonnull UUID player) {
         return page.editsServerDefault() ? null : player;
+    }
+
+    /**
+     * @return whether the page has a value waiting for Save, unlike pairs, buttons and panels, which apply at once.
+     */
+    static boolean drafted(@Nonnull SettingsPage page) {
+        return page.components().stream().anyMatch(component -> !(component instanceof Component.Entries) && settingOf(component) != null);
     }
 
     /**
