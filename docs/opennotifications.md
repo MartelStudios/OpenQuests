@@ -2,7 +2,8 @@
 
 Plays what takes over the middle of a player's screen one after the other instead of on top of each other.
 
-Installed alone, it queues every native title (zones, goblin breaches, any mod using `EventTitleUtil`)
+The game already plays its native titles one after the other, but draws them over the banners of mods. OpenNotifications
+puts both in one queue. Installed alone, it holds every native title (zones, goblin breaches, any mod using `EventTitleUtil`)
 together with the sound sent right behind it. Mods that draw their own banner join the queue through the API.
 
 ## Announcing from a mod
