@@ -61,3 +61,5 @@ The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/charact
 - 2026-12-15: reward raised so the quest pays more than it takes (user asked for the review, amounts are the agent's call).
 - 2026-12-15: the pantry uses the approved rewards above. Wheat never pins because a village may lack a farmer. Each return waits until the first step stops running, including on repeats.
 - 2026-12-15: retired the flustered baker and its standalone distribution. The cheese quest and both steps keep their IDs and types. When OpenDialogues revokes the old identity, a running delivery bound to that NPC fails, including on later load. It does not transfer to a cook. The player can take the story again from a cook.
+
+- 2026-12-16: each guard now asks for the leftovers. The cook insists on serving one skewer per guard to make the trick clear (user).
