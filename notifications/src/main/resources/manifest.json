@@ -20,6 +20,6 @@
     "Main": "com.martelstudios.opennotifications.OpenNotificationsPlugin",
     "IncludesAssetPack": false,
     "UpdateChecker": {
-        "CurseForge": ""
+        "CurseForge": "1905473"
     }
 }

@@ -98,7 +98,6 @@ jobs:
             TAGS+=("menu-v$MENU_VERSION")
             FILES+=$'menu/build/libs/*.jar\n'
           fi
-          # GitHub only until its CurseForge project exists
           if [[ -n "$NOTIFICATIONS_VERSION" ]]; then
             TAGS+=("notifications-v$NOTIFICATIONS_VERSION")
             FILES+=$'notifications/build/libs/*.jar\n'
@@ -266,7 +265,7 @@ jobs:
       matrix:
         include:
           - name: OpenQuests
-            relations: opennavigation:requiredDependency,opensettings:requiredDependency,openmenu:requiredDependency
+            relations: opennavigation:requiredDependency,opensettings:requiredDependency,openmenu:requiredDependency,opennotifications:optionalDependency
             project_id: '1678106'
             changelog: openquests
             file: quests/build/libs/OpenQuests-*.jar
@@ -282,6 +281,11 @@ jobs:
             changelog: openmenu
             file: menu/build/libs/OpenMenu-*.jar
             version_input: menu_version
+          - name: OpenNotifications
+            project_id: '1905473'
+            changelog: opennotifications
+            file: notifications/build/libs/OpenNotifications-*.jar
+            version_input: notifications_version
           - name: Adventure Quests
             relations: openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
             project_id: '1680200'
