@@ -8,6 +8,7 @@ import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.martelstudios.openevents.api.OpenEvents;
 import com.martelstudios.openevents.queue.Scheduler;
+import com.martelstudios.openevents.titles.CallingMod;
 import com.martelstudios.openevents.titles.NativeTitleFilter;
 
 import javax.annotation.Nonnull;
@@ -40,7 +41,7 @@ public class OpenEventsPlugin extends JavaPlugin {
         OpenEvents.install(new OpenEvents(id -> Universe.get().getPlayer(id), queues::of,
                                           (announcement, player) -> new PlayerTurn(announcement, player, thread, ownPackets, this::report)));
 
-        NativeTitleFilter titles = new NativeTitleFilter(queues::of, scheduler, ownPackets,
+        NativeTitleFilter titles = new NativeTitleFilter(queues::of, scheduler, ownPackets, new CallingMod(),
                                                          (player, packet) -> player.getPacketHandler().writeNoCache(packet));
         registered = PacketAdapters.registerOutbound(titles);
 

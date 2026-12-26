@@ -47,6 +47,9 @@ An announcement starts 50 ms after it was submitted, so one cancelled in the sam
 - Banners drawn without the API are not seen by the queue.
 - The packet of a sound does not name its title. The first 2D sound sent within 50 ms of a held title, from the
   same thread, waits with it. A sound sent before its title plays early.
-- `HideEventTitle` does not say which title it means. It drops the last native title still waiting, and only
-  reaches the client when none is.
+- `HideEventTitle` does not say which title it means. OpenEvents finds the mod that sent it, drops the last title of
+  that mod still waiting, and otherwise lets it through unless the screen shows the title of another mod or of an
+  announcement. Cancel your own announcement with its handle, never with this packet.
+- A native title shown by the game, from a zone or a JSON interaction, belongs to no mod: any mod can hide it on
+  screen, none can drop it while it waits.
 - Camera effects sent with a native event are not held.

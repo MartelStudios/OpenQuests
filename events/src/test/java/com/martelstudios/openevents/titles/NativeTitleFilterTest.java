@@ -34,8 +34,10 @@ class NativeTitleFilterTest {
     private final Map<UUID, AnnouncementQueue> queues = new HashMap<>();
     private final List<Sent> sent = new ArrayList<>();
     private final PlayerRef player = TestPlayers.player(UUID.randomUUID());
-    private final NativeTitleFilter filter = new NativeTitleFilter(this::queue, scheduler, ownPackets, (to, packet) -> {
+    private String mod = "A";
+    private final NativeTitleFilter filter = new NativeTitleFilter(this::queue, scheduler, ownPackets, () -> mod, (to, packet) -> {
         assertTrue(ownPackets.isSending());
+        assertFalse(this.filter.test(to, packet));
         sent.add(new Sent(scheduler.now(), to, packet));
     });
 
@@ -203,6 +205,93 @@ class NativeTitleFilterTest {
         scheduler.advance(60_000);
 
         assertEquals(List.of(new Sent(1050, player, title)), sent);
+    }
+
+    @Test
+    void hidingLeavesTheWaitingTitleOfAnotherMod() {
+        ShowEventTitle waiting = title(4);
+        filter.test(player, title(4));
+        from("B", () -> filter.test(player, waiting));
+
+        assertFalse(filter.test(player, new HideEventTitle(1)));
+        scheduler.advance(60_000);
+
+        assertEquals(List.of(new Sent(1000, player, waiting)), sent);
+    }
+
+    @Test
+    void hidingDropsOnesOwnWaitingTitleEvenBehindAnother() {
+        ShowEventTitle others = title(5);
+        filter.test(player, title(4));
+        from("B", () -> filter.test(player, title(4)));
+        from("C", () -> filter.test(player, others));
+
+        from("B", () -> assertTrue(filter.test(player, new HideEventTitle(1))));
+        scheduler.advance(60_000);
+
+        assertEquals(List.of(new Sent(7000, player, others)), sent);
+    }
+
+    @Test
+    void hidingDoesNotWipeTheTitleOfAnotherMod() {
+        ShowEventTitle next = title(4);
+        filter.test(player, title(4));
+
+        from("B", () -> assertTrue(filter.test(player, new HideEventTitle(1))));
+        filter.test(player, next);
+        scheduler.advance(60_000);
+
+        assertEquals(List.of(new Sent(7000, player, next)), sent);
+    }
+
+    @Test
+    void aReplayedTitleStillBelongsToItsMod() {
+        filter.test(player, title(4));
+        from("B", () -> filter.test(player, title(4)));
+        scheduler.advance(7000);
+
+        assertTrue(filter.test(player, new HideEventTitle(1)));
+        from("B", () -> assertFalse(filter.test(player, new HideEventTitle(1))));
+    }
+
+    @Test
+    void aTitleOfTheGameCanBeHiddenByAnyMod() {
+        from(null, () -> filter.test(player, title(4)));
+
+        assertFalse(filter.test(player, new HideEventTitle(1)));
+    }
+
+    @Test
+    void hidingDoesNotWipeTheTitleOfAnAnnouncement() {
+        ownPackets.send(() -> filter.test(player, title(4)));
+        assertTrue(filter.test(player, new HideEventTitle(1)));
+
+        ownPackets.send(() -> filter.test(player, new HideEventTitle(0)));
+        assertFalse(filter.test(player, new HideEventTitle(1)));
+    }
+
+    @Test
+    void anEndlessTitleCanStillBeHiddenAfterItsTurn() {
+        filter.test(player, title(Float.POSITIVE_INFINITY));
+        scheduler.advance(40_000);
+
+        from("B", () -> assertTrue(filter.test(player, new HideEventTitle(1))));
+        assertFalse(filter.test(player, new HideEventTitle(1)));
+    }
+
+    @Test
+    void aTitleThatFadedOutProtectsNothing() {
+        filter.test(player, title(4));
+        scheduler.advance(7000);
+
+        from("B", () -> assertFalse(filter.test(player, new HideEventTitle(1))));
+    }
+
+    private void from(String sender, Runnable action) {
+        String before = mod;
+        mod = sender;
+        action.run();
+        mod = before;
     }
 
     private AnnouncementQueue queue(UUID id) {
