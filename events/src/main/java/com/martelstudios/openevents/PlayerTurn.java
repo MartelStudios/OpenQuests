@@ -1,0 +1,75 @@
+package com.martelstudios.openevents;
+
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.martelstudios.openevents.api.Announcement;
+import com.martelstudios.openevents.queue.Turn;
+
+import javax.annotation.Nonnull;
+import java.util.function.Consumer;
+
+/**
+ * The turn of an announcement submitted by a mod.
+ */
+final class PlayerTurn implements Turn {
+
+    private final Announcement announcement;
+    private final PlayerRef player;
+    private final PlayerThread thread;
+    private final OwnPackets ownPackets;
+    private final Consumer<Throwable> errors;
+    private final long durationMillis;
+    private volatile boolean stopped;
+    private volatile boolean shown;
+
+    /**
+     * @param errors told what the announcement throws
+     * @throws IllegalArgumentException if the duration of the announcement is out of bounds.
+     */
+    PlayerTurn(@Nonnull Announcement announcement, @Nonnull PlayerRef player, @Nonnull PlayerThread thread, @Nonnull OwnPackets ownPackets, @Nonnull Consumer<Throwable> errors) {
+        this.announcement = announcement;
+        this.player = player;
+        this.thread = thread;
+        this.ownPackets = ownPackets;
+        this.errors = errors;
+        this.durationMillis = announcement.durationMillis();
+
+        if (durationMillis < 1 || durationMillis > Announcement.MAX_DURATION_MILLIS) {
+            throw new IllegalArgumentException("An announcement lasts from 1 to " + Announcement.MAX_DURATION_MILLIS + " ms, not " + durationMillis);
+        }
+    }
+
+    @Override
+    public long durationMillis() {
+        return durationMillis;
+    }
+
+    @Override
+    public void start(@Nonnull Runnable failed) {
+        thread.run(player, () -> {
+            if (stopped) return;
+            shown = true;
+            if (!call(() -> announcement.show(player))) failed.run();
+        }, failed);
+    }
+
+    @Override
+    public void stop() {
+        stopped = true;
+        thread.run(player, () -> {
+            if (!shown) return;
+            shown = false;
+            call(() -> announcement.hide(player));
+        }, () -> {});
+    }
+
+    /** One mod's error must not reach the queue the others share. */
+    private boolean call(@Nonnull Runnable action) {
+        try {
+            ownPackets.send(action);
+            return true;
+        } catch (RuntimeException | LinkageError e) {
+            errors.accept(e);
+            return false;
+        }
+    }
+}
