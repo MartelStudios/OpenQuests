@@ -52,4 +52,6 @@ An announcement starts 50 ms after it was submitted, so one cancelled in the sam
   announcement. Cancel your own announcement with its handle, never with this packet.
 - A native title shown by the game, from a zone or a JSON interaction, belongs to no mod: any mod can hide it on
   screen, none can drop it while it waits.
+- A native title sent again to update itself, such as a countdown, is queued like any other and falls behind. Draw it in
+  one announcement instead.
 - Camera effects sent with a native event are not held.

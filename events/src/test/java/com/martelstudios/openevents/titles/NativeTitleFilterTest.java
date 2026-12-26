@@ -265,9 +265,6 @@ class NativeTitleFilterTest {
     void hidingDoesNotWipeTheTitleOfAnAnnouncement() {
         ownPackets.send(() -> filter.test(player, title(4)));
         assertTrue(filter.test(player, new HideEventTitle(1)));
-
-        ownPackets.send(() -> filter.test(player, new HideEventTitle(0)));
-        assertFalse(filter.test(player, new HideEventTitle(1)));
     }
 
     @Test
@@ -285,6 +282,15 @@ class NativeTitleFilterTest {
         scheduler.advance(7000);
 
         from("B", () -> assertFalse(filter.test(player, new HideEventTitle(1))));
+    }
+
+    @Test
+    void aTitleGivenUpDoesNotSwallowTheHide() {
+        filter.test(player, title(Float.POSITIVE_INFINITY));
+        filter.test(player, title(4));
+        scheduler.advance(20_000);
+
+        assertFalse(filter.test(player, new HideEventTitle(1)));
     }
 
     private void from(String sender, Runnable action) {

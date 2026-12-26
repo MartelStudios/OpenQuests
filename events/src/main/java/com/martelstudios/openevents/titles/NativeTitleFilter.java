@@ -71,10 +71,6 @@ public final class NativeTitleFilter implements PlayerPacketFilter {
             if (drawn == null || drawn.title != title) draw(title, ANNOUNCEMENT, now);
         }
 
-        private synchronized void wipe() {
-            drawn = null;
-        }
-
         /** An unknown sender on either side gets the benefit of the doubt. */
         private synchronized boolean showsTitleOfAnother(@Nullable String sender, long now) {
             return drawn != null && !drawn.isOver(now) && drawn.sender != null && sender != null && !drawn.sender.equals(sender);
@@ -84,7 +80,7 @@ public final class NativeTitleFilter implements PlayerPacketFilter {
         private synchronized boolean dropLastWaiting(@Nullable String sender) {
             for (Iterator<QueuedTitle> last = queued.descendingIterator(); last.hasNext(); ) {
                 QueuedTitle title = last.next();
-                if (Objects.equals(title.sender, sender) && title.ticket.cancelIfWaiting()) {
+                if (Objects.equals(title.sender, sender) && !title.ticket.isDone() && title.ticket.cancelIfWaiting()) {
                     last.remove();
                     return true;
                 }
@@ -122,7 +118,7 @@ public final class NativeTitleFilter implements PlayerPacketFilter {
     @Override
     public boolean test(PlayerRef player, Packet packet) {
         if (ownPackets.isSending()) {
-            follow(player, packet);
+            if (packet instanceof ShowEventTitle title) of(player).drawOwn(title, clock.now());
             return false;
         }
         return switch (packet) {
@@ -138,15 +134,6 @@ public final class NativeTitleFilter implements PlayerPacketFilter {
      */
     public void forget(@Nonnull UUID player) {
         titles.remove(player);
-    }
-
-    /** Keeps track of what a turn draws, for the mods that hide a title without naming it. */
-    private void follow(@Nonnull PlayerRef player, @Nonnull Packet packet) {
-        switch (packet) {
-            case ShowEventTitle title -> of(player).drawOwn(title, clock.now());
-            case HideEventTitle _ -> of(player).wipe();
-            default -> {}
-        }
     }
 
     private boolean show(@Nonnull PlayerRef player, @Nonnull ShowEventTitle title) {
@@ -182,7 +169,6 @@ public final class NativeTitleFilter implements PlayerPacketFilter {
         String mod = callingMod.get();
         if (sent.dropLastWaiting(mod) || sent.showsTitleOfAnother(mod, clock.now())) return true;
 
-        sent.wipe();
         sent.endAfter(Math.max(0, millis(hide.fadeOutDuration)));
         return false;
     }

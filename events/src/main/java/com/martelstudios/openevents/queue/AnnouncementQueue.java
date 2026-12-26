@@ -199,13 +199,17 @@ public final class AnnouncementQueue {
         @Override
         public boolean claim() {
             synchronized (AnnouncementQueue.this) {
-                switch (state) {
-                    case STARTING -> show(this);
-                    case STOPPING -> state = State.WIPING;
-                    default -> {
-                        return false;
-                    }
-                }
+                if (state != State.STARTING) return false;
+                show(this);
+                return true;
+            }
+        }
+
+        @Override
+        public boolean claimToWipe() {
+            synchronized (AnnouncementQueue.this) {
+                if (state != State.STOPPING) return false;
+                state = State.WIPING;
                 return true;
             }
         }

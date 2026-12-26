@@ -52,9 +52,12 @@ final class PlayerTurn implements Turn {
     @Override
     public void stop(@Nonnull Slot slot) {
         thread.run(player, () -> {
-            if (!slot.claim()) return;
-            call(() -> announcement.hide(player));
-            slot.release();
+            if (!slot.claimToWipe()) return;
+            try {
+                call(() -> announcement.hide(player));
+            } finally {
+                slot.release();
+            }
         }, slot::release);
     }
 
@@ -63,7 +66,7 @@ final class PlayerTurn implements Turn {
         try {
             ownPackets.send(action);
             return true;
-        } catch (RuntimeException | LinkageError e) {
+        } catch (Exception | LinkageError e) {
             errors.accept(e);
             return false;
         }

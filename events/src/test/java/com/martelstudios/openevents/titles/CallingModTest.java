@@ -36,29 +36,34 @@ class CallingModTest {
 
     @Test
     void aBuiltInPluginIsNoMod() throws Exception {
-        assertNull(code("Instances", true, callingMod).get());
+        assertNull(code("Hytale", "Instances", true, callingMod).get());
+    }
+
+    @Test
+    void aModRunFromItsProjectIsStillAMod() throws Exception {
+        assertNotNull(code("Test", "Developed", true, callingMod).get());
     }
 
     @Test
     void aModIsNamedTheSameFromOneCallToTheNext() throws Exception {
-        Supplier<String> mod = code("First", false, callingMod);
+        Supplier<String> mod = code("Test", "First", false, callingMod);
 
         assertNotNull(mod.get());
-        assertEquals(mod.get(), code("First", false, callingMod).get());
+        assertEquals(mod.get(), code("Test", "First", false, callingMod).get());
     }
 
     @Test
     void theModClosestToTheCallIsTheOneNamed() throws Exception {
-        Supplier<String> second = code("Second", false, callingMod);
+        Supplier<String> second = code("Test", "Second", false, callingMod);
 
         assertNotNull(second.get());
-        assertEquals(second.get(), code("First", false, second).get());
+        assertEquals(second.get(), code("Test", "First", false, second).get());
     }
 
     @SuppressWarnings("unchecked")
-    private static Supplier<String> code(String mod, boolean builtIn, Supplier<String> called) throws Exception {
+    private static Supplier<String> code(String group, String mod, boolean builtIn, Supplier<String> called) throws Exception {
         URL classes = ModCode.class.getProtectionDomain().getCodeSource().getLocation();
-        PluginClassLoader loader = new PluginClassLoader(null, new PluginIdentifier("Test", mod), builtIn, true, classes);
+        PluginClassLoader loader = new PluginClassLoader(null, new PluginIdentifier(group, mod), builtIn, true, classes);
         Class<?> code = loader.loadLocalClass(ModCode.class.getName());
         assertEquals(loader, code.getClassLoader());
         return (Supplier<String>) code.getConstructor(Supplier.class).newInstance(called);

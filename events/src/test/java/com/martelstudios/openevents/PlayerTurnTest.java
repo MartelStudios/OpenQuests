@@ -9,6 +9,7 @@ import com.martelstudios.openevents.queue.Ticket;
 import com.martelstudios.openevents.queue.Turn;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -31,6 +32,7 @@ class PlayerTurnTest {
     private final List<String> log = new ArrayList<>();
     private final List<Throwable> errors = new ArrayList<>();
     private boolean inWorld = true;
+    private Runnable hide = () -> log.add("hide own=" + ownPackets.isSending());
 
     @Test
     void showsOnTheWorldThreadWithItsPacketsMarkedAsOwn() {
@@ -157,11 +159,76 @@ class PlayerTurnTest {
     }
 
     @Test
+    void aLateSecondTryDoesNotShowAgainWhatWasCancelled() {
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        scheduler.advance(2250);
+        assertEquals(2, worldTasks.size());
+        submitNative();
+
+        worldTasks.poll().run();
+        ticket.cancel();
+        runWorld();
+
+        assertEquals(List.of("show", "hide own=true", "native"), log);
+    }
+
+    @Test
+    void aHideThatThrowsAnythingGivesTheScreenBackAndIsReported() {
+        IOException undeclared = new IOException("undeclared");
+        hide = () -> PlayerTurnTest.<RuntimeException>sneak(undeclared);
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        runWorld();
+        submitNative();
+
+        ticket.cancel();
+        runWorld();
+
+        assertEquals(List.of("show", "native"), log);
+        assertEquals(List.of(undeclared), errors);
+    }
+
+    @Test
+    void aHideThatFailsBadlyStillGivesTheScreenBack() {
+        hide = () -> {
+            throw new AssertionError("bad");
+        };
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        runWorld();
+        submitNative();
+
+        ticket.cancel();
+        assertThrows(AssertionError.class, this::runWorld);
+
+        assertEquals(List.of("show", "native"), log);
+    }
+
+    @Test
+    void theEndOfATurnWaitsForAHideUnderWay() {
+        hide = () -> {
+            scheduler.advance(2000);
+            log.add("hidden");
+        };
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        runWorld();
+        submitNative();
+
+        ticket.cancel();
+        runWorld();
+
+        assertEquals(List.of("show", "hidden", "native"), log);
+    }
+
+    @Test
     void refusesADurationOutOfBounds() {
         assertThrows(IllegalArgumentException.class, () -> turn(0, () -> {}));
         assertThrows(IllegalArgumentException.class, () -> turn(-1, () -> {}));
         assertThrows(IllegalArgumentException.class, () -> turn(30_001, () -> {}));
         assertEquals(30_000, turn(30_000, () -> {}).durationMillis());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> void sneak(Throwable error) throws T {
+        throw (T) error;
     }
 
     private PlayerTurn turn(long durationMillis, Runnable show) {
@@ -178,7 +245,7 @@ class PlayerTurnTest {
 
             @Override
             public void hide(PlayerRef shownTo) {
-                log.add("hide own=" + ownPackets.isSending());
+                hide.run();
             }
         };
         return new PlayerTurn(announcement, player, (reached, task, absent) -> {

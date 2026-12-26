@@ -7,11 +7,18 @@ package com.martelstudios.openevents.queue;
 public interface Slot {
 
     /**
-     * Asked right before showing or hiding, from the thread that does it.
+     * Asked right before showing, from the thread that does it.
      *
-     * @return {@code false} when the turn no longer has the screen, and must not touch it.
+     * @return {@code false} when the turn no longer has the screen or was already shown, and must not draw.
      */
     boolean claim();
+
+    /**
+     * Asked right before hiding, from the thread that does it. The screen is then kept until {@link #release}.
+     *
+     * @return {@code false} when there is nothing of this turn left to wipe.
+     */
+    boolean claimToWipe();
 
     /**
      * Gives the screen to the next turn.
