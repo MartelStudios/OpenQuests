@@ -80,51 +80,63 @@ jobs:
           NEONTHEME_VERSION: ${{ inputs.neontheme_version }}
         run: |
           FILES=""
+          CHANGELOGS=""
           TAGS=()
           if [[ -n "$VERSION" ]]; then
             TAGS+=("v$VERSION")
             FILES+=$'quests/build/libs/*.jar\n'
+            CHANGELOGS+="openquests/$VERSION OpenQuests"$'\n'
           fi
           if [[ -n "$SETTINGS_VERSION" ]]; then
             TAGS+=("settings-v$SETTINGS_VERSION")
             FILES+=$'settings/build/libs/*.jar\n'
+            CHANGELOGS+="opensettings/$SETTINGS_VERSION OpenSettings"$'\n'
           fi
           if [[ -n "$MENU_VERSION" ]]; then
             TAGS+=("menu-v$MENU_VERSION")
             FILES+=$'menu/build/libs/*.jar\n'
+            CHANGELOGS+="openmenu/$MENU_VERSION OpenMenu"$'\n'
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             TAGS+=("dialogues-v$DIALOGUES_VERSION")
             FILES+=$'dialogues/build/libs/*.jar\n'
+            CHANGELOGS+="opendialogues/$DIALOGUES_VERSION OpenDialogues"$'\n'
           fi
           if [[ -n "$BRIDGE_VERSION" ]]; then
             TAGS+=("openquestsdialogues-v$BRIDGE_VERSION")
             FILES+=$'mods/openquestsdialogues/build/libs/*.jar\n'
+            CHANGELOGS+="openquestsdialogues/$BRIDGE_VERSION OpenQuests Dialogues"$'\n'
           fi
           if [[ -n "$ADVENTUREQUESTS_VERSION" ]]; then
             TAGS+=("adventurequests-v$ADVENTUREQUESTS_VERSION")
             FILES+=$'mods/adventurequests/build/distributions/*.zip\n'
+            CHANGELOGS+="adventurequests/$ADVENTUREQUESTS_VERSION Adventure Quests"$'\n'
           fi
           if [[ -n "$PACK_VERSION" ]]; then
             TAGS+=("mmoskilltree-v$PACK_VERSION")
             FILES+=$'mods/mmoskilltree/build/libs/*.jar\n'
+            CHANGELOGS+="mmoskilltree/$PACK_VERSION OpenQuests MMOSkillTree"$'\n'
           fi
           if [[ -n "$LIVINGWORLDQUESTS_VERSION" ]]; then
             TAGS+=("livingworldquests-v$LIVINGWORLDQUESTS_VERSION")
             FILES+=$'mods/livingworldevents/build/libs/*.jar\n'
+            CHANGELOGS+="livingworldquests/$LIVINGWORLDQUESTS_VERSION Living World Quests"$'\n'
           fi
           # GitHub only until its CurseForge project exists
           if [[ -n "$COZYFISHINGQUESTS_VERSION" ]]; then
             TAGS+=("cozyfishingquests-v$COZYFISHINGQUESTS_VERSION")
             FILES+=$'mods/cozytalesfishing/build/libs/*.jar\n'
+            CHANGELOGS+="cozyfishingquests/$COZYFISHINGQUESTS_VERSION Cozy Fishing Quests"$'\n'
           fi
           if [[ -n "$CINEMATICTHEME_VERSION" ]]; then
             TAGS+=("cinematictheme-v$CINEMATICTHEME_VERSION")
             FILES+=$'mods/cinematic/build/libs/*.jar\n'
+            CHANGELOGS+="cinematictheme/$CINEMATICTHEME_VERSION OpenSeries Cinematic Theme"$'\n'
           fi
           if [[ -n "$NEONTHEME_VERSION" ]]; then
             TAGS+=("neontheme-v$NEONTHEME_VERSION")
             FILES+=$'mods/neon/build/libs/*.jar\n'
+            CHANGELOGS+="neontheme/$NEONTHEME_VERSION OpenSeries Neon Theme"$'\n'
           fi
           if [[ ${#TAGS[@]} -eq 0 ]]; then
             echo "::error::Give at least one version to release."
@@ -132,7 +144,7 @@ jobs:
           fi
           TAG="${TAGS[0]}"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          { echo "TAG=$TAG"; echo "TAGS=${TAGS[*]}"; echo "FILES<<EOF"; printf '%s' "$FILES"; echo "EOF"; } >> "$GITHUB_ENV"
+          { echo "TAG=$TAG"; echo "TAGS=${TAGS[*]}"; echo "FILES<<EOF"; printf '%s' "$FILES"; echo "EOF"; echo "CHANGELOGS<<EOF"; printf '%s' "$CHANGELOGS"; echo "EOF"; } >> "$GITHUB_ENV"
 
       # An app installed on the repository is an actor the ruleset can name, which GITHUB_TOKEN
       # is not, and the version commit lands on main, so it needs that exception.
@@ -147,6 +159,22 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ steps.app-token.outputs.token }}
+
+      # Before the version commit, while HEAD is still the merge of the release pull request
+      - name: Write the release notes
+        run: |
+          {
+            while read -r changelog name; do
+              printf '## %s %s\n\n' "$name" "${changelog#*/}"
+              if [[ -f "docs/changelogs/$changelog.md" ]]; then
+                cat "docs/changelogs/$changelog.md"
+              else
+                echo "::warning::No docs/changelogs/$changelog.md, $name is released without its changelog." >&2
+              fi
+              printf '\n\n'
+            done < <(printf '%s' "$CHANGELOGS")
+            git log -1 --format=%s | sed -nE "s|^Merge pull request #([0-9]+) from [^/]+/release/.*|**Pull request**: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/\1|p"
+          } > "$RUNNER_TEMP/release-notes.md"
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -224,7 +252,7 @@ jobs:
         with:
           tag_name: ${{ env.TAG }}
           files: ${{ env.FILES }}
-          generate_release_notes: true
+          body_path: ${{ runner.temp }}/release-notes.md
           fail_on_unmatched_files: true
 
       # Handed to the CurseForge job rather than rebuilt there: what is published has to be the
