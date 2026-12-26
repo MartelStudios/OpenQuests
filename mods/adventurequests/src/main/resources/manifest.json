@@ -11,7 +11,7 @@
     "Website": "https://github.com/MartelStudios/OpenQuests",
     "ServerVersion": "^0.8.1",
     "Dependencies": {
-        "MartelStudios:OpenQuests": "^6.6.0",
+        "MartelStudios:OpenQuests": "^6.7.0",
         "MartelStudios:OpenDialogues": "^4.3.0",
         "MartelStudios:OpenQuestsDialogues": "^3.2.0"
     },
