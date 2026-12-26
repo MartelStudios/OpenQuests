@@ -2,7 +2,10 @@ package com.martelstudios.openquests.extension.feedback;
 
 import com.hypixel.hytale.event.EventPriority;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
+import com.hypixel.hytale.common.plugin.PluginIdentifier;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
+import com.hypixel.hytale.server.core.plugin.PluginBase;
+import com.hypixel.hytale.server.core.plugin.PluginManager;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.events.QuestCompletedEvent;
 import com.martelstudios.openquests.core.events.QuestPlayerAbandonedEvent;
@@ -18,6 +21,8 @@ import java.util.concurrent.TimeUnit;
  */
 public final class FeedbackFeature {
 
+    private static final PluginIdentifier OPEN_EVENTS = new PluginIdentifier("MartelStudios", "OpenEvents");
+
     private FeedbackFeature() {}
 
     public static void register(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services, @Nonnull QuestThemes themes) {
@@ -25,7 +30,7 @@ public final class FeedbackFeature {
             ScheduledFuture<?> future = plugin.getTaskRegistry().schedule(task, delayMillis, TimeUnit.MILLISECONDS);
             return () -> future.cancel(false);
         });
-        var service = new QuestFeedbackService(themes, stage, new DirectOutcomeStage());
+        var service = new QuestFeedbackService(themes, stage, outcomeStage(plugin, services));
 
         plugin.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> stage.forget(event.getPlayerRef().getUuid()));
 
@@ -35,5 +40,19 @@ public final class FeedbackFeature {
               .registerGlobal(EventPriority.FIRST, QuestCompletedEvent.class, service::handleQuestCompleted);
         plugin.getEventRegistry()
               .registerGlobal(EventPriority.FIRST, QuestPlayerAbandonedEvent.class, service::handleQuestPlayerAbandoned);
+    }
+
+    /**
+     * Outcomes queue with what other mods announce when OpenEvents is there, and play at once when it is not.
+     */
+    @Nonnull
+    private static OutcomeStage outcomeStage(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
+        PluginBase openEvents = PluginManager.get().getPlugin(OPEN_EVENTS);
+        if (openEvents == null || openEvents.getState().isInactive()) return new DirectOutcomeStage();
+
+        QuestGroups groups = new QuestGroups(services.getQuestProgressionService()::getQuest);
+        GroupOutcomeStage stage = new GroupOutcomeStage(new QueuedOutcomeStage(), groups::of);
+        plugin.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> stage.forget(event.getPlayerRef().getUuid()));
+        return stage;
     }
 }
