@@ -18,6 +18,10 @@ on:
         description: 'Version of OpenMenu to publish, or empty to leave it out'
         required: false
         default: ''
+      notifications_version:
+        description: 'Version of OpenNotifications to publish, or empty to leave it out'
+        required: false
+        default: ''
       dialogues_version:
         description: 'Version of OpenDialogues to publish, or empty to leave it out'
         required: false
@@ -70,6 +74,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           SETTINGS_VERSION: ${{ inputs.settings_version }}
           MENU_VERSION: ${{ inputs.menu_version }}
+          NOTIFICATIONS_VERSION: ${{ inputs.notifications_version }}
           DIALOGUES_VERSION: ${{ inputs.dialogues_version }}
           BRIDGE_VERSION: ${{ inputs.openquestsdialogues_version }}
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
@@ -92,6 +97,10 @@ jobs:
           if [[ -n "$MENU_VERSION" ]]; then
             TAGS+=("menu-v$MENU_VERSION")
             FILES+=$'menu/build/libs/*.jar\n'
+          fi
+          if [[ -n "$NOTIFICATIONS_VERSION" ]]; then
+            TAGS+=("notifications-v$NOTIFICATIONS_VERSION")
+            FILES+=$'notifications/build/libs/*.jar\n'
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             TAGS+=("dialogues-v$DIALOGUES_VERSION")
@@ -162,6 +171,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           SETTINGS_VERSION: ${{ inputs.settings_version }}
           MENU_VERSION: ${{ inputs.menu_version }}
+          NOTIFICATIONS_VERSION: ${{ inputs.notifications_version }}
           DIALOGUES_VERSION: ${{ inputs.dialogues_version }}
           BRIDGE_VERSION: ${{ inputs.openquestsdialogues_version }}
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
@@ -179,6 +189,9 @@ jobs:
           fi
           if [[ -n "$MENU_VERSION" ]]; then
             sed -i "s/^menu_version = .*/menu_version = $MENU_VERSION/" menu/gradle.properties
+          fi
+          if [[ -n "$NOTIFICATIONS_VERSION" ]]; then
+            sed -i "s/^notifications_version = .*/notifications_version = $NOTIFICATIONS_VERSION/" notifications/gradle.properties
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             sed -i "s/^dialogues_version = .*/dialogues_version = $DIALOGUES_VERSION/" dialogues/gradle.properties
@@ -215,7 +228,8 @@ jobs:
         run: |
           git config user.name "${{ steps.app-token.outputs.app-slug }}[bot]"
           git config user.email "${{ steps.app-token.outputs.installation-id }}+${{ steps.app-token.outputs.app-slug }}[bot]@users.noreply.github.com"
-          git commit -am "chore: release ${TAG#v}"
+          # Nothing to commit when the version asked for is already the one in the repository
+          git diff --quiet || git commit -am "chore: release ${TAG#v}"
           for tag in $TAGS; do git tag "$tag"; done
           git push origin HEAD $TAGS
 
@@ -251,7 +265,7 @@ jobs:
       matrix:
         include:
           - name: OpenQuests
-            relations: opennavigation:requiredDependency,opensettings:requiredDependency,openmenu:requiredDependency
+            relations: opennavigation:requiredDependency,opensettings:requiredDependency,openmenu:requiredDependency,opennotifications:requiredDependency
             project_id: '1678106'
             changelog: openquests
             file: quests/build/libs/OpenQuests-*.jar
@@ -267,6 +281,11 @@ jobs:
             changelog: openmenu
             file: menu/build/libs/OpenMenu-*.jar
             version_input: menu_version
+          - name: OpenNotifications
+            project_id: '1905473'
+            changelog: opennotifications
+            file: notifications/build/libs/OpenNotifications-*.jar
+            version_input: notifications_version
           - name: Adventure Quests
             relations: openquests:requiredDependency,opendialogues:requiredDependency,openquests-dialogues:requiredDependency
             project_id: '1680200'

@@ -21,4 +21,14 @@ public final class BannerAnnouncer implements QuestOutcomeAnnouncer {
     public void announce(@Nonnull PlayerRef player, @Nonnull QuestBanner banner) {
         stage.play(player.getUuid(), banner, look);
     }
+
+    @Override
+    public long durationMillis() {
+        return look.fadeInMillis() + look.holdMillis() + look.fadeOutMillis();
+    }
+
+    @Override
+    public void withdraw(@Nonnull PlayerRef player) {
+        stage.stop(player.getUuid());
+    }
 }

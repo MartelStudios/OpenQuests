@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 class QuestOutcomeAnnouncerTest {
@@ -33,5 +34,11 @@ class QuestOutcomeAnnouncerTest {
     @Test
     void aLookGivesTheBanner() {
         assertInstanceOf(BannerAnnouncer.class, display.announcer(new QuestBannerLook("in.ui", "out.ui", 4, 300, 3000, 600), stage));
+    }
+
+    @Test
+    void eachSaysHowLongItHoldsTheScreen() {
+        assertEquals(5000, new TitleAnnouncer().durationMillis());
+        assertEquals(3950, new BannerAnnouncer(stage, new QuestBannerLook("in.ui", "out.ui", 4, 350, 3000, 600)).durationMillis());
     }
 }

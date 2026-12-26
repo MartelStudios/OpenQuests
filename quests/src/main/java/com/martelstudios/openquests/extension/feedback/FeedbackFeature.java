@@ -25,7 +25,7 @@ public final class FeedbackFeature {
             ScheduledFuture<?> future = plugin.getTaskRegistry().schedule(task, delayMillis, TimeUnit.MILLISECONDS);
             return () -> future.cancel(false);
         });
-        var service = new QuestFeedbackService(themes, stage);
+        var service = new QuestFeedbackService(themes, stage, outcomeStage(plugin, services));
 
         plugin.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> stage.forget(event.getPlayerRef().getUuid()));
 
@@ -35,5 +35,16 @@ public final class FeedbackFeature {
               .registerGlobal(EventPriority.FIRST, QuestCompletedEvent.class, service::handleQuestCompleted);
         plugin.getEventRegistry()
               .registerGlobal(EventPriority.FIRST, QuestPlayerAbandonedEvent.class, service::handleQuestPlayerAbandoned);
+    }
+
+    /**
+     * Outcomes queue with what other mods announce, and a group speaks for its steps.
+     */
+    @Nonnull
+    private static OutcomeStage outcomeStage(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
+        QuestGroups groups = new QuestGroups(services.getQuestProgressionService()::getQuest);
+        GroupOutcomeStage stage = new GroupOutcomeStage(new QueuedOutcomeStage(), groups::of);
+        plugin.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> stage.forget(event.getPlayerRef().getUuid()));
+        return stage;
     }
 }

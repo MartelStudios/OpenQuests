@@ -43,14 +43,17 @@ public class QuestFeedbackService {
     private static final String DEFAULT_ABANDONED_SOUND = "SFX_OpenQuests_Quest_Abandoned";
 
     private final QuestThemes themes;
-    private final QuestBannerStage stage;
+    private final QuestBannerStage banners;
+    private final OutcomeStage stage;
 
     /**
-     * @param themes gives the HUD display and theme the outcome is shown with
-     * @param stage  plays the banners of themes that have one
+     * @param themes  gives the HUD display and theme the outcome is shown with
+     * @param banners plays the banners of themes that have one
+     * @param stage   decides when each outcome plays
      */
-    public QuestFeedbackService(@Nonnull QuestThemes themes, @Nonnull QuestBannerStage stage) {
+    public QuestFeedbackService(@Nonnull QuestThemes themes, @Nonnull QuestBannerStage banners, @Nonnull OutcomeStage stage) {
         this.themes = themes;
+        this.banners = banners;
         this.stage = stage;
     }
 
@@ -87,27 +90,27 @@ public class QuestFeedbackService {
         PlayerRef playerRef = Universe.get().getPlayer(playerId);
         if (playerRef == null) return;
 
-        showTitle(playerRef, quest, state);
+        QuestBanner banner = bannerOf(quest, state);
+        QuestOutcomeAnnouncer announcer = themes.hudDisplay().announcer(themes.hudBanner().orElse(null), banners);
+        String sound = resolveSound(quest, state);
 
-        playSound(playerRef, resolveSound(quest, state));
+        stage.submit(new QuestOutcome(playerRef, quest.getId(), announcer, banner, () -> playSound(playerRef, sound)));
     }
 
     /**
-     * The quest's own name and the line saying what became of it, drawn the way the HUD theme chose.
+     * The quest's own name and the line saying what became of it.
      */
-    private void showTitle(@Nonnull PlayerRef playerRef, @Nonnull AbstractQuestProgression<?> quest, @Nonnull QuestState state) {
+    @Nonnull
+    private static QuestBanner bannerOf(@Nonnull AbstractQuestProgression<?> quest, @Nonnull QuestState state) {
         QuestBannerKind kind = switch (state) {
             case SUCCESSFUL -> QuestBannerKind.SUCCESSFUL;
             case FAILED -> QuestBannerKind.FAILED;
             case ABANDONED -> QuestBannerKind.ABANDONED;
-            default -> null;
+            default -> throw new IllegalArgumentException("A quest does not end " + state);
         };
-        if (kind == null) return;
 
         Message status = Message.translation("openquests.feedback." + kind.name().toLowerCase(Locale.ROOT));
-        QuestBanner banner = new QuestBanner(kind, status, quest.getTitle(), null);
-
-        themes.hudDisplay().announcer(themes.hudBanner().orElse(null), stage).announce(playerRef, banner);
+        return new QuestBanner(kind, status, quest.getTitle(), null);
     }
 
     /**

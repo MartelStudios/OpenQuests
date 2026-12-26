@@ -57,6 +57,21 @@ class QuestBannerStageTest {
     }
 
     @Test
+    void stoppingTakesTheBannerOffTheScreen() {
+        stage.play(PLAYER, banner("first"), LOOK);
+        scheduler.runUntil(100);
+        int drawnBefore = screen.draws.size();
+
+        stage.stop(PLAYER);
+        stage.stop(PLAYER);
+        scheduler.runUntil(10_000);
+
+        assertEquals(drawnBefore, screen.draws.size());
+        assertEquals(1, screen.removals);
+        assertTrue(screen.removalGuards.getLast().getAsBoolean());
+    }
+
+    @Test
     void zeroDelayStepsStillDrawInOrder() {
         RecordingScreen immediate = new RecordingScreen();
         QuestBannerStage now = new QuestBannerStage(immediate, (task, delay) -> {

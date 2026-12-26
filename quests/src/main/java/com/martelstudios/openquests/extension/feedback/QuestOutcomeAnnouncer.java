@@ -13,4 +13,16 @@ public interface QuestOutcomeAnnouncer {
      * Shows that banner to that player.
      */
     void announce(@Nonnull PlayerRef player, @Nonnull QuestBanner banner);
+
+    /**
+     * @return how long the banner holds the screen, fades included: 5 seconds unless said otherwise.
+     */
+    default long durationMillis() {
+        return 5000;
+    }
+
+    /**
+     * Takes the banner shown to that player off the screen. Leaves it there unless said otherwise.
+     */
+    default void withdraw(@Nonnull PlayerRef player) {}
 }
