@@ -25,7 +25,7 @@ public final class FeedbackFeature {
             ScheduledFuture<?> future = plugin.getTaskRegistry().schedule(task, delayMillis, TimeUnit.MILLISECONDS);
             return () -> future.cancel(false);
         });
-        var service = new QuestFeedbackService(themes, stage);
+        var service = new QuestFeedbackService(themes, stage, new DirectOutcomeStage());
 
         plugin.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> stage.forget(event.getPlayerRef().getUuid()));
 

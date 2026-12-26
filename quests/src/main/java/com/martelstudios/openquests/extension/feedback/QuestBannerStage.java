@@ -60,6 +60,17 @@ public final class QuestBannerStage {
         cancel(current.remove(player));
     }
 
+    /**
+     * Takes the banner playing for the player off their screen.
+     */
+    public void stop(@Nonnull UUID player) {
+        Run run = current.remove(player);
+        if (run == null) return;
+
+        cancel(run);
+        screen.remove(player, () -> !current.containsKey(player));
+    }
+
     // Each step schedules the next one, so steps due at the same time still run in order
     private void perform(@Nonnull UUID player, @Nonnull Run run, @Nonnull QuestBanner banner, @Nonnull List<Step> steps, int index, int textLevels) {
         Step step = steps.get(index);

@@ -32,4 +32,14 @@ public final class TitleAnnouncer implements QuestOutcomeAnnouncer {
     public void announce(@Nonnull PlayerRef player, @Nonnull QuestBanner banner) {
         EventTitleUtil.showEventTitleToPlayer(player, banner.title(), banner.status(), TITLE_STYLE, TITLE_ICON, TITLE_DURATION, TITLE_FADE_DURATION, TITLE_FADE_DURATION);
     }
+
+    @Override
+    public long durationMillis() {
+        return Math.round((TITLE_FADE_DURATION + TITLE_DURATION + TITLE_FADE_DURATION) * 1000);
+    }
+
+    @Override
+    public void withdraw(@Nonnull PlayerRef player) {
+        EventTitleUtil.hideEventTitleFromPlayer(player, 0);
+    }
 }
