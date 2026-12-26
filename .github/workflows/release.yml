@@ -18,8 +18,8 @@ on:
         description: 'Version of OpenMenu to publish, or empty to leave it out'
         required: false
         default: ''
-      events_version:
-        description: 'Version of OpenEvents to publish, or empty to leave it out'
+      notifications_version:
+        description: 'Version of OpenNotifications to publish, or empty to leave it out'
         required: false
         default: ''
       dialogues_version:
@@ -74,7 +74,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           SETTINGS_VERSION: ${{ inputs.settings_version }}
           MENU_VERSION: ${{ inputs.menu_version }}
-          EVENTS_VERSION: ${{ inputs.events_version }}
+          NOTIFICATIONS_VERSION: ${{ inputs.notifications_version }}
           DIALOGUES_VERSION: ${{ inputs.dialogues_version }}
           BRIDGE_VERSION: ${{ inputs.openquestsdialogues_version }}
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
@@ -99,9 +99,9 @@ jobs:
             FILES+=$'menu/build/libs/*.jar\n'
           fi
           # GitHub only until its CurseForge project exists
-          if [[ -n "$EVENTS_VERSION" ]]; then
-            TAGS+=("events-v$EVENTS_VERSION")
-            FILES+=$'events/build/libs/*.jar\n'
+          if [[ -n "$NOTIFICATIONS_VERSION" ]]; then
+            TAGS+=("notifications-v$NOTIFICATIONS_VERSION")
+            FILES+=$'notifications/build/libs/*.jar\n'
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             TAGS+=("dialogues-v$DIALOGUES_VERSION")
@@ -172,7 +172,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           SETTINGS_VERSION: ${{ inputs.settings_version }}
           MENU_VERSION: ${{ inputs.menu_version }}
-          EVENTS_VERSION: ${{ inputs.events_version }}
+          NOTIFICATIONS_VERSION: ${{ inputs.notifications_version }}
           DIALOGUES_VERSION: ${{ inputs.dialogues_version }}
           BRIDGE_VERSION: ${{ inputs.openquestsdialogues_version }}
           ADVENTUREQUESTS_VERSION: ${{ inputs.adventurequests_version }}
@@ -191,8 +191,8 @@ jobs:
           if [[ -n "$MENU_VERSION" ]]; then
             sed -i "s/^menu_version = .*/menu_version = $MENU_VERSION/" menu/gradle.properties
           fi
-          if [[ -n "$EVENTS_VERSION" ]]; then
-            sed -i "s/^events_version = .*/events_version = $EVENTS_VERSION/" events/gradle.properties
+          if [[ -n "$NOTIFICATIONS_VERSION" ]]; then
+            sed -i "s/^notifications_version = .*/notifications_version = $NOTIFICATIONS_VERSION/" notifications/gradle.properties
           fi
           if [[ -n "$DIALOGUES_VERSION" ]]; then
             sed -i "s/^dialogues_version = .*/dialogues_version = $DIALOGUES_VERSION/" dialogues/gradle.properties

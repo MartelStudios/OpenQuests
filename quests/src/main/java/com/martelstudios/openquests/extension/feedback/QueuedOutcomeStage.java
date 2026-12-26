@@ -1,36 +1,36 @@
 package com.martelstudios.openquests.extension.feedback;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.martelstudios.openevents.api.Announcement;
-import com.martelstudios.openevents.api.AnnouncementHandle;
-import com.martelstudios.openevents.api.OpenEvents;
+import com.martelstudios.opennotifications.api.Announcement;
+import com.martelstudios.opennotifications.api.AnnouncementHandle;
+import com.martelstudios.opennotifications.api.OpenNotifications;
 
 import javax.annotation.Nonnull;
 import java.util.function.Supplier;
 
 /**
  * Has every outcome wait for its turn among the announcements of all mods. The only class that knows
- * OpenEvents, so that it is never loaded on a server without it.
+ * OpenNotifications, so that it is never loaded on a server without it.
  */
 public final class QueuedOutcomeStage implements OutcomeStage {
 
-    private final Supplier<OpenEvents> events;
+    private final Supplier<OpenNotifications> notifications;
 
     /**
-     * Queues in the running OpenEvents.
+     * Queues in the running OpenNotifications.
      */
     public QueuedOutcomeStage() {
-        this(OpenEvents::get);
+        this(OpenNotifications::get);
     }
 
-    QueuedOutcomeStage(@Nonnull Supplier<OpenEvents> events) {
-        this.events = events;
+    QueuedOutcomeStage(@Nonnull Supplier<OpenNotifications> notifications) {
+        this.notifications = notifications;
     }
 
     @Nonnull
     @Override
     public Submission submit(@Nonnull QuestOutcome outcome) {
-        AnnouncementHandle handle = events.get().announce(outcome.player().getUuid(), new OutcomeAnnouncement(outcome));
+        AnnouncementHandle handle = notifications.get().announce(outcome.player().getUuid(), new OutcomeAnnouncement(outcome));
 
         return new Submission() {
             @Override

@@ -19,7 +19,7 @@ grey lines are short descriptions, shown whenever a quest has one.
 | Module | Plugin | Role |
 | --- | --- | --- |
 | `quests` | `OpenQuests` | The system (assets, progression, scopes, history, rewards) in `...openquests.core`, and the quest types, rewards, tracker HUD and journal shipped on top in `...openquests.extension`, one package per feature. |
-| `events` | `OpenEvents` | Optional. Plays event titles and banners one after the other, whichever mod sends them. See [OpenEvents](docs/openevents.md). |
+| `notifications` | `OpenNotifications` | Optional. Plays event titles and banners one after the other, whichever mod sends them. See [OpenNotifications](docs/opennotifications.md). |
 
 Built-in quest types only run for assets that use them, so a mod can build its own types on
 `OpenQuests` and ignore the rest; the `extension` packages are the reference for how to add one.
@@ -709,7 +709,7 @@ Announcing and being listed are separate questions: a quest kept off the panel a
 journal still ends out loud unless it asked not to. `AnnounceOutcome` is overridable on the
 progression, so a chain can silence the steps it hands out without touching their asset.
 
-With [OpenEvents](docs/openevents.md) installed, an outcome waits for its turn instead of covering
+With [OpenNotifications](docs/opennotifications.md) installed, an outcome waits for its turn instead of covering
 another title, and the outcome of a composite stands for those of its steps: the ones not over yet are
 withdrawn, and the steps ending with it are left out.
 
@@ -1279,7 +1279,7 @@ The Adventure Quests pack (`mods/adventurequests/src/main/resources`) follows on
 
 ## Building
 
-The Gradle modules are `settings`, `events`, `quests`, `dialogues` and `mods:<mod>` for the content pack,
+The Gradle modules are `settings`, `notifications`, `quests`, `dialogues` and `mods:<mod>` for the content pack,
 integration packs, bridges and themes.
 
 ```bash

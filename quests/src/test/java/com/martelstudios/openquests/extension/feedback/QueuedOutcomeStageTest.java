@@ -1,11 +1,11 @@
 package com.martelstudios.openquests.extension.feedback;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.martelstudios.openevents.api.OpenEvents;
-import com.martelstudios.openevents.queue.AnnouncementQueue;
-import com.martelstudios.openevents.queue.Scheduler;
-import com.martelstudios.openevents.queue.Slot;
-import com.martelstudios.openevents.queue.Turn;
+import com.martelstudios.opennotifications.api.OpenNotifications;
+import com.martelstudios.opennotifications.queue.AnnouncementQueue;
+import com.martelstudios.opennotifications.queue.Scheduler;
+import com.martelstudios.opennotifications.queue.Slot;
+import com.martelstudios.opennotifications.queue.Turn;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Outcomes going through a real OpenEvents queue. */
+/** Outcomes going through a real OpenNotifications queue. */
 class QueuedOutcomeStageTest {
 
     private static final UUID GROUP = UUID.randomUUID();
@@ -28,7 +28,7 @@ class QueuedOutcomeStageTest {
     private final List<String> log = new ArrayList<>();
     private final FakeScheduler scheduler = new FakeScheduler();
     private final AnnouncementQueue queue = new AnnouncementQueue(scheduler);
-    private final OpenEvents events = new OpenEvents(id -> player, id -> queue, (announcement, shownTo) -> new Turn() {
+    private final OpenNotifications notifications = new OpenNotifications(id -> player, id -> queue, (announcement, shownTo) -> new Turn() {
         @Override
         public long durationMillis() {
             return announcement.durationMillis();
@@ -46,7 +46,7 @@ class QueuedOutcomeStageTest {
             slot.release();
         }
     });
-    private final QueuedOutcomeStage queued = new QueuedOutcomeStage(() -> events);
+    private final QueuedOutcomeStage queued = new QueuedOutcomeStage(() -> notifications);
     private final GroupOutcomeStage stage = new GroupOutcomeStage(queued, id -> id.equals(GROUP) ? List.of() : List.of(GROUP));
 
     @Test

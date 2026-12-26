@@ -1,0 +1,25 @@
+{
+    "Group": "MartelStudios",
+    "Name": "OpenNotifications",
+    "Version": "1.0.0",
+    "Description": "Plays event titles and banners one after the other instead of on top of each other",
+    "Authors": [
+        {
+            "Name": "Hazard4U"
+        }
+    ],
+    "Website": "https://github.com/MartelStudios/OpenQuests",
+    "ServerVersion": "^0.8.0",
+    "Dependencies": {
+        
+    },
+    "OptionalDependencies": {
+        
+    },
+    "DisabledByDefault": false,
+    "Main": "com.martelstudios.opennotifications.OpenNotificationsPlugin",
+    "IncludesAssetPack": false,
+    "UpdateChecker": {
+        "CurseForge": ""
+    }
+}

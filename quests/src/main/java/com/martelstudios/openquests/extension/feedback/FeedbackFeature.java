@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
  */
 public final class FeedbackFeature {
 
-    private static final PluginIdentifier OPEN_EVENTS = new PluginIdentifier("MartelStudios", "OpenEvents");
+    private static final PluginIdentifier OPEN_NOTIFICATIONS = new PluginIdentifier("MartelStudios", "OpenNotifications");
 
     private FeedbackFeature() {}
 
@@ -44,17 +44,17 @@ public final class FeedbackFeature {
     }
 
     /**
-     * Outcomes queue with what other mods announce when OpenEvents is there, and play at once when it is not.
+     * Outcomes queue with what other mods announce when OpenNotifications is there, and play at once when it is not.
      */
     @Nonnull
     private static OutcomeStage outcomeStage(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
-        PluginBase openEvents = PluginManager.get().getPlugin(OPEN_EVENTS);
+        PluginBase openNotifications = PluginManager.get().getPlugin(OPEN_NOTIFICATIONS);
         OutcomeStage direct = new DirectOutcomeStage();
-        if (openEvents == null) return direct;
+        if (openNotifications == null) return direct;
 
         QuestGroups groups = new QuestGroups(services.getQuestProgressionService()::getQuest);
-        // An admin can unload OpenEvents without OpenQuests, which only depends on it optionally
-        OutcomeStage queued = new OptionalOutcomeStage(() -> openEvents.getState() == PluginState.ENABLED, new QueuedOutcomeStage(), direct);
+        // An admin can unload OpenNotifications without OpenQuests, which only depends on it optionally
+        OutcomeStage queued = new OptionalOutcomeStage(() -> openNotifications.getState() == PluginState.ENABLED, new QueuedOutcomeStage(), direct);
         GroupOutcomeStage stage = new GroupOutcomeStage(queued, groups::of);
         plugin.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> stage.forget(event.getPlayerRef().getUuid()));
         return stage;

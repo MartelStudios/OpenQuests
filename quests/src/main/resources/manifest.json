@@ -24,7 +24,7 @@
     },
     "OptionalDependencies": {
         "MartelStudios:OpenMenu": "^1.0.1",
-        "MartelStudios:OpenEvents": "^1.0.0"
+        "MartelStudios:OpenNotifications": "^1.0.0"
     },
     "DisabledByDefault": false,
     "Main": "com.martelstudios.openquests.extension.OpenQuestsPlugin",

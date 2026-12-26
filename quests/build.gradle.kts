@@ -36,8 +36,8 @@ dependencies {
     compileOnly(project(":menu"))
     testImplementation(project(":menu"))
     testImplementation(project(":settings"))
-    compileOnly(project(":events"))
-    testImplementation(project(":events"))
+    compileOnly(project(":notifications"))
+    testImplementation(project(":notifications"))
 
     // The persistence backends and what a constraint decides from its own fields are exercised off a
     // running server. The server jar is compileOnly, so the tests ask for it explicitly.
