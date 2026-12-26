@@ -1,0 +1,51 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.wheat.intro.page1"
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.wheat.intro.page2"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.tier2.accept",
+      "Actions": [
+        {
+          "Type": "AssignQuest",
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_CookWheat"
+            ]
+          }
+        },
+        {
+          "Type": "Command",
+          "Command": "give {player} Ingredient_Life_Essence --quantity=20"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_CookTier2Accepted"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.decline",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

@@ -28,7 +28,10 @@
           }
         },
         {
-          "Type": "Close"
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_CookTier2Accepted"
+          }
         }
       ]
     },

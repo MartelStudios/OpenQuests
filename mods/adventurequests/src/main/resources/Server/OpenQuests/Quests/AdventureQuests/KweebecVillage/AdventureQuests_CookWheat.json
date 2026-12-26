@@ -1,0 +1,23 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Plant_Crop_Wheat.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.wheat.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.wheat.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.wheat.short",
+  "QuestAssetIds": [
+    "AdventureQuests_CookWheatTrade",
+    "AdventureQuests_CookWheatGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Dough",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

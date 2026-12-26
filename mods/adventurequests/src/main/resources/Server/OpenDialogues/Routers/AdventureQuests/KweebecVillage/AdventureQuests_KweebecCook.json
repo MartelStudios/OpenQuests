@@ -23,6 +23,27 @@
         }
       },
       {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetIds": [
+            "AdventureQuests_VillageStolenCheese",
+            "AdventureQuests_CookWheat",
+            "AdventureQuests_CookSkewers",
+            "AdventureQuests_CookSpices",
+            "AdventureQuests_CookCheese"
+          ],
+          "States": [
+            "Successful"
+          ],
+          "GivenBy": "Npc",
+          "Min": 0,
+          "Max": 1
+        },
+        "Then": {
+          "Router": "AdventureQuests_KweebecCookTier2"
+        }
+      },
+      {
         "Then": {
           "Router": "AdventureQuests_KweebecCookOngoing"
         }
