@@ -265,7 +265,7 @@ jobs:
       matrix:
         include:
           - name: OpenQuests
-            relations: opennavigation:requiredDependency,opensettings:requiredDependency,openmenu:requiredDependency,opennotifications:optionalDependency
+            relations: opennavigation:requiredDependency,opensettings:requiredDependency,openmenu:requiredDependency,opennotifications:requiredDependency
             project_id: '1678106'
             changelog: openquests
             file: quests/build/libs/OpenQuests-*.jar

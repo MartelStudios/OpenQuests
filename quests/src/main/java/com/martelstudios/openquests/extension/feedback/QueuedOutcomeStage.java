@@ -9,8 +9,7 @@ import javax.annotation.Nonnull;
 import java.util.function.Supplier;
 
 /**
- * Has every outcome wait for its turn among the announcements of all mods. The only class that knows
- * OpenNotifications, so that it is never loaded on a server without it.
+ * Has every outcome wait for its turn among the announcements of all mods.
  */
 public final class QueuedOutcomeStage implements OutcomeStage {
 
