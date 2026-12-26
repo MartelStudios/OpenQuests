@@ -1274,7 +1274,7 @@ The Adventure Quests pack (`mods/adventurequests/src/main/resources`) follows on
 
 ## Building
 
-The Gradle modules are `settings`, `quests`, `dialogues` and `mods:<mod>` for the content pack,
+The Gradle modules are `settings`, `events`, `quests`, `dialogues` and `mods:<mod>` for the content pack,
 integration packs, bridges and themes.
 
 ```bash

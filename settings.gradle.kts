@@ -14,4 +14,4 @@ plugins {
 }
 
 rootProject.name = "OpenQuests"
-include("settings", "menu", "quests", "dialogues", "mods:mmoskilltree", "mods:openquestsdialogues", "mods:adventurequests", "mods:livingworldevents", "mods:cozytalesfishing", "mods:cinematic", "mods:neon")
+include("settings", "menu", "events", "quests", "dialogues", "mods:mmoskilltree", "mods:openquestsdialogues", "mods:adventurequests", "mods:livingworldevents", "mods:cozytalesfishing", "mods:cinematic", "mods:neon")

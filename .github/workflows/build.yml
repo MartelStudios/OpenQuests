@@ -38,4 +38,5 @@ jobs:
             dialogues/build/libs/*.jar
             settings/build/libs/*.jar
             menu/build/libs/*.jar
+            events/build/libs/*.jar
           if-no-files-found: error
