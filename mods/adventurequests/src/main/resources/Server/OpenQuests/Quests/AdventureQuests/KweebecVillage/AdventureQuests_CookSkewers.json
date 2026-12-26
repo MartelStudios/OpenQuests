@@ -1,0 +1,29 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Food_Skewer_Meat.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.skewers.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.skewers.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.skewers.short",
+  "QuestAssetIds": [
+    "AdventureQuests_CookSkewersCraft",
+    "AdventureQuests_CookSkewersGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Salt",
+      "Quantity": 10,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Spices",
+      "Quantity": 10,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

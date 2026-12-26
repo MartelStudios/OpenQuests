@@ -1,0 +1,8 @@
+{
+  "Type": "Craft",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.cheese.craft.title",
+  "TargetQuantity": 2,
+  "ItemToCraft": {
+    "ItemId": "Food_Cheese"
+  }
+}

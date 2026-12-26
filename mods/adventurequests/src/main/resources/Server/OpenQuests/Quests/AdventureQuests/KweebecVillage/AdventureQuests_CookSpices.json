@@ -1,0 +1,23 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Food_Spices.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.spices.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.spices.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.spices.short",
+  "QuestAssetIds": [
+    "AdventureQuests_CookSpicesCraft",
+    "AdventureQuests_CookSpicesGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Dough",
+      "Quantity": 6,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

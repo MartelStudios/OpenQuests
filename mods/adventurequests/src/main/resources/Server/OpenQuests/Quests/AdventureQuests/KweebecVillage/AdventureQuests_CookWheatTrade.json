@@ -1,0 +1,21 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.wheat.trade.title",
+  "Character": "AdventureQuests_KweebecFarmer",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Ingredient_Life_Essence"
+      },
+      "Quantity": 20
+    }
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Plant_Crop_Wheat_Item",
+      "Quantity": 20,
+      "AutoClaim": true
+    }
+  ]
+}

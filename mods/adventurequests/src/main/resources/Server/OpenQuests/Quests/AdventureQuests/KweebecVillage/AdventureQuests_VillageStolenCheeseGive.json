@@ -1,7 +1,7 @@
 {
   "Type": "Deliver",
   "TitleKey": "adventurequests.kweebecvillage.quest.village-stolen-cheese.give.title",
-  "Character": "AdventureQuests_KweebecStolenCheese",
+  "Target": "GiverNpc",
   "Items": [
     {
       "Item": {
@@ -15,8 +15,10 @@
       "Type": "RequiresQuest",
       "QuestAssetId": "AdventureQuests_VillageStolenCheeseLoot",
       "States": [
-        "Successful"
-      ]
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
     }
   ]
 }

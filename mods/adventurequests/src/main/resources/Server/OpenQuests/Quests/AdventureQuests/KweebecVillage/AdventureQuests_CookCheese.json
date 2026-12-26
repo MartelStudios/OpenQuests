@@ -1,0 +1,23 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Food_Cheese.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.cheese.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.cheese.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.cheese.short",
+  "QuestAssetIds": [
+    "AdventureQuests_CookCheeseCraft",
+    "AdventureQuests_CookCheeseGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Food_Salad_Caesar",
+      "Quantity": 1,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}
