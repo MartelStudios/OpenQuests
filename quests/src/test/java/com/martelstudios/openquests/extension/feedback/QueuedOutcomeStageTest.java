@@ -4,6 +4,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.openevents.api.OpenEvents;
 import com.martelstudios.openevents.queue.AnnouncementQueue;
 import com.martelstudios.openevents.queue.Scheduler;
+import com.martelstudios.openevents.queue.Slot;
 import com.martelstudios.openevents.queue.Turn;
 import org.junit.jupiter.api.Test;
 
@@ -34,13 +35,15 @@ class QueuedOutcomeStageTest {
         }
 
         @Override
-        public void start(Runnable failed) {
+        public void start(Slot slot) {
+            slot.claim();
             announcement.show(shownTo);
         }
 
         @Override
-        public void stop() {
+        public void stop(Slot slot) {
             announcement.hide(shownTo);
+            slot.release();
         }
     });
     private final QueuedOutcomeStage queued = new QueuedOutcomeStage(() -> events);
@@ -77,6 +80,17 @@ class QueuedOutcomeStageTest {
         submit(LAST, "last", 5000);
         submit(GROUP, "group", 5000);
 
+        scheduler.advance(100);
+
+        assertEquals(List.of("show first", "sound first", "hide first", "show group", "sound group"), log);
+    }
+
+    @Test
+    void aStepAlreadyWaitingDoesNotFlashWhenItsGroupEnds() {
+        submit(FIRST, "first", 5000);
+        submit(LAST, "last", 5000);
+        scheduler.advance(1000);
+        submit(GROUP, "group", 5000);
         scheduler.advance(100);
 
         assertEquals(List.of("show first", "sound first", "hide first", "show group", "sound group"), log);

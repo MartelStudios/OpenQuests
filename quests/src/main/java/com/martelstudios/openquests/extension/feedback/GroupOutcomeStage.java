@@ -40,7 +40,8 @@ public final class GroupOutcomeStage implements OutcomeStage {
             announced.removeIf(other -> other.submission().isDone());
             if (announced.stream().anyMatch(other -> groups.contains(other.questId()))) return Submission.OVER;
 
-            announced.stream().filter(other -> other.groups().contains(questId)).forEach(step -> step.submission().withdraw());
+            // The latest first: withdrawing the one on screen lets the next one start
+            announced.reversed().stream().filter(other -> other.groups().contains(questId)).forEach(step -> step.submission().withdraw());
             announced.removeIf(other -> other.groups().contains(questId));
 
             Submission submission = next.submit(outcome);

@@ -29,6 +29,14 @@ final class PlayerQueues {
     }
 
     /**
+     * Drops every queue, whose announcements are then over.
+     */
+    void clear() {
+        queues.values().forEach(AnnouncementQueue::clear);
+        queues.clear();
+    }
+
+    /**
      * Drops the queue of a player who left.
      */
     void forget(@Nonnull UUID player) {

@@ -8,9 +8,11 @@ import com.martelstudios.openevents.api.AnnouncementHandle;
 public interface Ticket extends AnnouncementHandle {
 
     /**
-     * @return whether the announcement has not reached the screen yet and still may.
+     * Cancels the announcement only if it has not reached the screen.
+     *
+     * @return whether it was cancelled.
      */
-    boolean isWaiting();
+    boolean cancelIfWaiting();
 
     /**
      * Shortens the turn on screen so that it ends after {@code delayMillis}. Does nothing in any other state.

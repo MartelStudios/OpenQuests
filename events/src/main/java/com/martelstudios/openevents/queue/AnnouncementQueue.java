@@ -13,7 +13,23 @@ public final class AnnouncementQueue {
     /** An announcement that waited longer is about something the player has moved on from. */
     static final long MAX_WAIT_MILLIS = 15_000;
 
-    private enum State { WAITING, SHOWING, DONE }
+    /** Time before a turn whose player could not see it is tried again. */
+    static final long RETRY_MILLIS = 250;
+
+    /** Time a turn has to claim the screen, a closing world dropping the tasks it was handed. */
+    static final long CLAIM_MILLIS = 2_000;
+
+    private enum State {
+        WAITING,
+        /** Given the screen, not drawn yet. */
+        STARTING,
+        SHOWING,
+        /** Cancelled, still drawn. */
+        STOPPING,
+        /** Being wiped: the end of its turn must not hand the screen over halfway. */
+        WIPING,
+        DONE
+    }
 
     private static final Runnable NOTHING = () -> {};
 
@@ -56,6 +72,7 @@ public final class AnnouncementQueue {
         if (current != null || !waiting.isEmpty()) return null;
 
         Entry entry = new Entry(null, durationMillis, scheduler.now(), 0);
+        current = entry;
         show(entry);
         return entry;
     }
@@ -88,8 +105,12 @@ public final class AnnouncementQueue {
             return NOTHING;
         }
         waiting.poll();
-        show(next);
-        return () -> next.turn.start(() -> finish(next));
+        current = next;
+        next.state = State.STARTING;
+        return () -> {
+            next.turn.start(next);
+            if (next.is(State.STARTING)) scheduler.schedule(next::postpone, CLAIM_MILLIS);
+        };
     }
 
     private void resume() {
@@ -101,39 +122,25 @@ public final class AnnouncementQueue {
     }
 
     private void show(@Nonnull Entry entry) {
-        current = entry;
         entry.state = State.SHOWING;
         endIn(entry, entry.durationMillis);
     }
 
     private void endIn(@Nonnull Entry entry, long delayMillis) {
         entry.endsAt = scheduler.now() + delayMillis;
-        scheduler.schedule(() -> finish(entry), delayMillis);
-    }
-
-    private void finish(@Nonnull Entry entry) {
-        Runnable effect;
-        synchronized (this) {
-            if (current != entry) return;
-            entry.state = State.DONE;
-            current = null;
-            effect = advance();
-        }
-        effect.run();
+        scheduler.schedule(entry::expire, delayMillis);
     }
 
     private void dropExpired() {
-        while (!waiting.isEmpty() && scheduler.now() - waiting.peek().submittedAt > MAX_WAIT_MILLIS) {
-            waiting.poll().state = State.DONE;
-        }
+        while (!waiting.isEmpty() && waiting.peek().isExpired()) waiting.poll().state = State.DONE;
     }
 
-    private final class Entry implements Ticket {
+    private final class Entry implements Ticket, Slot {
         /** {@code null} for something shown outside the queue. */
         private final Turn turn;
         private final long durationMillis;
         private final long submittedAt;
-        private final long readyAt;
+        private long readyAt;
         private State state = State.WAITING;
         private long endsAt;
 
@@ -146,15 +153,28 @@ public final class AnnouncementQueue {
 
         @Override
         public void cancel() {
+            if (cancelIfWaiting()) return;
             synchronized (AnnouncementQueue.this) {
-                if (state == State.WAITING) {
-                    waiting.remove(this);
-                    state = State.DONE;
-                }
-                if (state == State.DONE) return;
+                if (state != State.SHOWING) return;
+                state = State.STOPPING;
             }
-            if (turn != null) turn.stop();
-            finish(this);
+            if (turn == null) release();
+            else turn.stop(this);
+        }
+
+        @Override
+        public boolean cancelIfWaiting() {
+            Runnable effect;
+            synchronized (AnnouncementQueue.this) {
+                if (state != State.WAITING && state != State.STARTING) return false;
+
+                state = State.DONE;
+                waiting.remove(this);
+                if (current == this) current = null;
+                effect = advance();
+            }
+            effect.run();
+            return true;
         }
 
         @Override
@@ -164,18 +184,73 @@ public final class AnnouncementQueue {
             }
         }
 
+        /** One cancelled counts as over while it is being wiped: nothing more can be done about it. */
         @Override
-        public boolean isWaiting() {
+        public boolean isDone() {
             synchronized (AnnouncementQueue.this) {
-                return state == State.WAITING;
+                return switch (state) {
+                    case WAITING -> isExpired();
+                    case STARTING, SHOWING -> false;
+                    case STOPPING, WIPING, DONE -> true;
+                };
             }
         }
 
         @Override
-        public boolean isDone() {
+        public boolean claim() {
             synchronized (AnnouncementQueue.this) {
-                return state == State.DONE;
+                switch (state) {
+                    case STARTING -> show(this);
+                    case STOPPING -> state = State.WIPING;
+                    default -> {
+                        return false;
+                    }
+                }
+                return true;
             }
+        }
+
+        @Override
+        public void release() {
+            Runnable effect;
+            synchronized (AnnouncementQueue.this) {
+                if (current != this) return;
+                state = State.DONE;
+                current = null;
+                effect = advance();
+            }
+            effect.run();
+        }
+
+        @Override
+        public void postpone() {
+            Runnable effect;
+            synchronized (AnnouncementQueue.this) {
+                if (state != State.STARTING) return;
+                state = State.WAITING;
+                readyAt = scheduler.now() + RETRY_MILLIS;
+                current = null;
+                waiting.addFirst(this);
+                effect = advance();
+            }
+            effect.run();
+        }
+
+        private void expire() {
+            synchronized (AnnouncementQueue.this) {
+                if (state == State.WIPING) return;
+            }
+            release();
+        }
+
+        private boolean is(@Nonnull State expected) {
+            synchronized (AnnouncementQueue.this) {
+                return state == expected;
+            }
+        }
+
+        private boolean isExpired() {
+            return scheduler.now() - submittedAt > MAX_WAIT_MILLIS;
         }
     }
 }

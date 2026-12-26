@@ -2,6 +2,11 @@ package com.martelstudios.openevents;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.openevents.api.Announcement;
+import com.martelstudios.openevents.queue.AnnouncementQueue;
+import com.martelstudios.openevents.queue.FakeScheduler;
+import com.martelstudios.openevents.queue.Slot;
+import com.martelstudios.openevents.queue.Ticket;
+import com.martelstudios.openevents.queue.Turn;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayDeque;
@@ -15,10 +20,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Turns in a real queue, with a world thread that runs only when told to. */
 class PlayerTurnTest {
 
     private final PlayerRef player = TestPlayers.player(UUID.randomUUID());
     private final OwnPackets ownPackets = new OwnPackets();
+    private final FakeScheduler scheduler = new FakeScheduler();
+    private final AnnouncementQueue queue = new AnnouncementQueue(scheduler);
     private final Deque<Runnable> worldTasks = new ArrayDeque<>();
     private final List<String> log = new ArrayList<>();
     private final List<Throwable> errors = new ArrayList<>();
@@ -26,7 +34,7 @@ class PlayerTurnTest {
 
     @Test
     void showsOnTheWorldThreadWithItsPacketsMarkedAsOwn() {
-        turn(1000, () -> log.add("show own=" + ownPackets.isSending())).start(() -> log.add("failed"));
+        queue.submit(turn(1000, () -> log.add("show own=" + ownPackets.isSending())), 0);
         assertEquals(List.of(), log);
 
         runWorld();
@@ -36,48 +44,116 @@ class PlayerTurnTest {
     }
 
     @Test
-    void hidesWhatIsStoppedWhileShowing() {
-        PlayerTurn turn = turn(1000, () -> log.add("show"));
-        turn.start(() -> {});
+    void aTurnLastsFromTheMomentItIsShown() {
+        queue.submit(turn(1000, () -> log.add("show")), 0);
+        submitNative();
+        scheduler.advance(900);
         runWorld();
 
-        turn.stop();
-        turn.stop();
-        runWorld();
-
-        assertEquals(List.of("show", "hide own=true"), log);
+        scheduler.advance(999);
+        assertEquals(List.of("show"), log);
+        scheduler.advance(1);
+        assertEquals(List.of("show", "native"), log);
     }
 
     @Test
-    void neverShowsWhatIsStoppedBeforeTheWorldGotToIt() {
-        PlayerTurn turn = turn(1000, () -> log.add("show"));
-        turn.start(() -> {});
-        turn.stop();
+    void whatIsCancelledIsHiddenBeforeTheNextIsShown() {
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        runWorld();
+        submitNative();
+
+        ticket.cancel();
+        ticket.cancel();
+        assertTrue(ticket.isDone());
+        assertEquals(List.of("show"), log);
         runWorld();
 
-        assertEquals(List.of(), log);
+        assertEquals(List.of("show", "hide own=true", "native"), log);
+    }
+
+    @Test
+    void aWorldTooSlowToHideDoesNotHideTheNext() {
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        runWorld();
+        submitNative();
+
+        ticket.cancel();
+        scheduler.advance(1000);
+        runWorld();
+
+        assertEquals(List.of("show", "native"), log);
+    }
+
+    @Test
+    void neverShowsWhatIsCancelledBeforeTheWorldGotToIt() {
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        submitNative();
+        ticket.cancel();
+        runWorld();
+
+        assertEquals(List.of("native"), log);
+    }
+
+    @Test
+    void aWorldStuckForLongShowsTheAnnouncementOnceOnly() {
+        queue.submit(turn(1000, () -> log.add("show")), 0);
+        scheduler.advance(5000);
+        runWorld();
+
+        assertEquals(List.of("show"), log);
     }
 
     @Test
     void aShowThatThrowsGivesTheScreenBackAndIsReported() {
         IllegalStateException broken = new IllegalStateException("broken");
-        PlayerTurn turn = turn(1000, () -> {
+        queue.submit(turn(1000, () -> {
             throw broken;
-        });
-        turn.start(() -> log.add("failed"));
+        }), 0);
+        submitNative();
         runWorld();
 
-        assertEquals(List.of("failed"), log);
+        assertEquals(List.of("native"), log);
         assertEquals(List.of(broken), errors);
         assertFalse(ownPackets.isSending());
     }
 
     @Test
-    void aPlayerInNoWorldGivesTheScreenBack() {
+    void aPlayerBetweenTwoWorldsIsToldOnceTheyArrive() {
         inWorld = false;
-        turn(1000, () -> log.add("show")).start(() -> log.add("failed"));
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        submitNative();
+        scheduler.advance(3000);
+        assertFalse(ticket.isDone());
 
-        assertEquals(List.of("failed"), log);
+        inWorld = true;
+        scheduler.advance(250);
+        runWorld();
+        scheduler.advance(1000);
+
+        assertEquals(List.of("show", "native"), log);
+    }
+
+    @Test
+    void aPlayerWhoNeverArrivesIsNotWaitedForLongerThanAnyOther() {
+        inWorld = false;
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+
+        scheduler.advance(16_000);
+
+        assertTrue(ticket.isDone());
+        assertEquals(List.of(), log);
+    }
+
+    @Test
+    void cancellingForAPlayerWhoLeftTheWorldFreesTheScreen() {
+        Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
+        runWorld();
+        submitNative();
+        inWorld = false;
+
+        ticket.cancel();
+
+        assertEquals(List.of("show", "native"), log);
     }
 
     @Test
@@ -86,7 +162,6 @@ class PlayerTurnTest {
         assertThrows(IllegalArgumentException.class, () -> turn(-1, () -> {}));
         assertThrows(IllegalArgumentException.class, () -> turn(30_001, () -> {}));
         assertEquals(30_000, turn(30_000, () -> {}).durationMillis());
-        assertTrue(errors.isEmpty());
     }
 
     private PlayerTurn turn(long durationMillis, Runnable show) {
@@ -110,6 +185,26 @@ class PlayerTurnTest {
             if (inWorld) worldTasks.add(task);
             else absent.run();
         }, ownPackets, errors::add);
+    }
+
+    /** A turn drawn at once, as the held native titles are. */
+    private void submitNative() {
+        queue.submit(new Turn() {
+            @Override
+            public long durationMillis() {
+                return 1000;
+            }
+
+            @Override
+            public void start(Slot slot) {
+                if (slot.claim()) log.add("native");
+            }
+
+            @Override
+            public void stop(Slot slot) {
+                slot.release();
+            }
+        }, 0);
     }
 
     private void runWorld() {

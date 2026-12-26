@@ -66,12 +66,12 @@ class AnnouncementQueueTest {
         submit("a", 1000);
         Ticket b = submit("b", 1000);
         submit("c", 1000);
-        assertTrue(b.isWaiting());
 
-        b.cancel();
+        assertTrue(b.cancelIfWaiting());
+        assertFalse(b.cancelIfWaiting());
         scheduler.advance(5000);
 
-        assertFalse(b.isWaiting());
+        assertTrue(b.isDone());
         assertEquals(List.of("0 a", "1000 c"), log);
     }
 
@@ -116,6 +116,44 @@ class AnnouncementQueueTest {
     }
 
     @Test
+    void whatWaitedTooLongIsOverEvenWhileAnotherIsShowing() {
+        submit("long", 30_000);
+        Ticket late = submit("late", 1000);
+
+        scheduler.advance(15_000);
+        assertFalse(late.isDone());
+        scheduler.advance(1);
+        assertTrue(late.isDone());
+    }
+
+    @Test
+    void aTurnThatNeverClaimsTheScreenIsTriedAgainThenGivenUp() {
+        List<Long> tries = new ArrayList<>();
+        Ticket lost = queue.submit(new Recorded("lost", 1000) {
+            @Override
+            public void start(Slot slot) {
+                tries.add(scheduler.now());
+            }
+        }, 0);
+        submit("next", 1000);
+
+        scheduler.advance(16_000);
+
+        assertEquals(List.of(0L, 2250L, 4500L), tries.subList(0, 3));
+        assertTrue(lost.isDone());
+        assertTrue(log.isEmpty());
+        assertEquals(7, tries.size());
+    }
+
+    @Test
+    void onlyWhatIsNotOnScreenIsCancelledIfWaiting() {
+        Ticket a = submit("a", 1000);
+
+        assertFalse(a.cancelIfWaiting());
+        assertFalse(a.isDone());
+    }
+
+    @Test
     void stillShowsWhatWaitedExactlyFifteenSeconds() {
         submit("long", 15_000);
         submit("waiting", 1000);
@@ -129,8 +167,9 @@ class AnnouncementQueueTest {
     void aTurnThatFailsLeavesTheScreenToTheNext() {
         Ticket broken = queue.submit(new Recorded("broken", 1000) {
             @Override
-            public void start(Runnable failed) {
-                failed.run();
+            public void start(Slot slot) {
+                slot.claim();
+                slot.release();
             }
         }, 0);
         submit("b", 1000);
@@ -141,17 +180,18 @@ class AnnouncementQueueTest {
 
     @Test
     void anOldFailureDoesNotEndANewerTurn() {
-        List<Runnable> failures = new ArrayList<>();
+        List<Slot> failures = new ArrayList<>();
         queue.submit(new Recorded("a", 1000) {
             @Override
-            public void start(Runnable failed) {
-                failures.add(failed);
+            public void start(Slot slot) {
+                slot.claim();
+                failures.add(slot);
             }
         }, 0);
         scheduler.advance(1000);
         Ticket b = submit("b", 1000);
 
-        failures.getFirst().run();
+        failures.getFirst().release();
 
         assertFalse(b.isDone());
     }
@@ -218,8 +258,8 @@ class AnnouncementQueueTest {
     void aTurnMaySubmitAnotherWhileStarting() {
         queue.submit(new Recorded("outer", 1000) {
             @Override
-            public void start(Runnable failed) {
-                super.start(failed);
+            public void start(Slot slot) {
+                super.start(slot);
                 submit("inner", 1000);
             }
         }, 0);
@@ -248,13 +288,15 @@ class AnnouncementQueueTest {
         }
 
         @Override
-        public void start(Runnable failed) {
+        public void start(Slot slot) {
+            slot.claim();
             log.add(scheduler.now() + " " + name);
         }
 
         @Override
-        public void stop() {
+        public void stop(Slot slot) {
             log.add(scheduler.now() + " stop " + name);
+            slot.release();
         }
     }
 }

@@ -14,6 +14,9 @@ import com.martelstudios.openevents.queue.Scheduler;
 import com.martelstudios.openevents.queue.Ticket;
 
 import javax.annotation.Nonnull;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -26,10 +29,30 @@ import java.util.function.Function;
  */
 public final class NativeTitleFilter implements PlayerPacketFilter {
 
-    /** The last title sent to a player, and the sound expected behind it. */
+    /** The titles sent to a player that are not over, oldest first, and the sound expected behind the last. */
     private static final class PlayerTitles {
         private final TitleSoundPairing pairing = new TitleSoundPairing();
-        private volatile Ticket last;
+        private final Deque<Ticket> tickets = new ArrayDeque<>();
+
+        private synchronized void add(@Nonnull Ticket ticket) {
+            tickets.removeIf(Ticket::isDone);
+            tickets.add(ticket);
+        }
+
+        /** Withdraws the last title still waiting. */
+        private synchronized boolean dropLastWaiting() {
+            for (Iterator<Ticket> last = tickets.descendingIterator(); last.hasNext(); ) {
+                if (last.next().cancelIfWaiting()) {
+                    last.remove();
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private synchronized void endAfter(long delayMillis) {
+            tickets.forEach(ticket -> ticket.endAfter(delayMillis));
+        }
     }
 
     private final Map<UUID, PlayerTitles> titles = new ConcurrentHashMap<>();
@@ -78,27 +101,23 @@ public final class NativeTitleFilter implements PlayerPacketFilter {
 
         Ticket shown = queue.occupy(duration);
         if (shown != null) {
-            sent.last = shown;
+            sent.add(shown);
             sent.pairing.expect(null, clock.now());
             return false;
         }
 
         HeldTitle held = new HeldTitle(title, duration, packet -> ownPackets.send(() -> sender.accept(player, packet)));
         sent.pairing.expect(held, clock.now());
-        sent.last = queue.submit(held, 0);
+        sent.add(queue.submit(held, 0));
         return true;
     }
 
     private boolean hide(@Nonnull PlayerRef player, @Nonnull HideEventTitle hide) {
         PlayerTitles sent = titles.get(player.getUuid());
-        Ticket last = sent == null ? null : sent.last;
-        if (last == null) return false;
+        if (sent == null) return false;
+        if (sent.dropLastWaiting()) return true;
 
-        if (last.isWaiting()) {
-            last.cancel();
-            return true;
-        }
-        last.endAfter(Math.max(0, millis(hide.fadeOutDuration)));
+        sent.endAfter(Math.max(0, millis(hide.fadeOutDuration)));
         return false;
     }
 

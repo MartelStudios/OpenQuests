@@ -38,7 +38,8 @@ An announcement starts 50 ms after it was submitted, so one cancelled in the sam
 
 - One queue per player, first in, first out.
 - An announcement still waiting after 15 seconds is dropped.
-- An announcement whose `show` throws, or whose player is between two worlds, leaves its turn to the next.
+- An announcement whose `show` throws leaves its turn to the next.
+- A player between two worlds is told once they arrive, within the same 15 seconds.
 - A native title holds the screen for 30 seconds at most, even one its mod means to hide later.
 
 ## Limits
@@ -46,4 +47,6 @@ An announcement starts 50 ms after it was submitted, so one cancelled in the sam
 - Banners drawn without the API are not seen by the queue.
 - The packet of a sound does not name its title. The first 2D sound sent within 50 ms of a held title, from the
   same thread, waits with it. A sound sent before its title plays early.
+- `HideEventTitle` does not say which title it means. It drops the last native title still waiting, and only
+  reaches the client when none is.
 - Camera effects sent with a native event are not held.

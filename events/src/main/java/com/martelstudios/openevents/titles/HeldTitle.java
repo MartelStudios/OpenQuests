@@ -1,6 +1,7 @@
 package com.martelstudios.openevents.titles;
 
 import com.hypixel.hytale.protocol.ToClientPacket;
+import com.martelstudios.openevents.queue.Slot;
 import com.martelstudios.openevents.queue.Turn;
 
 import javax.annotation.Nonnull;
@@ -42,7 +43,9 @@ final class HeldTitle implements Turn {
     }
 
     @Override
-    public void start(@Nonnull Runnable failed) {
+    public void start(@Nonnull Slot slot) {
+        if (!slot.claim()) return;
+
         ToClientPacket with;
         synchronized (this) {
             started = true;
@@ -54,5 +57,7 @@ final class HeldTitle implements Turn {
 
     /** Only its sender hides a native title, and that packet reaches the client on its own. */
     @Override
-    public void stop() {}
+    public void stop(@Nonnull Slot slot) {
+        slot.release();
+    }
 }

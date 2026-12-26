@@ -6,6 +6,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.openevents.TestPlayers;
 import com.martelstudios.openevents.queue.AnnouncementQueue;
 import com.martelstudios.openevents.queue.FakeScheduler;
+import com.martelstudios.openevents.queue.Slot;
 import com.martelstudios.openevents.queue.Turn;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -34,12 +35,13 @@ class OpenEventsTest {
         }
 
         @Override
-        public void start(Runnable failed) {
+        public void start(Slot slot) {
+            slot.claim();
             shownAt.add(scheduler.now());
         }
 
         @Override
-        public void stop() {}
+        public void stop(Slot slot) {}
     });
 
     @AfterEach

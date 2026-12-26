@@ -39,7 +39,7 @@ class GroupOutcomeStageTest {
         submit(ALONE);
         submit(TREE);
 
-        assertEquals(List.of("submit leaf", "submit step", "submit alone", "withdraw leaf", "withdraw step", "submit tree"), log);
+        assertEquals(List.of("submit leaf", "submit step", "submit alone", "withdraw step", "withdraw leaf", "submit tree"), log);
     }
 
     @Test

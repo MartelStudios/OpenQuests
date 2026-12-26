@@ -2,6 +2,7 @@ package com.martelstudios.openevents;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.openevents.api.Announcement;
+import com.martelstudios.openevents.queue.Slot;
 import com.martelstudios.openevents.queue.Turn;
 
 import javax.annotation.Nonnull;
@@ -18,8 +19,6 @@ final class PlayerTurn implements Turn {
     private final OwnPackets ownPackets;
     private final Consumer<Throwable> errors;
     private final long durationMillis;
-    private volatile boolean stopped;
-    private volatile boolean shown;
 
     /**
      * @param errors told what the announcement throws
@@ -44,22 +43,19 @@ final class PlayerTurn implements Turn {
     }
 
     @Override
-    public void start(@Nonnull Runnable failed) {
+    public void start(@Nonnull Slot slot) {
         thread.run(player, () -> {
-            if (stopped) return;
-            shown = true;
-            if (!call(() -> announcement.show(player))) failed.run();
-        }, failed);
+            if (slot.claim() && !call(() -> announcement.show(player))) slot.release();
+        }, slot::postpone);
     }
 
     @Override
-    public void stop() {
-        stopped = true;
+    public void stop(@Nonnull Slot slot) {
         thread.run(player, () -> {
-            if (!shown) return;
-            shown = false;
+            if (!slot.claim()) return;
             call(() -> announcement.hide(player));
-        }, () -> {});
+            slot.release();
+        }, slot::release);
     }
 
     /** One mod's error must not reach the queue the others share. */

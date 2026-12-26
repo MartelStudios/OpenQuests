@@ -8,19 +8,17 @@ import javax.annotation.Nonnull;
 public interface Turn {
 
     /**
-     * @return how long the screen is taken, in milliseconds.
+     * @return how long the screen is taken, in milliseconds, counted from the moment it is claimed.
      */
     long durationMillis();
 
     /**
-     * Takes the screen.
-     *
-     * @param failed gives the screen back at once, for a turn that could not be shown
+     * Claims the screen and draws, now or from another thread.
      */
-    void start(@Nonnull Runnable failed);
+    void start(@Nonnull Slot slot);
 
     /**
-     * Leaves the screen before the end of the turn. May run before {@link #start} when another thread cancels.
+     * Claims the screen, wipes it and releases it, before the end of the turn. The next turn waits for the release.
      */
-    void stop();
+    void stop(@Nonnull Slot slot);
 }

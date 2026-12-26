@@ -11,6 +11,7 @@ import com.martelstudios.openevents.OwnPackets;
 import com.martelstudios.openevents.TestPlayers;
 import com.martelstudios.openevents.queue.AnnouncementQueue;
 import com.martelstudios.openevents.queue.FakeScheduler;
+import com.martelstudios.openevents.queue.Slot;
 import com.martelstudios.openevents.queue.Turn;
 import org.junit.jupiter.api.Test;
 
@@ -150,6 +151,20 @@ class NativeTitleFilterTest {
     }
 
     @Test
+    void hidingTwiceDropsTheWaitingTitleThenEndsTheOneOnScreen() {
+        filter.test(player, title(20));
+        filter.test(player, title(4));
+
+        assertTrue(filter.test(player, new HideEventTitle(1)));
+        assertFalse(filter.test(player, new HideEventTitle(1)));
+        ShowEventTitle next = title(4);
+        filter.test(player, next);
+        scheduler.advance(60_000);
+
+        assertEquals(List.of(new Sent(1000, player, next)), sent);
+    }
+
+    @Test
     void anEndlessTitleDoesNotHoldTheScreenForever() {
         filter.test(player, title(Float.POSITIVE_INFINITY));
         scheduler.advance(20_000);
@@ -175,10 +190,12 @@ class NativeTitleFilterTest {
             }
 
             @Override
-            public void start(Runnable failed) {}
+            public void start(Slot slot) {
+                slot.claim();
+            }
 
             @Override
-            public void stop() {}
+            public void stop(Slot slot) {}
         }, 50);
         ShowEventTitle title = title(4);
 

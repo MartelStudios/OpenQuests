@@ -1,6 +1,7 @@
 package com.martelstudios.openevents;
 
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.logger.sentry.SkipSentryException;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
@@ -20,7 +21,7 @@ final class WorldPlayerThread implements PlayerThread {
         }
         try {
             ref.getStore().getExternalData().getWorld().execute(() -> (ref.isValid() ? task : absent).run());
-        } catch (IllegalThreadStateException e) {
+        } catch (SkipSentryException e) {
             // The world is closing: its thread takes nothing more
             absent.run();
         }

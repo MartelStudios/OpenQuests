@@ -12,6 +12,7 @@ import com.martelstudios.openevents.titles.NativeTitleFilter;
 
 import javax.annotation.Nonnull;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 /**
@@ -19,7 +20,11 @@ import java.util.logging.Level;
  */
 public class OpenEventsPlugin extends JavaPlugin {
 
+    /** A player is still found on the server while their departure is announced. */
+    private static final long GONE_SECONDS = 5;
+
     private PacketFilter registered;
+    private PlayerQueues queues;
 
     public OpenEventsPlugin(@Nonnull JavaPluginInit init) {
         super(init);
@@ -28,7 +33,7 @@ public class OpenEventsPlugin extends JavaPlugin {
     @Override
     protected void setup() {
         Scheduler scheduler = new TaskScheduler(getTaskRegistry());
-        PlayerQueues queues = new PlayerQueues(scheduler);
+        queues = new PlayerQueues(scheduler);
         OwnPackets ownPackets = new OwnPackets();
         PlayerThread thread = new WorldPlayerThread();
 
@@ -41,8 +46,15 @@ public class OpenEventsPlugin extends JavaPlugin {
 
         getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> {
             UUID player = event.getPlayerRef().getUuid();
-            queues.forget(player);
-            titles.forget(player);
+            Runnable forget = () -> {
+                queues.forget(player);
+                titles.forget(player);
+            };
+            forget.run();
+            // Again for what was announced to them on the way out
+            getTaskRegistry().schedule(() -> {
+                if (Universe.get().getPlayer(player) == null) forget.run();
+            }, GONE_SECONDS, TimeUnit.SECONDS);
         });
     }
 
@@ -50,6 +62,7 @@ public class OpenEventsPlugin extends JavaPlugin {
     protected void shutdown() {
         if (registered != null) PacketAdapters.deregisterOutbound(registered);
         OpenEvents.install(null);
+        if (queues != null) queues.clear();
     }
 
     private void report(@Nonnull Throwable error) {

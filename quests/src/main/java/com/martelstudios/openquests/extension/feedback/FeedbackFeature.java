@@ -6,6 +6,7 @@ import com.hypixel.hytale.common.plugin.PluginIdentifier;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.PluginBase;
 import com.hypixel.hytale.server.core.plugin.PluginManager;
+import com.hypixel.hytale.server.core.plugin.PluginState;
 import com.martelstudios.openquests.core.OpenQuestsServices;
 import com.martelstudios.openquests.core.events.QuestCompletedEvent;
 import com.martelstudios.openquests.core.events.QuestPlayerAbandonedEvent;
@@ -48,10 +49,13 @@ public final class FeedbackFeature {
     @Nonnull
     private static OutcomeStage outcomeStage(@Nonnull JavaPlugin plugin, @Nonnull OpenQuestsServices services) {
         PluginBase openEvents = PluginManager.get().getPlugin(OPEN_EVENTS);
-        if (openEvents == null || openEvents.getState().isInactive()) return new DirectOutcomeStage();
+        OutcomeStage direct = new DirectOutcomeStage();
+        if (openEvents == null) return direct;
 
         QuestGroups groups = new QuestGroups(services.getQuestProgressionService()::getQuest);
-        GroupOutcomeStage stage = new GroupOutcomeStage(new QueuedOutcomeStage(), groups::of);
+        // An admin can unload OpenEvents without OpenQuests, which only depends on it optionally
+        OutcomeStage queued = new OptionalOutcomeStage(() -> openEvents.getState() == PluginState.ENABLED, new QueuedOutcomeStage(), direct);
+        GroupOutcomeStage stage = new GroupOutcomeStage(queued, groups::of);
         plugin.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> stage.forget(event.getPlayerRef().getUuid()));
         return stage;
     }
