@@ -147,13 +147,35 @@ class PlayerTurnTest {
     }
 
     @Test
-    void cancellingForAPlayerWhoLeftTheWorldFreesTheScreen() {
+    void whatIsCancelledBetweenTwoWorldsIsHiddenOnArrival() {
+        Ticket ticket = queue.submit(turn(5000, () -> log.add("show")), 0);
+        runWorld();
+        submitNative();
+        inWorld = false;
+
+        ticket.cancel();
+        scheduler.advance(300);
+        assertTrue(ticket.isDone());
+        assertEquals(List.of("show"), log);
+
+        inWorld = true;
+        scheduler.advance(250);
+        runWorld();
+
+        assertEquals(List.of("show", "hide own=true", "native"), log);
+    }
+
+    @Test
+    void whatIsCancelledForAPlayerWhoDoesNotArriveFreesTheScreenAtItsEnd() {
         Ticket ticket = queue.submit(turn(1000, () -> log.add("show")), 0);
         runWorld();
         submitNative();
         inWorld = false;
 
         ticket.cancel();
+        scheduler.advance(999);
+        assertEquals(List.of("show"), log);
+        scheduler.advance(1);
 
         assertEquals(List.of("show", "native"), log);
     }
