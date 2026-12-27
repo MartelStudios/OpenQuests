@@ -21,6 +21,11 @@ public interface Slot {
     boolean claimToWipe();
 
     /**
+     * Has the turn stopped again shortly, for a player who cannot be reached yet. Its end still frees the screen.
+     */
+    void postponeWipe();
+
+    /**
      * Gives the screen to the next turn.
      */
     void release();

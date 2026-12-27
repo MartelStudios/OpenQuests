@@ -13,7 +13,7 @@ public final class AnnouncementQueue {
     /** An announcement that waited longer is about something the player has moved on from. */
     static final long MAX_WAIT_MILLIS = 15_000;
 
-    /** Time before a turn whose player could not see it is tried again. */
+    /** Time before a turn whose player could not be reached is started or stopped again. */
     static final long RETRY_MILLIS = 250;
 
     /** Time a turn has to claim the screen, a closing world dropping the tasks it was handed. */
@@ -212,6 +212,13 @@ public final class AnnouncementQueue {
                 state = State.WIPING;
                 return true;
             }
+        }
+
+        @Override
+        public void postponeWipe() {
+            scheduler.schedule(() -> {
+                if (is(State.STOPPING)) turn.stop(this);
+            }, RETRY_MILLIS);
         }
 
         @Override

@@ -58,7 +58,7 @@ final class PlayerTurn implements Turn {
             } finally {
                 slot.release();
             }
-        }, slot::release);
+        }, slot::postponeWipe);
     }
 
     /** One mod's error must not reach the queue the others share. */
