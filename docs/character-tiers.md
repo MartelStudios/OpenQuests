@@ -140,7 +140,7 @@ flowchart TD
 
 ## Cook example
 
-`AdventureQuests_KweebecCook` follows the same pattern with two tiers. The pot (threshold 2): four
+`AdventureQuests_KweebecCook` follows the same pattern with three tiers. The pot (threshold 2): four
 quests, always offered. Each has two steps, a fresh harvest then
 a `Deliver` to `GiverNpc` constrained by `RequiresQuest` on the harvest `InProgress` with `Min` and `Max` 0:
 the delivery stays locked while the harvest runs, on every repeat.
@@ -148,6 +148,11 @@ the delivery stays locked while the harvest runs, on every repeat.
 The pantry (threshold 2) has a mouse hunt, three cooking tasks and a wheat trade. Each ends with
 a delivery to the cook. The trade starts with a delivery to any Kweebec farmer and never pins,
 so a village without a farmer still offers four other ways to progress.
+
+The oven (threshold 2) has three pie quests. Two hand over their recipe on acceptance with a `Command`
+action, then ask the player to bake and deliver two pies. They teach a recipe once, so after the oven
+the ongoing phase offers each of them only until it succeeds, at weight 3, beside the repeating pot
+(weight 1) and pantry (weight 2).
 
 ## Limits
 

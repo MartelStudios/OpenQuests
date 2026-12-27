@@ -1,0 +1,24 @@
+{
+  "Type": "Deliver",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.apple-pies.give.title",
+  "Target": "GiverNpc",
+  "Items": [
+    {
+      "Item": {
+        "ItemId": "Food_Pie_Apple"
+      },
+      "Quantity": 2
+    }
+  ],
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_CookApplePiesCraft",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

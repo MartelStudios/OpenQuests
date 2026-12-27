@@ -7,7 +7,7 @@
   "TitleKey": "adventurequests.kweebecvillage.quest.village-pies.title",
   "DescriptionKey": "adventurequests.kweebecvillage.quest.village-pies.description",
   "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.village-pies.short",
-  "Character": "AdventureQuests_KweebecPies",
+  "Target": "GiverNpc",
   "Items": [
     {
       "Item": {

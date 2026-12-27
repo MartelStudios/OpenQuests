@@ -17,15 +17,11 @@
       "Weight": 1
     },
     {
-      "Character": "AdventureQuests_KweebecPies",
-      "Weight": 1
-    },
-    {
       "Character": "AdventureQuests_KweebecSnakes",
       "Weight": 1
     },
     {
-      "Weight": 4
+      "Weight": 3
     }
   ]
 }

@@ -36,19 +36,23 @@ The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/charact
   - `AdventureQuests_CookSkewers`: cook and deliver 3 meat skewers for 10 salt and 10 spices.
   - `AdventureQuests_CookSpices`: prepare and deliver 2 spices for 6 dough.
   - `AdventureQuests_CookCheese`: make and deliver 2 cheeses for a Caesar salad.
-- After two different pantry quests, both tiers repeat with weights 1 and 2 respectively. Every acceptance starts a 20-minute real-time delay for this cook.
+- Tier 3, the oven, opens after two different pantry quests:
+  - `AdventureQuests_VillagePies`: bring 2 `Ingredient_Dough` and 2 `Plant_Crop_Pumpkin_Item` for 2 `Food_Pie_Pumpkin` and its recipe.
+  - `AdventureQuests_CookApplePies`: the apple pie recipe on acceptance, then bake and deliver 2 `Food_Pie_Apple` for 6 copper ingots.
+  - `AdventureQuests_CookMeatPies`: the meat pie recipe on acceptance, then bake and deliver 2 `Food_Pie_Meat` for 6 iron ingots.
+- After two different oven quests, the pot and the pantry repeat with weights 1 and 2. Each oven quest is offered at weight 3 until it succeeds once, never again after. Every acceptance starts a 20-minute real-time delay for this cook.
 - Every quest title names the cook (`{giver}`).
-- Planned, one release per tier: tier 3 the oven (pies and their recipes), tier 4 the feast.
+- Planned: tier 4, the feast.
 
 ## Assets
 
 - `OpenDialogues/Characters/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook.json`
 - `OpenDialogues/CharacterDistributions/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook.json`
-- `OpenDialogues/Routers/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook{,Tier1,Tier2,Ongoing}.json`: entry, both tiers, after the last tier.
-- `OpenDialogues/Dialogues/AdventureQuests/KweebecVillage/AdventureQuests_Cook*.json`: one intro per quest, `Tier{1,2}{Accepted,Waiting,Thanks}`, `SmallTalk`; `AdventureQuests_Village{EmptyPot,StolenCheese}Intro.json` for the quests moved from one-off characters.
+- `OpenDialogues/Routers/AdventureQuests/KweebecVillage/AdventureQuests_KweebecCook{,Tier1,Tier2,Tier3,Ongoing}.json`: entry, one per tier, after the last tier.
+- `OpenDialogues/Dialogues/AdventureQuests/KweebecVillage/AdventureQuests_Cook*.json`: one intro per quest, `Tier{1,2,3}{Accepted,Waiting,Thanks}`, `SmallTalk`; `AdventureQuests_Village{EmptyPot,StolenCheese,Pies}Intro.json` for the quests moved from one-off characters.
 - `OpenQuests/Quests/AdventureQuests/KweebecVillage/AdventureQuests_Cook{Firewood,Berries,Eggs}{,Harvest,Give}.json`, `AdventureQuests_VillageEmptyPot{,Harvest,Give}.json`
-- In the same quest folder: `AdventureQuests_Cook{Skewers,Spices,Cheese}{,Craft,Give}.json`, `AdventureQuests_CookWheat{,Trade,Give}.json`, `AdventureQuests_VillageStolenCheese{,Loot,Give}.json`.
-- Lang keys `cook`, `village-stolen-cheese` and `village-empty-pot` in `Languages/*/adventurequests/kweebecvillage.lang`.
+- In the same quest folder: `AdventureQuests_Cook{Skewers,Spices,Cheese}{,Craft,Give}.json`, `AdventureQuests_CookWheat{,Trade,Give}.json`, `AdventureQuests_VillageStolenCheese{,Loot,Give}.json`, `AdventureQuests_Cook{ApplePies,MeatPies}{,Craft,Give}.json`, `AdventureQuests_VillagePies.json`.
+- Lang keys `cook`, `village-stolen-cheese`, `village-empty-pot` and `village-pies` in `Languages/*/adventurequests/kweebecvillage.lang`.
 
 ## Decision log
 
@@ -63,3 +67,5 @@ The second tiered character after `AdventureQuests_KweebecFarmer` (`docs/charact
 - 2026-12-15: retired the flustered baker and its standalone distribution. The cheese quest and both steps keep their IDs and types. When OpenDialogues revokes the old identity, a running delivery bound to that NPC fails, including on later load. It does not transfer to a cook. The player can take the story again from a cook.
 
 - 2026-12-16: each guard now asks for the leftovers. The cook insists on serving one skewer per guard to make the trick clear (user).
+- 2026-12-18: the oven uses the approved rewards. The pumpkin pies keep their quest id and `Deliver` type and only target `GiverNpc`; the busy baker and its orange sapling entry are retired, the blank weight going from 4 to 3. A delivery running for the old baker fails like the stolen cheese one did.
+- 2026-12-18: after the oven, an oven quest the player has not yet succeeded with this cook stays on offer, so the third recipe is never lost; once succeeded it is not offered again, as planned for the post-feast draw.

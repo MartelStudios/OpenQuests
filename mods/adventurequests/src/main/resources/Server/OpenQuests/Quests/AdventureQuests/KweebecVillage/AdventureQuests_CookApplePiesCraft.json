@@ -1,0 +1,8 @@
+{
+  "Type": "Craft",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.apple-pies.craft.title",
+  "TargetQuantity": 2,
+  "ItemToCraft": {
+    "ItemId": "Food_Pie_Apple"
+  }
+}
