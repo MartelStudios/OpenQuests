@@ -44,6 +44,25 @@
         }
       },
       {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetIds": [
+            "AdventureQuests_VillagePies",
+            "AdventureQuests_CookApplePies",
+            "AdventureQuests_CookMeatPies"
+          ],
+          "States": [
+            "Successful"
+          ],
+          "GivenBy": "Npc",
+          "Min": 0,
+          "Max": 1
+        },
+        "Then": {
+          "Router": "AdventureQuests_KweebecCookTier3"
+        }
+      },
+      {
         "Then": {
           "Router": "AdventureQuests_KweebecCookOngoing"
         }

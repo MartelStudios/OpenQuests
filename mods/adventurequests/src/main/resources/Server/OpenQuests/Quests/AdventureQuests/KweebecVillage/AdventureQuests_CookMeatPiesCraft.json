@@ -1,0 +1,8 @@
+{
+  "Type": "Craft",
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.meat-pies.craft.title",
+  "TargetQuantity": 2,
+  "ItemToCraft": {
+    "ItemId": "Food_Pie_Meat"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Food_Pie_Apple.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.apple-pies.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.apple-pies.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.apple-pies.short",
+  "QuestAssetIds": [
+    "AdventureQuests_CookApplePiesCraft",
+    "AdventureQuests_CookApplePiesGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Copper",
+      "Quantity": 6,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

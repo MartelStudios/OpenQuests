@@ -1,0 +1,51 @@
+{
+  "Character": "AdventureQuests_KweebecVillager",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.meat-pies.intro.page1"
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.meat-pies.intro.page2"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.cook.tier3.accept",
+      "Actions": [
+        {
+          "Type": "AssignQuest",
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_CookMeatPies"
+            ]
+          }
+        },
+        {
+          "Type": "Command",
+          "Command": "give {player} Recipe_Food_Pie_Meat --quantity=1"
+        },
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_CookTier3Accepted"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.decline",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,23 @@
         "When": {
           "Type": "RequiresQuest",
           "QuestAssetIds": [
+            "AdventureQuests_VillagePies",
+            "AdventureQuests_CookApplePies",
+            "AdventureQuests_CookMeatPies"
+          ],
+          "States": [
+            "InProgress"
+          ],
+          "GivenBy": "Npc"
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookTier3Waiting"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetIds": [
             "AdventureQuests_VillageStolenCheese",
             "AdventureQuests_CookWheat",
             "AdventureQuests_CookSkewers",
@@ -329,6 +346,102 @@
       },
       {
         "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_VillagePies",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 1
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_VillagePiesIntro",
+              "Than": "AdventureQuests_CookTier3Thanks",
+              "With": "Npc"
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_CookTier3Accepted",
+              "Than": "AdventureQuests_CookTier3Thanks",
+              "With": "Npc"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookTier3Thanks"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_CookApplePies",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 1
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_CookApplePiesIntro",
+              "Than": "AdventureQuests_CookTier3Thanks",
+              "With": "Npc"
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_CookTier3Accepted",
+              "Than": "AdventureQuests_CookTier3Thanks",
+              "With": "Npc"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookTier3Thanks"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_CookMeatPies",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 1
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_CookMeatPiesIntro",
+              "Than": "AdventureQuests_CookTier3Thanks",
+              "With": "Npc"
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_CookTier3Accepted",
+              "Than": "AdventureQuests_CookTier3Thanks",
+              "With": "Npc"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookTier3Thanks"
+        }
+      },
+      {
+        "When": {
           "Type": "Cooldown",
           "Dialogue": "AdventureQuests_CookTier1Accepted",
           "With": "Npc",
@@ -343,6 +456,18 @@
         "When": {
           "Type": "Cooldown",
           "Dialogue": "AdventureQuests_CookTier2Accepted",
+          "With": "Npc",
+          "Seconds": 1200,
+          "Not": true
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookSmallTalk"
+        }
+      },
+      {
+        "When": {
+          "Type": "Cooldown",
+          "Dialogue": "AdventureQuests_CookTier3Accepted",
           "With": "Npc",
           "Seconds": 1200,
           "Not": true
@@ -499,6 +624,57 @@
                   },
                   "Then": {
                     "Dialogue": "AdventureQuests_CookCheeseIntro"
+                  }
+                },
+                {
+                  "Weight": 3,
+                  "When": {
+                    "Type": "RequiresQuest",
+                    "QuestAssetId": "AdventureQuests_VillagePies",
+                    "States": [
+                      "InProgress",
+                      "Successful"
+                    ],
+                    "GivenBy": "Npc",
+                    "Min": 0,
+                    "Max": 0
+                  },
+                  "Then": {
+                    "Dialogue": "AdventureQuests_VillagePiesIntro"
+                  }
+                },
+                {
+                  "Weight": 3,
+                  "When": {
+                    "Type": "RequiresQuest",
+                    "QuestAssetId": "AdventureQuests_CookApplePies",
+                    "States": [
+                      "InProgress",
+                      "Successful"
+                    ],
+                    "GivenBy": "Npc",
+                    "Min": 0,
+                    "Max": 0
+                  },
+                  "Then": {
+                    "Dialogue": "AdventureQuests_CookApplePiesIntro"
+                  }
+                },
+                {
+                  "Weight": 3,
+                  "When": {
+                    "Type": "RequiresQuest",
+                    "QuestAssetId": "AdventureQuests_CookMeatPies",
+                    "States": [
+                      "InProgress",
+                      "Successful"
+                    ],
+                    "GivenBy": "Npc",
+                    "Min": 0,
+                    "Max": 0
+                  },
+                  "Then": {
+                    "Dialogue": "AdventureQuests_CookMeatPiesIntro"
                   }
                 }
               ]

@@ -1,0 +1,23 @@
+{
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Food_Pie_Meat.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.kweebecvillage.quest.cook.meat-pies.title",
+  "DescriptionKey": "adventurequests.kweebecvillage.quest.cook.meat-pies.description",
+  "ShortDescriptionKey": "adventurequests.kweebecvillage.quest.cook.meat-pies.short",
+  "QuestAssetIds": [
+    "AdventureQuests_CookMeatPiesCraft",
+    "AdventureQuests_CookMeatPiesGive"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Iron",
+      "Quantity": 6,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}
