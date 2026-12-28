@@ -13,43 +13,16 @@
   ],
   "SuccessfulRewards": [
     {
-      "Type": "Choice",
-      "Choices": 1,
-      "AutoClaim": true,
-      "Rewards": [
-        {
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Recipe_Food_Pie_Apple",
-            "Quantity": 1
-          },
-          "Count": 1
-        },
-        {
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Recipe_Food_Pie_Meat",
-            "Quantity": 1
-          },
-          "Count": 1
-        },
-        {
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Recipe_Food_Pie_Pumpkin",
-            "Quantity": 1
-          },
-          "Count": 1
-        },
-        {
-          "Reward": {
-            "Type": "Item",
-            "ItemId": "Recipe_Food_Salad_Caesar",
-            "Quantity": 1
-          },
-          "Count": 1
-        }
-      ]
+      "Type": "Item",
+      "ItemId": "Recipe_Food_Salad_Caesar",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Iron",
+      "Quantity": 10,
+      "AutoClaim": true
     }
   ],
   "AutoTrack": true

@@ -1,7 +1,7 @@
 {
   "Type": "Deliver",
   "TitleKey": "adventurequests.kweebecvillage.quest.village-stolen-recipes.give.title",
-  "Character": "AdventureQuests_KweebecStolenRecipes",
+  "Target": "GiverNpc",
   "Items": [
     {
       "Item": {
@@ -15,8 +15,10 @@
       "Type": "RequiresQuest",
       "QuestAssetId": "AdventureQuests_VillageStolenRecipesLoot",
       "States": [
-        "Successful"
-      ]
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
     }
   ]
 }

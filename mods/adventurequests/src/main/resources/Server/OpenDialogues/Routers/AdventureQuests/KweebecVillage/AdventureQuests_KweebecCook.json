@@ -63,6 +63,24 @@
         }
       },
       {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetIds": [
+            "AdventureQuests_VillageStolenRecipes",
+            "AdventureQuests_CookFeast"
+          ],
+          "States": [
+            "Successful"
+          ],
+          "GivenBy": "Npc",
+          "Min": 0,
+          "Max": 1
+        },
+        "Then": {
+          "Router": "AdventureQuests_KweebecCookTier4"
+        }
+      },
+      {
         "Then": {
           "Router": "AdventureQuests_KweebecCookOngoing"
         }
