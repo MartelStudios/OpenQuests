@@ -6,6 +6,22 @@
         "When": {
           "Type": "RequiresQuest",
           "QuestAssetIds": [
+            "AdventureQuests_VillageStolenRecipes",
+            "AdventureQuests_CookFeast"
+          ],
+          "States": [
+            "InProgress"
+          ],
+          "GivenBy": "Npc"
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookTier4Waiting"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetIds": [
             "AdventureQuests_VillagePies",
             "AdventureQuests_CookApplePies",
             "AdventureQuests_CookMeatPies"
@@ -442,6 +458,70 @@
       },
       {
         "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_VillageStolenRecipes",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 1
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_VillageStolenRecipesIntro",
+              "Than": "AdventureQuests_CookTier4Thanks",
+              "With": "Npc"
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_CookTier4Accepted",
+              "Than": "AdventureQuests_CookTier4Thanks",
+              "With": "Npc"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookTier4Thanks"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_CookFeast",
+              "States": [
+                "Successful"
+              ],
+              "GivenBy": "Npc",
+              "Min": 1
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_CookFeastIntro",
+              "Than": "AdventureQuests_CookTier4Thanks",
+              "With": "Npc"
+            },
+            {
+              "Type": "OpenedAfter",
+              "Dialogue": "AdventureQuests_CookTier4Accepted",
+              "Than": "AdventureQuests_CookTier4Thanks",
+              "With": "Npc"
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookTier4Thanks"
+        }
+      },
+      {
+        "When": {
           "Type": "Cooldown",
           "Dialogue": "AdventureQuests_CookTier1Accepted",
           "With": "Npc",
@@ -468,6 +548,18 @@
         "When": {
           "Type": "Cooldown",
           "Dialogue": "AdventureQuests_CookTier3Accepted",
+          "With": "Npc",
+          "Seconds": 1200,
+          "Not": true
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_CookSmallTalk"
+        }
+      },
+      {
+        "When": {
+          "Type": "Cooldown",
+          "Dialogue": "AdventureQuests_CookTier4Accepted",
           "With": "Npc",
           "Seconds": 1200,
           "Not": true
@@ -552,7 +644,8 @@
                     "Type": "RequiresQuest",
                     "QuestAssetId": "AdventureQuests_VillageStolenCheese",
                     "States": [
-                      "InProgress"
+                      "InProgress",
+                      "Successful"
                     ],
                     "GivenBy": "Npc",
                     "Min": 0,
@@ -675,6 +768,39 @@
                   },
                   "Then": {
                     "Dialogue": "AdventureQuests_CookMeatPiesIntro"
+                  }
+                },
+                {
+                  "Weight": 4,
+                  "When": {
+                    "Type": "RequiresQuest",
+                    "QuestAssetId": "AdventureQuests_VillageStolenRecipes",
+                    "States": [
+                      "InProgress",
+                      "Successful"
+                    ],
+                    "GivenBy": "Npc",
+                    "Min": 0,
+                    "Max": 0
+                  },
+                  "Then": {
+                    "Dialogue": "AdventureQuests_VillageStolenRecipesIntro"
+                  }
+                },
+                {
+                  "Weight": 4,
+                  "When": {
+                    "Type": "RequiresQuest",
+                    "QuestAssetId": "AdventureQuests_CookFeast",
+                    "States": [
+                      "InProgress"
+                    ],
+                    "GivenBy": "Npc",
+                    "Min": 0,
+                    "Max": 0
+                  },
+                  "Then": {
+                    "Dialogue": "AdventureQuests_CookFeastIntro"
                   }
                 }
               ]
