@@ -21,7 +21,7 @@ To know what the sea is like. He is too young to go on an adventure, so he needs
 
 ## Backstory and relations
 
-He has held a conch to his ear since he was a tiny sapling. Once the player tells him the voyage, he gives the conch away: he has the story now, and retells it to the saplings with taller waves.
+He holds a conch to his ear every evening. Once the player tells him the voyage, he gives the conch away: he has the story now, and retells it to the other saplings with taller waves.
 
 ## Quests and rewards
 
@@ -45,4 +45,4 @@ Reward: his conch, 2 pumpkin pies and 3 iron bars for the next crossing. A playe
 
 - 2026-12-11: chapter "Prendre le large" decided: the dream, the first boat, the open water (user).
 - 2026-12-23: written with the openquests-author skill as its field test, kept aside to be played in game before any release. `Sail` rather than `Row`, so a passenger holding the quest progresses too. A lake counts: no quest type knows the sea.
-- 2026-12-24: Ondel is young, not old: too young to leave the village, and the player is the explorer (user).
+- 2026-12-24: Ondel is young, not old: too young to leave the village, and the player goes on the adventure for him (user). His lines never gender the player (user).
