@@ -1,0 +1,31 @@
+{
+  "$Comment": "Step 1: hear the dream of the young Kweebec. Handed out by SeaDreamerIntro, continues with SeaBoat.",
+  "Type": "Dialogue",
+  "Icon": "Icons/ItemsGenerated/Deco_Coral_Shell_Swirly.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.seadream.quest.sea-dream.title",
+  "DescriptionKey": "adventurequests.seadream.quest.sea-dream.description",
+  "ShortDescriptionKey": "adventurequests.seadream.quest.sea-dream.short",
+  "Character": "AdventureQuests_SeaDreamer",
+  "Dialogue": "AdventureQuests_SeaDreamerDream",
+  "Answer": "Accept",
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_SeaBoat"
+        ]
+      },
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

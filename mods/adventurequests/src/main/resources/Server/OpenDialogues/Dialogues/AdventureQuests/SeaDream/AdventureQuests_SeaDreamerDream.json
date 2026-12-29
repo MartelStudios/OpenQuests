@@ -1,0 +1,35 @@
+{
+  "$Comment": "The dream: the Accept answer completes SeaDream.",
+  "Character": "AdventureQuests_SeaDreamer",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.dream.page1"
+    },
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.dream.page2"
+    },
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.dream.page3"
+    }
+  ],
+  "Responses": [
+    {
+      "Id": "Accept",
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.dream.accept",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.decline",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

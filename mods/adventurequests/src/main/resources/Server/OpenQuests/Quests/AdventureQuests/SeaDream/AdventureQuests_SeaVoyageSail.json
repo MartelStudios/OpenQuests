@@ -1,0 +1,6 @@
+{
+  "$Comment": "Part of SeaVoyage: Sail and not Row, so passengers progress too.",
+  "Type": "Sail",
+  "TitleKey": "adventurequests.seadream.quest.sea-voyage.sail.title",
+  "TargetQuantity": 500
+}

@@ -1,0 +1,25 @@
+{
+  "$Comment": "First village sapling that is not the cook. Once he exists, the others draw from the next distributions.",
+  "Priority": 5,
+  "Filters": [
+    {
+      "Type": "Group",
+      "Groups": [
+        "Kweebec_Civilian"
+      ]
+    },
+    {
+      "Type": "World",
+      "Worlds": [
+        "instance-.*"
+      ],
+      "Not": true
+    }
+  ],
+  "Characters": [
+    {
+      "Character": "AdventureQuests_SeaDreamer",
+      "Weight": 1
+    }
+  ]
+}

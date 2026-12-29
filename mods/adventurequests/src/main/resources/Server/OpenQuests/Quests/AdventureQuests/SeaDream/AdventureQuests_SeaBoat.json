@@ -1,0 +1,31 @@
+{
+  "$Comment": "Step 2: craft a wooden boat. Handed out when SeaDream succeeds, continues with SeaVoyage.",
+  "Type": "Craft",
+  "Icon": "Icons/ItemsGenerated/Vehicle_Wood_Boat.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.seadream.quest.sea-boat.title",
+  "DescriptionKey": "adventurequests.seadream.quest.sea-boat.description",
+  "ShortDescriptionKey": "adventurequests.seadream.quest.sea-boat.short",
+  "ItemToCraft": {
+    "ItemId": "Vehicle_Wood_Boat"
+  },
+  "TargetQuantity": 1,
+  "SuccessfulRewards": [
+    {
+      "Type": "GrantQuest",
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "Line": "Continue",
+        "QuestAssetIds": [
+          "AdventureQuests_SeaVoyage"
+        ]
+      },
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

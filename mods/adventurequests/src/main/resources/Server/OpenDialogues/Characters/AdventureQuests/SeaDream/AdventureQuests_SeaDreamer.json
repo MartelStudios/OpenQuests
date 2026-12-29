@@ -1,0 +1,15 @@
+{
+  "$Comment": "Young village Kweebec who has never seen the sea. One per world, drawn again if he dies.",
+  "CompassRange": 30,
+  "Name": "adventurequests.seadream.character.sea-dreamer.name",
+  "Epithet": "adventurequests.seadream.character.sea-dreamer.epithet",
+  "Uniqueness": "Alive",
+  "Traits": [
+    {
+      "Type": "Dialogue",
+      "Dialogue": {
+        "Router": "AdventureQuests_SeaDreamer"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$Comment": "Part of SeaVoyage: succeeds when the thanks dialogue opens, once the sailing is done.",
+  "Type": "Dialogue",
+  "TitleKey": "adventurequests.seadream.quest.sea-voyage.report.title",
+  "TargetQuantity": 1,
+  "Character": "AdventureQuests_SeaDreamer",
+  "Dialogue": "AdventureQuests_SeaDreamerThanks",
+  "Constraints": [
+    {
+      "Type": "RequiresQuest",
+      "QuestAssetId": "AdventureQuests_SeaVoyageSail",
+      "States": [
+        "InProgress"
+      ],
+      "Min": 0,
+      "Max": 0
+    }
+  ]
+}

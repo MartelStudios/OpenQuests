@@ -1,0 +1,30 @@
+{
+  "$Comment": "Journal chapter of the young Kweebec who dreams of the sea.",
+  "NameKey": "adventurequests.seadream.chapter.name",
+  "Group": "AdventureQuests_Adventure",
+  "Order": 5,
+  "Icon": "Icons/ItemsGenerated/Vehicle_Wood_Boat.png",
+  "Quests": [
+    {
+      "Quest": "AdventureQuests_SeaDream",
+      "Position": {
+        "X": 0,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "AdventureQuests_SeaBoat",
+      "Position": {
+        "X": 1,
+        "Y": 0
+      }
+    },
+    {
+      "Quest": "AdventureQuests_SeaVoyage",
+      "Position": {
+        "X": 2,
+        "Y": 0
+      }
+    }
+  ]
+}

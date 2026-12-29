@@ -1,0 +1,20 @@
+{
+  "$Comment": "Reminder while SeaBoat runs.",
+  "Character": "AdventureQuests_SeaDreamer",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.boat-waiting"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.later",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}
