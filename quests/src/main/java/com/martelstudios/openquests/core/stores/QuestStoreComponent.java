@@ -74,7 +74,7 @@ public class QuestStoreComponent implements Component<EntityStore> {
     /**
      * Set when something here changed and the player's record is owed a write.
      */
-    private transient boolean dirty;
+    private transient volatile boolean dirty;
 
     public QuestStoreComponent() {
 

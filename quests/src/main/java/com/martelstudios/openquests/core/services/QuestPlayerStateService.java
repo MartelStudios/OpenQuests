@@ -215,12 +215,32 @@ public class QuestPlayerStateService {
      * Writes a player record and the quests it names together: written apart, one can name a quest
      * the other never stored.
      *
+     * <p>The changes are taken before anything is read: one made during the write is left for the
+     * next, and a write that fails gives them back.
+     *
      * @param force writes the record even if nothing changed, for the last write of a session.
      * @param leaving whether their stay here ends with this write, letting another server host them
      */
     private void save(@Nonnull UUID playerId, @Nonnull Session session, boolean force, boolean leaving) {
         QuestStoreComponent questStore = session.questStore();
         PendingRewardStore rewards = session.rewards().pending;
+        boolean questsChanged = questStore.consumeChanges();
+        boolean rewardsChanged = rewards.consumeChanges();
+
+        try {
+            write(playerId, session, force || questsChanged || rewardsChanged, leaving);
+        } catch (RuntimeException e) {
+            if (questsChanged) questStore.markDirty();
+            if (rewardsChanged) rewards.markDirty();
+            throw e;
+        }
+    }
+
+    /**
+     * @param changed writes the record, which is otherwise written only to let go of a message
+     */
+    private void write(@Nonnull UUID playerId, @Nonnull Session session, boolean changed, boolean leaving) {
+        QuestStoreComponent questStore = session.questStore();
 
         Set<UUID> questIds = new HashSet<>();
 
@@ -235,21 +255,17 @@ public class QuestPlayerStateService {
 
         progressionStore.save(progressionStore.resolveAll(questIds));
 
-        // Cleared only after the write, so one that fails leaves the player owed another pass
+        // Let go of only after the write, so one that fails leaves the player owed another pass
         Set<UUID> delivered = Set.copyOf(session.delivered());
-        boolean changed = questStore.hasChanges() || rewards.hasChanges() || !delivered.isEmpty();
-        if (!changed && !force) return;
+        if (!changed && delivered.isEmpty()) return;
 
-        PlayerQuestRecord record = new PlayerQuestRecord(questIds, questStore.getAssignments().snapshot(), rewards.snapshot(), questStore.getCompletions(), questStore.getTracking());
+        PlayerQuestRecord record = new PlayerQuestRecord(questIds, questStore.getAssignments().snapshot(), session.rewards().pending.snapshot(), questStore.getCompletions(), questStore.getTracking());
         record.setHud(questStore.getHud());
         record.getTeams().putAll(questStore.getTeams());
 
         if (!storage.savePlayer(playerId, record, delivered, leaving))
             throw new com.martelstudios.openquests.core.persistence.QuestStorageException("The player's hosting lease was lost: " + playerId);
         session.delivered().removeAll(delivered);
-
-        questStore.consumeChanges();
-        rewards.consumeChanges();
     }
 
     /**
