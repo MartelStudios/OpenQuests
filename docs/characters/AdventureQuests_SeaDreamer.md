@@ -28,10 +28,10 @@ He holds a conch to his ear every evening. Once the player tells him the voyage,
 Chapter `AdventureQuests_SeaDream`, "Setting sail" / "Prendre le large", in the Adventure group:
 
 1. `AdventureQuests_SeaDream` (`Dialogue`): hear his dream and accept.
-2. `AdventureQuests_SeaBoat` (`Craft`): craft a wooden boat, 20 logs and 1 iron bar at the workbench.
+2. `AdventureQuests_SeaBoat` (`Craft`): craft a wooden boat, 20 logs and 1 iron ingot at the workbench.
 3. `AdventureQuests_SeaVoyage` (`Composite`: `AdventureQuests_SeaVoyageSail`, `AdventureQuests_SeaVoyageReport`): sail 500 blocks, at the helm or as a passenger, then tell him.
 
-Reward: his conch, 2 pumpkin pies and 3 iron bars for the next crossing. A player who abandons a step takes it back from him.
+Reward: his conch, 2 pumpkin pies and 3 iron ingots for the next crossing. A player who abandons a step takes it back from him.
 
 ## Assets
 
