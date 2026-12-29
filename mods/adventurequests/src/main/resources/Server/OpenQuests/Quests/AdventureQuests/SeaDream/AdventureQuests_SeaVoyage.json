@@ -1,0 +1,36 @@
+{
+  "$Comment": "Step 3: sail, then tell the old Kweebec about it. Handed out when SeaBoat succeeds, ends the line.",
+  "Type": "Composite",
+  "Icon": "Icons/ItemsGenerated/Vehicle_Wood_Boat.png",
+  "Categories": [
+    "AdventureQuests_SideQuest"
+  ],
+  "TitleKey": "adventurequests.seadream.quest.sea-voyage.title",
+  "DescriptionKey": "adventurequests.seadream.quest.sea-voyage.description",
+  "ShortDescriptionKey": "adventurequests.seadream.quest.sea-voyage.short",
+  "QuestAssetIds": [
+    "AdventureQuests_SeaVoyageSail",
+    "AdventureQuests_SeaVoyageReport"
+  ],
+  "SuccessfulRewards": [
+    {
+      "Type": "Item",
+      "ItemId": "Deco_Coral_Shell_Swirly",
+      "Quantity": 1,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Food_Pie_Pumpkin",
+      "Quantity": 2,
+      "AutoClaim": true
+    },
+    {
+      "Type": "Item",
+      "ItemId": "Ingredient_Bar_Iron",
+      "Quantity": 3,
+      "AutoClaim": true
+    }
+  ],
+  "AutoTrack": true
+}

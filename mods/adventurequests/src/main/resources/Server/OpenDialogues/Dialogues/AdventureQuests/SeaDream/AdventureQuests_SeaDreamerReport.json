@@ -1,0 +1,45 @@
+{
+  "$Comment": "Back from the sea: every answer opens the thanks, which completes SeaVoyage.",
+  "Character": "AdventureQuests_SeaDreamer",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.report"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.report.endless",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_SeaDreamerThanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.report.song",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_SeaDreamerThanks"
+          }
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.report.wet",
+      "Actions": [
+        {
+          "Type": "Open",
+          "Target": {
+            "Dialogue": "AdventureQuests_SeaDreamerThanks"
+          }
+        }
+      ]
+    }
+  ]
+}

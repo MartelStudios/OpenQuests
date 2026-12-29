@@ -1,0 +1,23 @@
+{
+  "$Comment": "Opening it completes SeaVoyage and pays the rewards.",
+  "Character": "AdventureQuests_SeaDreamer",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.thanks.page1"
+    },
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.thanks.page2"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.bye",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

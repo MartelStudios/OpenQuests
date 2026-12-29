@@ -1,0 +1,42 @@
+{
+  "$Comment": "Offers SeaBoat again after it was abandoned.",
+  "Character": "AdventureQuests_SeaDreamer",
+  "UseSourceCharacter": true,
+  "Pages": [
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.resume"
+    }
+  ],
+  "Responses": [
+    {
+      "Text": "adventurequests.seadream.dialogue.sea-dreamer.resume.accept",
+      "Actions": [
+        {
+          "Type": "AssignQuest",
+          "Assignment": {
+            "Source": {
+              "Type": "OnDemand"
+            },
+            "Policy": {
+              "PerOccasion": "EachTime"
+            },
+            "QuestAssetIds": [
+              "AdventureQuests_SeaBoat"
+            ]
+          }
+        },
+        {
+          "Type": "Close"
+        }
+      ]
+    },
+    {
+      "Text": "adventurequests.kweebecvillage.dialogue.village.decline",
+      "Actions": [
+        {
+          "Type": "Close"
+        }
+      ]
+    }
+  ]
+}

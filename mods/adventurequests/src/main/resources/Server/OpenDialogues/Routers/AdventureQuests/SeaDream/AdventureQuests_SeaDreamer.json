@@ -1,0 +1,108 @@
+{
+  "$Comment": "Last step first. The two Resume routes catch a player who abandoned a step after the dream.",
+  "Selector": {
+    "Type": "Sequence",
+    "Routes": [
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_SeaVoyage",
+          "States": [
+            "Successful"
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_SeaDreamerSmallTalk"
+        }
+      },
+      {
+        "When": {
+          "Type": "Composite",
+          "Operator": "And",
+          "Conditions": [
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_SeaVoyage",
+              "States": [
+                "InProgress"
+              ]
+            },
+            {
+              "Type": "RequiresQuest",
+              "QuestAssetId": "AdventureQuests_SeaVoyageSail",
+              "States": [
+                "InProgress"
+              ]
+            }
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_SeaDreamerVoyageWaiting"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_SeaVoyage",
+          "States": [
+            "InProgress"
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_SeaDreamerReport"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_SeaBoat",
+          "States": [
+            "InProgress"
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_SeaDreamerBoatWaiting"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_SeaBoat",
+          "States": [
+            "Successful"
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_SeaDreamerResumeVoyage"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_SeaDream",
+          "States": [
+            "Successful"
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_SeaDreamerResumeBoat"
+        }
+      },
+      {
+        "When": {
+          "Type": "RequiresQuest",
+          "QuestAssetId": "AdventureQuests_SeaDream",
+          "States": [
+            "InProgress"
+          ]
+        },
+        "Then": {
+          "Dialogue": "AdventureQuests_SeaDreamerDream"
+        }
+      }
+    ],
+    "Default": {
+      "Dialogue": "AdventureQuests_SeaDreamerIntro"
+    }
+  }
+}
