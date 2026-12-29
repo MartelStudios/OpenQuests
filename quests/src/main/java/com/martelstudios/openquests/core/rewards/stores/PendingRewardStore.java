@@ -21,7 +21,7 @@ public class PendingRewardStore {
 
     private final Map<UUID, PendingRewards> pending = new ConcurrentHashMap<>();
 
-    private transient boolean dirty;
+    private transient volatile boolean dirty;
 
     public PendingRewardStore() {}
 
