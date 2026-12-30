@@ -93,7 +93,11 @@ public class Router {
      */
     @Nullable
     public Route replace(@Nonnull Route route) {
-        return move(current -> current.pop().push(route));
+        return move(current -> {
+            Route behind = current.pop();
+            // A root pops to itself, which leaves nothing to push the other route onto
+            return behind == current ? root(route) : behind.push(route);
+        });
     }
 
     /**

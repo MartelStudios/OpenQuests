@@ -78,4 +78,43 @@ class RouterTest {
         assertTrue(active.isActive());
         assertEquals(2, journal.getRoute().getDepth());
     }
+
+    @Test
+    @DisplayName("replaces the tip and keeps what is behind it")
+    void replace_keeps_the_history() {
+        journal.root(new StackRoute(NS, "list"));
+        journal.push(new StackRoute(NS, "form"));
+
+        Route result = journal.replace(new StackRoute(NS, "result"));
+
+        assertEquals(new StackRoute(NS, "result"), result);
+        assertEquals(1, result.getDepth());
+        assertEquals(new StackRoute(NS, "list"), journal.pop());
+    }
+
+    @Test
+    @DisplayName("replaces the first route, which has nothing behind it")
+    void replace_swaps_the_root() {
+        journal.root(new StackRoute(NS, "general"));
+
+        Route audio = journal.replace(new StackRoute(NS, "audio"));
+
+        assertEquals(new StackRoute(NS, "audio"), audio);
+        assertFalse(audio.hasPrevious());
+        assertEquals(0, audio.getDepth());
+        assertTrue(audio.isActive());
+        assertSame(audio, journal.pop());
+    }
+
+    @Test
+    @DisplayName("replaces a tab group standing at the root as a whole")
+    void replace_swaps_a_root_tab_group() {
+        Route weapons = new StackRoute(NS, "weapons");
+        journal.root(new TabRoute(NS, "shop", List.of(weapons, new StackRoute(NS, "armor")), weapons));
+
+        Route closed = journal.replace(new StackRoute(NS, "closed"));
+
+        assertEquals(new StackRoute(NS, "closed"), closed);
+        assertFalse(closed.hasPrevious());
+    }
 }
