@@ -96,7 +96,7 @@ With `"AntiAbuse": true`, `BreakBlock` ignores blocks placed by players, and `Pl
 | --- | --- |
 | `KillNpc` | Creatures killed. |
 | `HitNpc` | Hits landed, in melee or at range, killing blow included. |
-| `LootNpc` | Items that creatures drop only for this quest. |
+| `LootNpc` | Items that creatures drop, only for this quest or on their own. |
 | `UseEntity` | Interactions with creatures. |
 | `KillPlayer` | Players killed. `PlayerToKill` names one, anybody counts without it. |
 
@@ -118,7 +118,8 @@ With `LootNpc`, the item flies straight into the killer's inventory and nobody e
 | Field of a `Drops` entry | Default | Effect |
 | --- | --- | --- |
 | `NpcGroupId` | Required | The creatures that drop it. |
-| `Chance` | `1` | From 0 to 1. |
+| `Native` | `false` | Also counts the items these creatures already drop. |
+| `Chance` | `1`, or `0` with `Native` | From 0 to 1, the odds of a drop added by the quest. |
 | `Min`, `Max` | `1` | How many drop at once. |
 | `GuaranteedAfter` | None | This kill in a row without a drop always drops. |
 
@@ -131,7 +132,20 @@ With `LootNpc`, the item flies straight into the killer's inventory and nobody e
 }
 ```
 
-Only these drops count. To accept other sources too, put it next to a `PickupItem` in a [composite](/openquests/composite-quests/) with `"Operator": "Or"`. A drop lost to a full inventory counts as a miss.
+With `Native`, the quest counts what creatures already drop and adds nothing of its own, unless you set `Chance` or `GuaranteedAfter`. Here frost skeletons already carry the ice essence:
+
+```json
+{
+  "Type": "LootNpc",
+  "ItemId": "Ingredient_Ice_Essence",
+  "TargetQuantity": 10,
+  "Drops": [{ "NpcGroupId": { "IncludeRoles": ["Skeleton_Frost_*"] }, "Native": true }]
+}
+```
+
+`Native` needs OpenQuests 6.8.0 or later.
+
+Only these drops count. To accept other sources too, put it next to a `PickupItem` in a [composite](/openquests/composite-quests/) with `"Operator": "Or"`. A drop lost to a full inventory counts as a miss. A native one stays on the ground and does not count when picked up.
 
 ## Places
 
