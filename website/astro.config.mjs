@@ -1,0 +1,47 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import starlightLinksValidator from 'starlight-links-validator';
+
+export default defineConfig({
+  site: 'https://docs.martelstudios.net',
+  // The dev server only serves files under website/ by default, and the pictures live in docs/images
+  vite: { server: { fs: { allow: ['..'] } } },
+  integrations: [
+    starlight({
+      title: 'OpenSeries',
+      description: 'Documentation of OpenQuests and the OpenSeries mods for Hytale.',
+      logo: { src: './src/assets/logo.png', alt: '' },
+      favicon: '/favicon.png',
+      customCss: ['./src/styles/theme.css'],
+      editLink: { baseUrl: 'https://github.com/MartelStudios/OpenQuests/edit/main/website/' },
+      social: [
+        { icon: 'discord', label: 'Discord', href: 'https://discord.gg/vtgfpA9nPQ' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/MartelStudios/OpenQuests' },
+      ],
+      plugins: [starlightLinksValidator()],
+      sidebar: [
+        {
+          label: 'Start here',
+          items: ['start-here/installation', 'start-here/first-quest', 'start-here/examples'],
+        },
+        {
+          label: 'OpenQuests',
+          items: [
+            'openquests/how-it-works',
+            'openquests/quest-types',
+            'openquests/composite-quests',
+            'openquests/assignments',
+            'openquests/scopes',
+            'openquests/rewards',
+            'openquests/constraints',
+            'openquests/texts',
+            'openquests/visibility',
+            'openquests/chapters',
+            'openquests/tracker',
+            'openquests/commands',
+          ],
+        },
+      ],
+    }),
+  ],
+});

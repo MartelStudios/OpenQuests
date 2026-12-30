@@ -1,0 +1,28 @@
+---
+title: OpenSeries documentation
+description: Build quest lines for Hytale with OpenQuests, without writing code.
+template: splash
+hero:
+  tagline: Give your Hytale players a story to follow. Write quests in the Asset Editor or in JSON, no code needed.
+  image:
+    file: ../../assets/logo.png
+    alt: ''
+  actions:
+    - text: Write your first quest
+      link: /start-here/first-quest/
+      icon: right-arrow
+    - text: Install OpenQuests
+      link: /start-here/installation/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <LinkCard title="How it works" href="/openquests/how-it-works/" description="The pieces of a quest and how they fit together." />
+  <LinkCard title="Quest types" href="/openquests/quest-types/" description="Gather, craft, hunt, explore, sail: every objective you can ask for." />
+  <LinkCard title="Assignments" href="/openquests/assignments/" description="Decide who gets a quest, when, and how often." />
+  <LinkCard title="Rewards" href="/openquests/rewards/" description="Items, choices, random loot, effects and follow-up quests." />
+  <LinkCard title="Constraints" href="/openquests/constraints/" description="Time limits, seasons, places and daily quests." />
+  <LinkCard title="Example quests" href="/start-here/examples/" description="Working assets to copy and adapt." />
+</CardGrid>
