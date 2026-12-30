@@ -35,4 +35,4 @@ Name `MartelStudios:OpenNotifications` in the dependencies of your manifest. `An
 - Each player has their own queue, first in, first out.
 - An announcement still waiting after 15 seconds is dropped.
 
-The [technical notes](https://github.com/MartelStudios/OpenQuests/blob/main/docs/opennotifications.md) list the finer rules and limits.
+The [technical notes](https://github.com/MartelStudios/OpenSeries/blob/main/docs/opennotifications.md) list the finer rules and limits.

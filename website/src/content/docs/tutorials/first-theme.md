@@ -78,9 +78,9 @@ If the look does not change, the log says why: the theme was refused and `Classi
 | `Separator` | The **OR** line |
 | `Common` | The colours above |
 
-To change the shape of a line, copy the original document of [OpenQuests](https://github.com/MartelStudios/OpenQuests/tree/main/quests/src/main/resources/Common/UI/Custom/OpenQuests/Hud) into your pack and edit it. Two rules:
+To change the shape of a line, copy the original document of [OpenQuests](https://github.com/MartelStudios/OpenSeries/tree/main/quests/src/main/resources/Common/UI/Custom/OpenQuests/Hud) into your pack and edit it. Two rules:
 
 - **Keep the named elements**, such as `#Title`. OpenQuests fills them by name.
 - **Fix the paths.** They start from the file itself, so `QuestTrackerCommon.ui` becomes `../../OpenQuests/Hud/QuestTrackerCommon.ui`.
 
-The journal works the same way, in `Server/OpenQuests/JournalThemes/`. The [theme guide](https://github.com/MartelStudios/OpenQuests/blob/main/docs/themes.md) lists every document and its elements, for both.
+The journal works the same way, in `Server/OpenQuests/JournalThemes/`. The [theme guide](https://github.com/MartelStudios/OpenSeries/blob/main/docs/themes.md) lists every document and its elements, for both.

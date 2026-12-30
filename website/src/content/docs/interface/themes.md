@@ -50,4 +50,4 @@ A journal or tracker theme is a small JSON file and some `.ui` documents, withou
 }
 ```
 
-The [theme guide](https://github.com/MartelStudios/OpenQuests/blob/main/docs/themes.md) lists every document and the elements each one must keep. The [Cinematic theme](https://github.com/MartelStudios/OpenQuests/tree/main/mods/cinematic) is a complete example.
+The [theme guide](https://github.com/MartelStudios/OpenSeries/blob/main/docs/themes.md) lists every document and the elements each one must keep. The [Cinematic theme](https://github.com/MartelStudios/OpenSeries/tree/main/mods/cinematic) is a complete example.

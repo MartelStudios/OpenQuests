@@ -116,6 +116,6 @@ With OpenQuests, the [`OpenPage`](/openquests/quest-types/#quest-logic) quest as
 
 ## Real examples
 
-- [The settings screen](https://github.com/MartelStudios/OpenQuests/tree/main/settings/src/main/java/com/martelstudios/opensettings/screen): one route per page.
-- [The quest journal](https://github.com/MartelStudios/OpenQuests/tree/main/quests/src/main/java/com/martelstudios/openquests/extension/journal): tabs, breadcrumbs and data on routes.
-- [The source of OpenNavigation](https://github.com/MartelStudios/OpenQuests/tree/main/navigation).
+- [The settings screen](https://github.com/MartelStudios/OpenSeries/tree/main/settings/src/main/java/com/martelstudios/opensettings/screen): one route per page.
+- [The quest journal](https://github.com/MartelStudios/OpenSeries/tree/main/quests/src/main/java/com/martelstudios/openquests/extension/journal): tabs, breadcrumbs and data on routes.
+- [The source of OpenNavigation](https://github.com/MartelStudios/OpenSeries/tree/main/navigation).

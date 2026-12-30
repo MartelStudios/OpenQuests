@@ -8,7 +8,7 @@
             "Name": "Hazard4U"
         }
     ],
-    "Website": "https://github.com/MartelStudios/OpenQuests",
+    "Website": "https://github.com/MartelStudios/OpenSeries",
     "ServerVersion": "^0.8.0",
     "Dependencies": {
         "MartelStudios:OpenNavigation": "^2.0.0"

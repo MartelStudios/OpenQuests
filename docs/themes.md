@@ -190,7 +190,7 @@ steps the text copies. Each group therefore holds, for every level `n` from 1 to
 | `#Subtitle{n}` | an extra line, hidden while there is none |
 
 Everything else is free: pictures, layout, a colour per outcome. The Cinematic and Neon packs generate their
-banners with `tools/gen_quest_banner.py` in the OpenQuests repository.
+banners with `tools/gen_quest_banner.py` in the OpenSeries repository.
 
 ### Known limits
 
