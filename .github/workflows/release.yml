@@ -10,6 +10,10 @@ on:
         description: 'Version to release, without the leading v, as in 1.0.0, or empty to release one mod below alone'
         required: false
         default: ''
+      navigation_version:
+        description: 'Version of OpenNavigation to publish, or empty to leave it out'
+        required: false
+        default: ''
       settings_version:
         description: 'Version of OpenSettings to publish, or empty to leave it out'
         required: false
@@ -72,6 +76,7 @@ jobs:
         id: pick
         env:
           VERSION: ${{ inputs.version }}
+          NAVIGATION_VERSION: ${{ inputs.navigation_version }}
           SETTINGS_VERSION: ${{ inputs.settings_version }}
           MENU_VERSION: ${{ inputs.menu_version }}
           NOTIFICATIONS_VERSION: ${{ inputs.notifications_version }}
@@ -89,6 +94,10 @@ jobs:
           if [[ -n "$VERSION" ]]; then
             TAGS+=("v$VERSION")
             FILES+=$'quests/build/libs/*.jar\n'
+          fi
+          if [[ -n "$NAVIGATION_VERSION" ]]; then
+            TAGS+=("navigation-v$NAVIGATION_VERSION")
+            FILES+=$'navigation/build/libs/*.jar\n'
           fi
           if [[ -n "$SETTINGS_VERSION" ]]; then
             TAGS+=("settings-v$SETTINGS_VERSION")
@@ -169,6 +178,7 @@ jobs:
       - name: Write the version down
         env:
           VERSION: ${{ inputs.version }}
+          NAVIGATION_VERSION: ${{ inputs.navigation_version }}
           SETTINGS_VERSION: ${{ inputs.settings_version }}
           MENU_VERSION: ${{ inputs.menu_version }}
           NOTIFICATIONS_VERSION: ${{ inputs.notifications_version }}
@@ -183,6 +193,9 @@ jobs:
         run: |
           if [[ -n "$VERSION" ]]; then
             sed -i "s/^version = .*/version = $VERSION/" gradle.properties
+          fi
+          if [[ -n "$NAVIGATION_VERSION" ]]; then
+            sed -i "s/^navigation_version = .*/navigation_version = $NAVIGATION_VERSION/" navigation/gradle.properties
           fi
           if [[ -n "$SETTINGS_VERSION" ]]; then
             sed -i "s/^settings_version = .*/settings_version = $SETTINGS_VERSION/" settings/gradle.properties
@@ -269,6 +282,11 @@ jobs:
             project_id: '1678106'
             changelog: openquests
             file: quests/build/libs/OpenQuests-*.jar
+          - name: OpenNavigation
+            project_id: '1692713'
+            changelog: opennavigation
+            file: navigation/build/libs/OpenNavigation-*.jar
+            version_input: navigation_version
           - name: OpenSettings
             relations: opennavigation:requiredDependency
             project_id: '1863114'

@@ -36,6 +36,7 @@ jobs:
           path: |
             quests/build/libs/*.jar
             dialogues/build/libs/*.jar
+            navigation/build/libs/*.jar
             settings/build/libs/*.jar
             menu/build/libs/*.jar
             notifications/build/libs/*.jar
