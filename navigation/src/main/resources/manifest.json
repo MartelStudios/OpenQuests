@@ -8,7 +8,7 @@
             "Name": "Hazard4U"
         }
     ],
-    "Website": "https://github.com/MartelStudios/OpenNavigation",
+    "Website": "https://github.com/MartelStudios/OpenQuests",
     "ServerVersion": "^0.8.0",
     "Dependencies": {
         "Hytale:AssetModule": "*"
@@ -20,6 +20,6 @@
     "Main": "com.martelstudios.opennavigation.OpenNavigationPlugin",
     "IncludesAssetPack": false,
     "UpdateChecker": {
-        "CurseForge": ""
+        "CurseForge": "1692713"
     }
 }
