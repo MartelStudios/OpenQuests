@@ -38,6 +38,7 @@ dependencies {
     testImplementation(project(":quests"))
     testImplementation(project(":dialogues"))
     testImplementation(project(":settings"))
+    testRuntimeOnly(project(":navigation"))
     testImplementation(files(configurations.named("vineServerJar")))
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")

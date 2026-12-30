@@ -36,7 +36,8 @@ repositories {
 }
 
 dependencies {
-    vineImplementation("curse.maven:opennavigation-1692713:10196913")
+    compileOnly(project(":navigation"))
+    testImplementation(project(":navigation"))
 
     testImplementation("com.h2database:h2:2.3.232")
     testImplementation(platform("org.junit:junit-bom:5.11.4"))

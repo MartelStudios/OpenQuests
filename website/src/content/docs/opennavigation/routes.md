@@ -27,9 +27,7 @@ Each returns the route the player is now on. Two methods only look, without any 
 | `getRoute()` | Where the player is, or `null`. |
 | `search(route)` | This route in the history, or `null`. |
 
-:::note
-`replace` takes the place of the last step. On the very first route there is nothing to go back to, so the new route is added after it: use `root` there.
-:::
+`replace` works on the first route too since OpenNavigation 2.1.1. Before that, the new route was added after it.
 
 ## The event
 
@@ -120,4 +118,4 @@ With OpenQuests, the [`OpenPage`](/openquests/quest-types/#quest-logic) quest as
 
 - [The settings screen](https://github.com/MartelStudios/OpenQuests/tree/main/settings/src/main/java/com/martelstudios/opensettings/screen): one route per page.
 - [The quest journal](https://github.com/MartelStudios/OpenQuests/tree/main/quests/src/main/java/com/martelstudios/openquests/extension/journal): tabs, breadcrumbs and data on routes.
-- [The source of OpenNavigation](https://github.com/MartelStudios/OpenNavigation).
+- [The source of OpenNavigation](https://github.com/MartelStudios/OpenQuests/tree/main/navigation).

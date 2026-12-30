@@ -38,7 +38,8 @@ repositories {
 dependencies {
     compileOnly(project(":settings"))
     testImplementation(project(":settings"))
-    vineImplementation("curse.maven:opennavigation-1692713:10196913")
+    compileOnly(project(":navigation"))
+    testImplementation(project(":navigation"))
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
