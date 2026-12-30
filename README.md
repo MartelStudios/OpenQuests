@@ -29,6 +29,7 @@ code. Java mods can add their own objectives, rewards and screens.
 | `mods/openquestsdialogues` | [OpenQuests Dialogues](https://docs.martelstudios.net/openquests-dialogues/overview/) | Links quests and dialogues |
 | `menu` | [OpenMenu](https://docs.martelstudios.net/interface/openmenu/) | One menu for every mod |
 | `settings` | [OpenSettings](https://docs.martelstudios.net/interface/opensettings/) | One settings screen for every mod |
+| `navigation` | [OpenNavigation](https://docs.martelstudios.net/opennavigation/getting-started/) | Remembers where players are in your screens |
 | `notifications` | [OpenNotifications](https://docs.martelstudios.net/interface/opennotifications/) | Banners that wait for their turn |
 | `mods/cinematic`, `mods/neon` | [Themes](https://docs.martelstudios.net/interface/themes/) | Cinematic and Neon |
 | `mods/adventurequests` | [Adventure Quests](https://docs.martelstudios.net/integrations/adventure-quests/) | Over 300 ready-made quests |

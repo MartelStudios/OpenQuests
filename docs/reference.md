@@ -20,6 +20,7 @@ grey lines are short descriptions, shown whenever a quest has one.
 | Module | Plugin | Role |
 | --- | --- | --- |
 | `quests` | `OpenQuests` | The system (assets, progression, scopes, history, rewards) in `...openquests.core`, and the quest types, rewards, tracker HUD and journal shipped on top in `...openquests.extension`, one package per feature. |
+| `navigation` | `OpenNavigation` | Required by OpenQuests, OpenMenu and OpenSettings. Keeps the history behind the back button of an interface. |
 | `notifications` | `OpenNotifications` | Required by OpenQuests. Plays event titles and banners one after the other, whichever mod sends them. See [OpenNotifications](opennotifications.md). |
 
 Built-in quest types only run for assets that use them, so a mod can build its own types on
@@ -1291,7 +1292,7 @@ The Adventure Quests pack (`mods/adventurequests/src/main/resources`) follows on
 
 ## Building
 
-The Gradle modules are `settings`, `notifications`, `quests`, `dialogues` and `mods:<mod>` for the content pack,
+The Gradle modules are `navigation`, `settings`, `notifications`, `quests`, `dialogues` and `mods:<mod>` for the content pack,
 integration packs, bridges and themes.
 
 ```bash
