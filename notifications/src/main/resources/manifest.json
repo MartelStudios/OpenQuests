@@ -1,7 +1,7 @@
 {
     "Group": "MartelStudios",
     "Name": "OpenNotifications",
-    "Version": "1.0.0",
+    "Version": "1.0.1",
     "Description": "Plays event titles and banners one after the other instead of on top of each other",
     "Authors": [
         {
