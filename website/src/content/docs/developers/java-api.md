@@ -90,8 +90,8 @@ Move a quest on the world thread of the player who acted. The systems and events
 
 ## Test without a server
 
-`OpenQuestsServices` can be built over a `Platform` of your own: a clock, an event bus and players you control. The [tests of OpenQuests](https://github.com/MartelStudios/OpenQuests/tree/main/quests/src/test/java/com/martelstudios/openquests) do it everywhere.
+`OpenQuestsServices` can be built over a `Platform` of your own: a clock, an event bus and players you control. The [tests of OpenQuests](https://github.com/MartelStudios/OpenSeries/tree/main/quests/src/test/java/com/martelstudios/openquests) do it everywhere.
 
 ## Look inside
 
-The [model](https://github.com/MartelStudios/OpenQuests/blob/main/docs/model.md) draws every class and its links.
+The [model](https://github.com/MartelStudios/OpenSeries/blob/main/docs/model.md) draws every class and its links.

@@ -14,7 +14,7 @@ If you only use packs downloaded from CurseForge, install their latest versions 
 A script does it. It needs [Node.js](https://nodejs.org) 18 or later.
 
 1. Copy your pack somewhere safe.
-2. Download the [OpenQuests repository](https://github.com/MartelStudios/OpenQuests) and open a terminal in it.
+2. Download the [OpenSeries repository](https://github.com/MartelStudios/OpenSeries) and open a terminal in it.
 3. Run the script on your pack:
 
 ```text
@@ -52,4 +52,4 @@ Your `config.json` is copied from the old `MartelStudios_OpenQuestsCore` folder 
 
 ## For Java mods
 
-Depend on `MartelStudios:OpenQuests` instead of `MartelStudios:OpenQuestsCore`. Several classes were renamed or removed: the [technical guide](https://github.com/MartelStudios/OpenQuests/blob/main/docs/migration-v6.md#java-api) lists them all.
+Depend on `MartelStudios:OpenQuests` instead of `MartelStudios:OpenQuestsCore`. Several classes were renamed or removed: the [technical guide](https://github.com/MartelStudios/OpenSeries/blob/main/docs/migration-v6.md#java-api) lists them all.

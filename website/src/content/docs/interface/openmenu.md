@@ -61,4 +61,4 @@ OpenMenu.get().register(new TabSpec("mymod:shop", "mymod.tab.shop", 30, null, "I
 
 To give your screen a back button, build it on [OpenNavigation](/opennavigation/getting-started/).
 
-The icon is any picture under `Common/`, drawn at 64 by 64. To give the menu a new look, read the [theme section of its README](https://github.com/MartelStudios/OpenQuests/blob/main/menu/README.md#theme-integration).
+The icon is any picture under `Common/`, drawn at 64 by 64. To give the menu a new look, read the [theme section of its README](https://github.com/MartelStudios/OpenSeries/blob/main/menu/README.md#theme-integration).

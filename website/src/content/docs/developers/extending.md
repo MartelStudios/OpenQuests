@@ -166,7 +166,7 @@ A quest can live on [several servers](/server/several-servers/) at once. To stay
 | A [visibility](/openquests/visibility/) | `QuestVisibility.TYPES` |
 | A place to save quests | `QuestStorageProvider.CODEC` |
 
-A storage must keep the promises written on `QuestStorage` and the interfaces it extends, because several servers rely on them. Read [their source](https://github.com/MartelStudios/OpenQuests/tree/main/quests/src/main/java/com/martelstudios/openquests/core/persistence) first.
+A storage must keep the promises written on `QuestStorage` and the interfaces it extends, because several servers rely on them. Read [their source](https://github.com/MartelStudios/OpenSeries/tree/main/quests/src/main/java/com/martelstudios/openquests/core/persistence) first.
 
 ## Extending dialogues
 
@@ -185,4 +185,4 @@ var registry = OpenDialoguesPlugin.get().getRegistry();
 | `registerTrait` | Something a character does |
 | `registerDisplay` | A way to draw conversations |
 
-The mods of the [repository](https://github.com/MartelStudios/OpenQuests/tree/main/mods) only use this public API. OpenQuests Dialogues is a good one to read.
+The mods of the [repository](https://github.com/MartelStudios/OpenSeries/tree/main/mods) only use this public API. OpenQuests Dialogues is a good one to read.

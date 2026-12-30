@@ -68,7 +68,7 @@ An `OpenQuestAssignment` under `OpenQuests/Assignments/` names the quests to han
 for, and its `Policy` says how often. `Pick` and `Chance` control the draw, and `Line` says
 whether the quest starts a line or continues one. Several assignments can name the same quest.
 
-For v5 packs, see [Moving a pack to OpenQuests 6](https://github.com/MartelStudios/OpenQuests/blob/main/docs/migration-v6.md) before starting v6.
+For v5 packs, see [Moving a pack to OpenQuests 6](https://github.com/MartelStudios/OpenSeries/blob/main/docs/migration-v6.md) before starting v6.
 
 ```json
 {

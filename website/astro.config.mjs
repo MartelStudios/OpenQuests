@@ -13,10 +13,10 @@ export default defineConfig({
       logo: { src: './src/assets/logo.png', alt: '' },
       favicon: '/favicon.png',
       customCss: ['./src/styles/theme.css'],
-      editLink: { baseUrl: 'https://github.com/MartelStudios/OpenQuests/edit/main/website/' },
+      editLink: { baseUrl: 'https://github.com/MartelStudios/OpenSeries/edit/main/website/' },
       social: [
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/vtgfpA9nPQ' },
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/MartelStudios/OpenQuests' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/MartelStudios/OpenSeries' },
       ],
       plugins: [starlightLinksValidator()],
       sidebar: [

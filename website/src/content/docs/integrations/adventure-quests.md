@@ -27,7 +27,7 @@ The pack is written with the same files as yours, without any code. These chapte
 | Daily quests | *Daily life* |
 | A seasonal event | The winter festival |
 
-Browse its [quests](https://github.com/MartelStudios/OpenQuests/tree/main/mods/adventurequests/src/main/resources/Server/OpenQuests) and [dialogues](https://github.com/MartelStudios/OpenQuests/tree/main/mods/adventurequests/src/main/resources/Server/OpenDialogues) on GitHub.
+Browse its [quests](https://github.com/MartelStudios/OpenSeries/tree/main/mods/adventurequests/src/main/resources/Server/OpenQuests) and [dialogues](https://github.com/MartelStudios/OpenSeries/tree/main/mods/adventurequests/src/main/resources/Server/OpenDialogues) on GitHub.
 
 :::note
 Remove the pack to start your own server from an empty journal. Do not edit its files: an update would erase your changes.
