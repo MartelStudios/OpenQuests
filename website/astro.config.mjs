@@ -41,6 +41,46 @@ export default defineConfig({
             'openquests/commands',
           ],
         },
+        {
+          label: 'OpenDialogues',
+          items: [
+            'opendialogues/writing-dialogues',
+            'opendialogues/routers',
+            'opendialogues/characters',
+            'opendialogues/displays',
+            'opendialogues/commands',
+          ],
+        },
+        {
+          label: 'OpenQuests Dialogues',
+          items: [
+            'openquests-dialogues/overview',
+            'openquests-dialogues/quest-types',
+            'openquests-dialogues/actions-and-conditions',
+          ],
+        },
+        {
+          label: 'Interface',
+          items: [
+            'interface/openmenu',
+            'interface/opensettings',
+            'interface/opennotifications',
+            'interface/themes',
+          ],
+        },
+        {
+          label: 'Packs and integrations',
+          items: [
+            'integrations/adventure-quests',
+            'integrations/mmoskilltree',
+            'integrations/living-world-quests',
+            'integrations/cozy-fishing-quests',
+          ],
+        },
+        {
+          label: 'OpenNavigation',
+          items: ['opennavigation/getting-started', 'opennavigation/routes'],
+        },
       ],
     }),
   ],

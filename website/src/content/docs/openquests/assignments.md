@@ -32,7 +32,7 @@ Several assignments can hand out the same quest. The quest's own [constraints](/
 | `Schedule` | At a date, then on a rhythm | `At`, `Every` |
 | `OnDemand` | When [something asks](#on-demand) | |
 
-Other mods add sources, such as the start of an event with Living World Quests.
+[Living World Quests](/integrations/living-world-quests/#assignment-sources) adds sources for the start and the forecast of its events.
 
 ### In a dungeon
 
@@ -119,7 +119,7 @@ An `OnDemand` assignment waits to be called by one of these:
 | --- | --- |
 | `GrantQuest` | A [reward](/openquests/rewards/#open-another-quest) of another quest |
 | `OpenQuestsAssign` | An item interaction, see below |
-| `AssignQuest` | An answer in a dialogue, with OpenQuests Dialogues |
+| `AssignQuest` | An [answer in a dialogue](/openquests-dialogues/actions-and-conditions/#give-a-quest), with OpenQuests Dialogues |
 
 Each has an `Assignment` field that takes the id of an assignment, or one written on the spot.
 

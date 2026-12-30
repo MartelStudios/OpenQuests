@@ -29,6 +29,8 @@ Constraints are rules you add to any quest, whatever its type. They combine free
 
 On a [composite quest](/openquests/composite-quests/), a constraint holds for every child.
 
+[Living World Quests](/integrations/living-world-quests/#a-quest-for-one-run) adds a constraint that ties a quest to one run of an event.
+
 Unless stated otherwise, an action that breaks a rule simply does not count. The quest waits, it does not fail.
 
 ## Time
@@ -98,7 +100,7 @@ These rules allow or refuse the quest, they do not hand it out. An [assignment](
 | `NearCharacter` | `Character` or `Target`, `Radius` | Near a character, wherever they walk |
 
 - `"OnLeave": "Fail"` on `InWorld` fails the quest when the player leaves for another world. Logging out is not leaving.
-- `NearCharacter` needs OpenDialogues and OpenQuests Dialogues. `Target` accepts `GiverCharacter` or `GiverNpc`, for whoever gave the quest.
+- [`NearCharacter`](/openquests-dialogues/quest-types/#stay-near-a-character) needs OpenDialogues and OpenQuests Dialogues. `Target` accepts `GiverCharacter` or `GiverNpc`, for whoever gave the quest.
 
 ## Conditions
 

@@ -44,7 +44,7 @@ Descriptions accept the same markup as the game's item descriptions:
 
 ## Words that change
 
-`{giver}` is replaced by the name of whoever gave the quest, or "someone".
+`{giver}` is replaced by the name of [whoever gave the quest](/openquests-dialogues/overview/#the-giver), or "someone".
 
 You can add your own with a tag named `Text.<name>`. Here `{crop}` in the texts becomes the translation of `mypack.crops.onion`:
 

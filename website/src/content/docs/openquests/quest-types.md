@@ -18,7 +18,12 @@ description: Every objective OpenQuests can ask for, with its fields and an exam
 | [World progress](#world-progress) | `ReachValue` |
 | [Quest logic](#quest-logic) | `Composite`, `QuestState`, `OpenPage`, `NoOp` |
 
-Other mods add their own types, such as talking to a character with OpenQuests Dialogues.
+Other mods add their own types:
+
+- [OpenQuests Dialogues](/openquests-dialogues/quest-types/): talk to a character, bring them items.
+- [MMO Skill Tree](/integrations/mmoskilltree/#quest-types): levels, XP, abilities and bounties.
+- [Living World Quests](/integrations/living-world-quests/#quest-types): take part in world events.
+- [Cozy Fishing Quests](/integrations/cozy-fishing-quests/): catch fish, fill aquariums.
 
 ## Naming an item or a block
 
@@ -221,7 +226,7 @@ Flags and restored memories belong to the whole server: one player's repair comp
 | --- | --- |
 | `Composite` | Its child quests do. See [composite quests](/openquests/composite-quests/). |
 | `QuestState` | The player has enough quests in a given state. |
-| `OpenPage` | The player opens a page of an interface built on OpenNavigation, such as the journal. |
+| `OpenPage` | The player opens a page of an interface built on [OpenNavigation](/opennavigation/getting-started/), such as the journal or [OpenMenu](/interface/openmenu/). |
 | `NoOp` | Something else ends it: a command, a reward, a constraint or a plugin. |
 
 `QuestState` counts the player's quests from `QuestAssetId`, or from several with `QuestAssetIds`, in the listed `States`. The count must be between `Min` (1 by default) and `Max` (no limit by default):

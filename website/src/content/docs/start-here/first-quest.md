@@ -114,4 +114,5 @@ To play it again while you test, hand yourself a new copy. You need the `hytale:
 
 - Group several objectives in a [composite quest](/openquests/composite-quests/).
 - Add a time limit or make it a daily quest with [constraints](/openquests/constraints/).
+- Let a character give the quest with [OpenQuests Dialogues](/openquests-dialogues/overview/).
 - Copy more [example quests](/start-here/examples/).

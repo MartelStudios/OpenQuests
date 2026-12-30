@@ -1,6 +1,6 @@
 ---
 title: OpenSeries documentation
-description: Build quest lines for Hytale with OpenQuests, without writing code.
+description: Build quest lines and dialogues for Hytale, without writing code.
 template: splash
 hero:
   tagline: Give your Hytale players a story to follow. Write quests in the Asset Editor or in JSON, no code needed.
@@ -16,7 +16,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <CardGrid>
   <LinkCard title="How it works" href="/openquests/how-it-works/" description="The pieces of a quest and how they fit together." />
@@ -25,4 +25,14 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="Rewards" href="/openquests/rewards/" description="Items, choices, random loot, effects and follow-up quests." />
   <LinkCard title="Constraints" href="/openquests/constraints/" description="Time limits, seasons, places and daily quests." />
   <LinkCard title="Example quests" href="/start-here/examples/" description="Working assets to copy and adapt." />
+</CardGrid>
+
+## The other mods
+
+<CardGrid>
+  <LinkCard title="OpenDialogues" href="/opendialogues/writing-dialogues/" description="Conversations with answers, conditions and characters." />
+  <LinkCard title="OpenQuests Dialogues" href="/openquests-dialogues/overview/" description="Characters who give quests and remember them." />
+  <LinkCard title="Interface" href="/interface/openmenu/" description="Menu, settings, notifications and themes." />
+  <LinkCard title="Packs and integrations" href="/integrations/adventure-quests/" description="Ready-made quests, and quests for other mods." />
+  <LinkCard title="OpenNavigation" href="/opennavigation/getting-started/" description="For mod authors: back buttons and history for your screens." />
 </CardGrid>

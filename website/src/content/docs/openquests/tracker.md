@@ -32,7 +32,7 @@ A quest with a [time limit](/openquests/constraints/#time) gets a bar and a cloc
 
 ## Move the panel
 
-Each player places the tracker where they like, with `/settings` or these commands:
+Each player places the tracker where they like, in [`/settings`](/interface/opensettings/) or with these commands:
 
 ```text
 /ohud hide
@@ -42,6 +42,10 @@ Each player places the tracker where they like, with `/settings` or these comman
 ```
 
 `--offset` is the distance from the side, `--top` the distance from the top of the screen, in pixels.
+
+## Change its look
+
+The tracker follows the [theme](/interface/themes/) of the server.
 
 ## Change the default for everyone
 

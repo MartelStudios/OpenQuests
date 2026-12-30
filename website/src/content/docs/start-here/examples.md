@@ -132,4 +132,5 @@ The assignment makes it shared and weekly. A new week replaces an unfinished hun
 
 ## More
 
-[Adventure Quests](https://github.com/MartelStudios/OpenQuests/tree/main/mods/adventurequests/src/main/resources/Server/OpenQuests) is open source, with over 300 quests to learn from.
+- A character who gives a quest and waits for a delivery: [OpenQuests Dialogues](/openquests-dialogues/overview/#a-complete-example).
+- Over 300 quests to learn from: [Adventure Quests](/integrations/adventure-quests/#use-it-as-a-model).

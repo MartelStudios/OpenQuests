@@ -17,9 +17,9 @@ The same quest can be personal in one place and shared by a dungeon in another, 
 
 ## The life of a quest
 
-1. **It is handed out.** By an assignment, a dialogue, an item, the reward of another quest, or a command. The quest's [constraints](/openquests/constraints/) can refuse it.
+1. **It is handed out.** By an assignment, a [dialogue](/openquests-dialogues/actions-and-conditions/#give-a-quest), an item, the reward of another quest, or a command. The quest's [constraints](/openquests/constraints/) can refuse it.
 2. **It progresses.** The player's actions count towards the objective. Progress is saved, so it survives a restart.
-3. **It ends** in one of three states: `Successful`, `Failed` or `Abandoned`. A banner says so and a sound plays.
+3. **It ends** in one of three states: `Successful`, `Failed` or `Abandoned`. A banner says so and a sound plays, [in turn with other announcements](/interface/opennotifications/).
 4. **It pays.** Each state has its own list of [rewards](/openquests/rewards/). A reward that could not be given, because the inventory was full or the player offline, stays owed.
 5. **It is remembered.** The journal keeps it in the player's history.
 

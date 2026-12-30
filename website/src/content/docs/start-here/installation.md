@@ -8,10 +8,10 @@ OpenQuests needs Hytale 0.8 and three small libraries. They are all on CurseForg
 | Mod | Needed? | What it does |
 | --- | --- | --- |
 | [OpenQuests](https://www.curseforge.com/hytale/mods/openquests) | Yes | The quest system: journal, tracker, rewards. |
-| [OpenNavigation](https://www.curseforge.com/hytale/mods/opennavigation) | Yes | Moves players between the pages of an interface. |
-| [OpenSettings](https://www.curseforge.com/hytale/mods/opensettings) | Yes | The in-game settings screen. |
-| [OpenNotifications](https://www.curseforge.com/hytale/mods/opennotifications) | Yes | Shows banners one after the other. |
-| [OpenMenu](https://www.curseforge.com/hytale/mods/openmenu) | Optional | A shared menu with shortcuts to your mods. |
+| [OpenNavigation](https://www.curseforge.com/hytale/mods/opennavigation) | Yes | [Moves players](/opennavigation/getting-started/) between the pages of an interface. |
+| [OpenSettings](https://www.curseforge.com/hytale/mods/opensettings) | Yes | The in-game [settings screen](/interface/opensettings/). |
+| [OpenNotifications](https://www.curseforge.com/hytale/mods/opennotifications) | Yes | Shows [banners one after the other](/interface/opennotifications/). |
+| [OpenMenu](https://www.curseforge.com/hytale/mods/openmenu) | Optional | A [shared menu](/interface/openmenu/) with shortcuts to your mods. |
 
 ## On a server
 
@@ -24,8 +24,16 @@ The journal is empty for now: OpenQuests is a library and ships no quest of its 
 
 ## Get some quests
 
-- **Play ready-made quests:** install [Adventure Quests](https://www.curseforge.com/hytale/mods/adventure-quests) and its dependencies.
+- **Play ready-made quests:** install [Adventure Quests](/integrations/adventure-quests/) and its dependencies.
 - **Write your own:** follow [Your first quest](/start-here/first-quest/).
+
+## Go further
+
+| To | Add |
+| --- | --- |
+| Let characters talk | [OpenDialogues](/opendialogues/writing-dialogues/) |
+| Let them give quests | [OpenQuests Dialogues](/openquests-dialogues/overview/) |
+| Change the look | [A theme](/interface/themes/) |
 
 ## Updating
 

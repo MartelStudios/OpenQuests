@@ -71,7 +71,12 @@ Admins, in `hytale:WorldEditor`, act on any team:
 
 | Command | Group | Effect |
 | --- | --- | --- |
-| `/otheme` | WorldEditor | Shows or changes the look of the journal and the tracker. |
+| `/otheme journal [--theme=<theme>]` | WorldEditor | Shows or changes the [theme](/interface/themes/) of the journal. |
+| `/otheme hud [--theme=<theme>]` | WorldEditor | Same, for the tracker. |
+
+## Other mods
+
+See the commands of [OpenDialogues](/opendialogues/commands/), `/omenu` from [OpenMenu](/interface/openmenu/) and `/settings` from [OpenSettings](/interface/opensettings/).
 
 ## Permissions
 
