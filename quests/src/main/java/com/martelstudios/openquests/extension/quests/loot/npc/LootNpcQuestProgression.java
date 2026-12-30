@@ -54,21 +54,40 @@ public class LootNpcQuestProgression extends QuantityQuestProgression<LootNpcQue
     }
 
     /**
-     * @return the source that applies to the victim: the highest chance among those whose group
-     * holds it, the first on a tie, {@code -1} when none does.
+     * @return the source rolling a drop of the quest's own for the victim: the highest chance among
+     * those whose group holds it, the first on a tie, {@code -1} when none does.
      */
-    public int matchingEntry(@Nonnull NPCComponent victim) {
+    public int rollingEntry(@Nonnull NPCComponent victim) {
         OpenQuestsLootNpcDrop[] drops = getAsset().getDrops();
         int best = -1;
 
         for (int entry = 0; entry < drops.length; entry++) {
-            int groupIndex = NPCGroup.getAssetMap().getIndex(drops[entry].getNpcGroupId());
-            if (groupIndex < 0 || !TagSetPlugin.get(NPCGroup.class).tagInSet(groupIndex, victim.getNPCTypeIndex())) continue;
+            if (!drops[entry].rolls() || !holds(drops[entry], victim)) continue;
 
             if (best < 0 || drops[entry].getChance() > drops[best].getChance()) best = entry;
         }
 
         return best;
+    }
+
+    /**
+     * @return the first source counting that item among what the victim drops by itself, {@code -1}
+     * when none does or the quest needs no more.
+     */
+    public int nativeEntry(@Nonnull NPCComponent victim, @Nonnull String itemId) {
+        if (getRemaining() == 0 || !getAsset().getItemId().equals(itemId)) return -1;
+
+        OpenQuestsLootNpcDrop[] drops = getAsset().getDrops();
+        for (int entry = 0; entry < drops.length; entry++) {
+            if (drops[entry].isCountsNative() && holds(drops[entry], victim)) return entry;
+        }
+
+        return -1;
+    }
+
+    private static boolean holds(@Nonnull OpenQuestsLootNpcDrop drop, @Nonnull NPCComponent victim) {
+        int groupIndex = NPCGroup.getAssetMap().getIndex(drop.getNpcGroupId());
+        return groupIndex >= 0 && TagSetPlugin.get(NPCGroup.class).tagInSet(groupIndex, victim.getNPCTypeIndex());
     }
 
     @Nonnull

@@ -553,7 +553,7 @@ comes from.
 | `KillNpc` | Killing NPCs of a group, either an existing one or one written inline. |
 | `HitNpc` | Landing hits on NPCs, in melee or by projectile, the killing blow included. `NpcGroupId` limits it to a group, any NPC otherwise. `Weapon` names the item the attacker holds, the same way as the item quests: it is read when the hit lands, so an arrow counts the item held on impact, and `Category` scans every recipe on each hit. `Outcomes` lists the hits that count: `Landed` deals damage (the default), `Blocked` is one the NPC guards against, which only an NPC whose role guards can do. A cancelled hit, on an invulnerable NPC for instance, never counts. See below. |
 | `KillPlayer` | Killing players, optionally a designated one. |
-| `LootNpc` | Receiving a quantity of `ItemId` that NPCs drop only for this step. Each entry of `Drops` names a `NpcGroupId` and may set `Chance` (1 by default), `Min` and `Max` (1 by default) and `GuaranteedAfter`, the kill in a row without a drop that is forced to drop. The item flies from the corpse straight into the killer's inventory, so nobody else can take it, and the drops stop once the step has its quantity. Several running steps wanting the same item from the same victim share one roll, at the highest chance; each drop is announced in gold in the chat, and a drop lost to a full inventory is announced in red and counts as a miss. Only these drops count: combine it with a `PickupItem` under a `Composite` with `"Operator": "Or"` to accept other sources. See below. |
+| `LootNpc` | Receiving a quantity of `ItemId` that NPCs drop. By default they drop it only for this step: each entry of `Drops` names a `NpcGroupId` and may set `Chance` (1 by default), `Min` and `Max` (1 by default) and `GuaranteedAfter`, the kill in a row without a drop that is forced to drop. The item flies from the corpse straight into the killer's inventory, so nobody else can take it, and the drops stop once the step has its quantity. Several running steps wanting the same item from the same victim share one roll, at the highest chance; each drop is announced in gold in the chat, and a drop lost to a full inventory is announced in red and counts as a miss. With `"Native": true`, an entry also counts the items its NPCs already drop by themselves, sent to the killer the same way; the step then adds drops of its own only if `Chance` (0 by default here) or `GuaranteedAfter` is set, and a native drop restarts the count of `GuaranteedAfter`. A native drop lost to a full inventory stays on the ground and does not count when picked up. Nothing else counts: combine it with a `PickupItem` under a `Composite` with `"Operator": "Or"` to accept other sources. See below. |
 | `ReachLocation` | Entering a radius around a position. Shown on the map, and on the compass while tracked, unless `"ShowOnMap": false`. `Marker` names a particle system (`Drop_Uncommon` is the green glow of a dropped item) shown on the spot to its players while they run it; `Sound` plays to whoever reaches it, at `SoundPitch` (1 by default). |
 | `ReachPath` | Reaching every spot of `Locations`, each written like a `ReachLocation` (`Position`, `Radius`, `Marker`, `Sound`), in the order listed unless `"Ordered": false`. Only the spots still awaited show their marker. `ResetOn` lists what sends the count back to zero: `Skip`, reaching a spot ahead of the next one, and `Landing`, standing on solid ground outside every spot. `ResetSound` plays then. |
 | `EnterWorld` | Entering a world whose name matches a regular expression. |
@@ -1237,6 +1237,17 @@ fourth kill in a row without one always does:
   "ItemId": "Weapon_Spear_Crude",
   "TargetQuantity": 3,
   "Drops": [{ "NpcGroupId": "Trork", "Chance": 0.5, "GuaranteedAfter": 4 }]
+}
+```
+
+`Native` counts what the monsters already drop, here the ice essence frost skeletons carry, and adds nothing to it:
+
+```json
+{
+  "Type": "LootNpc",
+  "ItemId": "Ingredient_Ice_Essence",
+  "TargetQuantity": 10,
+  "Drops": [{ "NpcGroupId": { "IncludeRoles": ["Skeleton_Frost_*"] }, "Native": true }]
 }
 ```
 

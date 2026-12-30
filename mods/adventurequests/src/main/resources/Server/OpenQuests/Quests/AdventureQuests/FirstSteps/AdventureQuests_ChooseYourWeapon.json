@@ -116,6 +116,18 @@
           "AdventureQuests_DefeatForgottenTempleGuardian"
         ]
       }
+    },
+    {
+      "Type": "GrantQuest",
+      "AutoClaim": true,
+      "Assignment": {
+        "Source": {
+          "Type": "OnDemand"
+        },
+        "QuestAssetIds": [
+          "AdventureQuests_FirstHunt"
+        ]
+      }
     }
   ],
   "AutoTrack": true

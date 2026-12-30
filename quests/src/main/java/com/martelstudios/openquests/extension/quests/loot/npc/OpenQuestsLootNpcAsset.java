@@ -11,7 +11,7 @@ import com.martelstudios.openquests.extension.quests.quantity.QuantityQuestAsset
 import javax.annotation.Nonnull;
 
 /**
- * Receive a number of one item, dropped only for this quest by NPCs of the listed groups.
+ * Receive a number of one item from NPCs of the listed groups, dropped for this quest or by themselves.
  */
 public class OpenQuestsLootNpcAsset extends QuantityQuestAsset {
 
