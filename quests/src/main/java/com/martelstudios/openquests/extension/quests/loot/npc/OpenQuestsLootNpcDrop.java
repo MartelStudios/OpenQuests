@@ -10,8 +10,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * One source of a {@code LootNpc} item: which NPCs may drop it, how likely, how many, and after how
- * many kills without a drop it is forced.
+ * One source of a {@code LootNpc} item: which NPCs may drop it, whether what they drop by
+ * themselves counts, and the roll the quest adds: how likely, how many, and after how many kills
+ * without a drop it is forced.
  */
 public class OpenQuestsLootNpcDrop {
 
@@ -19,7 +20,11 @@ public class OpenQuestsLootNpcDrop {
                                                                       .append(new KeyedCodec<>("NpcGroupId", NPCGroup.CHILD_ASSET_CODEC, true), (drop, groupId) -> drop.npcGroupId = groupId, drop -> drop.npcGroupId)
                                                                       .addValidator(Validators.nonNull())
                                                                       .add()
-                                                                      .append(new KeyedCodec<>("Chance", Codec.DOUBLE), (drop, chance) -> drop.chance = chance, drop -> Double.valueOf(drop.chance))
+                                                                      .append(new KeyedCodec<>("Native", Codec.BOOLEAN), (drop, countsNative) -> drop.countsNative = countsNative, drop -> drop.countsNative)
+                                                                      .documentation("Sends the killer the items these NPCs already drop by themselves and counts them, false by default. The quest then adds drops of its own only when Chance or GuaranteedAfter is set.")
+                                                                      .add()
+                                                                      .append(new KeyedCodec<>("Chance", Codec.DOUBLE), (drop, chance) -> drop.chance = chance, drop -> drop.chance)
+                                                                      .documentation("The chance from 0 to 1 that a kill drops the item for the quest, 1 by default or 0 with Native.")
                                                                       .add()
                                                                       .append(new KeyedCodec<>("Min", Codec.INTEGER), (drop, min) -> drop.min = min, drop -> Integer.valueOf(drop.min))
                                                                       .add()
@@ -35,7 +40,13 @@ public class OpenQuestsLootNpcDrop {
 
     protected String npcGroupId;
 
-    protected double chance = 1;
+    protected boolean countsNative;
+
+    /**
+     * {@code null} when left out, as the default depends on {@link #countsNative}.
+     */
+    @Nullable
+    protected Double chance;
 
     protected int min = 1;
 
@@ -53,7 +64,8 @@ public class OpenQuestsLootNpcDrop {
      */
     @Nullable
     String problem() {
-        if (!(chance > 0 && chance <= 1)) return "Chance must be above 0 and at most 1";
+        if (!(getChance() >= 0 && getChance() <= 1)) return "Chance must be between 0 and 1";
+        if (getChance() == 0 && !countsNative) return "Chance must be above 0 unless Native is true";
         if (min < 1) return "Min must be at least 1";
         if (max < min) return "Max must not be below Min";
         if (guaranteedAfter != null && guaranteedAfter < 1) return "GuaranteedAfter must be at least 1";
@@ -69,10 +81,25 @@ public class OpenQuestsLootNpcDrop {
     }
 
     /**
-     * @return the chance a kill drops the item, above 0 and at most 1.
+     * @return whether the items these NPCs drop by themselves go to the killer and count.
+     */
+    public boolean isCountsNative() {
+        return countsNative;
+    }
+
+    /**
+     * @return whether the quest may add a drop of its own to a kill.
+     */
+    public boolean rolls() {
+        return getChance() > 0 || guaranteedAfter != null;
+    }
+
+    /**
+     * @return the chance a kill drops the item for the quest, from 0 to 1.
      */
     public double getChance() {
-        return chance;
+        if (chance != null) return chance;
+        return countsNative ? 0 : 1;
     }
 
     /**
