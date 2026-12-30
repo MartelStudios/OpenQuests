@@ -25,6 +25,8 @@ Other mods add their own types:
 - [Living World Quests](/integrations/living-world-quests/#quest-types): take part in world events.
 - [Cozy Fishing Quests](/integrations/cozy-fishing-quests/): catch fish, fill aquariums.
 
+You can also [write your own in Java](/tutorials/first-quest-type/).
+
 ## Naming an item or a block
 
 Item and block quests all name their target the same way, with one of four keys:

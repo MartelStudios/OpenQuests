@@ -45,7 +45,7 @@ Each player places the tracker where they like, in [`/settings`](/interface/open
 
 ## Change its look
 
-The tracker follows the [theme](/interface/themes/) of the server.
+The tracker follows the [theme](/interface/themes/) of the server. You can [make your own](/tutorials/first-theme/).
 
 ## Change the default for everyone
 

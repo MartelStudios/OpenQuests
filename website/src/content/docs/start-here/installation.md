@@ -34,11 +34,12 @@ The journal is empty for now: OpenQuests is a library and ships no quest of its 
 | Let characters talk | [OpenDialogues](/opendialogues/writing-dialogues/) |
 | Let them give quests | [OpenQuests Dialogues](/openquests-dialogues/overview/) |
 | Change the look | [A theme](/interface/themes/) |
+| Save quests in a database | [Saving quests](/server/storage/) |
 
 ## Updating
 
 :::caution[Coming from version 5]
-OpenQuests 6 replaces both OpenQuests 5 and OpenQuests Core. If you wrote your own quest pack, read [Moving a pack to OpenQuests 6](https://github.com/MartelStudios/OpenQuests/blob/main/docs/migration-v6.md) before you start the new version.
+OpenQuests 6 replaces both OpenQuests 5 and OpenQuests Core. If you wrote your own quest pack, read [Moving to version 6](/server/updating-to-v6/) before you start the new version.
 :::
 
 When you update by hand, check the changelog for new required mods and add them first.

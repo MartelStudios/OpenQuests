@@ -72,7 +72,7 @@ Players invite each other with [`/oquest team`](/openquests/commands/#teams).
 Teams are made for parties and small factions, up to about 50 members.
 
 :::caution
-If several servers share one database, run the same version of OpenQuests on all of them. An older one loses team data.
+If [several servers](/server/several-servers/) share one database, run the same version of OpenQuests on all of them. An older one loses team data.
 :::
 
 ## Follow-ups stay shared

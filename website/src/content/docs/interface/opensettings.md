@@ -44,6 +44,8 @@ PostgreSQL, MySQL, MariaDB and SQLite work. No driver is included: download the 
 
 ## For mod authors
 
+[Your first settings page](/tutorials/first-settings-page/) goes through it step by step. In short:
+
 Declare your settings, then a page to show them:
 
 ```java

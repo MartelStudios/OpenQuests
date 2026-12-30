@@ -36,6 +36,8 @@ The choice is for the whole server. If you remove a theme, the screens that used
 
 ## Make your own
 
+[Your first theme](/tutorials/first-theme/) goes through it step by step.
+
 A journal or tracker theme is a small JSON file and some `.ui` documents, without any code. It can replace a single line of the screen and keep the rest:
 
 ```json title="Server/OpenQuests/HudThemes/MyPack.json"

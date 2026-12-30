@@ -21,7 +21,7 @@ A reward that cannot be given, because the inventory is full for example, is nev
 | [`GrantQuest`](#open-another-quest) | More quests |
 | [`Command`](#a-command) | Whatever a command can do |
 
-With the MMO Skill Tree mod, quests can also pay in [XP, levels, titles and more](/integrations/mmoskilltree/#rewards).
+With the MMO Skill Tree mod, quests can also pay in [XP, levels, titles and more](/integrations/mmoskilltree/#rewards). Java mods can [add their own](/developers/extending/#a-reward).
 
 ## Items
 

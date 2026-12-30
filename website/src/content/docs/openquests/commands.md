@@ -45,7 +45,7 @@ The last three take the id of a quest file, and then apply to every copy you hol
 | `/oquest team members <type>` | Lists its members. |
 | `/oquest team rename <type> <name>` | Renames it. For the owner. |
 
-These are for `hytale:Adventurer`. Invitations last 24 hours, or `TeamInvitationHours` in `config.json`.
+These are for `hytale:Adventurer`. Invitations last 24 hours, or `TeamInvitationHours` in [`config.json`](/server/storage/#the-configuration-file).
 
 Admins, in `hytale:WorldEditor`, act on any team:
 

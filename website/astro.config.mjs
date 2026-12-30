@@ -25,6 +25,16 @@ export default defineConfig({
           items: ['start-here/installation', 'start-here/first-quest', 'start-here/examples'],
         },
         {
+          label: 'Tutorials',
+          items: [
+            'tutorials/first-dialogue',
+            'tutorials/first-theme',
+            'tutorials/first-settings-page',
+            'tutorials/first-quest-type',
+            { label: 'Your first screen', link: '/opennavigation/getting-started/' },
+          ],
+        },
+        {
           label: 'OpenQuests',
           items: [
             'openquests/how-it-works',
@@ -80,6 +90,14 @@ export default defineConfig({
         {
           label: 'OpenNavigation',
           items: ['opennavigation/getting-started', 'opennavigation/routes'],
+        },
+        {
+          label: 'Running a server',
+          items: ['server/storage', 'server/several-servers', 'server/updating-to-v6'],
+        },
+        {
+          label: 'Developers',
+          items: ['developers/java-api', 'developers/extending'],
         },
       ],
     }),

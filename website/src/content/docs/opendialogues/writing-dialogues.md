@@ -49,7 +49,7 @@ Try it in game, with the `hytale:WorldEditor` permission group:
 /odialogues open MyPack_SeerHello
 ```
 
-To put it in the mouth of an NPC, give it to a [character](/opendialogues/characters/).
+To put it in the mouth of an NPC, follow [Your first character](/tutorials/first-dialogue/).
 
 ## Fields of a dialogue
 
