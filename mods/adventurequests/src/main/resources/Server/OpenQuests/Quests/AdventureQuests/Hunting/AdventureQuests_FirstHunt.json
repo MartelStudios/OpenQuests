@@ -1,0 +1,19 @@
+{
+  "Type": "LootNpc",
+  "Icon": "Icons/ItemsGenerated/Food_Wildmeat_Raw.png",
+  "Categories": ["AdventureQuests_Survival"],
+  "TitleKey": "adventurequests.hunting.quest.first-hunt.title",
+  "DescriptionKey": "adventurequests.hunting.quest.first-hunt.description",
+  "ShortDescriptionKey": "adventurequests.hunting.quest.first-hunt.short",
+  "ItemId": "Food_Wildmeat_Raw",
+  "TargetQuantity": 1,
+  "Drops": [
+    {
+      "NpcGroupId": {
+        "IncludeRoles": ["*"]
+      },
+      "Native": true
+    }
+  ],
+  "AutoTrack": true
+}
