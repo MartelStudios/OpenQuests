@@ -138,10 +138,10 @@ val generateAssetSchemas by tasks.registering(JavaExec::class) {
     }
 }
 
-// The author skill lives in a private repo cloned at agents/openquests-author; it carries its own copy of the READMEs.
+// The author skill lives in a private repo cloned at agents/openquests-author; it carries its own copy of these documents.
 val authorDocsDir = layout.projectDirectory.dir("agents/openquests-author/skills/openquests-author/docs")
 val authorDocs = mapOf(
-    layout.projectDirectory.file("README.md").asFile to authorDocsDir.file("openquests.md").asFile,
+    layout.projectDirectory.file("docs/reference.md").asFile to authorDocsDir.file("openquests.md").asFile,
     layout.projectDirectory.file("dialogues/README.md").asFile to authorDocsDir.file("opendialogues.md").asFile,
 )
 
