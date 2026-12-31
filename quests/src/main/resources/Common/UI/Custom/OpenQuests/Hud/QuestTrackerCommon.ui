@@ -36,6 +36,6 @@ $Common = "../../Common.ui";
 @PanelBackgroundLeft = PatchStyle(TexturePath: "ObjectivePanelContainer.png", Border: 15);
 @PanelBackgroundRight = @PanelBackgroundLeft;
 
-// A line drawn under a quest that lists it, read by the tracker. Classic draws it as any quest.
-@ChildTitleStyle = @QuestTitleStyle;
-@ColorQuestChildTitle = @ColorQuestTitle;
+// A step under its quest, read by the tracker: smaller and pale, so only quests wear the gold.
+@ChildTitleStyle = (...@QuestTitleStyle, FontSize: 14, TextColor: @ColorQuestProgress);
+@ColorQuestChildTitle = @ColorQuestProgress;
