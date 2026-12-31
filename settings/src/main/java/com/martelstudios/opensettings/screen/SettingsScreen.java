@@ -659,7 +659,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
      */
     @Nonnull
     private static Message label(@Nonnull Setting<?> setting) {
-        return Message.translation(setting.namespace() + ".settings." + setting.key());
+        return Message.translation(setting.labelKey());
     }
 
     @Nonnull

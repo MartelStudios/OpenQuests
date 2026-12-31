@@ -19,12 +19,14 @@ import com.martelstudios.opensettings.api.SettingsChangedEvent;
 import com.martelstudios.opensettings.screen.SettingsCommand;
 import com.martelstudios.opensettings.screen.SettingsRoutes;
 import com.martelstudios.opensettings.screen.SettingsScreen;
+import com.martelstudios.opensettings.screen.ThemeCardsPanel;
 import com.martelstudios.opensettings.storage.SettingsStorage;
 import com.martelstudios.opensettings.storage.SettingsStorageProvider;
 import com.martelstudios.opensettings.storage.disk.DiskSettingsStorageProvider;
 import com.martelstudios.opensettings.storage.jdbc.JdbcSettingsStorageProvider;
 import com.martelstudios.opensettings.themes.SettingsTheme;
 import com.martelstudios.opensettings.themes.SettingsThemes;
+import com.martelstudios.opensettings.themes.ThemeCards;
 
 import javax.annotation.Nonnull;
 import java.nio.file.Files;
@@ -82,6 +84,11 @@ public class OpenSettingsPlugin extends JavaPlugin {
         OpenSettings.get().group(SettingsThemes.NAMESPACE, "opensettings.settings.group", 100, null)
                     .page("appearance", "opensettings.settings.appearance", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
                     .dropdown(SettingsThemes.THEME, SettingsThemes.THEMES);
+        // Beside Controls, the other page every mod shares
+        OpenSettings.get().group("opensettings-themes", "opensettings.settings.themes", 89, null)
+                    .page("cards", "opensettings.settings.themes.cards", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
+                    .help("opensettings.settings.themes.help")
+                    .panel(new ThemeCardsPanel(new ThemeCards(registry, OpenSettings.get(), () -> SettingsTheme.getAssetMap().getAssetMap().values())));
 
         getCommandRegistry().registerCommand(new SettingsCommand(registry));
         getEventRegistry().register(RouteChangedEvent.class, SettingsRoutes.NAMESPACE, event -> show(event, registry));

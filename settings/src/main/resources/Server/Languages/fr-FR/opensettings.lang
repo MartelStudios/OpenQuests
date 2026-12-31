@@ -16,3 +16,7 @@ screen.unbound = Aucune
 settings.controls = Contrôles
 settings.controls.keys = Touches
 settings.controls.help = Les touches des mods du serveur. Elles se changent dans les paramètres du jeu, rubrique Contrôles.
+settings.themes = Thèmes
+settings.themes.cards = Tous les mods
+settings.themes.help = Coche un mod pour lui donner le thème de la carte, ou Tout pour tous les mods à la fois. Le changement s'applique aussitôt à tout le serveur. Décoche pour revenir à l'apparence par défaut.
+themes.all = Tout

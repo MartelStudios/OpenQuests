@@ -16,3 +16,7 @@ screen.unbound = Unbound
 settings.controls = Controls
 settings.controls.keys = Keys
 settings.controls.help = The keys of the server's mods. Change them in the game's own settings, under Controls.
+settings.themes = Themes
+settings.themes.cards = All mods
+settings.themes.help = Check a mod to give it the theme of the card, or All for every mod at once. Changes apply to the whole server right away. Uncheck to go back to the default look.
+themes.all = All

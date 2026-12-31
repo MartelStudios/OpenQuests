@@ -12,7 +12,10 @@ import com.hypixel.hytale.codec.codecs.map.MapCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -29,6 +32,12 @@ public class SettingsTheme implements JsonAssetWithMap<String, DefaultAssetMap<S
                                                                                          .append(new KeyedCodec<>("Documents", new MapCodec<>(Codec.STRING, HashMap<String, String>::new)), (theme, documents) -> theme.documents = Map.copyOf(documents), theme -> theme.documents)
                                                                                          .documentation("UI document path by key; keys left out keep the Classic document.")
                                                                                          .add()
+                                                                                         .append(new KeyedCodec<>("Image", Codec.STRING), (theme, image) -> theme.image = image, theme -> theme.image)
+                                                                                         .documentation("Preview shown on the theme's card, a path under Common such as Icons/MyPack/Theme.png.")
+                                                                                         .add()
+                                                                                         .append(new KeyedCodec<>("Applies", new MapCodec<>(Codec.STRING, LinkedHashMap<String, String>::new)), (theme, applies) -> theme.applies = Collections.unmodifiableMap(applies), theme -> theme.applies)
+                                                                                         .documentation("Value the theme gives each server setting it dresses, by setting id such as openquests:theme.hud. The theme's card shows a box for each one installed.")
+                                                                                         .add()
                                                                                          .documentation("Dresses the settings screen with UI documents of its own.")
                                                                                          .build();
 
@@ -37,11 +46,20 @@ public class SettingsTheme implements JsonAssetWithMap<String, DefaultAssetMap<S
     protected Integer contract;
     protected Map<String, String> documents = Map.of();
 
+    protected String image;
+    protected Map<String, String> applies = Map.of();
+
     protected SettingsTheme() {}
 
     SettingsTheme(int contract, @Nonnull Map<String, String> documents) {
         this.contract = contract;
         this.documents = documents;
+    }
+
+    SettingsTheme(@Nonnull String id, @Nonnull Map<String, String> applies) {
+        this(SettingsDocuments.CONTRACT, Map.of());
+        this.id = id;
+        this.applies = applies;
     }
 
     @Override
@@ -62,6 +80,22 @@ public class SettingsTheme implements JsonAssetWithMap<String, DefaultAssetMap<S
     @Nonnull
     public Map<String, String> getDocuments() {
         return documents;
+    }
+
+    /**
+     * @return the preview of the theme's card, a path under {@code Common/}, or {@code null}.
+     */
+    @Nullable
+    public String getImage() {
+        return image;
+    }
+
+    /**
+     * @return the value the theme gives each server setting it dresses, by setting id, in the order written.
+     */
+    @Nonnull
+    public Map<String, String> getApplies() {
+        return applies;
     }
 
     /**
