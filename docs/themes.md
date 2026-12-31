@@ -24,6 +24,34 @@ drawn (its pack was removed, it names a display that is not registered, or it wa
 another contract) is replaced by `Classic` with one warning in the log, and the saved choice is
 kept so reinstalling the pack brings it back.
 
+### One theme for every mod
+
+The settings screen (`/osettings`, page Themes > All mods) shows a card per installed theme, with a box
+per mod it dresses and an All box. Checking a box writes that mod's own setting at once, for the whole
+server; unchecking it goes back to the default. The page of each mod edits the same settings.
+
+A pack gets its card by adding two entries to its OpenSettings theme, `Server/OpenSettings/Themes/<Id>.json`:
+
+```json
+{
+  "Contract": 1,
+  "Image": "Icons/MyPack/Theme.png",
+  "Applies": {
+    "openquests:theme.journal": "MyTheme",
+    "openquests:theme.hud": "MyTheme",
+    "opendialogues:display.default": "MyTheme",
+    "openmenu:theme": "MyTheme",
+    "opensettings:theme": "MyTheme"
+  }
+}
+```
+
+- `Image`: the preview, a path under `Common/`, drawn at 232 by 130.
+- `Applies`: the value to give each server setting, by setting id. Any mod works, as long as it shows the
+  setting in OpenSettings as a choice. A mod that is not installed, or does not offer the value, gets no box.
+- The OpenDialogues setting is its default display: rules set for a dialogue, a tag or a pack still win over it.
+- `Documents` may replace `ThemeCard` and `ThemeBox` like any other document of the settings screen.
+
 ## Writing a theme
 
 Journal themes go in `Server/OpenQuests/JournalThemes/<Id>.json`, tracker themes in
