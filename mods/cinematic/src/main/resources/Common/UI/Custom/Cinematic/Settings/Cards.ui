@@ -1,0 +1,2 @@
+// A list of cards, as many to a line as fit.
+Group #Cards { LayoutMode: LeftWrap; Anchor: (Top: 8); }

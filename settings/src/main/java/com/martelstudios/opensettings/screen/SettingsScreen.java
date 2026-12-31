@@ -295,10 +295,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         if (panel != null && !runPanel(ref, store, panel, null, null)) return;
 
         var resets = OpenSettings.get().draft(SettingsScreenEvents.layer(page, playerRef.getUuid()));
-        for (Component component : page.components()) {
-            Setting<?> setting = SettingsScreenEvents.settingOf(component);
-            if (setting != null) resets.reset(setting);
-        }
+        SettingsScreenEvents.settingsOf(page, playerRef.getUuid()).forEach(resets::reset);
         if (save(resets)) draft.discard();
         rebuild();
     }
@@ -432,6 +429,11 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                     }
                 }
                 case Component.Entries entries -> renderEntries(entries, index, commandBuilder, eventBuilder);
+                case Component.Cards cards -> {
+                    CardChecks checks = new CardChecks(OpenSettings.get(), SettingsScreenEvents.layer(open, playerRef.getUuid()));
+                    commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.CARDS));
+                    new CardsView(checks, commandBuilder, panelButtons.binder(eventBuilder)).draw(cards.cards().apply(playerRef.getUuid()), selector);
+                }
             }
         }
     }
@@ -659,7 +661,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
      */
     @Nonnull
     private static Message label(@Nonnull Setting<?> setting) {
-        return Message.translation(setting.namespace() + ".settings." + setting.key());
+        return Message.translation(setting.labelKey());
     }
 
     @Nonnull

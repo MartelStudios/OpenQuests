@@ -59,11 +59,13 @@ class ThemeDocumentsTest {
     }
 
     /**
-     * @param path relative to {@code Common/UI/Custom}.
+     * @param path relative to {@code Common/UI/Custom}, or an icon under {@code Common}.
      */
     private static boolean exists(Path path) {
         // The game's own files (Common.ui, its buttons) are not in this repository to check
         if (path.startsWith("Common") || path.equals(Path.of("Common.ui"))) return true;
+        // A theme card names its preview from Common
+        if (path.startsWith("Icons")) return Files.exists(RESOURCES.resolve("Common").resolve(path));
         Path root = path.startsWith("OpenQuests") ? OPEN_QUESTS_UI : path.startsWith("OpenDialogues") ? OPEN_DIALOGUES_UI : UI;
         Path target = root.resolve(path);
         // The client falls back on the @2x texture when a plain one is missing

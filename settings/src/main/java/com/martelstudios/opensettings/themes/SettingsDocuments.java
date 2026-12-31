@@ -57,10 +57,17 @@ public final class SettingsDocuments {
      */
     public static final String CHOICE = "Choice";
 
+    /** Where {@link #CARD} documents go, the element itself. */
+    public static final String CARDS = "Cards";
+    /** A card: {@code #Image} an asset image, hidden unless set, {@code #Name} a label, {@code #Checks} where {@link #CARD_CHECK} documents go. */
+    public static final String CARD = "Card";
+    /** A check of a card, a button: {@code #Check}, hidden unless checked, {@code #Label}. Disabled when it cannot be unchecked. */
+    public static final String CARD_CHECK = "CardCheck";
+
     /** Height of a {@link #CHOICE} document, margins included, which an Entries list grows by. */
     public static final int CHOICE_HEIGHT = 32;
 
-    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, EXAMPLE, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, BINDING, ENTRIES, ENTRY_ROW, CHOICE);
+    public static final List<String> KEYS = List.of(FRAME, GROUP_ENTRY, PAGE_ENTRY, TITLE, HELP, EXAMPLE, TOGGLE, DROPDOWN, SLIDER, TEXT, BUTTON, BINDING, ENTRIES, ENTRY_ROW, CHOICE, CARDS, CARD, CARD_CHECK);
 
     /** The documents drawn when no theme replaces them. */
     public static final Map<String, String> CLASSIC = KEYS.stream().collect(Collectors.toUnmodifiableMap(Function.identity(), key -> "OpenSettings/Classic/" + key + ".ui"));

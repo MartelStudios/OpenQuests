@@ -24,6 +24,50 @@ drawn (its pack was removed, it names a display that is not registered, or it wa
 another contract) is replaced by `Classic` with one warning in the log, and the saved choice is
 kept so reinstalling the pack brings it back.
 
+### One theme for every mod
+
+The settings screen (`/osettings`, page Themes > All mods) shows a card per installed theme, with a check
+per mod it dresses and an All check. Checking one writes that mod's own setting at once, for the whole
+server; unchecking it goes back to the default, and
+Reset does so for every mod. The page of each mod edits the same settings.
+
+A pack gets its card by adding two entries to its OpenSettings theme, `Server/OpenSettings/Themes/<Id>.json`:
+
+```json
+{
+  "Contract": 1,
+  "Image": "Icons/MyPack/Theme.png",
+  "Applies": {
+    "openquests:theme.journal": "MyTheme",
+    "openquests:theme.hud": "MyTheme",
+    "opendialogues:display.default": "MyTheme",
+    "openmenu:theme": "MyTheme",
+    "opensettings:theme": "MyTheme"
+  },
+  "Documents": {}
+}
+```
+
+- `Image`: the preview, a path under `Common/`, drawn at 232 by 130.
+- `Applies`: the value to give each server setting, by setting id. Any mod works, as long as it shows the
+  setting in OpenSettings as a choice. A mod that is not installed, or does not offer the value, gets no check.
+- The OpenDialogues setting is its default display: rules set for a dialogue, a tag or a pack still win over it.
+- `Documents`: what the theme replaces of the settings screen itself. Declare `opensettings:theme` in
+  `Applies` with it, or nothing offers that look. The cards are drawn from the `Cards`, `Card` and `CardCheck` documents.
+
+The cards are a component any mod can put on its own page, dressed by the server's theme like the others:
+
+```java
+page.cards(player -> List.of(
+    new Card(Message.translation("mymod.kit.knight"), "Icons/MyMod/Knight.png", List.of(
+        Check.of(Message.translation("mymod.kit.use"), KIT, "knight"),
+        Check.toggle(Message.translation("mymod.kit.cape"), KNIGHT_CAPE)), false)));
+```
+
+A check gives one setting one value and shows whether the setting holds it. OpenSettings draws, stores and resets it, for
+the player or for the server depending on who may open the page. Checks sharing a setting exclude each other, even on
+different cards. The last argument adds the All check.
+
 ## Writing a theme
 
 Journal themes go in `Server/OpenQuests/JournalThemes/<Id>.json`, tracker themes in

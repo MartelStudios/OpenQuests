@@ -1,5 +1,13 @@
 {
   "Contract": 1,
+  "Image": "Icons/OpenSeries/NeonTheme.png",
+  "Applies": {
+    "openquests:theme.journal": "Neon",
+    "openquests:theme.hud": "Neon",
+    "opendialogues:display.default": "Neon",
+    "openmenu:theme": "Neon",
+    "opensettings:theme": "Neon"
+  },
   "Documents": {
     "Frame": "Neon/Settings/Frame.ui",
     "GroupEntry": "Neon/Settings/GroupEntry.ui",
@@ -15,6 +23,9 @@
     "Binding": "Neon/Settings/Binding.ui",
     "Entries": "Neon/Settings/Entries.ui",
     "EntryRow": "Neon/Settings/EntryRow.ui",
-    "Choice": "Neon/Settings/Choice.ui"
+    "Choice": "Neon/Settings/Choice.ui",
+    "Cards": "Neon/Settings/Cards.ui",
+    "Card": "Neon/Settings/Card.ui",
+    "CardCheck": "Neon/Settings/CardCheck.ui"
   }
 }

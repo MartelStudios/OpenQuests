@@ -8,9 +8,11 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -144,6 +146,16 @@ public final class SettingsPage {
                                 @Nonnull BiPredicate<String, String> add, @Nonnull Predicate<String> remove, @Nonnull BiPredicate<String, Integer> move,
                                 @Nullable Setting<String> fallback) {
         return add(new Component.Entries(rows, choices, add, remove, move, fallback));
+    }
+
+    /**
+     * Adds cards whose checks give settings a value at once. The page's Reset clears those settings.
+     *
+     * @param cards what to show a player, read on every draw
+     */
+    @Nonnull
+    public SettingsPage cards(@Nonnull Function<UUID, List<Component.Cards.Card>> cards) {
+        return add(new Component.Cards(cards));
     }
 
     /**

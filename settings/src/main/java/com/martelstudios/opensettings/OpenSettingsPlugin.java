@@ -25,6 +25,7 @@ import com.martelstudios.opensettings.storage.disk.DiskSettingsStorageProvider;
 import com.martelstudios.opensettings.storage.jdbc.JdbcSettingsStorageProvider;
 import com.martelstudios.opensettings.themes.SettingsTheme;
 import com.martelstudios.opensettings.themes.SettingsThemes;
+import com.martelstudios.opensettings.themes.ThemeCards;
 
 import javax.annotation.Nonnull;
 import java.nio.file.Files;
@@ -79,9 +80,12 @@ public class OpenSettingsPlugin extends JavaPlugin {
                                                     .setKeyFunction(SettingsTheme::getId)
                                                     .build());
 
-        OpenSettings.get().group(SettingsThemes.NAMESPACE, "opensettings.settings.group", 100, null)
-                    .page("appearance", "opensettings.settings.appearance", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
-                    .dropdown(SettingsThemes.THEME, SettingsThemes.THEMES);
+        ThemeCards themes = new ThemeCards(registry, () -> SettingsTheme.getAssetMap().getAssetMap().values());
+        // Beside Controls, the other page every mod shares
+        OpenSettings.get().group(SettingsThemes.NAMESPACE, "opensettings.settings.themes", 89, null)
+                    .page("themes", "opensettings.settings.themes.all", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
+                    .help("opensettings.settings.themes.help")
+                    .cards(player -> themes.list());
 
         getCommandRegistry().registerCommand(new SettingsCommand(registry));
         getEventRegistry().register(RouteChangedEvent.class, SettingsRoutes.NAMESPACE, event -> show(event, registry));

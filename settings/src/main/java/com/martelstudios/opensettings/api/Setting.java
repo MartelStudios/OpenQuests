@@ -92,6 +92,14 @@ public final class Setting<T> {
     }
 
     /**
+     * @return the translation key of the setting's label, by the convention every mod follows.
+     */
+    @Nonnull
+    public String labelKey() {
+        return namespace + ".settings." + key;
+    }
+
+    /**
      * @return who the value belongs to.
      */
     @Nonnull

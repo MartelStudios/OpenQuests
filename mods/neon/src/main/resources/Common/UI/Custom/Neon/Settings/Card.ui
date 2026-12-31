@@ -1,0 +1,16 @@
+// A card: its image, its name and its checks.
+$S = "Styles.ui";
+
+Group #Card {
+  LayoutMode: Top;
+  Anchor: (Width: 248, Right: 8, Bottom: 8);
+  Padding: (Full: 8);
+  Background: $S.@ListBackground;
+
+  // Hidden by the screen for a card without an image
+  AssetImage #Image { Anchor: (Width: 232, Height: 130, Bottom: 6); Visible: false; }
+
+  Label #Name { Text: ""; Anchor: (Height: 26, Bottom: 2); Style: (...$S.@GroupLabelStyle, TextColor: $S.@Neon); }
+
+  Group #Checks { LayoutMode: Top; }
+}

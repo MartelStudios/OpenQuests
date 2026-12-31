@@ -1,5 +1,13 @@
 {
   "Contract": 1,
+  "Image": "Icons/OpenSeries/CinematicTheme.png",
+  "Applies": {
+    "openquests:theme.journal": "Cinematic",
+    "openquests:theme.hud": "Cinematic",
+    "opendialogues:display.default": "Cinematic",
+    "openmenu:theme": "Cinematic",
+    "opensettings:theme": "Cinematic"
+  },
   "Documents": {
     "Frame": "Cinematic/Settings/Frame.ui",
     "GroupEntry": "Cinematic/Settings/GroupEntry.ui",
@@ -15,6 +23,9 @@
     "Binding": "Cinematic/Settings/Binding.ui",
     "Entries": "Cinematic/Settings/Entries.ui",
     "EntryRow": "Cinematic/Settings/EntryRow.ui",
-    "Choice": "Cinematic/Settings/Choice.ui"
+    "Choice": "Cinematic/Settings/Choice.ui",
+    "Cards": "Cinematic/Settings/Cards.ui",
+    "Card": "Cinematic/Settings/Card.ui",
+    "CardCheck": "Cinematic/Settings/CardCheck.ui"
   }
 }
