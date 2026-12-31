@@ -38,7 +38,15 @@ final class PanelButtons {
     }
 
     void draw(@Nonnull SettingsPanel panel, @Nonnull PlayerRef player, @Nonnull String container, @Nonnull UICommandBuilder ui, @Nonnull UIEventBuilder events) {
-        panel.render(player, ui, container, new SettingsPanel.Buttons() {
+        panel.render(player, ui, container, binder(events));
+    }
+
+    /**
+     * @return binds what the current draw shows, until {@link #clear()}.
+     */
+    @Nonnull
+    SettingsPanel.Buttons binder(@Nonnull UIEventBuilder events) {
+        return new SettingsPanel.Buttons() {
             @Override
             public void bind(@Nonnull String selector, @Nullable String first, @Nullable String second, @Nullable String label,
                              @Nonnull BiFunction<String, String, Optional<String>> action) {
@@ -54,7 +62,7 @@ final class PanelButtons {
             public void bindReset(@Nonnull Supplier<Optional<String>> action) {
                 reset = new Button("#Reset.Text", (first, second) -> action.get());
             }
-        });
+        };
     }
 
     /**

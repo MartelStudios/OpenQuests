@@ -1,2 +1,0 @@
-// Holds the cards of the Themes page, as many to a line as fit.
-Group #ThemeCards { LayoutMode: LeftWrap; Anchor: (Top: 8); }

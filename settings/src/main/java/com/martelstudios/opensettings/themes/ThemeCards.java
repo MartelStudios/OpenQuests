@@ -1,12 +1,13 @@
 package com.martelstudios.opensettings.themes;
 
+import com.hypixel.hytale.server.core.Message;
 import com.martelstudios.opensettings.SettingsRegistry;
 import com.martelstudios.opensettings.api.Component;
-import com.martelstudios.opensettings.api.OpenSettings;
+import com.martelstudios.opensettings.api.Component.Cards.Card;
+import com.martelstudios.opensettings.api.Component.Cards.Check;
 import com.martelstudios.opensettings.api.Options;
 import com.martelstudios.opensettings.api.Setting;
 import com.martelstudios.opensettings.api.SettingScope;
-import com.martelstudios.opensettings.api.SettingsDraft;
 import com.martelstudios.opensettings.api.SettingsGroup;
 import com.martelstudios.opensettings.api.SettingsPage;
 
@@ -22,35 +23,38 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 /**
- * The installed themes against the settings they name. Nothing is remembered here: a box is checked
- * when its setting holds the theme's value, whoever wrote it.
+ * Makes a card of each installed theme, with a check per setting it dresses on this server.
  */
 public final class ThemeCards {
 
-    /** A server setting some mod shows, and the values it offers there. */
-    private record Target(@Nonnull Setting<String> setting, @Nonnull Options<String> options, @Nonnull SettingsGroup group) {}
+    /**
+     * A server setting a theme can dress.
+     *
+     * @param ownerKey the translation key of the mod's name
+     */
+    private record Target(@Nonnull Setting<String> setting, @Nonnull Options<String> options, @Nonnull String ownerKey) {}
+
+    private static final Target SCREEN = new Target(SettingsThemes.THEME, SettingsThemes.THEMES, "opensettings.settings.screen");
 
     private final SettingsRegistry registry;
-    private final OpenSettings settings;
     private final Supplier<Collection<SettingsTheme>> themes;
 
     /**
      * @param themes read on every call, so a pack reloaded while the server runs is shown
      */
-    public ThemeCards(@Nonnull SettingsRegistry registry, @Nonnull OpenSettings settings, @Nonnull Supplier<Collection<SettingsTheme>> themes) {
+    public ThemeCards(@Nonnull SettingsRegistry registry, @Nonnull Supplier<Collection<SettingsTheme>> themes) {
         this.registry = registry;
-        this.settings = settings;
         this.themes = themes;
     }
 
     /**
-     * @return Classic, then the themes dressing at least one installed mod, by name.
+     * @return Classic, then the themes dressing something installed, by name.
      */
     @Nonnull
-    public List<ThemeCard> list() {
+    public List<Card> list() {
         Map<String, Target> targets = targets();
         Map<Target, String> defaults = new LinkedHashMap<>();
-        List<ThemeCard> cards = new ArrayList<>();
+        List<Card> cards = new ArrayList<>();
         String classicImage = null;
 
         for (SettingsTheme theme : themes.get().stream().sorted(Comparator.comparing(SettingsTheme::getId)).toList()) {
@@ -58,12 +62,7 @@ public final class ThemeCards {
                 classicImage = theme.getImage();
                 continue;
             }
-            Map<Target, String> values = new LinkedHashMap<>();
-            theme.getApplies().forEach((id, value) -> {
-                Target target = targets.get(id);
-                // A mod too old for the theme does not offer it
-                if (target != null && target.options().values().contains(value)) values.put(target, value);
-            });
+            Map<Target, String> values = valuesOf(theme, targets);
             if (values.isEmpty()) continue;
 
             values.keySet().forEach(target -> defaults.put(target, target.setting().defaultValue()));
@@ -73,34 +72,30 @@ public final class ThemeCards {
         return List.copyOf(cards);
     }
 
-    /**
-     * Gives the settings of {@code boxes} the theme's values at once, or hands back to their default
-     * those still holding them.
-     */
-    public void apply(@Nonnull List<ThemeCard.Box> boxes, boolean checked) {
-        SettingsDraft draft = settings.draft(null);
-        for (ThemeCard.Box box : boxes) {
-            if (holds(box.setting(), box.value()) == checked) continue;
-            if (checked && !box.value().equals(box.setting().defaultValue())) draft.set(box.setting(), box.value());
-            else draft.reset(box.setting());
-        }
-        draft.commit();
+    @Nonnull
+    private static Map<Target, String> valuesOf(@Nonnull SettingsTheme theme, @Nonnull Map<String, Target> targets) {
+        Map<Target, String> values = new LinkedHashMap<>();
+        theme.getApplies().forEach((id, value) -> {
+            Target target = targets.get(id);
+            // A mod too old for the theme does not offer it
+            if (target != null && target.options().values().contains(value)) values.put(target, value);
+        });
+        // Its documents say it dresses this screen, so it has nothing to declare for it
+        if (theme.dressesScreen()) values.put(SCREEN, theme.getId());
+        return values;
     }
 
     @Nonnull
-    private ThemeCard card(@Nonnull String theme, @Nullable String image, @Nonnull Map<Target, String> values) {
+    private static Card card(@Nonnull String theme, @Nullable String image, @Nonnull Map<Target, String> values) {
         Map<String, Long> perMod = values.keySet().stream().collect(Collectors.groupingBy(target -> target.setting().namespace(), Collectors.counting()));
-        List<ThemeCard.Box> boxes = values.entrySet().stream().map(entry -> {
-            Setting<String> setting = entry.getKey().setting();
+        List<Check<?>> checks = new ArrayList<>();
+        values.forEach((target, value) -> {
+            Setting<String> setting = target.setting();
             // The mod's name says enough until it has several settings on the card
-            String label = perMod.get(setting.namespace()) == 1 ? entry.getKey().group().nameKey() : setting.labelKey();
-            return new ThemeCard.Box(setting, entry.getValue(), label, holds(setting, entry.getValue()));
-        }).toList();
-        return new ThemeCard(theme, image, boxes);
-    }
-
-    private boolean holds(@Nonnull Setting<String> setting, @Nonnull String value) {
-        return settings.readServer(setting).equals(value);
+            String label = perMod.get(setting.namespace()) == 1 ? target.ownerKey() : setting.labelKey();
+            checks.add(Check.of(Message.translation(label), setting, value));
+        });
+        return new Card(Message.raw(theme), image, checks, true);
     }
 
     @Nonnull
@@ -125,6 +120,6 @@ public final class ThemeCards {
     @SuppressWarnings("unchecked")
     private static Target target(@Nonnull Setting<?> setting, @Nonnull Options<?> options, @Nonnull SettingsGroup group) {
         if (setting.scope() != SettingScope.SERVER || !(setting.defaultValue() instanceof String)) return null;
-        return new Target((Setting<String>) setting, (Options<String>) options, group);
+        return new Target((Setting<String>) setting, (Options<String>) options, group.nameKey());
     }
 }

@@ -5,8 +5,7 @@
     "openquests:theme.journal": "Neon",
     "openquests:theme.hud": "Neon",
     "opendialogues:display.default": "Neon",
-    "openmenu:theme": "Neon",
-    "opensettings:theme": "Neon"
+    "openmenu:theme": "Neon"
   },
   "Documents": {
     "Frame": "Neon/Settings/Frame.ui",
@@ -24,7 +23,8 @@
     "Entries": "Neon/Settings/Entries.ui",
     "EntryRow": "Neon/Settings/EntryRow.ui",
     "Choice": "Neon/Settings/Choice.ui",
-    "ThemeCard": "Neon/Settings/ThemeCard.ui",
-    "ThemeBox": "Neon/Settings/ThemeBox.ui"
+    "Cards": "Neon/Settings/Cards.ui",
+    "Card": "Neon/Settings/Card.ui",
+    "CardCheck": "Neon/Settings/CardCheck.ui"
   }
 }

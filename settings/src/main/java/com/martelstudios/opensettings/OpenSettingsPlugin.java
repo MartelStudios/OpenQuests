@@ -19,7 +19,6 @@ import com.martelstudios.opensettings.api.SettingsChangedEvent;
 import com.martelstudios.opensettings.screen.SettingsCommand;
 import com.martelstudios.opensettings.screen.SettingsRoutes;
 import com.martelstudios.opensettings.screen.SettingsScreen;
-import com.martelstudios.opensettings.screen.ThemeCardsPanel;
 import com.martelstudios.opensettings.storage.SettingsStorage;
 import com.martelstudios.opensettings.storage.SettingsStorageProvider;
 import com.martelstudios.opensettings.storage.disk.DiskSettingsStorageProvider;
@@ -81,14 +80,12 @@ public class OpenSettingsPlugin extends JavaPlugin {
                                                     .setKeyFunction(SettingsTheme::getId)
                                                     .build());
 
-        OpenSettings.get().group(SettingsThemes.NAMESPACE, "opensettings.settings.group", 100, null)
-                    .page("appearance", "opensettings.settings.appearance", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
-                    .dropdown(SettingsThemes.THEME, SettingsThemes.THEMES);
+        ThemeCards themes = new ThemeCards(registry, () -> SettingsTheme.getAssetMap().getAssetMap().values());
         // Beside Controls, the other page every mod shares
-        OpenSettings.get().group("opensettings-themes", "opensettings.settings.themes", 89, null)
-                    .page("cards", "opensettings.settings.themes.cards", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
+        OpenSettings.get().group(SettingsThemes.NAMESPACE, "opensettings.settings.themes", 89, null)
+                    .page("themes", "opensettings.settings.themes.all", 0, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
                     .help("opensettings.settings.themes.help")
-                    .panel(new ThemeCardsPanel(new ThemeCards(registry, OpenSettings.get(), () -> SettingsTheme.getAssetMap().getAssetMap().values())));
+                    .cards(player -> themes.list());
 
         getCommandRegistry().registerCommand(new SettingsCommand(registry));
         getEventRegistry().register(RouteChangedEvent.class, SettingsRoutes.NAMESPACE, event -> show(event, registry));

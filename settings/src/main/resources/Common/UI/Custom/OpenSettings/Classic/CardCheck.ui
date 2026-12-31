@@ -1,8 +1,8 @@
-// A box of a theme's card. The whole row is the button.
+// A check of a card. The whole row is the button.
 $C = "../../Common.ui";
 $S = "Styles.ui";
 
-Button #Box {
+Button #CardCheck {
   LayoutMode: Left;
   Anchor: (Height: 30);
   Padding: (Horizontal: 4);

@@ -10,7 +10,9 @@ import com.martelstudios.opensettings.storage.SettingsStorageException;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 
@@ -127,10 +129,11 @@ final class SettingsScreenEvents {
     }
 
     /**
-     * @return whether the page has a value waiting for Save, unlike pairs, buttons and panels, which apply at once.
+     * @return whether the page has a value waiting for Save, unlike pairs, cards, buttons and panels, which apply at once.
      */
     static boolean drafted(@Nonnull SettingsPage page) {
-        return page.components().stream().anyMatch(component -> !(component instanceof Component.Entries) && settingOf(component) != null);
+        return page.components().stream().anyMatch(component -> component instanceof Component.Toggle || component instanceof Component.Slider
+                || component instanceof Component.Text || component instanceof Component.Dropdown<?>);
     }
 
     /**
@@ -138,22 +141,27 @@ final class SettingsScreenEvents {
      */
     static boolean resettable(@Nonnull SettingsPage page, @Nonnull UUID player, @Nonnull OpenSettings settings) {
         UUID edited = layer(page, player);
-        return page.components().stream().map(SettingsScreenEvents::settingOf).anyMatch(setting -> setting != null && settings.isSet(edited, setting));
+        return settingsOf(page, player).stream().anyMatch(setting -> settings.isSet(edited, setting));
     }
 
     /**
-     * @return the setting a component edits, {@code null} for one that edits none.
+     * @return the settings the page's components show {@code player}, which Reset clears.
      */
-    @Nullable
-    static Setting<?> settingOf(@Nonnull Component component) {
-        return switch (component) {
-            case Component.Toggle toggle -> toggle.setting();
-            case Component.Slider slider -> slider.setting();
-            case Component.Text text -> text.setting();
-            case Component.Dropdown<?> dropdown -> dropdown.setting();
-            case Component.Entries entries -> entries.fallback();
-            default -> null;
-        };
+    @Nonnull
+    static Set<Setting<?>> settingsOf(@Nonnull SettingsPage page, @Nonnull UUID player) {
+        Set<Setting<?>> settings = new LinkedHashSet<>();
+        for (Component component : page.components()) {
+            switch (component) {
+                case Component.Toggle toggle -> settings.add(toggle.setting());
+                case Component.Slider slider -> settings.add(slider.setting());
+                case Component.Text text -> settings.add(text.setting());
+                case Component.Dropdown<?> dropdown -> settings.add(dropdown.setting());
+                case Component.Entries entries when entries.fallback() != null -> settings.add(entries.fallback());
+                case Component.Cards cards -> cards.cards().apply(player).forEach(card -> card.checks().forEach(check -> settings.add(check.setting())));
+                default -> {}
+            }
+        }
+        return settings;
     }
 
     @Nullable

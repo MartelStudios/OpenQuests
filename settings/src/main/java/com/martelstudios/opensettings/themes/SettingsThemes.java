@@ -20,7 +20,7 @@ public final class SettingsThemes {
     /** The theme the server draws the settings screen with. */
     public static final Setting<String> THEME = Setting.server(NAMESPACE, "theme", Codec.STRING, CLASSIC);
 
-    /** The installed themes, as the appearance page lists them. */
+    /** The installed themes, as {@link ThemeCards} offers them. */
     public static final Options<String> THEMES = Options.of(() -> List.copyOf(SettingsTheme.getAssetMap().getAssetMap().keySet()), id -> null);
 
     private SettingsThemes() {}
