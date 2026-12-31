@@ -21,7 +21,6 @@ class ThemeCardsTest {
     private static final Setting<String> HUD = Setting.server("quests", "theme.hud", Codec.STRING, "Classic");
     private static final Setting<String> DISPLAY = Setting.server("dialogues", "display.default", Codec.STRING, "Page");
     private static final Setting<String> PERSONAL = Setting.player("menu", "theme", Codec.STRING, "Classic");
-    private static final Map<String, String> DOCUMENTS = Map.of(SettingsDocuments.TITLE, "Pack/Title.ui");
 
     private final SettingsRegistry registry = new SettingsRegistry();
     private final List<SettingsTheme> themes = new ArrayList<>();
@@ -34,9 +33,9 @@ class ThemeCardsTest {
         registry.group("dialogues", "dialogues.name", 1, null).page("display", "display", 0, "admin")
                 .entries(List::of, Options.of(() -> List.of("Page", "Gold"), id -> null), (key, choice) -> false, key -> false, (key, offset) -> false, DISPLAY);
         registry.group("menu", "menu.name", 2, null).page("themes", "themes", 0, "admin").dropdown(PERSONAL, looks);
-        themes.add(theme("Gold", DOCUMENTS, "quests:theme.journal", "quests:theme.hud", "dialogues:display.default"));
-        themes.add(theme("Blue", Map.of(), "quests:theme.hud"));
-        themes.add(theme("Classic", Map.of()));
+        themes.add(theme("Gold", "quests:theme.journal", "quests:theme.hud", "dialogues:display.default", "opensettings:theme"));
+        themes.add(theme("Blue", "quests:theme.hud"));
+        themes.add(theme("Classic"));
     }
 
     @Test
@@ -52,16 +51,16 @@ class ThemeCardsTest {
     }
 
     @Test
-    void aThemeWithDocumentsAloneDressesTheSettingsScreen() {
-        themes.add(theme("Old", DOCUMENTS));
+    void aThemeDeclaringNothingHasNoCard() {
+        themes.add(theme("Quiet"));
 
-        assertEquals(Map.of(SettingsThemes.THEME, "Old"), values(card("Old")));
+        assertEquals(List.of("Classic", "Blue", "Gold"), names());
     }
 
     @Test
     void skipsWhatTheServerCannotApply() {
         // A mod not installed, a value its mod does not offer, a setting each player chooses
-        themes.add(theme("Lost", Map.of(), "absent:theme", "quests:theme.hud", "menu:theme"));
+        themes.add(theme("Lost", "absent:theme", "quests:theme.hud", "menu:theme"));
 
         assertEquals(List.of("Classic", "Blue", "Gold"), names());
     }
@@ -84,9 +83,9 @@ class ThemeCardsTest {
         return values;
     }
 
-    private static SettingsTheme theme(String id, Map<String, String> documents, String... settings) {
+    private static SettingsTheme theme(String id, String... settings) {
         Map<String, String> applies = new LinkedHashMap<>();
         for (String setting : settings) applies.put(setting, id);
-        return new SettingsTheme(id, documents, applies);
+        return new SettingsTheme(id, applies);
     }
 }

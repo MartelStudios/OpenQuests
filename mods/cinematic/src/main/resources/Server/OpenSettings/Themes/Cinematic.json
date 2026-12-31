@@ -5,7 +5,8 @@
     "openquests:theme.journal": "Cinematic",
     "openquests:theme.hud": "Cinematic",
     "opendialogues:display.default": "Cinematic",
-    "openmenu:theme": "Cinematic"
+    "openmenu:theme": "Cinematic",
+    "opensettings:theme": "Cinematic"
   },
   "Documents": {
     "Frame": "Cinematic/Settings/Frame.ui",

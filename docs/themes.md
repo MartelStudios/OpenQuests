@@ -41,7 +41,8 @@ A pack gets its card by adding two entries to its OpenSettings theme, `Server/Op
     "openquests:theme.journal": "MyTheme",
     "openquests:theme.hud": "MyTheme",
     "opendialogues:display.default": "MyTheme",
-    "openmenu:theme": "MyTheme"
+    "openmenu:theme": "MyTheme",
+    "opensettings:theme": "MyTheme"
   },
   "Documents": {}
 }
@@ -51,8 +52,8 @@ A pack gets its card by adding two entries to its OpenSettings theme, `Server/Op
 - `Applies`: the value to give each server setting, by setting id. Any mod works, as long as it shows the
   setting in OpenSettings as a choice. A mod that is not installed, or does not offer the value, gets no check.
 - The OpenDialogues setting is its default display: rules set for a dialogue, a tag or a pack still win over it.
-- `Documents`: what the theme replaces of the settings screen itself. A theme replacing at least one gets a check for
-  that screen too, with nothing to declare. The cards are drawn from the `Cards`, `Card` and `CardCheck` documents.
+- `Documents`: what the theme replaces of the settings screen itself. Declare `opensettings:theme` in
+  `Applies` with it, or nothing offers that look. The cards are drawn from the `Cards`, `Card` and `CardCheck` documents.
 
 The cards are a component any mod can put on its own page, dressed by the server's theme like the others:
 

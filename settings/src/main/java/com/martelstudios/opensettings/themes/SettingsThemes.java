@@ -2,12 +2,10 @@ package com.martelstudios.opensettings.themes;
 
 import com.hypixel.hytale.codec.Codec;
 import com.martelstudios.opensettings.api.OpenSettings;
-import com.martelstudios.opensettings.api.Options;
 import com.martelstudios.opensettings.api.Setting;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.List;
 
 /**
  * Which documents the settings screen draws: the server's chosen theme, else Classic, key by key.
@@ -19,9 +17,6 @@ public final class SettingsThemes {
 
     /** The theme the server draws the settings screen with. */
     public static final Setting<String> THEME = Setting.server(NAMESPACE, "theme", Codec.STRING, CLASSIC);
-
-    /** The installed themes, as {@link ThemeCards} offers them. */
-    public static final Options<String> THEMES = Options.of(() -> List.copyOf(SettingsTheme.getAssetMap().getAssetMap().keySet()), id -> null);
 
     private SettingsThemes() {}
 

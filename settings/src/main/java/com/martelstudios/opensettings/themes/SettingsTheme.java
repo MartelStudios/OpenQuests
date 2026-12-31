@@ -36,7 +36,7 @@ public class SettingsTheme implements JsonAssetWithMap<String, DefaultAssetMap<S
                                                                                          .documentation("Preview shown on the theme's card, a path under Common such as Icons/MyPack/Theme.png.")
                                                                                          .add()
                                                                                          .append(new KeyedCodec<>("Applies", new MapCodec<>(Codec.STRING, LinkedHashMap<String, String>::new)), (theme, applies) -> theme.applies = Collections.unmodifiableMap(applies), theme -> theme.applies)
-                                                                                         .documentation("Value the theme gives the server settings of other mods, by setting id such as openquests:theme.hud. The theme's card shows a check for each one installed.")
+                                                                                         .documentation("Value the theme gives each server setting it dresses, by setting id such as openquests:theme.hud. The theme's card shows a check for each one installed.")
                                                                                          .add()
                                                                                          .documentation("Dresses the settings screen with UI documents of its own.")
                                                                                          .build();
@@ -56,8 +56,8 @@ public class SettingsTheme implements JsonAssetWithMap<String, DefaultAssetMap<S
         this.documents = documents;
     }
 
-    SettingsTheme(@Nonnull String id, @Nonnull Map<String, String> documents, @Nonnull Map<String, String> applies) {
-        this(SettingsDocuments.CONTRACT, documents);
+    SettingsTheme(@Nonnull String id, @Nonnull Map<String, String> applies) {
+        this(SettingsDocuments.CONTRACT, Map.of());
         this.id = id;
         this.applies = applies;
     }
@@ -83,13 +83,6 @@ public class SettingsTheme implements JsonAssetWithMap<String, DefaultAssetMap<S
     }
 
     /**
-     * @return whether the settings screen draws any of its documents.
-     */
-    public boolean dressesScreen() {
-        return getContract() == SettingsDocuments.CONTRACT && !documents.isEmpty();
-    }
-
-    /**
      * @return the preview of the theme's card, a path under {@code Common/}, or {@code null}.
      */
     @Nullable
@@ -98,7 +91,7 @@ public class SettingsTheme implements JsonAssetWithMap<String, DefaultAssetMap<S
     }
 
     /**
-     * @return the value the theme gives the server settings of other mods, by setting id, in the order written.
+     * @return the value the theme gives each server setting it dresses, by setting id, in the order written.
      */
     @Nonnull
     public Map<String, String> getApplies() {

@@ -34,8 +34,6 @@ public final class ThemeCards {
      */
     private record Target(@Nonnull Setting<String> setting, @Nonnull Options<String> options, @Nonnull String ownerKey) {}
 
-    private static final Target SCREEN = new Target(SettingsThemes.THEME, SettingsThemes.THEMES, "opensettings.settings.screen");
-
     private final SettingsRegistry registry;
     private final Supplier<Collection<SettingsTheme>> themes;
 
@@ -80,8 +78,6 @@ public final class ThemeCards {
             // A mod too old for the theme does not offer it
             if (target != null && target.options().values().contains(value)) values.put(target, value);
         });
-        // Its documents say it dresses this screen, so it has nothing to declare for it
-        if (theme.dressesScreen()) values.put(SCREEN, theme.getId());
         return values;
     }
 
@@ -113,6 +109,9 @@ public final class ThemeCards {
                 }
             }
         }
+        // The settings screen's own look has no page to be found on: the cards are where it is chosen
+        Options<String> screens = Options.of(() -> themes.get().stream().map(SettingsTheme::getId).toList(), id -> null);
+        targets.put(SettingsThemes.THEME.id(), new Target(SettingsThemes.THEME, screens, "opensettings.settings.screen"));
         return targets;
     }
 
