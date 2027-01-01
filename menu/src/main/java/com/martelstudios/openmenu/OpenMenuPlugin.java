@@ -19,6 +19,7 @@ import com.martelstudios.openmenu.screen.ShortcutRulesPage;
 import com.martelstudios.openmenu.storage.StoredShortcutRules;
 import com.martelstudios.openmenu.themes.MenuTheme;
 import com.martelstudios.openmenu.themes.MenuThemes;
+import com.martelstudios.opensettings.api.KeyHint;
 import com.martelstudios.opensettings.api.OpenSettings;
 
 import javax.annotation.Nonnull;
@@ -71,7 +72,7 @@ public final class OpenMenuPlugin extends JavaPlugin {
         var defaults = group.page("tabs-defaults", "openmenu.screen.heading.server", 1, HytalePermissionsProvider.GROUP_WORLD_EDITOR);
         defaults.help("openmenu.screen.hint.server").panel(new MenuOrganizer(registry, policy, true, player -> player.hasPermission(defaults.permission())));
         ShortcutRulesPage.register(group, rules);
-        settings.control(OPEN_ACTION);
+        settings.control(new KeyHint(OPEN_ACTION, "openmenu.screen.launcher", command::hasPermission));
         registerInputAction(PlayerInputActionEvent.Started.class, OPEN_ACTION, event -> {
             var player = event.getPlayer();
             var pages = player.getPageManager();
