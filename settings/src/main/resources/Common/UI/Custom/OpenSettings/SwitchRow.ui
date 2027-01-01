@@ -1,0 +1,4 @@
+// Holds a row with a checkbox, whatever theme drew it: a click anywhere on it flips the box.
+Button #SwitchRow {
+  LayoutMode: Top;
+}

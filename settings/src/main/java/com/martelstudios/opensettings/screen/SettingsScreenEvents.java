@@ -147,6 +147,18 @@ final class SettingsScreenEvents {
     }
 
     /**
+     * @return the setting a component's checkbox edits, {@code null} for one without a checkbox.
+     */
+    @Nullable
+    static Setting<Boolean> switchOf(@Nonnull Component component) {
+        return switch (component) {
+            case Component.Toggle toggle -> toggle.setting();
+            case Component.Binding binding -> binding.hint();
+            default -> null;
+        };
+    }
+
+    /**
      * @return the settings the page's components show {@code player}, which Reset clears.
      */
     @Nonnull
