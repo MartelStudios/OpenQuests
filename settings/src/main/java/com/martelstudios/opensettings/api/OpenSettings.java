@@ -1,5 +1,6 @@
 package com.martelstudios.opensettings.api;
 
+import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
 import com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProvider;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -8,7 +9,9 @@ import com.martelstudios.opensettings.SettingsRegistry;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -21,9 +24,13 @@ import java.util.function.Consumer;
  */
 public final class OpenSettings {
 
+    /** Whether a player sees any hint of {@link #control(KeyHint)} while playing; {@link KeyHint#setting()} hides a single one. */
+    public static final Setting<Boolean> KEY_HINTS = Setting.player("opensettings", "controls.hints", Codec.BOOLEAN, true);
+
     /** The group holding the keys of every mod. */
     private static final String CONTROLS = "opensettings-controls";
     private static final String CONTROLS_PAGE = "keys";
+    private static final String CONTROLS_DEFAULTS_PAGE = "keys-defaults";
 
     private static OpenSettings instance;
 
@@ -32,6 +39,7 @@ public final class OpenSettings {
     private final Consumer<SettingsChangedEvent> dispatcher;
     private final Consumer<PlayerRef> opener;
     private final PageBars bars = new PageBars();
+    private final Map<String, KeyHint> hints = new LinkedHashMap<>();
 
     /**
      * Settings without a screen: {@link #open} is refused.
@@ -174,14 +182,47 @@ public final class OpenSettings {
      * @param actionId the file name of a {@code Server/InputActions} asset
      */
     public synchronized void control(@Nonnull String actionId) {
-        SettingsPage page = registry.find(CONTROLS, CONTROLS_PAGE);
-        if (page == null) {
-            page = registry.group(CONTROLS, "opensettings.settings.controls", 90, null)
-                           .page(CONTROLS_PAGE, "opensettings.settings.controls.keys", 0, HytalePermissionsProvider.GROUP_ADVENTURER)
-                           .help("opensettings.settings.controls.help");
+        controlsPage().bindingOnce(new Component.Binding(actionId));
+    }
+
+    /**
+     * Same as {@link #control(String)}, and shows the key on screen to players who may use it and
+     * turned neither {@link #KEY_HINTS} nor {@link KeyHint#setting()} off. Declared again, the hint replaces the earlier one.
+     */
+    public synchronized void control(@Nonnull KeyHint hint) {
+        SettingsPage page = controlsPage();
+        if (!page.components().contains(new Component.Toggle(KEY_HINTS))) {
+            page.toggle(KEY_HINTS).help("opensettings.settings.controls.hints.help");
+            registry.group(CONTROLS)
+                    .page(CONTROLS_DEFAULTS_PAGE, "opensettings.settings.controls.keys-defaults", 1, HytalePermissionsProvider.GROUP_WORLD_EDITOR)
+                    .help("opensettings.settings.controls.keys-defaults.help")
+                    .toggle(KEY_HINTS)
+                    .help("opensettings.settings.controls.hints.help");
         }
-        // A reloaded mod lists its actions again
-        if (!page.components().contains(new Component.Binding(actionId))) page.binding(actionId);
+        var binding = new Component.Binding(hint.actionId(), hint.setting());
+        page.bindingOnce(binding);
+        registry.find(CONTROLS, CONTROLS_DEFAULTS_PAGE).bindingOnce(binding);
+        hints.put(hint.actionId(), hint);
+    }
+
+    /**
+     * @return the hints {@code player} sees while playing, the first declared on top.
+     */
+    @Nonnull
+    public synchronized List<KeyHint> keyHints(@Nonnull PlayerRef player) {
+        if (!read(player, KEY_HINTS)) return List.of();
+
+        return hints.values().stream().filter(hint -> read(player, hint.setting()) && hint.mayUse().test(player)).toList();
+    }
+
+    @Nonnull
+    private SettingsPage controlsPage() {
+        SettingsPage page = registry.find(CONTROLS, CONTROLS_PAGE);
+        if (page != null) return page;
+
+        return registry.group(CONTROLS, "opensettings.settings.controls", 90, null)
+                       .page(CONTROLS_PAGE, "opensettings.settings.controls.keys", 0, HytalePermissionsProvider.GROUP_ADVENTURER)
+                       .help("opensettings.settings.controls.help");
     }
 
     /**

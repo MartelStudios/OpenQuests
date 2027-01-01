@@ -60,6 +60,8 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
     private static final String CLOSE_REQUEST = "close";
     // Its own document: a theme's Binding lacking the element would disconnect whoever is sent it
     private static final String BINDING_KEY = "OpenSettings/BindingKey.ui";
+    private static final String BINDING_HINT = "OpenSettings/BindingHint.ui";
+    private static final String SWITCH_ROW = "OpenSettings/SwitchRow.ui";
     // The pickers a component may hold: a dropdown's, and an Entries list's add row and fallback
     private static final String INPUT = "input";
     private static final String CHOICE = "choice";
@@ -238,6 +240,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                     sendUpdate(commandBuilder, false);
                 }
             }
+            case ScreenEvent.FLIP -> flip(event.index);
             case ScreenEvent.SAVE -> {
                 save(draft);
                 rebuild();
@@ -298,6 +301,22 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         SettingsScreenEvents.settingsOf(page, playerRef.getUuid()).forEach(resets::reset);
         if (save(resets)) draft.discard();
         rebuild();
+    }
+
+    private void flip(@Nullable String index) {
+        if (page == null || index == null) return;
+
+        List<Component> components = page.components();
+        int position = parse(index);
+        Setting<Boolean> setting = position >= 0 && position < components.size() ? SettingsScreenEvents.switchOf(components.get(position)) : null;
+        if (setting == null) return;
+
+        boolean flipped = !shown(setting);
+        if (!SettingsScreenEvents.change(page, granted(), position, flipped, null, null, draft)) return;
+
+        UICommandBuilder commandBuilder = new UICommandBuilder().set(COMPONENTS + "[" + position + "] #CheckBox.Value", flipped);
+        renderActions(commandBuilder);
+        sendUpdate(commandBuilder, false);
     }
 
     private void press(@Nullable String index) {
@@ -383,7 +402,8 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                                                                 .set(selector + " #Sample.TextSpans", Message.raw(example.sample()))
                                                                 .set(selector + " #Text.TextSpans", Message.translation(example.key()));
                 case Component.Toggle toggle -> {
-                    commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.TOGGLE))
+                    appendSwitchRow(selector, position, commandBuilder, eventBuilder);
+                    commandBuilder.append(selector, SettingsThemes.document(SettingsDocuments.TOGGLE))
                                   .set(selector + " #Label.TextSpans", label(toggle.setting()))
                                   .set(selector + " #CheckBox.Value", shown(toggle.setting()));
                     bindChange(eventBuilder, selector + " #CheckBox", position, ScreenEvent.KEY_FLAG);
@@ -418,13 +438,21 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                 case Component.Binding binding -> {
                     InputActionDefinition action = InputActionDefinition.getAssetMap().getAsset(binding.actionId());
                     boolean known = action != null && action.getName() != null;
-                    commandBuilder.append(COMPONENTS, SettingsThemes.document(SettingsDocuments.BINDING))
+                    boolean switchable = binding.hint() != null;
+                    if (switchable) appendSwitchRow(selector, position, commandBuilder, eventBuilder);
+                    String row = switchable ? selector + "[0]" : selector;
+                    commandBuilder.append(switchable ? selector : COMPONENTS, SettingsThemes.document(SettingsDocuments.BINDING))
                                   .set(selector + " #Name.TextSpans", known ? Message.translation(action.getName()) : Message.raw(binding.actionId()))
                                   .set(selector + " #Key.TextSpans", Message.translation("opensettings.screen.unbound"))
                                   .set(selector + " #Key.Visible", !known);
+                    if (switchable) {
+                        commandBuilder.insertBefore(selector + " #Name", BINDING_HINT)
+                                      .set(selector + " #CheckBox.Value", shown(binding.hint()));
+                        bindChange(eventBuilder, selector + " #CheckBox", position, ScreenEvent.KEY_FLAG);
+                    }
                     if (known) {
                         // Written inline: set by selector on an open page, the key was seen left blank
-                        commandBuilder.append(selector, BINDING_KEY)
+                        commandBuilder.append(row, BINDING_KEY)
                                       .appendInline(selector + " #Badge", "HotkeyLabel { InputBindingKey: \"" + binding.actionId() + "\"; }");
                     }
                 }
@@ -548,6 +576,15 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
     private static <T> Message optionLabel(@Nonnull Options<T> options, @Nonnull T value) {
         String key = options.labelKey(value);
         return key == null ? Message.raw(String.valueOf(value)) : Message.translation(key);
+    }
+
+    /**
+     * Holds the row of a checkbox in a button, whatever theme draws it, so a click beside the box counts too.
+     */
+    private static void appendSwitchRow(@Nonnull String selector, @Nonnull String position, @Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+        commandBuilder.append(COMPONENTS, SWITCH_ROW);
+        eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, selector, EventData.of(ScreenEvent.KEY_ACTION, ScreenEvent.FLIP)
+                                                                                             .append(ScreenEvent.KEY_INDEX, position), false);
     }
 
     private static void bindToggle(@Nonnull UIEventBuilder eventBuilder, @Nonnull String button, @Nonnull String id) {
@@ -697,6 +734,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
         static final String OPEN = "open";
         static final String FOLD = "fold";
         static final String CHANGE = "change";
+        static final String FLIP = "flip";
         static final String SAVE = "save";
         static final String CANCEL = "cancel";
         static final String RESET = "reset";

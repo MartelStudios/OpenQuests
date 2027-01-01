@@ -133,6 +133,14 @@ public final class SettingsPage {
     }
 
     /**
+     * Lists an action once, however often a reloaded mod declares it.
+     */
+    void bindingOnce(@Nonnull Component.Binding binding) {
+        boolean listed = components.stream().anyMatch(component -> component instanceof Component.Binding other && other.actionId().equals(binding.actionId()));
+        if (!listed) add(binding);
+    }
+
+    /**
      * Adds a priority list of pairs the mod keeps itself, which the player edits at once.
      *
      * @param rows     read on every draw, first one first

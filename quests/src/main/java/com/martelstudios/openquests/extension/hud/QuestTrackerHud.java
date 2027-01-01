@@ -11,6 +11,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.martelstudios.openquests.core.models.AbstractQuestProgression;
 import com.martelstudios.openquests.core.models.HudSettings;
 import com.martelstudios.openquests.extension.track.QuestTrackService;
+import com.martelstudios.opensettings.api.OpenSettings;
 
 import javax.annotation.Nonnull;
 import java.util.Collection;
@@ -37,6 +38,10 @@ public class QuestTrackerHud extends CustomUIHud {
      * hints stand 50 from the edge, about 45 for each of up to five lines.
      */
     private static final int PANEL_BOTTOM = 280;
+
+    /** Where the key hints of OpenSettings start on the right, and what each one takes. */
+    private static final int KEY_HINTS_BOTTOM = 225;
+    private static final int KEY_HINT_HEIGHT = 45;
 
     /** Named values of the tracker's {@code Common}: a theme may shade the panel towards the screen edge it hangs from. */
     private static final String PANEL_LEFT = "PanelBackgroundLeft";
@@ -147,7 +152,7 @@ public class QuestTrackerHud extends CustomUIHud {
 
         HudSettings placement = settings.resolve(viewer);
         builder.set("#QuestTrackerPanel.Visible", placement.getVisible() && context.getRowCount() > 0);
-        builder.setObject("#QuestTrackerViewport.Anchor", anchorOf(placement));
+        builder.setObject("#QuestTrackerViewport.Anchor", anchorOf(placement, OpenSettings.get().keyHints(getPlayerRef()).size()));
         builder.set("#QuestTrackerPanel.Background", Value.ref(theme.document(HudDocuments.COMMON), placement.getSide() == HudSettings.Side.LEFT ? PANEL_LEFT : PANEL_RIGHT));
         update(true, builder);
 
@@ -160,11 +165,11 @@ public class QuestTrackerHud extends CustomUIHud {
      * its position.
      */
     @Nonnull
-    private static Anchor anchorOf(@Nonnull HudSettings settings) {
+    private static Anchor anchorOf(@Nonnull HudSettings settings, int keyHints) {
         Anchor anchor = new Anchor();
         anchor.setWidth(Value.of(PANEL_WIDTH));
         anchor.setTop(Value.of(Math.max(0, settings.getTop())));
-        anchor.setBottom(Value.of(PANEL_BOTTOM));
+        anchor.setBottom(Value.of(settings.getSide() == HudSettings.Side.RIGHT ? Math.max(PANEL_BOTTOM, KEY_HINTS_BOTTOM + keyHints * KEY_HINT_HEIGHT) : PANEL_BOTTOM));
 
         Value<Integer> offset = Value.of(Math.max(0, settings.getOffset()));
         if (settings.getSide() == HudSettings.Side.LEFT) anchor.setLeft(offset); else anchor.setRight(offset);

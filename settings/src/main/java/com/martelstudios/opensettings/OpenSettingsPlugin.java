@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.core.util.Config;
 import com.martelstudios.opennavigation.events.RouteChangedEvent;
 import com.martelstudios.opensettings.api.OpenSettings;
 import com.martelstudios.opensettings.api.SettingsChangedEvent;
+import com.martelstudios.opensettings.hud.KeyHintsFeature;
 import com.martelstudios.opensettings.screen.SettingsCommand;
 import com.martelstudios.opensettings.screen.SettingsRoutes;
 import com.martelstudios.opensettings.screen.SettingsScreen;
@@ -87,6 +88,7 @@ public class OpenSettingsPlugin extends JavaPlugin {
                     .help("opensettings.settings.themes.help")
                     .cards(player -> themes.list());
 
+        KeyHintsFeature.register(this);
         getCommandRegistry().registerCommand(new SettingsCommand(registry));
         getEventRegistry().register(RouteChangedEvent.class, SettingsRoutes.NAMESPACE, event -> show(event, registry));
     }

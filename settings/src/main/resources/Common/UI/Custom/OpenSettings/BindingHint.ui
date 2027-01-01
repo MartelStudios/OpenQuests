@@ -1,0 +1,6 @@
+// Whether the key's hint shows on screen, at the start of a Binding row whatever theme drew it.
+$C = "../Common.ui";
+
+$C.@CheckBox #CheckBox {
+  Anchor: (Width: 22, Height: 22, Right: 11);
+}

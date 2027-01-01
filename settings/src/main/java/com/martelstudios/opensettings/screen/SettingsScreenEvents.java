@@ -54,6 +54,7 @@ final class SettingsScreenEvents {
 
         return switch (components.get(index)) {
             case Component.Toggle toggle when flag != null -> accept(draft, toggle.setting(), flag);
+            case Component.Binding binding when flag != null && binding.hint() != null -> accept(draft, binding.hint(), flag);
             case Component.Slider slider when number != null && slider.accepts((int) Math.round(number)) -> accept(draft, slider.setting(), (int) Math.round(number));
             case Component.Text field when text != null -> accept(draft, field.setting(), text);
             case Component.Dropdown<?> dropdown when text != null -> choose(draft, dropdown, text);
@@ -133,7 +134,8 @@ final class SettingsScreenEvents {
      */
     static boolean drafted(@Nonnull SettingsPage page) {
         return page.components().stream().anyMatch(component -> component instanceof Component.Toggle || component instanceof Component.Slider
-                || component instanceof Component.Text || component instanceof Component.Dropdown<?>);
+                || component instanceof Component.Text || component instanceof Component.Dropdown<?>
+                || component instanceof Component.Binding binding && binding.hint() != null);
     }
 
     /**
@@ -145,6 +147,18 @@ final class SettingsScreenEvents {
     }
 
     /**
+     * @return the setting a component's checkbox edits, {@code null} for one without a checkbox.
+     */
+    @Nullable
+    static Setting<Boolean> switchOf(@Nonnull Component component) {
+        return switch (component) {
+            case Component.Toggle toggle -> toggle.setting();
+            case Component.Binding binding -> binding.hint();
+            default -> null;
+        };
+    }
+
+    /**
      * @return the settings the page's components show {@code player}, which Reset clears.
      */
     @Nonnull
@@ -153,6 +167,7 @@ final class SettingsScreenEvents {
         for (Component component : page.components()) {
             switch (component) {
                 case Component.Toggle toggle -> settings.add(toggle.setting());
+                case Component.Binding binding when binding.hint() != null -> settings.add(binding.hint());
                 case Component.Slider slider -> settings.add(slider.setting());
                 case Component.Text text -> settings.add(text.setting());
                 case Component.Dropdown<?> dropdown -> settings.add(dropdown.setting());
