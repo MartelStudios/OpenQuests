@@ -32,6 +32,14 @@ public final class SettingsRegistry {
     }
 
     /**
+     * @return the group already declared under {@code namespace}, {@code null} for none.
+     */
+    @Nullable
+    public SettingsGroup group(@Nonnull String namespace) {
+        return groups.get(namespace);
+    }
+
+    /**
      * @param hasPermission whether the player holds a permission node
      * @return the groups with at least one page the player may open, sorted.
      */

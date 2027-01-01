@@ -1,0 +1,18 @@
+// One row, measured on the game's Common/ActionButton.ui.
+// The HUD puts a HotkeyLabel in #Badge: the client writes the key itself, as the player bound it.
+Group {
+  Anchor: (Height: 28, Top: 15);
+  LayoutMode: Right;
+
+  Label #Name {
+    Anchor: (Right: 10);
+    Style: (FontSize: 15, RenderBold: true, TextColor: #ffffff(0.8), VerticalAlignment: Center);
+  }
+
+  Group #Badge {
+    LayoutMode: MiddleCenter;
+    Anchor: (Height: 28, MinWidth: 32);
+    Padding: (Horizontal: 6);
+    Background: (TexturePath: "../Common/InputBinding.png", Border: 6);
+  }
+}

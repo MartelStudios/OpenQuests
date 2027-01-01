@@ -1,0 +1,6 @@
+// The game's own hints stand 50 from the bottom, 43 each, and the server cannot tell which are
+// drawn: this column starts above four, the most seen on foot (three in adventure, four in creative).
+Group #KeyHints {
+  Anchor: (Right: 50, Bottom: 222, Width: 400);
+  LayoutMode: Bottom;
+}

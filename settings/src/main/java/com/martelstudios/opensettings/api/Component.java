@@ -56,8 +56,17 @@ public sealed interface Component permits Component.Title, Component.Help, Compo
     /** Runs {@code action} for the player who pressed it, outside the page's draft. */
     record Button(@Nonnull String labelKey, @Nonnull Consumer<PlayerRef> action) implements Component {}
 
-    /** The key of the input action {@code actionId}, shown only: the player rebinds it in the game's own settings. */
-    record Binding(@Nonnull String actionId) implements Component {}
+    /**
+     * The key of the input action {@code actionId}, shown only: the player rebinds it in the game's own settings.
+     *
+     * @param hint whether the key's hint shows on screen, a checkbox on the row; {@code null} for a key without one
+     */
+    record Binding(@Nonnull String actionId, @Nullable Setting<Boolean> hint) implements Component {
+
+        public Binding(@Nonnull String actionId) {
+            this(actionId, null);
+        }
+    }
 
     /**
      * Pairs a mod keeps itself, from a free key to one of {@code choices}, in priority order: a row

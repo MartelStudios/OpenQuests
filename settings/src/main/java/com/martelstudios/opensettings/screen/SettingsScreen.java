@@ -60,6 +60,7 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
     private static final String CLOSE_REQUEST = "close";
     // Its own document: a theme's Binding lacking the element would disconnect whoever is sent it
     private static final String BINDING_KEY = "OpenSettings/BindingKey.ui";
+    private static final String BINDING_HINT = "OpenSettings/BindingHint.ui";
     // The pickers a component may hold: a dropdown's, and an Entries list's add row and fallback
     private static final String INPUT = "input";
     private static final String CHOICE = "choice";
@@ -422,6 +423,11 @@ public final class SettingsScreen extends InteractiveCustomUIPage<SettingsScreen
                                   .set(selector + " #Name.TextSpans", known ? Message.translation(action.getName()) : Message.raw(binding.actionId()))
                                   .set(selector + " #Key.TextSpans", Message.translation("opensettings.screen.unbound"))
                                   .set(selector + " #Key.Visible", !known);
+                    if (binding.hint() != null) {
+                        commandBuilder.insertBefore(selector + " #Name", BINDING_HINT)
+                                      .set(selector + " #CheckBox.Value", shown(binding.hint()));
+                        bindChange(eventBuilder, selector + " #CheckBox", position, ScreenEvent.KEY_FLAG);
+                    }
                     if (known) {
                         // Written inline: set by selector on an open page, the key was seen left blank
                         commandBuilder.append(selector, BINDING_KEY)

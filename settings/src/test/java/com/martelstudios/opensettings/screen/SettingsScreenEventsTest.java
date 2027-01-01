@@ -6,6 +6,8 @@ import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.martelstudios.opensettings.MemoryStorage;
 import com.martelstudios.opensettings.SettingValues;
 import com.martelstudios.opensettings.SettingsRegistry;
+import com.martelstudios.opensettings.api.Component;
+import com.martelstudios.opensettings.api.KeyHint;
 import com.martelstudios.opensettings.api.OpenSettings;
 import com.martelstudios.opensettings.api.Options;
 import com.martelstudios.opensettings.api.Setting;
@@ -158,6 +160,20 @@ class SettingsScreenEventsTest {
         assertFalse(SettingsScreenEvents.change(hud, node -> true, 0, null, 1.0, null, draft));
         assertTrue(SettingsScreenEvents.change(hud, node -> true, 0, false, null, null, draft));
         assertEquals(false, draft.pending(VISIBLE).orElseThrow());
+    }
+
+    @Test
+    void aKeyIsSwitchedOnlyWhenItHasAHint() {
+        KeyHint hint = new KeyHint("Menu", "menu", player -> true);
+        settings.control("Other_Dash");
+        settings.control(hint);
+        SettingsPage keys = registry.find("opensettings-controls", "keys");
+        SettingsDraft draft = settings.draft(PLAYER);
+
+        assertFalse(SettingsScreenEvents.change(keys, node -> true, keys.components().indexOf(new Component.Binding("Other_Dash")), false, null, null, draft));
+        assertTrue(SettingsScreenEvents.change(keys, node -> true, keys.components().indexOf(new Component.Binding("Menu", hint.setting())), false, null, null, draft));
+        assertEquals(false, draft.pending(hint.setting()).orElseThrow());
+        assertTrue(SettingsScreenEvents.settingsOf(keys, PLAYER).contains(hint.setting()));
     }
 
     @Test
