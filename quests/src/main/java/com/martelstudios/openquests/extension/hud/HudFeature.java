@@ -15,6 +15,7 @@ import com.martelstudios.openquests.extension.settings.QuestSettings;
 import com.martelstudios.openquests.extension.track.QuestTrackService;
 import com.martelstudios.openquests.extension.track.events.QuestTrackedEvent;
 import com.martelstudios.openquests.extension.track.events.QuestUntrackedEvent;
+import com.martelstudios.opensettings.api.OpenSettings;
 import com.martelstudios.opensettings.api.SettingsChangedEvent;
 
 import javax.annotation.Nonnull;
@@ -38,6 +39,7 @@ public final class HudFeature {
         plugin.getCommandRegistry().registerCommand(new HudCommand(settings));
 
         plugin.getEventRegistry().register(SettingsChangedEvent.class, QuestSettings.NAMESPACE, event -> redraw(event, services));
+        plugin.getEventRegistry().register(SettingsChangedEvent.class, OpenSettings.KEY_HINTS.namespace(), event -> markReached(event, services));
         plugin.getEventRegistry().registerGlobal(PlayerConnectEvent.class, QuestHudRefresh::handlePlayerConnect);
         plugin.getEventRegistry().registerGlobal(QuestLoadedEvent.class, QuestHudRefresh::handleQuestLoaded);
         plugin.getEventRegistry().registerGlobal(QuestUnloadedEvent.class, QuestHudRefresh::handleQuestUnloaded);
@@ -50,12 +52,17 @@ public final class HudFeature {
     }
 
     /**
-     * Redraws the trackers a HUD or theme change reaches: one player's, or everyone's for a server one.
+     * Redraws the trackers a HUD or theme change reaches.
      */
     private static void redraw(@Nonnull SettingsChangedEvent event, @Nonnull OpenQuestsServices services) {
         boolean drawn = event.getChanged().stream().anyMatch(setting -> QuestSettings.HUD.contains(setting) || setting.equals(QuestSettings.HUD_THEME));
-        if (!drawn) return;
+        if (drawn) markReached(event, services);
+    }
 
+    /**
+     * Marks one player's tracker, or everyone's for a server change.
+     */
+    private static void markReached(@Nonnull SettingsChangedEvent event, @Nonnull OpenQuestsServices services) {
         if (event.getPlayer() != null) QuestHudRefresh.mark(event.getPlayer());
         else services.getPlatform().players().online().forEach(QuestHudRefresh::mark);
     }

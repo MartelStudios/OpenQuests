@@ -11,6 +11,7 @@ import com.martelstudios.openquests.extension.journal.commands.JournalCommand;
 import com.martelstudios.openquests.extension.journal.navigation.JournalRoutes;
 import com.martelstudios.openquests.extension.themes.QuestThemes;
 import com.martelstudios.openquests.extension.track.QuestTrackService;
+import com.martelstudios.opensettings.api.KeyHint;
 import com.martelstudios.opensettings.api.OpenSettings;
 
 import javax.annotation.Nonnull;
@@ -47,7 +48,7 @@ public final class JournalFeature {
         var command = new JournalCommand(services);
         plugin.getCommandRegistry().registerCommand(command);
         plugin.registerInputAction(PlayerInputActionEvent.Started.class, OPEN_ACTION, JournalFeature::openByKey);
-        OpenSettings.get().control(OPEN_ACTION);
+        OpenSettings.get().control(new KeyHint(OPEN_ACTION, "openquests.input.journal.hint", command::hasPermission));
         plugin.getEntityStoreRegistry().registerSystem(new QuestPageTickingSystem());
         plugin.getEventRegistry()
               .register(RouteChangedEvent.class, JournalRoutes.NAMESPACE, event -> themes.journalDisplay().show(event, themes.journalTheme()));
